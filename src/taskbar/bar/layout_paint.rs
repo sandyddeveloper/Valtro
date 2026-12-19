@@ -144,7 +144,16 @@ impl Bar {
             w: dock.width() as f32 / s - 2.0 * dx,
             h: dock.height() as f32 / s - 2.0 * dy,
         };
-        let look = Look { theme, side: self.side, style: self.style, lens: self.lens, hair: 1.0 / s, icons: self.icons, radius: self.radius_dip() };
+        let look = Look {
+            theme,
+            side: self.side,
+            style: self.style,
+            lens: self.lens,
+            hair: 1.0 / s,
+            icons: self.icons,
+            radius: self.radius_dip(),
+            snow: self.snow,
+        };
         let res = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| paint(p, &self.parts, body, scene, &look));
         if let Err(e) = res {
             log::debug(&format!("taskbar draw failed: {e}"));

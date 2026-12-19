@@ -189,6 +189,7 @@ pub(super) fn taskbar_page() -> Page {
             row(k!("Show desktop"), k!("A thin strip at the end of the dock"), toggle("taskbar", "desktop", |c| c.taskbar.desktop)),
             row(k!("Line on Show desktop"), k!("Without it, the strip lights up only under the pointer"), toggle("taskbar", "desktop_line", |c| c.taskbar.desktop_line)),
             row(k!("Icon zoom"), k!("Icons grow under the pointer"), toggle("taskbar", "zoom", |c| c.taskbar.zoom)).apart(),
+            row(k!("Snowfall"), k!("Animated falling snow and frosted ice cap on the dock"), toggle("taskbar", "snow", |c| c.taskbar.snow)),
             row(
                 k!("Animation speed"),
                 k!("How fast the dock moves"),

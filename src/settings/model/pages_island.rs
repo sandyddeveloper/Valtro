@@ -108,6 +108,7 @@ fn appearance_page() -> Page {
                 slider("island", "opacity", crate::config::OPACITY_MIN, 100.0, 5.0, "%", |c| c.active_theme().opacity()),
             ),
             row(k!("Solid when closed"), k!("Windows behind don't show through; music colours still do"), toggle("island", "solid", |c| c.island.solid)),
+            row(k!("Snowfall"), k!("Animated falling snow and frosted ice cap on the island"), toggle("island", "snow", |c| c.island.snow)),
             row(
                 k!("Shape"),
                 k!("Hanging joins the top edge like a laptop notch"),

@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	Chia sẻ trình duyệt: {}:{} · Không 
 Turn on Phone Companion in Settings first	Bật Kết nối điện thoại trong Cài đặt trước
 App QR	QR App
 Browser QR	QR Web
+Snowfall	Tuyết rơi
+Animated falling snow and frosted ice cap on the island	Tuyết rơi động và lớp băng trên đảo
+Animated falling snow and frosted ice cap on the dock	Tuyết rơi động và lớp băng trên thanh dock

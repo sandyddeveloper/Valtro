@@ -8,23 +8,41 @@ use crate::log;
 use crate::panels::PanelId;
 use crate::popups as popup;
 use crate::presence::Presence;
+use crate::render::snow::{SnowSpec, WinterSnow};
 use crate::taskbar::clock;
 use crate::ui::painter::draw_on;
 use crate::ui::tabs::{draw_tabs, draw_update};
 use crate::update::{self, Status};
 
 use super::App;
-use super::constants::{BAR_WAKE_MS, COUNTDOWN_MS, HOVER_ALPHA, LIVE_ART, LIVE_BARS_H, LIVE_BARS_W, LIVE_PAD, TIMER_IDLE, TIMER_LYRIC, TIMER_TICK};
+use super::constants::{BAR_WAKE_MS, COUNTDOWN_MS, HOVER_ALPHA, LIVE_ART, LIVE_BARS_H, LIVE_BARS_W, LIVE_PAD, SNOW_MS, TIMER_IDLE, TIMER_LYRIC, TIMER_SNOW, TIMER_TICK};
 pub(super) use super::live_draw::*;
 
 impl App {
     /// Redraws the content surface for the current state.
     pub(super) fn redraw(&mut self) {
+        self.redraw_core(true);
+    }
+
+    /// Lightweight animation frame redraw for continuous snowfall without resetting idle/lyric timers.
+    pub(super) fn redraw_snow(&mut self) {
+        self.redraw_core(false);
+    }
+
+    fn redraw_core(&mut self, reset_timers: bool) {
         let theme = self.cfg.current.active_theme().clone();
         let (cw, ch) = island_size_dip(&self.cfg.current.island, self.size);
         let sh = shoulder_dip(&self.cfg.current.island, self.size);
         let full = RectF { x: sh, y: 0.0, w: cw - 2.0 * sh, h: ch };
         let size = self.size;
+        let snow_on = self.cfg.current.island.snow && size != SizeClass::Slim;
+        let snow_now = if snow_on { WinterSnow::now_ms() } else { 0 };
+        let snow_spec = SnowSpec {
+            cap_h: if size == SizeClass::Expanded { 4.4 } else { 3.0 },
+            corner_r: if size == SizeClass::Expanded { self.cfg.current.island.radius_expanded } else { self.cfg.current.island.radius_collapsed },
+            frost_corners: true,
+            density: if size == SizeClass::Expanded { 1.0 } else { 0.85 },
+        };
         let active = self.active;
         let marker = self.ptr.tab_slide.frame(Self::now_ms());
         let order: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
@@ -38,6 +56,9 @@ impl App {
         let mut hits = Vec::new();
         let mut shapes = Vec::new();
         let res = draw_on(self.visual.content_surface(), &self.dev.dwrite, &self.text, &theme, self.monitor.scale, |p| {
+            if snow_on {
+                WinterSnow::paint_back(p, full, snow_spec, snow_now);
+            }
             match size {
                 SizeClass::Expanded => {
                     p.keep_shapes();
@@ -90,6 +111,9 @@ impl App {
                     }
                 }
             }
+            if snow_on {
+                WinterSnow::paint_cap(p, full, snow_spec, snow_now);
+            }
         });
         if let Err(e) = res {
             log::debug(&format!("redraw failed: {e}"));
@@ -105,7 +129,9 @@ impl App {
                 self.scroll_ctl.glide.jump(i.offset);
             }
         }
-        self.update_tick();
+        if reset_timers {
+            self.update_tick();
+        }
     }
 
     pub(super) fn sync_scrollbar(&mut self, now: Option<crate::ui::scroll::ScrollInfo>, hovered: bool) {
@@ -149,7 +175,18 @@ impl App {
         }
     }
 
-    pub(super) fn update_tick(&self) {
+    pub(super) fn update_tick(&mut self) {
+        let want_snow = self.cfg.current.island.snow && !self.paused && self.presence != Presence::Hidden && self.size != SizeClass::Slim && self.visual.is_seen();
+        if want_snow != self.snow_timer_on {
+            self.snow_timer_on = want_snow;
+            unsafe {
+                if want_snow {
+                    SetTimer(Some(self.hwnd()), TIMER_SNOW, SNOW_MS, None);
+                } else {
+                    let _ = KillTimer(Some(self.hwnd()), TIMER_SNOW);
+                }
+            }
+        }
         let want = if self.size == SizeClass::Expanded {
             let panel = self.panels[self.active].tick_ms();
             if self.ptr.tab_slide.running() { Some(panel.unwrap_or(16).min(16)) } else { panel }

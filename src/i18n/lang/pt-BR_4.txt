@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	Compartilhamento web: {}:{} · Sem app
 Turn on Phone Companion in Settings first	Ative primeiro o Companheiro do telefone em Configurações
 App QR	QR App
 Browser QR	QR Web
+Snowfall	Neve
+Animated falling snow and frosted ice cap on the island	Neve animada e camada de gelo na ilha
+Animated falling snow and frosted ice cap on the dock	Neve animada e camada de gelo no dock

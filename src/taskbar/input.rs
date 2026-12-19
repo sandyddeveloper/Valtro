@@ -15,7 +15,7 @@ use super::runtime::{SHELL_MSG, is_explorer_news};
 use super::windows_events::track_leave;
 use super::{
     Host, TIMER_CLOCK, TIMER_DEAD, TIMER_EXPLORER, TIMER_FADE, TIMER_LANG, TIMER_LANG_WATCH, TIMER_LENS, TIMER_LOOK, TIMER_NET, TIMER_NET_LIVE,
-    TIMER_SPACE, WM_MOUSEHOVER, WM_MOUSELEAVE, peekbar, point, quick, tray, tuck, winwatch,
+    TIMER_SNOW, TIMER_SPACE, WM_MOUSEHOVER, WM_MOUSELEAVE, peekbar, point, quick, tray, tuck, winwatch,
 };
 use crate::config::BatteryOpens;
 use crate::controls::system::send_keys;
@@ -186,6 +186,7 @@ impl Host {
                 }
             }
             WM_TIMER if wp.0 == TIMER_CLOCK => self.tick(),
+            WM_TIMER if wp.0 == TIMER_SNOW => self.tick_snow(),
             WM_TIMER if wp.0 == TIMER_FADE => self.drop_faded(),
             WM_APP_ANIM_DONE => self.on_anim_done(hwnd.0 as isize),
             WM_APP_TASKS => self.on_window(wp.0 as isize),

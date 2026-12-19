@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	Browser-Freigabe: {}:{} · Keine App nöti
 Turn on Phone Companion in Settings first	Zuerst Telefon-Begleiter in den Einstellungen aktivieren
 App QR	App-QR
 Browser QR	Browser-QR
+Snowfall	Schneefall
+Animated falling snow and frosted ice cap on the island	Animierter Schneefall und Eiskappe auf dem Island
+Animated falling snow and frosted ice cap on the dock	Animierter Schneefall und Eiskappe auf dem Dock

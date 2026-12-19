@@ -10,6 +10,7 @@ use super::types::{
 };
 use crate::config::{BarStyle, Rgba, Theme};
 use crate::layout::RectF;
+use crate::render::snow::{SnowSpec, WinterSnow};
 use crate::taskbar::geometry::Side;
 use crate::taskbar::layout::{DOCK_PAD, DockParts};
 use crate::taskbar::lens::Lens;
@@ -85,6 +86,7 @@ pub(super) struct Look<'a> {
     pub icons: f32,
     /// Its corners (DIP): square while it lies flat.
     pub radius: f32,
+    pub snow: bool,
 }
 
 impl Look<'_> {
@@ -105,6 +107,16 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     let (lit, dark) = (rim_point(body, 0.0, 0.0, side), rim_point(body, look.radius, 0.0, side));
     p.fading_stroke(&rim_path(body, look.radius, hair / 2.0, side), hair, RIM, lit, dark);
     draw_capsules(p, parts, body, look);
+    let snow_now = if look.snow { WinterSnow::now_ms() } else { 0 };
+    let snow_spec = SnowSpec {
+        cap_h: if side.is_vertical() { 3.2 } else { 4.2 },
+        corner_r: look.radius,
+        frost_corners: look.radius > 0.0,
+        density: 1.0,
+    };
+    if look.snow {
+        WinterSnow::paint_back(p, body, snow_spec, snow_now);
+    }
     let icon_k = spec.icon / ICON;
     if has_room(parts.start) {
         windows_logo(p, parts.start, logo_colours(scene.start_logo, scene.accent), look.zoom(parts.start) * icon_k);
@@ -165,6 +177,9 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     }
     if let Some(cell) = parts.desktop.filter(|_| scene.desktop_line) {
         p.round_rect(desktop_mark(cell, side), 1.0, faint);
+    }
+    if look.snow {
+        WinterSnow::paint_cap(p, body, snow_spec, snow_now);
     }
 }
 

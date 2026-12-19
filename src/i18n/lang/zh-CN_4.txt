@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	浏览器分享: {}:{} · 无需安装应�
 Turn on Phone Companion in Settings first	请先在设置中开启手机伴侣
 App QR	应用码
 Browser QR	网页码
+Snowfall	飘雪
+Animated falling snow and frosted ice cap on the island	在灵动岛显示动态飘雪与冰霜顶盖
+Animated falling snow and frosted ice cap on the dock	在程序坞显示动态飘雪与冰霜顶盖

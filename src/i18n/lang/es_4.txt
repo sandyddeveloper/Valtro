@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	Compartir por navegador: {}:{} · Sin app
 Turn on Phone Companion in Settings first	Activa primero Compañero del teléfono en Ajustes
 App QR	QR App
 Browser QR	QR Web
+Snowfall	Nevada
+Animated falling snow and frosted ice cap on the island	Nieve animada y borde helado en la isla
+Animated falling snow and frosted ice cap on the dock	Nieve animada y borde helado en la barra

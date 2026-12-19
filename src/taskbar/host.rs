@@ -117,6 +117,8 @@ pub(super) struct Host {
     pub(super) over: drop::DragOver,
     /// Win+1 to 9, while ours replaces Windows' taskbar.
     pub(super) number_keys: Option<numkeys::NumberKeys>,
+    /// Whether the 30fps dock snowfall timer is currently armed.
+    pub(super) snow_timer_on: bool,
 }
 
 impl Host {
@@ -176,6 +178,7 @@ impl Host {
             flyout_press: None,
             over: drop::DragOver::default(),
             number_keys: None,
+            snow_timer_on: false,
         };
         if mode == Mode::Real {
             h.watchdog = super::watchdog::spawn().map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
@@ -202,6 +205,7 @@ impl Host {
         h.refresh_hiding();
         h.arm_clock();
         h.arm_live_speed();
+        h.sync_snow_timer();
         h.watch_power();
         Some(h)
     }

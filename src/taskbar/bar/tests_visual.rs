@@ -156,7 +156,7 @@ fn picture(name: &str, h: f32, lens: impl Fn(f32) -> Lens) {
             desktop: true,
             desktop_line: true,
         };
-        let look = Look { theme: &theme, side: Side::Bottom, style: crate::config::BarStyle::Win11, lens, hair: 0.5, icons: 1.0, radius: DOCK_RADIUS };
+        let look = Look { theme: &theme, side: Side::Bottom, style: crate::config::BarStyle::Win11, lens, hair: 0.5, icons: 1.0, radius: DOCK_RADIUS, snow: false };
         paint(p, &parts, RectF { x: 0.0, y: h - thick, w, h: thick }, &scene, &look);
     });
 }

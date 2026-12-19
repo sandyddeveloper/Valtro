@@ -197,6 +197,7 @@ pub struct TaskbarCfg {
     pub windows_pins: Option<Vec<String>>,
     pub tray_order: Vec<String>,
     pub status_order: Vec<StatusItem>,
+    pub snow: bool,
 }
 
 impl Default for TaskbarCfg {
@@ -240,6 +241,7 @@ impl Default for TaskbarCfg {
             windows_pins: None,
             tray_order: Vec::new(),
             status_order: Vec::new(),
+            snow: true,
         }
     }
 }

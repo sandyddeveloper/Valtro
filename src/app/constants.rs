@@ -42,6 +42,9 @@ pub const TIMER_ACCENT: usize = 15;
 pub const ACCENT_WAIT_MS: u32 = 300;
 /// One-shot timer for the next synced lyric line on the closed island.
 pub const TIMER_LYRIC: usize = 16;
+/// Repeating 30fps timer for the island snowfall animation.
+pub const TIMER_SNOW: usize = 17;
+pub const SNOW_MS: u32 = 33;
 
 /// The pointer moving over a scrolling tab wakes its bar this often at most (ms).
 pub const BAR_WAKE_MS: u64 = 500;

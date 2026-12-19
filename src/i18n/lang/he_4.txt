@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	שיתוף דפדפן: {}:{} · ללא א�
 Turn on Phone Companion in Settings first	הפעל תחילה את מלווה הטלפון בהגדרות
 App QR	QR אפליקציה
 Browser QR	QR דפדפן
+Snowfall	שלג
+Animated falling snow and frosted ice cap on the island	שלג מונפש וציפוי כפור באי
+Animated falling snow and frosted ice cap on the dock	שלג מונפש וציפוי כפור במעגן

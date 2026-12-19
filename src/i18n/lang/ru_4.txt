@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	Браузер: {}:{} · Без прило
 Turn on Phone Companion in Settings first	Сначала включите Связь с телефоном в Настройках
 App QR	QR Прилож.
 Browser QR	QR Браузер
+Snowfall	Снегопад
+Animated falling snow and frosted ice cap on the island	Анимация падающего снега и инея на островке
+Animated falling snow and frosted ice cap on the dock	Анимация падающего снега и инея на панели

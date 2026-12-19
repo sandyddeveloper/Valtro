@@ -82,3 +82,6 @@ Browser Share: {}:{} · No app needed	ブラウザ共有: {}:{} · アプリ不�
 Turn on Phone Companion in Settings first	先に設定でスマートフォン連携を有効にしてください
 App QR	アプリQR
 Browser QR	ブラウザQR
+Snowfall	降雪
+Animated falling snow and frosted ice cap on the island	アイランドに降る雪と氷のキャップを表示
+Animated falling snow and frosted ice cap on the dock	ドックに降る雪と氷のキャップを表示

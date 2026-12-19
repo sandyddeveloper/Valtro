@@ -11,7 +11,7 @@ use windows::core::w;
 
 use super::host::Host;
 use super::state::shown_lang;
-use super::{Deferred, Mode, TIMER_CLOCK, flyout, mode_of, same_bars};
+use super::{Deferred, Mode, TIMER_CLOCK, TIMER_SNOW, flyout, mode_of, same_bars};
 use crate::config::Config;
 use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_TASKS};
 use crate::notifications::store::NotifItem;
@@ -76,6 +76,7 @@ pub(in crate::taskbar) fn run(job: Deferred) {
         Deferred::Displays => slot.iter_mut().for_each(Host::on_displays_changed),
         Deferred::Shutdown => drop(slot.take()),
         Deferred::Clock => slot.iter_mut().for_each(Host::tick),
+        Deferred::Snow => slot.iter_mut().for_each(Host::tick_snow),
         Deferred::AnimDone(key) => slot.iter_mut().for_each(|h| h.on_anim_done(key)),
         Deferred::Battery => slot.iter_mut().for_each(Host::refresh_battery),
         Deferred::Mic => slot.iter_mut().for_each(Host::refresh_mic),
@@ -116,6 +117,7 @@ fn sync_slot(slot: &mut Option<Host>, cfg: &Config, dev: &RenderDevice, tx: &Eve
         for b in &mut h.bars {
             b.visual.set_pace(h.cfg.speed.pace());
             b.set_status_order(&h.cfg.status_order);
+            b.snow = h.cfg.snow;
         }
         if pins_changed {
             h.load_pins();
@@ -127,6 +129,7 @@ fn sync_slot(slot: &mut Option<Host>, cfg: &Config, dev: &RenderDevice, tx: &Eve
             h.close_flyout();
         }
         h.arm_live_speed();
+        h.sync_snow_timer();
         h.redraw_all();
         h.keep_space();
         h.refresh_hiding();
@@ -191,6 +194,7 @@ pub fn route(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LRESULT> {
     if BUSY.get() {
         let queued = match msg {
             m if m == WM_TIMER && wp.0 == TIMER_CLOCK => Some(Deferred::Clock),
+            m if m == WM_TIMER && wp.0 == TIMER_SNOW => Some(Deferred::Snow),
             m if m == WM_APP_ANIM_DONE => Some(Deferred::AnimDone(hwnd.0 as isize)),
             m if m == WM_POWERBROADCAST && wp.0 as u32 == PBT_POWERSETTINGCHANGE => Some(Deferred::Battery),
             m if m != 0 && m == SHELL_MSG.get() => Some(Deferred::Shell(wp.0, lp.0)),

@@ -1,10 +1,10 @@
 //! Scene construction, redraws, clock timer, and status state refreshes.
 
-use windows::Win32::UI::WindowsAndMessaging::SetTimer;
+use windows::Win32::UI::WindowsAndMessaging::{KillTimer, SetTimer};
 
 use super::bar::{BarScene, Mic, Sound};
 use super::hide::Place;
-use super::{Host, LANG_WATCH_MS, TIMER_CLOCK, TIMER_LANG_WATCH, clock, lang, net};
+use super::{Host, LANG_WATCH_MS, SNOW_MS, TIMER_CLOCK, TIMER_LANG_WATCH, TIMER_SNOW, clock, lang, net};
 use crate::notifications::store::NotifItem;
 
 /// The speaker's level and mute; `None` without one.
@@ -121,6 +121,32 @@ impl Host {
         if now != self.lang {
             self.lang = now;
             self.redraw_all();
+        }
+    }
+
+    /// Arms or disarms the 30fps taskbar snowfall repaint timer based on `cfg.snow`.
+    pub(super) fn sync_snow_timer(&mut self) {
+        let want = self.cfg.snow && !self.bars.is_empty();
+        if want == self.snow_timer_on {
+            return;
+        }
+        self.snow_timer_on = want;
+        if let Some(b) = self.bars.first() {
+            unsafe {
+                if want {
+                    SetTimer(Some(b.hwnd), TIMER_SNOW, SNOW_MS, None);
+                } else {
+                    let _ = KillTimer(Some(b.hwnd), TIMER_SNOW);
+                }
+            }
+        }
+    }
+
+    pub(super) fn tick_snow(&mut self) {
+        for b in &self.bars {
+            if b.hiding.place() == Place::Out {
+                b.repaint(&self.dev, &self.text, &self.theme);
+            }
         }
     }
 

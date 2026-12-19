@@ -158,6 +158,7 @@ pub struct IslandCfg {
     pub music_title: bool,
     pub reserve: bool,
     pub clock_size: f32,
+    pub snow: bool,
 }
 
 impl IslandCfg {
@@ -194,6 +195,7 @@ impl Default for IslandCfg {
             music_title: false,
             reserve: false,
             clock_size: CLOCK_SIZE_MIN,
+            snow: true,
         }
     }
 }

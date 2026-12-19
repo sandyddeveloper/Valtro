@@ -81,6 +81,7 @@ pub struct Bar {
     pub(super) top: bool,
     pub(super) style: BarStyle,
     pub(super) status_order: [StatusItem; 8],
+    pub(in crate::taskbar) snow: bool,
 }
 
 fn register_class() {
@@ -224,6 +225,7 @@ impl Bar {
             top,
             style,
             status_order: resolved_status_order(&cfg.status_order),
+            snow: cfg.snow,
         };
         bar.place(dev)?;
         drop::accept(hwnd);
