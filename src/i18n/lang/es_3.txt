@@ -1,0 +1,243 @@
+Then go to another folder or app and drag them out again	Luego ve a otra carpeta o aplicación y arrástralos fuera
+There is no room for the pictures	No hay espacio para las imágenes
+There is no room to work in	No se pudo crear la carpeta temporal
+There is no update	No hay actualizaciones
+There is no wallpaper of your own to go back to	No hay ningún fondo de pantalla tuyo al que volver
+These never pop up	Las notificaciones de estas apps no se despliegan en la isla
+Thin line	Línea fina
+Thin line thickness	Grosor de la línea fina
+This file can't be made into that format	Este archivo no se puede convertir a ese formato
+This file can't be read: {}	No se puede leer este archivo: {}
+This file couldn't be converted	No se pudo convertir este archivo
+This file isn't whole ({} names)	Este archivo está incompleto ({} nombres)
+This is Valtro {}	Esto es Valtro {}
+This is the newest	Es la versión más reciente
+This needs Microsoft Office or LibreOffice	Esto requiere Microsoft Office o LibreOffice
+Thunderstorm	Tormenta
+Time's up	Se acabó el tiempo
+Timer	Temporizador
+To drag out again anywhere	Para arrastrar de nuevo a cualquier sitio
+To {}  ·  {}%	A {}  ·  {}%
+Today	Hoy
+Today {} to {}	Hoy de {} a {}
+Today's	De hoy
+Tomorrow	Mañana
+Tools	Herramientas
+Top	Superior
+Touchpad	Panel táctil
+Town or city	Pueblo o ciudad
+Troubleshoot	Solucionar problemas
+Try again	Reintentar
+Try another word, or another tab	Prueba otra palabra u otra pestaña
+Turn auto-hide off	Desactivar ocultación automática
+Turn auto-hide on	Activar ocultación automática
+Turn on location for desktop apps to see networks	Activa la ubicación para aplicaciones de escritorio para ver redes
+Turn on the color filter shortcut in Settings once	Activa una vez el método abreviado del filtro de color en Configuración
+Type your town to see it here	Escribe tu ciudad para verla aquí
+Typing	Escritura
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	En “Publicar un calendario”, elige un calendario y “Puede ver todos los detalles” y luego Publicar.
+Under the record: the apps' icons, without their names	Bajo el disco: los iconos de las apps, sin sus nombres
+Unknown title	Título desconocido
+Unpin from taskbar	Desanclar de la barra de tareas
+Unread badges	Distintivos de no leídos
+Until {}	Hasta {}
+Untitled window	Ventana sin título
+Up to 8 calendars can be followed.	Puedes seguir hasta 8 calendarios.
+Update	Actualizar
+Update ready	Actualización lista
+Updated	Actualizado
+Updates	Actualizaciones
+Updates come from the Microsoft Store	Las actualizaciones llegan desde Microsoft Store
+Use Valtro's taskbar	Usar la barra de tareas de Valtro
+VPN	VPN
+Version {}	Versión {}
+Violet	Violeta
+Voice access	Acceso por voz
+Volume	Volumen
+Volume mixer	Mezclador de volumen
+Wait for this one first	Espera a que termine este
+Wallpaper	Fondo de pantalla
+Wallpapers	Fondos de pantalla
+Weather	Tiempo
+What drops down from the island	Lo que baja desde la isla
+What the closed island shows	Lo que muestra la isla cerrada
+What you copy, kept for later	Lo que copias, guardado para después
+Whatever you start shows up here	Lo que pongas aparece aquí
+When nothing is playing	Cuando no suena nada
+Where Valtro goes	Dónde se instala Valtro
+Where things are kept, and the version	Dónde se guardan las cosas y la versión
+Which monitor shows the island	Qué monitor muestra la isla
+Which tabs the open island has, and their keys	Qué pestañas tiene la isla abierta y sus teclas
+While something plays	Mientras suena algo
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi está desactivado
+Widgets	Widgets
+Windows	Windows
+Windows Security	Seguridad de Windows
+Windows Update	Windows Update
+Windows accent colour	Color de énfasis de Windows
+Windows asks for your permission once	Windows te pide permiso una vez
+Windows asks once; Valtro then restarts	Windows pregunta una vez; luego Valtro se reinicia
+Windows behind don't show through; music colours still do	Las ventanas de detrás no se transparentan; los colores de la música sí
+Windows can't read that picture	Windows no puede leer esa imagen
+Windows couldn't join {}	Windows no pudo conectarse a {}
+Windows couldn't list Wi-Fi networks	Windows no pudo mostrar las redes Wi-Fi
+Windows couldn't switch the display mode	Windows no pudo cambiar el modo de pantalla
+Windows didn't allow it just now	Windows no lo permitió ahora
+Windows didn't change the mobile hotspot	Windows no cambió el punto de acceso móvil
+Windows didn't take the certificate	Windows no aceptó el certificado
+Windows didn't take the picture	Windows no aceptó la imagen
+Windows didn't turn {} on	Windows no activó {}
+Windows has no support for this file's format	Windows no admite el formato de este archivo
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows no ha encontrado tus dispositivos Bluetooth. Si su propia página de Bluetooth también sigue buscando, Windows puede buscar el problema.
+Windows kept {} on	Windows mantuvo {} activado
+Windows notifications in the island	Notificaciones de Windows en la isla
+Windows refused the change	Windows rechazó el cambio
+Windows refused the change ({})	Windows rechazó el cambio ({})
+Windows' folder wasn't found	No se encontró la carpeta de Windows
+Windows' picture support is missing	Falta la compatibilidad con imágenes de Windows
+Windows' search isn't running, so files are left out	La búsqueda de Windows no se está ejecutando, así que se omiten los archivos
+With Auto-hide on	Con Ocultar automáticamente activado
+With more than one screen	Con más de una pantalla
+Working on it…	Trabajando en ello…
+Write something down…	Escribe algo…
+W{}	S{}
+Yesterday	Ayer
+You're all caught up	Estás al día
+Your calendars	Tus calendarios
+Your info	Tu información
+Your {} minute timer	Tu temporizador de {} minutos
+Yours	Tuyo
+admin	admin
+min	min
+not on this PC yet	aún no está en este PC
+now	ahora
+permission wasn't given	no se concedió el permiso
+there is no app to update	no hay ninguna aplicación que actualizar
+under 1 min	menos de 1 min
+{} PDFs	{} PDF
+{} a day	{} al día
+{} bytes	{} bytes
+{} days ago	Hace {} días
+{} documents	{} documentos
+{} events	{} eventos
+{} files saved	{} archivos guardados
+{} free	{} libres
+{} h	{} h
+{} h {} min	{} h {} min
+{} is out of range	{} está fuera de alcance
+{} is ready	{} está listo
+{} is taken by another app. Pick other keys in Settings.	{} lo usa otra aplicación. Elige otras teclas en Configuración.
+{} min	{} min
+{} more, scroll here	{} más, desplázate aquí
+{} on the shelf	{} en el estante
+{} pictures	{} imágenes
+{} presentations	{} presentaciones
+{} sound files	{} archivos de sonido
+{} spreadsheets	{} hojas de cálculo
+{} videos	{} vídeos
+{} — {} windows	{} — {} ventanas
+{}, feels like {}	{}, sensación de {}
+{}: open the island and click Update	{}: abre la isla y haz clic en Actualizar
+{}d	{} d
+{}h	{} h
+{}m	{} min
+Open network	Red abierta
+Clear sky	Despejado
+Thin line while music plays	Línea fina mientras suena música
+The closed island stays a thin line; hover it to see the music	La isla cerrada sigue siendo una línea fina; pasa el puntero para ver la música
+Song title on the closed island	Título de la canción en la isla cerrada
+Wider while music plays, with the title and artist beside the cover	Más ancha mientras suena música, con el título y el artista junto a la portada
+Windows go under the dock	Las ventanas pasan bajo el dock
+With Auto-hide off: maximised windows fill the screen	Con Ocultar automáticamente desactivado: las ventanas maximizadas ocupan toda la pantalla
+Line on Show desktop	Línea en Mostrar escritorio
+Without it, the strip lights up only under the pointer	Sin ella, la franja solo se ilumina bajo el puntero
+Volume with the wheel	Volumen con la rueda
+Scroll over the dock to turn the volume	Desplázate sobre el dock para cambiar el volumen
+End task	Finalizar tarea
+Keyboard language	Idioma del teclado
+Shown when you have more than one; a click switches	Aparece si hay varios idiomas de teclado. Haz clic para cambiar de idioma
+Start button	Botón Inicio
+The Windows logo in your accent colour, or in Windows' blue	El logotipo de Windows en tu color de énfasis o en el azul de Windows
+Windows blue	Azul de Windows
+Keep room for the island	Reservar espacio para la isla
+Maximised and snapped windows stop below it	Las ventanas maximizadas y acopladas quedan debajo
+Volume per app	Volumen por aplicación
+No app is playing sound	Ninguna aplicación está reproduciendo sonido
+Length	Longitud
+Fitted to its apps, or along the whole edge like Windows' taskbar	Ajustado a sus aplicaciones o a todo el borde como la barra de tareas de Windows
+Fit	Ajustar
+Full width	Ancho completo
+Full over maximised windows	Completo sobre ventanas maximizadas
+Network on the dock	Red en el dock
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi o cable. Haz clic para ver la velocidad de la red
+Network speed always shown	Velocidad de red siempre visible
+Down and up beside the icon, every second	Bajada y subida junto al icono, cada segundo
+Sound on the dock	Sonido en el dock
+Its level; a click opens the volume, the wheel over it turns it	Muestra el volumen; un clic lo abre y la rueda encima lo cambia
+Quick settings	Configuración rápida
+Wired	Cable
+Not connected	Sin conexión
+Mono	Gris
+Quick settings button	Botón de configuración rápida
+Never	Nunca
+Add a reminder, e.g. Meeting 15:30	Añade un recordatorio, p. ej. Reunión 15:30
+Volume, Wi-Fi and more in one click	Volumen, Wi-Fi y más en un clic
+Desktop PCs only	Solo PC de escritorio
+Find an app	Buscar una app
+No app matches	Ninguna app coincide
+Apps not kept	Apps excluidas
+Their copies stay out of the history	Lo que copies de estas apps no se guardará en el historial.
+None. Use the button on a clipboard item to skip its app.	Ninguna. Para excluir una app, usa el botón de uno de sus elementos en el portapapeles.
+Ready to paste; each one is saved in your Screenshots folder too	Listas para pegar; cada una se guarda también en tu carpeta Capturas de pantalla
+Without it, right-click the island for Settings and Quit	Sin él, haz clic derecho en la isla para Configuración y Salir
+AI apps on this PC, a website, or any program	Apps de IA en este PC, un sitio web o cualquier programa
+Add a task, e.g. Pay rent friday	Añade una tarea, p. ej. Pagar el alquiler 18:00
+Add your own	Añadir los tuyos
+Apps show up here once they play something.	Las apps aparecen aquí cuando reproducen algo.
+Assistants	Asistentes
+Automatic	Automático
+Click one to show or hide it in the AI tab	Haz clic en un asistente para mostrarlo u ocultarlo en la pestaña IA
+Click to add	Clic para añadir
+It is in the AI tab already.	Este asistente ya está en la pestaña IA.
+Looking for apps on this PC…	Buscando apps en este PC…
+No AI apps found on this PC.	No se encontraron apps de IA en este PC.
+Nothing to do	Nada pendiente
+Or copy a website's link or a program's path, then press Paste link.	O copia el enlace de un sitio web o la ruta de un programa y pulsa Pegar vínculo.
+Player to follow	Reproductor preferido
+The AI tab is full: hide one to add another.	La pestaña IA está llena. Oculta un asistente para añadir otro.
+The clipboard has no link or program path.	El portapapeles no tiene un enlace ni la ruta de un programa.
+The one playing	En reproducción
+Website	Sitio web
+When several apps have music, the island shows this one	Si varias apps reproducen música, la isla muestra el reproductor elegido
+Which assistants the AI tab shows	Qué asistentes muestra la pestaña IA
+Pop up when Windows' banners are off	Mostrar avisos aunque Windows no muestre banners
+Turn off an app's banners in Windows to see it only here	Desactiva los banners de la app en Windows para ver sus avisos solo en la isla
+Support Valtro	Apoyar Valtro
+Start on the dock	Inicio en el dock
+Off: the Windows key still opens Start	Desactivado: la tecla Windows sigue abriendo Inicio
+Todo	Tareas
+{} done	{} hechas
+Clock while music plays	Reloj mientras suena música
+On the closed island, between the cover and the bars	En la isla cerrada, entre la portada y las barras
+Disconnected	Desconectado
+When a network connects or disconnects	Cuando una red se conecta o se desconecta
+Bluetooth devices disconnecting	Dispositivos Bluetooth que se desconectan
+Frequent	Frecuentes
+Pinned	Anclados
+Tray icons	Iconos de bandeja
+Hidden	Oculta
+Centred	Centrado
+From the top	Arriba
+Icons on a side dock	Iconos en un dock lateral
+Start at the top and add below, or centred along the side	Empezar arriba y añadir debajo, o centrar a lo largo del lateral
+Player doesn't report progress	El reproductor no informa el progreso
+Lyrics on closed island	Letras en la isla cerrada
+Show the current line on the closed island while playing	Mostrar la línea actual en la isla cerrada durante la reproducción
+Always show clock in fullscreen	Mostrar siempre el reloj en pantalla completa
+Keeps the clock pill visible even when a fullscreen app is open	Mantiene visible la píldora del reloj incluso con apps en pantalla completa
+Dock style	Estilo del dock
+Choose how the bottom glass dock looks	Elige cómo se ve el dock de cristal inferior
+Frosted Capsules	Cápsulas esmeriladas
+macOS Dock	Dock macOS
+Win11 Strip	Barra Win11

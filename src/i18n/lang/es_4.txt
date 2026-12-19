@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	Permitir que Android y iPhone se vinculen en el Wi-Fi local
+Allow paired phones to update your Windows clipboard over LAN	Permitir que los teléfonos vinculados actualicen el portapapeles de Windows
+Already linked — generate a fresh QR to pair another phone	Ya vinculado: genera un nuevo QR para emparejar otro teléfono
+Android & iOS over same Wi-Fi and Bluetooth	Android e iOS por el mismo Wi-Fi y Bluetooth
+Answer	Responder
+Audio	Audio
+Auto-open received files	Abrir automáticamente los archivos recibidos
+BT	BT
+Bluetooth settings	Ajustes de Bluetooth
+Bluetooth voice ready	Voz Bluetooth lista
+Call active on phone	Llamada activa en el teléfono
+Call alerts in island	Alertas de llamada en la isla
+Clip	Clip
+Clipboard is empty	El portapapeles está vacío
+Clipboard sync	Sincronizar portapapeles
+Clipboard updated from phone	Portapapeles actualizado desde el teléfono
+Connect on same Wi-Fi	Conectar en el mismo Wi-Fi
+Connected to {}	Conectado a {}
+Connected: {} ({})	Conectado: {} ({})
+Copy Link	Copiar enlace
+DND	No molestar
+Decline	Rechazar
+Dial	Marcar
+Dialing {} on phone	Llamando a {} en el teléfono
+Docs	Docs
+Downloads	Descargas
+Incoming call on phone	Llamada entrante en el teléfono
+Incoming · BT voice ready	Entrante · Voz BT lista
+Live	En vivo
+Media	Multimedia
+Mobile notifications	Notificaciones móviles
+New QR	Nuevo QR
+Next	Siguiente
+No files on Shelf to send	No hay archivos en el estante para enviar
+No phone connected	Ningún teléfono conectado
+No phone connected on Wi-Fi	Ningún teléfono conectado por Wi-Fi
+No phone files listed yet	Aún no hay archivos del teléfono
+No phones paired yet — open the Phone tab in the island to scan QR	Sin teléfonos vinculados: abre la pestaña Teléfono en la isla para escanear el QR
+On call · BT voice	En llamada · Voz BT
+Open Pair to link your Android or iPhone on same Wi-Fi	Abre Vincular para conectar Android o iPhone en el mismo Wi-Fi
+Open files pushed from your phone automatically after saving	Abrir automáticamente los archivos enviados desde el teléfono al guardarse
+Opened link on phone	Enlace abierto en el teléfono
+Opening {}…	Abriendo {}…
+Pair	Vincular
+Pairing & Bluetooth voice	Vinculación y voz Bluetooth
+Pairing link copied	Enlace de vinculación copiado
+Phone	Teléfono
+Phone disconnected	Teléfono desconectado
+Phone notifications appear here in real time	Las notificaciones del teléfono aparecen aquí en tiempo real
+Pop the closed island open for mobile notifications and received files	Abrir la isla cerrada para notificaciones móviles y archivos recibidos
+Popup banners	Banners emergentes
+Push Shelf	Enviar estante
+Received folder	Carpeta de recibidos
+Received from phone	Recibido del teléfono
+Reply sent	Respuesta enviada
+Reply, number, or URL…	Respuesta, número o URL…
+Ring	Sonar
+Same Wi-Fi: {}:{} · Open Settings if needed	Mismo Wi-Fi: {}:{} · Abre Ajustes si hace falta
+Saved {}	Guardado {}
+Scan with Valtro Mobile	Escanea con Valtro Mobile
+Send	Enviar
+Sending to phone…	Enviando al teléfono…
+Sending {} file(s) to phone…	Enviando {} archivo(s) al teléfono…
+Sent clipboard to phone	Portapapeles enviado al teléfono
+Sent {} file(s) to phone	{} archivo(s) enviado(s) al teléfono
+Shelf	Estante
+Show incoming call pill with Answer, Decline, and BT audio status	Mostrar píldora de llamada con Responder, Rechazar y estado BT
+Show phone alerts in the Phone tab and reply inline	Mostrar alertas del teléfono en la pestaña Teléfono y responder
+Tap BT for call audio	Toca BT para audio de llamada
+Type reply…	Escribe una respuesta…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Usa la pestaña Teléfono para el QR y Bluetooth de Windows para llamadas
+Vol+	Vol+
+Vol-	Vol-
+{} paired device(s) saved	{} dispositivo(s) vinculado(s) guardado(s)
+When any app is open	Cuando hay una aplicación abierta
+Right-side taskbar icon	Icono de barra de tareas a la derecha
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Cuando haya una aplicación abierta, muestra un icono centrado en el borde derecho para abrir la barra en vertical

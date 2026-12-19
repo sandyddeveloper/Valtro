@@ -1,0 +1,243 @@
+The weather service didn't answer	Dịch vụ thời tiết không phản hồi
+The window couldn't be opened.	Không thể mở cửa sổ.
+Theme	Chủ đề
+Theme, shape and size of the island	Chủ đề, hình dạng và kích thước của island
+Themes	Chủ đề
+Then go to another folder or app and drag them out again	Sau đó chuyển sang thư mục hoặc ứng dụng khác và kéo chúng ra lại
+There is no room for the pictures	Không đủ chỗ cho các ảnh
+There is no room to work in	Không thể tạo thư mục tạm
+There is no update	Không có bản cập nhật
+There is no wallpaper of your own to go back to	Không có hình nền riêng của bạn để quay lại
+These never pop up	Những mục này không bao giờ hiện lên
+Thin line	Đường mỏng
+Thin line thickness	Độ dày đường mỏng
+Thin line while music plays	Đường mỏng khi đang phát nhạc
+This file can't be made into that format	Không thể chuyển tệp này sang định dạng đó
+This file can't be read: {}	Không đọc được tệp này: {}
+This file couldn't be converted	Không thể chuyển đổi tệp này
+This file isn't whole ({} names)	Tệp này không đầy đủ ({} tên)
+This is Valtro {}	Đây là Valtro {}
+This is the newest	Bạn đang dùng phiên bản mới nhất
+This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc LibreOffice
+Thunderstorm	Dông
+Time's up	Hết giờ
+Timer	Hẹn giờ
+To drag out again anywhere	Để kéo ra lại ở bất cứ đâu
+To {}  ·  {}%	Đến {}  ·  {}%
+Today	Hôm nay
+Today {} to {}	Hôm nay {} đến {}
+Today's	Của hôm nay
+Tomorrow	Ngày mai
+Tools	Công cụ
+Top	Trên
+Touchpad	Bàn di chuột
+Town or city	Thị trấn hoặc thành phố
+Troubleshoot	Khắc phục sự cố
+Try again	Thử lại
+Try another word, or another tab	Thử từ khác, hoặc tab khác
+Turn auto-hide off	Tắt tự động ẩn
+Turn auto-hide on	Bật tự động ẩn
+Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
+Turn on the color filter shortcut in Settings once	Hãy bật phím tắt bộ lọc màu trong Cài đặt một lần
+Type your town to see it here	Nhập tên thành phố để xem thời tiết
+Typing	Nhập liệu
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Dưới “Xuất bản lịch” (“Publish a calendar”), chọn một lịch và “Có thể xem tất cả chi tiết” (“Can view all details”), rồi nhấn Xuất bản (Publish).
+Under the record: the apps' icons, without their names	Dưới đĩa: biểu tượng của các ứng dụng, không có tên
+Unknown title	Không rõ tiêu đề
+Unpin from taskbar	Bỏ ghim khỏi thanh tác vụ
+Unread badges	Huy hiệu chưa đọc
+Until {}	Đến {}
+Untitled window	Cửa sổ không có tiêu đề
+Up to 8 calendars can be followed.	Có thể theo dõi tối đa 8 lịch.
+Update	Cập nhật
+Update ready	Bản cập nhật đã sẵn sàng
+Updated	Đã cập nhật
+Updates	Cập nhật
+Updates come from the Microsoft Store	Bản cập nhật đến từ Microsoft Store
+Use Valtro's taskbar	Dùng thanh tác vụ của Valtro
+VPN	VPN
+Version {}	Phiên bản {}
+Violet	Tím
+Voice access	Truy nhập bằng giọng nói
+Volume	Âm lượng
+Volume mixer	Bộ trộn âm lượng
+Volume with the wheel	Chỉnh âm lượng bằng con lăn
+Wait for this one first	Hãy đợi mục này xong trước
+Wallpaper	Hình nền
+Wallpapers	Hình nền
+Weather	Thời tiết
+What drops down from the island	Những gì trượt xuống từ island
+What the closed island shows	Những gì island hiển thị khi đóng
+What you copy, kept for later	Những gì bạn sao chép, được lưu để dùng sau
+Whatever you start shows up here	Bất cứ thứ gì bạn khởi chạy sẽ hiện ở đây
+When nothing is playing	Khi không phát gì
+Where Valtro goes	Nơi Valtro xuất hiện
+Where things are kept, and the version	Nơi lưu dữ liệu và phiên bản
+Which monitor shows the island	Màn hình nào hiển thị island
+Which tabs the open island has, and their keys	Các tab của island khi mở và phím tắt của chúng
+While something plays	Khi đang phát nhạc
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi đang tắt
+Widgets	Tiện ích
+Windows	Windows
+Windows Security	Bảo mật Windows
+Windows Update	Windows Update
+Windows accent colour	Màu nhấn của Windows
+Windows asks for your permission once	Windows chỉ xin phép bạn một lần
+Windows asks once; Valtro then restarts	Windows hỏi một lần; sau đó Valtro khởi động lại
+Windows behind don't show through; music colours still do	Ẩn các cửa sổ phía sau nhưng vẫn giữ màu theo nhạc
+Windows can't read that picture	Windows không đọc được ảnh đó
+Windows couldn't join {}	Windows không thể kết nối với {}
+Windows couldn't list Wi-Fi networks	Windows không thể liệt kê các mạng Wi-Fi
+Windows couldn't switch the display mode	Windows không thể chuyển chế độ hiển thị
+Windows didn't allow it just now	Windows vừa không cho phép điều đó
+Windows didn't change the mobile hotspot	Windows không thay đổi điểm phát sóng di động
+Windows didn't take the certificate	Windows không chấp nhận chứng chỉ
+Windows didn't take the picture	Windows không nhận ảnh
+Windows didn't turn {} on	Windows không bật {}
+Windows go under the dock	Cửa sổ nằm dưới dock
+Windows has no support for this file's format	Windows không hỗ trợ định dạng của tệp này
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows chưa tìm thấy thiết bị Bluetooth của bạn. Nếu trang Bluetooth của Windows cũng cứ tìm mãi, Windows có thể dò tìm sự cố.
+Windows kept {} on	Windows vẫn giữ {} đang bật
+Windows notifications in the island	Thông báo Windows trong island
+Windows refused the change	Windows từ chối thay đổi
+Windows refused the change ({})	Windows từ chối thay đổi ({})
+Windows' folder wasn't found	Không tìm thấy thư mục của Windows
+Windows' picture support is missing	Thiếu hỗ trợ ảnh của Windows
+Windows' search isn't running, so files are left out	Tìm kiếm của Windows không chạy nên các tệp bị bỏ qua
+With Auto-hide off: maximised windows fill the screen	Khi tắt Tự động ẩn: cửa sổ phóng to lấp đầy màn hình
+With Auto-hide on	Khi bật Tự động ẩn
+With more than one screen	Khi có nhiều hơn một màn hình
+Without it, the strip lights up only under the pointer	Nếu không bật, dải chỉ sáng lên dưới con trỏ
+Working on it…	Đang xử lý…
+Write something down…	Ghi gì đó xuống…
+W{}	Tuần {}
+Yesterday	Hôm qua
+You're all caught up	Bạn đã xem hết rồi
+Your calendars	Lịch của bạn
+Your info	Thông tin của bạn
+Your {} minute timer	Hẹn giờ {} phút của bạn
+Yours	Của bạn
+admin	quản trị
+min	phút
+not on this PC yet	chưa có trên máy này
+now	bây giờ
+permission wasn't given	chưa được cấp quyền
+there is no app to update	không có ứng dụng để cập nhật
+under 1 min	dưới 1 phút
+{} PDFs	{} PDF
+{} a day	{} mỗi ngày
+{} bytes	{} byte
+{} days ago	{} ngày trước
+{} documents	{} tài liệu
+{} events	{} sự kiện
+{} files saved	Đã lưu {} tệp
+{} free	{} trống
+{} h	{} giờ
+{} h {} min	{} giờ {} phút
+{} is out of range	{} nằm ngoài phạm vi
+{} is ready	{} đã sẵn sàng
+{} is taken by another app. Pick other keys in Settings.	{} đang được ứng dụng khác sử dụng. Hãy chọn phím khác trong Cài đặt.
+{} min	{} phút
+{} more, scroll here	{} mục nữa, cuộn ở đây
+{} on the shelf	{} trên ngăn tệp
+{} pictures	{} ảnh
+{} presentations	{} bản trình chiếu
+{} sound files	{} tệp âm thanh
+{} spreadsheets	{} bảng tính
+{} videos	{} video
+{} — {} windows	{} — {} cửa sổ
+{}, feels like {}	{}, cảm giác như {}
+{}: open the island and click Update	{}: mở island và nhấp Cập nhật
+{}d	{}ng
+{}h	{}g
+{}m	{}p
+Accent colour	Màu nhấn
+Fit	Vừa khít
+Fitted to its apps, or along the whole edge like Windows' taskbar	Vừa với các ứng dụng, hoặc trải dài cả cạnh như thanh tác vụ của Windows
+Full over maximised windows	Toàn bộ khi có cửa sổ phóng to
+Full width	Toàn chiều rộng
+Keep room for the island	Chừa chỗ cho island
+Keyboard language	Ngôn ngữ bàn phím
+Length	Độ dài
+Maximised and snapped windows stop below it	Cửa sổ phóng to và cửa sổ gắn cạnh sẽ dừng bên dưới nó
+Mono	Đơn sắc
+Network on the dock	Mạng trên dock
+No app is playing sound	Không có ứng dụng nào đang phát âm thanh
+Not connected	Chưa kết nối
+Quick settings	Cài đặt nhanh
+Shown when you have more than one; a click switches	Hiện khi có nhiều ngôn ngữ bàn phím. Nhấp để chuyển ngôn ngữ
+Start button	Nút Start
+The Windows logo in your accent colour, or in Windows' blue	Logo Windows theo màu nhấn của bạn, hoặc màu xanh của Windows
+Volume per app	Âm lượng theo ứng dụng
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi hoặc cáp; nhấp để xem tốc độ
+Network speed always shown	Luôn hiện tốc độ mạng
+Down and up beside the icon, every second	Tốc độ tải xuống và tải lên cạnh biểu tượng được cập nhật mỗi giây
+Sound on the dock	Âm thanh trên thanh dock
+Its level; a click opens the volume, the wheel over it turns it	Hiện mức âm lượng; nhấp để mở, lăn chuột trên biểu tượng để chỉnh
+Windows blue	Xanh Windows
+Wired	Có dây
+Quick settings button	Nút cài đặt nhanh
+Never	Không bao giờ
+Add a reminder, e.g. Meeting 15:30	Thêm lời nhắc, ví dụ: Họp 15:30
+Volume, Wi-Fi and more in one click	Âm lượng, Wi-Fi và hơn thế trong một cú nhấp
+Desktop PCs only	Chỉ máy tính để bàn
+Find an app	Tìm ứng dụng
+No app matches	Không có ứng dụng nào khớp
+Apps not kept	Ứng dụng bị loại trừ
+Their copies stay out of the history	Nội dung sao chép từ các ứng dụng này sẽ không được lưu vào lịch sử.
+None. Use the button on a clipboard item to skip its app.	Chưa có. Để loại trừ một ứng dụng, hãy dùng nút bên cạnh mục đã sao chép từ ứng dụng đó trong bảng nhớ tạm.
+Ready to paste; each one is saved in your Screenshots folder too	Sẵn sàng để dán; mỗi ảnh cũng được lưu vào thư mục Ảnh chụp màn hình
+Without it, right-click the island for Settings and Quit	Khi tắt, nhấp chuột phải vào đảo để mở Cài đặt và Thoát
+AI apps on this PC, a website, or any program	Ứng dụng AI trên máy này, một trang web hoặc bất kỳ chương trình nào
+Add a task, e.g. Pay rent friday	Thêm việc, ví dụ: Trả tiền nhà 18:00
+Add your own	Thêm của bạn
+Apps show up here once they play something.	Ứng dụng sẽ hiện ở đây khi phát gì đó.
+Assistants	Trợ lý
+Automatic	Tự động
+Click one to show or hide it in the AI tab	Nhấp vào một mục để hiện hoặc ẩn trong thẻ AI
+Click to add	Nhấp để thêm
+It is in the AI tab already.	Đã có trong thẻ AI.
+Looking for apps on this PC…	Đang tìm ứng dụng trên máy này…
+No AI apps found on this PC.	Không tìm thấy ứng dụng AI nào trên máy này.
+Nothing to do	Không có việc gì
+Or copy a website's link or a program's path, then press Paste link.	Hoặc sao chép liên kết trang web hay đường dẫn chương trình, rồi nhấn Dán liên kết.
+Player to follow	Trình phát ưu tiên
+The AI tab is full: hide one to add another.	Thẻ AI đã đầy: ẩn bớt một mục để thêm mục khác.
+The clipboard has no link or program path.	Bộ nhớ tạm không có liên kết hay đường dẫn chương trình.
+The one playing	Ứng dụng đang phát nhạc
+Website	Trang web
+When several apps have music, the island shows this one	Khi nhiều ứng dụng cùng phát nhạc, island sẽ hiển thị thông tin từ ứng dụng này
+Which assistants the AI tab shows	Thẻ AI hiện những trợ lý nào
+Pop up when Windows' banners are off	Vẫn bật lên khi biểu ngữ của Windows đã tắt
+Turn off an app's banners in Windows to see it only here	Tắt biểu ngữ của một ứng dụng trong Windows để chỉ thấy nó ở đây
+Search on the dock	Tìm kiếm trên thanh dock
+Opens Windows' search	Mở tìm kiếm của Windows
+Support Valtro	Ủng hộ Valtro
+Start on the dock	Start trên dock
+Off: the Windows key still opens Start	Tắt: phím Windows vẫn mở Start
+Todo	Việc cần làm
+{} done	Đã xong {}
+Clock while music plays	Đồng hồ khi đang phát nhạc
+On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
+Disconnected	Đã ngắt kết nối
+When a network connects or disconnects	Khi mạng được kết nối hoặc ngắt kết nối
+Bluetooth devices disconnecting	Thiết bị Bluetooth ngắt kết nối
+Frequent	Thường dùng
+Pinned	Đã ghim
+Tray icons	Biểu tượng khay hệ thống
+Hidden	Ẩn
+Centred	Căn giữa
+From the top	Từ trên xuống
+Icons on a side dock	Biểu tượng trên dock cạnh
+Start at the top and add below, or centred along the side	Bắt đầu từ trên và thêm xuống dưới, hoặc căn giữa dọc theo cạnh
+Player doesn't report progress	Trình phát không báo cáo tiến độ
+Lyrics on closed island	Lời bài hát trên đảo đóng
+Show the current line on the closed island while playing	Hiển thị dòng hiện tại trên đảo đóng khi đang phát
+Always show clock in fullscreen	Luôn hiển thị đồng hồ khi toàn màn hình
+Keeps the clock pill visible even when a fullscreen app is open	Giữ viên thuốc đồng hồ luôn hiển thị ngay cả khi mở ứng dụng toàn màn hình
+Dock style	Kiểu dock
+Choose how the bottom glass dock looks	Chọn giao diện của thanh dock kính bên dưới
+Frosted Capsules	Viên nang mờ
+macOS Dock	Dock macOS
+Win11 Strip	Dải Win11

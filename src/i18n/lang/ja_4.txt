@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	同じWi-Fi上のAndroidとiPhoneの接続を許可
+Allow paired phones to update your Windows clipboard over LAN	ペア済みスマホからWindowsクリップボードの更新を許可
+Already linked — generate a fresh QR to pair another phone	接続済み — 別の端末を追加するには新しいQRを作成してください
+Android & iOS over same Wi-Fi and Bluetooth	同一Wi-FiおよびBluetooth経由でAndroidとiOSを連携
+Answer	応答
+Audio	音声
+Auto-open received files	受信したファイルを自動で開く
+BT	BT
+Bluetooth settings	Bluetooth設定
+Bluetooth voice ready	Bluetooth通話音声の準備完了
+Call active on phone	スマホで通話中
+Call alerts in island	アイランドに着信通知を表示
+Clip	クリップ
+Clipboard is empty	クリップボードは空です
+Clipboard sync	クリップボード同期
+Clipboard updated from phone	スマホからクリップボードを更新しました
+Connect on same Wi-Fi	同じWi-Fiで接続
+Connected to {}	{} に接続済み
+Connected: {} ({})	接続中: {} ({})
+Copy Link	リンクをコピー
+DND	マナー
+Decline	拒否
+Dial	発信
+Dialing {} on phone	スマホで {} に発信中
+Docs	書類
+Downloads	ダウンロード
+Incoming call on phone	スマホに着信あり
+Incoming · BT voice ready	着信 · BT通話準備完了
+Live	ライブ
+Media	メディア
+Mobile notifications	モバイル通知
+New QR	新しいQR
+Next	次へ
+No files on Shelf to send	送信できるファイルがシェルフにありません
+No phone connected	スマホ未接続
+No phone connected on Wi-Fi	Wi-Fi接続中のスマホがありません
+No phone files listed yet	スマホのファイル一覧がまだありません
+No phones paired yet — open the Phone tab in the island to scan QR	端末未ペア — アイランドの電話タブでQRコードを表示して読み取ってください
+On call · BT voice	通話中 · BT音声
+Open Pair to link your Android or iPhone on same Wi-Fi	「ペア」を開いて同じWi-Fi上のAndroidまたはiPhoneを接続します
+Open files pushed from your phone automatically after saving	スマホから受信したファイルを保存後すぐに開く
+Opened link on phone	スマホでリンクを開きました
+Opening {}…	{} を開いています…
+Pair	ペア
+Pairing & Bluetooth voice	ペアリングとBluetooth通話
+Pairing link copied	ペアリングリンクをコピーしました
+Phone	電話
+Phone disconnected	スマホが切断されました
+Phone notifications appear here in real time	スマホの通知がここにリアルタイムで表示されます
+Pop the closed island open for mobile notifications and received files	モバイル通知や受信ファイルの際にアイランドへポップアップ表示
+Popup banners	ポップアップバナー
+Push Shelf	シェルフ送信
+Received folder	受信フォルダー
+Received from phone	スマホから受信
+Reply sent	返信を送信しました
+Reply, number, or URL…	返信・電話番号・URL…
+Ring	鳴らす
+Same Wi-Fi: {}:{} · Open Settings if needed	同一Wi-Fi: {}:{} · 必要なら設定を開いてください
+Saved {}	{} を保存しました
+Scan with Valtro Mobile	Valtro Mobileでスキャン
+Send	送信
+Sending to phone…	スマホへ送信中…
+Sending {} file(s) to phone…	{} 個のファイルをスマホへ送信中…
+Sent clipboard to phone	クリップボードをスマホへ送信しました
+Sent {} file(s) to phone	{} 個のファイルをスマホへ送信しました
+Shelf	シェルフ
+Show incoming call pill with Answer, Decline, and BT audio status	応答・拒否・BT通話状態つきの着信ピルを表示
+Show phone alerts in the Phone tab and reply inline	電話タブにスマホ通知を表示してそのまま返信
+Tap BT for call audio	BTを押して通話音声を有効化
+Type reply…	返信を入力…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	QRペアリングは島の電話タブ、通話音声はWindows Bluetoothをご使用ください
+Vol+	音量+
+Vol-	音量-
+{} paired device(s) saved	{} 台のペア済み端末を保存中
+When any app is open	アプリが開いているとき
+Right-side taskbar icon	右側のタスクバーアイコン
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	アプリが開いているとき、右端中央にアイコンを表示し、クリックで右側に縦向きタスクバーを開きます

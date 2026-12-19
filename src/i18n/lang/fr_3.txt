@@ -1,0 +1,243 @@
+Then go to another folder or app and drag them out again	Puis allez dans un autre dossier ou une autre application et faites-les glisser à nouveau
+There is no room for the pictures	Pas assez de place pour les images
+There is no room to work in	Impossible de créer le dossier temporaire
+There is no update	Aucune mise à jour
+There is no wallpaper of your own to go back to	Aucun fond d'écran personnel à restaurer
+These never pop up	Les notifications de ces applications ne surgissent pas dans l’îlot
+Thin line	Ligne fine
+Thin line thickness	Épaisseur de la ligne fine
+This file can't be made into that format	Ce fichier ne peut pas être converti dans ce format
+This file can't be read: {}	Ce fichier est illisible : {}
+This file couldn't be converted	Impossible de convertir ce fichier
+This file isn't whole ({} names)	Ce fichier est incomplet ({} noms)
+This is Valtro {}	Voici Valtro {}
+This is the newest	C'est la version la plus récente
+This needs Microsoft Office or LibreOffice	Microsoft Office ou LibreOffice est nécessaire
+Thunderstorm	Orage
+Time's up	Temps écoulé
+Timer	Minuteur
+To drag out again anywhere	Pour les faire glisser à nouveau n'importe où
+To {}  ·  {}%	Vers {}  ·  {} %
+Today	Aujourd'hui
+Today {} to {}	Aujourd'hui de {} à {}
+Today's	Du jour
+Tomorrow	Demain
+Tools	Outils
+Top	Haut
+Touchpad	Pavé tactile
+Town or city	Ville ou commune
+Troubleshoot	Résolution des problèmes
+Try again	Réessayer
+Try another word, or another tab	Essayez un autre mot ou un autre onglet
+Turn auto-hide off	Désactiver le masquage auto
+Turn auto-hide on	Activer le masquage auto
+Turn on location for desktop apps to see networks	Activez la localisation pour les applications de bureau afin de voir les réseaux
+Turn on the color filter shortcut in Settings once	Activez une fois le raccourci des filtres de couleur dans Paramètres
+Type your town to see it here	Saisissez votre ville pour l'afficher ici
+Typing	Saisie
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Sous « Publier un calendrier », choisissez un calendrier et « Peut afficher tous les détails », puis Publier.
+Under the record: the apps' icons, without their names	Sous le disque : les icônes des applis, sans leurs noms
+Unknown title	Titre inconnu
+Unpin from taskbar	Détacher de la barre des tâches
+Unread badges	Badges non lus
+Until {}	Jusqu'à {}
+Untitled window	Fenêtre sans titre
+Up to 8 calendars can be followed.	Vous pouvez suivre jusqu'à 8 calendriers.
+Update	Mettre à jour
+Update ready	Mise à jour prête
+Updated	Mis à jour
+Updates	Mises à jour
+Updates come from the Microsoft Store	Les mises à jour viennent du Microsoft Store
+Use Valtro's taskbar	Utiliser la barre des tâches de Valtro
+VPN	VPN
+Version {}	Version {}
+Violet	Violet
+Voice access	Accès vocal
+Volume	Volume
+Volume mixer	Mélangeur de volume
+Wait for this one first	Attendez d'abord la fin de celui-ci
+Wallpaper	Fond d'écran
+Wallpapers	Fonds d'écran
+Weather	Météo
+What drops down from the island	Ce qui descend de l'îlot
+What the closed island shows	Ce qu'affiche l'îlot fermé
+What you copy, kept for later	Ce que vous copiez, gardé pour plus tard
+Whatever you start shows up here	Tout ce que vous lancez apparaît ici
+When nothing is playing	Quand rien n'est en lecture
+Where Valtro goes	Dossier d'installation de Valtro
+Where things are kept, and the version	Emplacement des données et version
+Which monitor shows the island	Écran qui affiche l'îlot
+Which tabs the open island has, and their keys	Onglets de l'îlot ouvert et leurs raccourcis
+While something plays	Pendant la lecture
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi désactivé
+Widgets	Widgets
+Windows	Windows
+Windows Security	Sécurité Windows
+Windows Update	Windows Update
+Windows accent colour	Couleur d'accentuation de Windows
+Windows asks for your permission once	Windows vous demande l'autorisation une seule fois
+Windows asks once; Valtro then restarts	Windows demande une fois ; Valtro redémarre ensuite
+Windows behind don't show through; music colours still do	Les fenêtres derrière ne transparaissent pas ; les couleurs de la musique, si
+Windows can't read that picture	Windows ne peut pas lire cette image
+Windows couldn't join {}	Windows n'a pas pu se connecter à {}
+Windows couldn't list Wi-Fi networks	Windows n'a pas pu lister les réseaux Wi-Fi
+Windows couldn't switch the display mode	Windows n'a pas pu changer le mode d'affichage
+Windows didn't allow it just now	Windows ne l'a pas autorisé pour l'instant
+Windows didn't change the mobile hotspot	Windows n'a pas modifié le point d'accès mobile
+Windows didn't take the certificate	Windows n'a pas accepté le certificat
+Windows didn't take the picture	Windows n'a pas accepté l'image
+Windows didn't turn {} on	Windows n'a pas activé {}
+Windows has no support for this file's format	Windows ne prend pas en charge le format de ce fichier
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows n'a pas trouvé vos appareils Bluetooth. Si sa propre page Bluetooth continue aussi de chercher, Windows peut rechercher le problème.
+Windows kept {} on	Windows a laissé {} activé
+Windows notifications in the island	Notifications Windows dans l'îlot
+Windows refused the change	Windows a refusé la modification
+Windows refused the change ({})	Windows a refusé la modification ({})
+Windows' folder wasn't found	Le dossier de Windows est introuvable
+Windows' picture support is missing	La prise en charge des images de Windows est absente
+Windows' search isn't running, so files are left out	La recherche Windows ne fonctionne pas : les fichiers sont exclus
+With Auto-hide on	Avec le masquage auto
+With more than one screen	Avec plusieurs écrans
+Working on it…	En cours…
+Write something down…	Notez quelque chose…
+W{}	S{}
+Yesterday	Hier
+You're all caught up	Vous êtes à jour
+Your calendars	Vos calendriers
+Your info	Vos informations
+Your {} minute timer	Votre minuteur de {} minutes
+Yours	Le vôtre
+admin	admin
+min	min
+not on this PC yet	pas encore sur ce PC
+now	à l'instant
+permission wasn't given	autorisation refusée
+there is no app to update	aucune application à mettre à jour
+under 1 min	moins d'1 min
+{} PDFs	{} PDF
+{} a day	{} par jour
+{} bytes	{} octets
+{} days ago	il y a {} jours
+{} documents	{} documents
+{} events	{} événements
+{} files saved	{} fichiers enregistrés
+{} free	{} libres
+{} h	{} h
+{} h {} min	{} h {} min
+{} is out of range	{} est hors de portée
+{} is ready	{} est prêt
+{} is taken by another app. Pick other keys in Settings.	{} est utilisé par une autre application. Choisissez d'autres touches dans Paramètres.
+{} min	{} min
+{} more, scroll here	{} de plus, faites défiler ici
+{} on the shelf	{} sur l'étagère
+{} pictures	{} images
+{} presentations	{} présentations
+{} sound files	{} fichiers audio
+{} spreadsheets	{} feuilles de calcul
+{} videos	{} vidéos
+{} — {} windows	{} — {} fenêtres
+{}, feels like {}	{}, ressenti {}
+{}: open the island and click Update	{} : ouvrez l'îlot et cliquez sur Mettre à jour
+{}d	{} j
+{}h	{} h
+{}m	{} min
+Open network	Réseau ouvert
+Clear sky	Ciel dégagé
+Thin line while music plays	Ligne fine pendant la musique
+The closed island stays a thin line; hover it to see the music	L'îlot fermé reste une ligne fine ; survolez-le pour voir la musique
+Song title on the closed island	Titre du morceau sur l'île fermée
+Wider while music plays, with the title and artist beside the cover	Plus large pendant la musique, avec le titre et l'artiste à côté de la pochette
+Windows go under the dock	Les fenêtres passent sous le dock
+With Auto-hide off: maximised windows fill the screen	Masquage auto désactivé : les fenêtres agrandies occupent tout l'écran
+Line on Show desktop	Ligne sur Afficher le Bureau
+Without it, the strip lights up only under the pointer	Sans elle, la bande ne s'allume que sous le pointeur
+Volume with the wheel	Volume à la molette
+Scroll over the dock to turn the volume	Faites défiler sur le dock pour régler le volume
+End task	Fin de tâche
+Keyboard language	Langue du clavier
+Shown when you have more than one; a click switches	Visible si le clavier a plusieurs langues. Cliquez pour changer de langue
+Start button	Bouton Démarrer
+The Windows logo in your accent colour, or in Windows' blue	Le logo Windows dans votre couleur d'accentuation ou en bleu Windows
+Windows blue	Bleu Windows
+Keep room for the island	Réserver de la place pour l'îlot
+Maximised and snapped windows stop below it	Les fenêtres agrandies et ancrées s'arrêtent en dessous
+Volume per app	Volume par application
+No app is playing sound	Aucune application ne joue de son
+Length	Longueur
+Fitted to its apps, or along the whole edge like Windows' taskbar	Ajusté à ses applications, ou sur tout le bord comme la barre des tâches de Windows
+Fit	Ajusté
+Full width	Pleine largeur
+Full over maximised windows	Pleine largeur sur les fenêtres agrandies
+Network on the dock	Réseau sur le dock
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi ou câble. Cliquez pour voir le débit du réseau
+Network speed always shown	Débit réseau toujours affiché
+Down and up beside the icon, every second	Réception et envoi à côté de l'icône, chaque seconde
+Sound on the dock	Son sur le dock
+Its level; a click opens the volume, the wheel over it turns it	Affiche le volume ; un clic l'ouvre, la molette dessus le règle
+Quick settings	Paramètres rapides
+Wired	Câble
+Not connected	Non connecté
+Mono	Gris
+Quick settings button	Bouton Paramètres rapides
+Never	Jamais
+Add a reminder, e.g. Meeting 15:30	Ajouter un rappel, ex. Réunion 15:30
+Volume, Wi-Fi and more in one click	Volume, Wi-Fi et plus en un clic
+Desktop PCs only	PC de bureau uniquement
+Find an app	Trouver une app
+No app matches	Aucune app ne correspond
+Apps not kept	Applications exclues
+Their copies stay out of the history	Le contenu copié depuis ces applications ne figure pas dans l’historique.
+None. Use the button on a clipboard item to skip its app.	Aucune. Pour exclure une application, utilisez le bouton de l’un de ses éléments dans le presse-papiers.
+Ready to paste; each one is saved in your Screenshots folder too	Prêtes à coller ; chacune est aussi enregistrée dans votre dossier Captures d'écran
+Without it, right-click the island for Settings and Quit	Sans elle, clic droit sur l'île pour Paramètres et Quitter
+AI apps on this PC, a website, or any program	Apps d'IA sur ce PC, un site web ou n'importe quel programme
+Add a task, e.g. Pay rent friday	Ajouter une tâche, ex. Payer le loyer 18:00
+Add your own	Ajouter les vôtres
+Apps show up here once they play something.	Les apps apparaissent ici dès qu'elles lisent quelque chose.
+Assistants	Assistants
+Automatic	Automatique
+Click one to show or hide it in the AI tab	Cliquez sur un assistant pour l’afficher ou le masquer dans l’onglet IA
+Click to add	Cliquer pour ajouter
+It is in the AI tab already.	Cet assistant figure déjà dans l’onglet IA.
+Looking for apps on this PC…	Recherche des apps sur ce PC…
+No AI apps found on this PC.	Aucune app d'IA trouvée sur ce PC.
+Nothing to do	Rien à faire
+Or copy a website's link or a program's path, then press Paste link.	Ou copiez le lien d'un site web ou le chemin d'un programme, puis appuyez sur Coller le lien.
+Player to follow	Lecteur préféré
+The AI tab is full: hide one to add another.	L’onglet IA est plein. Masquez un assistant pour en ajouter un autre.
+The clipboard has no link or program path.	Le presse-papiers ne contient ni lien ni chemin de programme.
+The one playing	Lecteur actif
+Website	Site web
+When several apps have music, the island shows this one	Si plusieurs applications diffusent de la musique, l’îlot affiche le lecteur choisi
+Which assistants the AI tab shows	Les assistants que montre l'onglet IA
+Pop up when Windows' banners are off	Afficher les alertes même sans bannière Windows
+Turn off an app's banners in Windows to see it only here	Désactivez les bannières de l’application dans Windows pour voir ses alertes uniquement dans l’îlot
+Support Valtro	Soutenir Valtro
+Start on the dock	Démarrer sur le dock
+Off: the Windows key still opens Start	Désactivé : la touche Windows ouvre toujours Démarrer
+Todo	Tâches
+{} done	{} terminées
+Clock while music plays	Horloge pendant la musique
+On the closed island, between the cover and the bars	Sur l'île fermée, entre la pochette et les barres
+Disconnected	Déconnecté
+When a network connects or disconnects	Quand un réseau se connecte ou se déconnecte
+Bluetooth devices disconnecting	Appareils Bluetooth qui se déconnectent
+Frequent	Fréquents
+Pinned	Épinglés
+Tray icons	Icônes de notification
+Hidden	Masqué
+Centred	Centré
+From the top	En haut
+Icons on a side dock	Icônes sur un dock latéral
+Start at the top and add below, or centred along the side	Commencer en haut et ajouter en dessous, ou centrer le long du côté
+Player doesn't report progress	Le lecteur ne transmet pas la progression
+Lyrics on closed island	Paroles sur l'îlot fermé
+Show the current line on the closed island while playing	Afficher la ligne actuelle sur l'îlot fermé pendant la lecture
+Always show clock in fullscreen	Toujours afficher l'horloge en plein écran
+Keeps the clock pill visible even when a fullscreen app is open	Garde la pilule d'horloge visible même en plein écran
+Dock style	Style du dock
+Choose how the bottom glass dock looks	Choisissez l'apparence du dock vitré inférieur
+Frosted Capsules	Capsules givrées
+macOS Dock	Dock macOS
+Win11 Strip	Barre Win11

@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	Разрешить подключение Android и iPhone по локальному Wi-Fi
+Allow paired phones to update your Windows clipboard over LAN	Разрешить телефонам обновлять буфер обмена Windows по локальной сети
+Already linked — generate a fresh QR to pair another phone	Уже подключено — создайте новый QR-код для другого телефона
+Android & iOS over same Wi-Fi and Bluetooth	Android и iOS по общему Wi-Fi и Bluetooth
+Answer	Ответить
+Audio	Аудио
+Auto-open received files	Автоматически открывать полученные файлы
+BT	BT
+Bluetooth settings	Настройки Bluetooth
+Bluetooth voice ready	Голос по Bluetooth готов
+Call active on phone	Активный вызов на телефоне
+Call alerts in island	Оповещения о звонках на острове
+Clip	Буфер
+Clipboard is empty	Буфер обмена пуст
+Clipboard sync	Синхронизация буфера обмена
+Clipboard updated from phone	Буфер обмена обновлён с телефона
+Connect on same Wi-Fi	Подключать по общему Wi-Fi
+Connected to {}	Подключено к {}
+Connected: {} ({})	Подключено: {} ({})
+Copy Link	Копировать ссылку
+DND	Не беспокоить
+Decline	Отклонить
+Dial	Вызов
+Dialing {} on phone	Набор {} на телефоне
+Docs	Документы
+Downloads	Загрузки
+Incoming call on phone	Входящий звонок на телефоне
+Incoming · BT voice ready	Входящий · голос по BT готов
+Live	Эфир
+Media	Медиа
+Mobile notifications	Уведомления с телефона
+New QR	Новый QR
+Next	След.
+No files on Shelf to send	На полке нет файлов для отправки
+No phone connected	Телефон не подключён
+No phone connected on Wi-Fi	Нет подключённого телефона по Wi-Fi
+No phone files listed yet	Файлы телефона ещё не загружены
+No phones paired yet — open the Phone tab in the island to scan QR	Нет сопряжённых телефонов — откройте вкладку Телефон на острове для сканирования QR
+On call · BT voice	Разговор · голос BT
+Open Pair to link your Android or iPhone on same Wi-Fi	Откройте Пару для подключения Android или iPhone по общему Wi-Fi
+Open files pushed from your phone automatically after saving	Автоматически открывать файлы с телефона после сохранения
+Opened link on phone	Ссылка открыта на телефоне
+Opening {}…	Открытие {}…
+Pair	Пара
+Pairing & Bluetooth voice	Сопряжение и голос по Bluetooth
+Pairing link copied	Ссылка сопряжения скопирована
+Phone	Телефон
+Phone disconnected	Телефон отключён
+Phone notifications appear here in real time	Уведомления с телефона появляются здесь в реальном времени
+Pop the closed island open for mobile notifications and received files	Показывать всплывающие окна на острове для уведомлений и файлов с телефона
+Popup banners	Всплывающие баннеры
+Push Shelf	Отправить полку
+Received folder	Папка загрузок
+Received from phone	Получено с телефона
+Reply sent	Ответ отправлен
+Reply, number, or URL…	Ответ, номер или URL…
+Ring	Звонок
+Same Wi-Fi: {}:{} · Open Settings if needed	Общий Wi-Fi: {}:{} · При необходимости откройте настройки
+Saved {}	Сохранено: {}
+Scan with Valtro Mobile	Сканируйте в Valtro Mobile
+Send	Отправить
+Sending to phone…	Отправка на телефон…
+Sending {} file(s) to phone…	Отправка {} файл(ов) на телефон…
+Sent clipboard to phone	Буфер обмена отправлен на телефон
+Sent {} file(s) to phone	На телефон отправлено файлов: {}
+Shelf	Полка
+Show incoming call pill with Answer, Decline, and BT audio status	Показывать звонок на острове с кнопками ответа, сброса и статусом BT
+Show phone alerts in the Phone tab and reply inline	Показывать уведомления с телефона во вкладке Телефон и отвечать на них
+Tap BT for call audio	Нажмите BT для звука вызова
+Type reply…	Введите ответ…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Используйте вкладку Телефон для QR-кода и Bluetooth Windows для голоса вызовов
+Vol+	Гром+
+Vol-	Гром-
+{} paired device(s) saved	Сохранено устройств: {}
+When any app is open	Когда открыто любое приложение
+Right-side taskbar icon	Значок панели задач справа
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Когда открыто приложение, показывать значок по центру правого края для открытия вертикальной панели справа

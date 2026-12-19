@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	Permitir que celulares Android e iPhone conectem pelo Wi-Fi local
+Allow paired phones to update your Windows clipboard over LAN	Permitir que telefones pareados atualizem a área de transferência do Windows
+Already linked — generate a fresh QR to pair another phone	Já conectado — gere um novo QR para parear outro telefone
+Android & iOS over same Wi-Fi and Bluetooth	Android e iOS pelo mesmo Wi-Fi e Bluetooth
+Answer	Atender
+Audio	Áudio
+Auto-open received files	Abrir arquivos recebidos automaticamente
+BT	BT
+Bluetooth settings	Configurações de Bluetooth
+Bluetooth voice ready	Voz Bluetooth pronta
+Call active on phone	Chamada ativa no telefone
+Call alerts in island	Alertas de chamada na ilha
+Clip	Clip
+Clipboard is empty	Área de transferência vazia
+Clipboard sync	Sincronizar área de transferência
+Clipboard updated from phone	Área de transferência atualizada pelo telefone
+Connect on same Wi-Fi	Conectar no mesmo Wi-Fi
+Connected to {}	Conectado a {}
+Connected: {} ({})	Conectado: {} ({})
+Copy Link	Copiar link
+DND	Não perturbe
+Decline	Recusar
+Dial	Ligar
+Dialing {} on phone	Discando {} no telefone
+Docs	Docs
+Downloads	Downloads
+Incoming call on phone	Chamada recebida no telefone
+Incoming · BT voice ready	Chamada · Voz BT pronta
+Live	Ao vivo
+Media	Mídia
+Mobile notifications	Notificações do celular
+New QR	Novo QR
+Next	Próxima
+No files on Shelf to send	Nenhum arquivo na prateleira para enviar
+No phone connected	Nenhum telefone conectado
+No phone connected on Wi-Fi	Nenhum telefone conectado no Wi-Fi
+No phone files listed yet	Nenhum arquivo do telefone listado
+No phones paired yet — open the Phone tab in the island to scan QR	Nenhum telefone pareado — abra a aba Telefone na ilha para ler o QR
+On call · BT voice	Em chamada · Voz BT
+Open Pair to link your Android or iPhone on same Wi-Fi	Abra Parear para conectar Android ou iPhone no mesmo Wi-Fi
+Open files pushed from your phone automatically after saving	Abrir automaticamente os arquivos enviados do telefone após salvar
+Opened link on phone	Link aberto no telefone
+Opening {}…	Abrindo {}…
+Pair	Parear
+Pairing & Bluetooth voice	Pareamento e voz Bluetooth
+Pairing link copied	Link de pareamento copiado
+Phone	Telefone
+Phone disconnected	Telefone desconectado
+Phone notifications appear here in real time	As notificações do celular aparecem aqui em tempo real
+Pop the closed island open for mobile notifications and received files	Exibir pop-up na ilha fechada para notificações e arquivos do celular
+Popup banners	Banners pop-up
+Push Shelf	Enviar prateleira
+Received folder	Pasta de recebidos
+Received from phone	Recebido do telefone
+Reply sent	Resposta enviada
+Reply, number, or URL…	Resposta, número ou URL…
+Ring	Tocar
+Same Wi-Fi: {}:{} · Open Settings if needed	Mesmo Wi-Fi: {}:{} · Abra Ajustes se precisar
+Saved {}	Salvo: {}
+Scan with Valtro Mobile	Escaneie com o Valtro Mobile
+Send	Enviar
+Sending to phone…	Enviando para o telefone…
+Sending {} file(s) to phone…	Enviando {} arquivo(s) para o telefone…
+Sent clipboard to phone	Área de transferência enviada ao telefone
+Sent {} file(s) to phone	{} arquivo(s) enviado(s) para o telefone
+Shelf	Prateleira
+Show incoming call pill with Answer, Decline, and BT audio status	Exibir pílula de chamada com Atender, Recusar e status de áudio BT
+Show phone alerts in the Phone tab and reply inline	Exibir alertas na aba Telefone e responder diretamente
+Tap BT for call audio	Toque em BT para áudio da chamada
+Type reply…	Digite a resposta…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Use a aba Telefone na ilha para o QR e Bluetooth do Windows para chamadas
+Vol+	Vol+
+Vol-	Vol-
+{} paired device(s) saved	{} dispositivo(s) pareado(s) salvo(s)
+When any app is open	Quando qualquer app estiver aberto
+Right-side taskbar icon	Ícone da barra de tarefas à direita
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Quando um app estiver aberto, mostra um ícone centralizado na borda direita para abrir a barra verticalmente

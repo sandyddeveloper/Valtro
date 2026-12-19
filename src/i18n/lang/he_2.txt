@@ -1,0 +1,250 @@
+Language and region	שפה ואזור
+Last: {}	אחרון: {}
+Last: {} · {}	אחרון: {} · {}
+Left	שמאל
+Length	אורך
+LibreOffice couldn't convert that file	LibreOffice לא הצליח להמיר את הקובץ
+LibreOffice isn't there any more	LibreOffice כבר לא מותקן
+LibreOffice took too long	LibreOffice לקח יותר מדי זמן
+Light	בהיר
+Line on Show desktop	קו ב"הצג את שולחן העבודה"
+Links	קישורים
+Live captions	כתוביות חיות
+Loading controls…	טוען פקדים…
+Location	מיקום
+Lock screen	מסך נעילה
+Look for updates	חפש עדכונים
+Looking for apps on this PC…	מחפש יישומים במחשב זה…
+Looking outside…	בודק מה קורה בחוץ…
+Looking…	מחפש…
+Looking… Windows may ask for your location first	מחפש… ייתכן ש-Windows יבקש קודם את המיקום שלך
+Lower shows more of what is behind the island and the dock	ערך נמוך יותר מראה יותר ממה שמאחורי האי ותחנת העגינה
+Lyrics and colours while something plays	מילים וצבעים בזמן שמשהו מתנגן
+Magnifier	זכוכית מגדלת
+Main screen	המסך הראשי
+Make it…	המר ל…
+Make them… (one PDF for all)	המר ל… (PDF אחד לכולם)
+Maximised and snapped windows stop below it	חלונות מוגדלים ומוצמדים נעצרים מתחתיו
+Measuring…	מודד…
+Memory	זיכרון
+Microphone	מיקרופון
+Microphone in use	המיקרופון בשימוש
+Microphone is muted	המיקרופון מושתק
+Microphone mute	השתקת מיקרופון
+Microphone on the dock	מיקרופון בתחנת העגינה
+Minimal	מינימליסטי
+Mirror Windows notifications in the island	שיקוף הודעות Windows באי
+Mobile hotspot	נקודה חמה לנייד
+Mobile hotspot isn't available on this connection	נקודה חמה לנייד אינה זמינה בחיבור זה
+Mono	מונוכרום
+Mono audio	שמע מונו
+More Bluetooth settings	הגדרות Bluetooth נוספות
+More Wi-Fi settings	הגדרות Wi-Fi נוספות
+More accessibility settings	הגדרות נגישות נוספות
+More apps	יישומים נוספים
+More display settings	הגדרות תצוגה נוספות
+More files	קבצים נוספים
+Mostly clear	בהיר ברובו
+Mouse	עכבר
+Move	העבר
+Multitasking	ריבוי משימות
+Music	מוזיקה
+Muted	מושתק
+Muted apps	יישומים מושתקים
+NET	רשת
+Narrator	קריין
+Nature	טבע
+Nearby sharing	שיתוף בקרבת מקום
+Needs Office or LibreOffice (free)	נדרש Office או LibreOffice (חינמי)
+Needs a password: opening Windows' Wi-Fi list	נדרשת סיסמה: פותח את רשימת ה-Wi-Fi של Windows
+Network and internet	רשת ואינטרנט
+Network on the dock	רשת בתחנת העגינה
+Network speed always shown	מהירות הרשת מוצגת תמיד
+Never	אף פעם
+New note	פתק חדש
+New notifications drop down from the island	הודעות חדשות יורדות מהאי
+New notifications from your apps show up here	הודעות חדשות מהיישומים שלך יופיעו כאן
+New wallpaper every day	תמונת רקע חדשה בכל יום
+Next to the original, which is unchanged	ליד המקור, שנשאר ללא שינוי
+Next: {}	הבא: {}
+Night light	אור לילה
+Night light can't be changed on this Windows build	לא ניתן לשנות את אור הלילה בגרסת Windows זו
+No AI apps found on this PC.	לא נמצאו יישומי בינה מלאכותית במחשב זה.
+No Wi-Fi adapter	אין מתאם Wi-Fi
+No app is playing sound	אף יישום לא משמיע קול
+No app matches	אין יישום מתאים
+No lyrics for this track	אין מילים לשיר הזה
+No matches	אין תוצאות
+No more fit	אין מקום ליותר
+No networks found	לא נמצאו רשתות
+No output device	אין התקן פלט
+No paired devices	אין התקנים מותאמים
+No place by that name	אין מקום בשם הזה
+No screenshot	אין צילום מסך
+No sound device	אין התקן קול
+No wireless displays found	לא נמצאו צגים אלחוטיים
+None. Use the bell-off button on a notification to mute its app.	אין. השתמש בלחצן הפעמון המושתק בהודעה כדי להשתיק את היישום שלה.
+None. Use the button on a clipboard item to skip its app.	אין. השתמש בלחצן שבפריט בלוח ההעתקה כדי לדלג על היישום שלו.
+Normal	רגיל
+Not adjustable on this screen	לא ניתן לכוונן במסך זה
+Not all converted	לא הכול הומר
+Not available	לא זמין
+Not connected	לא מחובר
+Not converted	לא הומר
+Not converted: {}	לא הומר: {}
+Not converted: {} and {} more	לא הומרו: {} ועוד {}
+Not read yet	עדיין לא נקרא
+Not set up	לא הוגדר
+Not supported on this Windows build	לא נתמך בגרסת Windows זו
+Not there now	לא נמצא כרגע
+Notch	מגרעת
+Notes	פתקים
+Nothing came out of that file	לא התקבל דבר מהקובץ
+Nothing copied yet	עדיין לא הועתק דבר
+Nothing counted here yet	עדיין לא נספר כאן דבר
+Nothing on this day	אין דבר ביום זה
+Nothing playing	שום דבר לא מתנגן
+Nothing to do	אין מה לעשות
+Notification access is off	הגישה להודעות כבויה
+Notifications	הודעות
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	ההודעות לא הוגדרו: {}. אפשר לעשות זאת מאוחר יותר בכרטיסיית ההודעות.
+Notifications couldn't be set up: {}	לא ניתן היה להגדיר הודעות: {}
+Notifications in the island	הודעות באי
+Notifications need your permission	ההודעות זקוקות להרשאתך
+Notifications: not set up yet: see the Notifications tab	הודעות: עדיין לא הוגדרו: ראה את כרטיסיית ההודעות
+Notifications: set up	הודעות: הוגדרו
+Ocean	אוקיינוס
+Of the words in the island, the dock and Settings	של המילים באי, בתחנת העגינה ובהגדרות
+Off	כבוי
+Off: nothing is counted. It never leaves your PC.	כבוי: שום דבר לא נספר. המידע לעולם לא יוצא מהמחשב שלך.
+Off: the Windows key still opens Start	כבוי: מקש Windows ממשיך לפתוח את התחל
+Office couldn't be started	לא ניתן היה להפעיל את Office
+Office couldn't convert that file	Office לא הצליח להמיר את הקובץ
+Office took too long	Office לקח יותר מדי זמן
+On	מופעל
+On GitHub, every 10 minutes; they are installed when you say so	ב-GitHub, כל 10 דקות; הם מותקנים רק כשתבקש
+On the closed island, between the cover and the bars	באי הסגור, בין העטיפה לפסים
+On the island, 10 minutes before each one starts	באי, 10 דקות לפני תחילת כל אחד
+On the left, under “Settings for my calendars”, pick a calendar.	בצד שמאל, תחת "Settings for my calendars", בחר לוח שנה.
+One moment	רגע אחד
+Only icons on the buttons	סמלים בלבד על הלחצנים
+Only read: Valtro never changes your calendar.	קריאה בלבד: Valtro לעולם לא משנה את לוח השנה שלך.
+Only that screen's	רק של אותו מסך
+Opacity	אטימות
+Open	פתח
+Open Google Calendar's settings with the button below.	פתח את ההגדרות של Google Calendar באמצעות הלחצן שלמטה.
+Open island	פתח אי
+Open island key	מקש לפתיחת האי
+Open Outlook's shared calendar settings with the button below.	פתח את הגדרות לוחות השנה המשותפים של Outlook באמצעות הלחצן שלמטה.
+Open Valtro when you sign in	פתח את Valtro בעת הכניסה
+Open Todoist's integration settings with the button below.	פתח את הגדרות השילוב של Todoist באמצעות הלחצן שלמטה.
+Open after hovering	פתיחה אחרי ריחוף
+Open config file	פתח את קובץ התצורה
+Open corners	פינות במצב פתוח
+Open data folder	פתח את תיקיית הנתונים
+Open height	גובה במצב פתוח
+Open network	רשת פתוחה
+Open width	רוחב במצב פתוח
+Open {}	פתח את {}
+Opens or closes the island from any app	פותח או סוגר את האי מכל אפליקציה
+Opens Windows' search	פותח את החיפוש של Windows
+Opens the Search tab from any app	פותח את כרטיסיית החיפוש מכל יישום
+Or copy a website's link or a program's path, then press Paste link.	או העתק קישור לאתר או נתיב של תוכנה, ולאחר מכן לחץ על "הדבק קישור".
+Over maximised windows	מעל חלונות מוגדלים
+PC screen only	מסך המחשב בלבד
+Paired	מותאם
+Partly cloudy	מעונן חלקית
+Paste link	הדבק קישור
+Paste on click	הדבקה בלחיצה
+Pause notch	השהה את האי
+Paused	מושהה
+Permission wasn't given	ההרשאה לא ניתנה
+Photos	תמונות
+Pick an area or a window, from any app	בחר אזור או חלון, מכל יישום
+Pin to taskbar	הצמד לשורת המשימות
+Pinned	מוצמד
+Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
+Valtro Settings	הגדרות Valtro
+Valtro Setup	התקנת Valtro
+Valtro is removed	Valtro הוסר
+Valtro is running	Valtro פועל
+Valtro is still in use: {}	Valtro עדיין בשימוש: {}
+Valtro is still running and couldn't be closed: {}	Valtro עדיין פועל ולא ניתן היה לסגור אותו: {}
+Valtro isn't in that folder any more	Valtro כבר לא נמצא בתיקייה זו
+Valtro needs Windows 11.	Valtro דורש Windows 11.
+Valtro's controls on the island, or Windows' quick settings	הפקדים של Valtro באי, או ההגדרות המהירות של Windows
+Valtro's own dock	תחנת העגינה של Valtro
+Player to follow	נגן למעקב
+Point at the closed island, or click it	הצבע על האי הסגור, או לחץ עליו
+Pop up when Windows' banners are off	הצג גם כשהבאנרים של Windows כבויים
+Popup time	משך החלון הקופץ
+Popups	חלונות קופצים
+Power and battery	צריכת חשמל וסוללה
+Press Enter to save	הקש Enter כדי לשמור
+Preview files with Space	תצוגה מקדימה של קבצים עם רווח
+Printers and scanners	מדפסות וסורקים
+Privacy and security	פרטיות ואבטחה
+Project	הקרנה
+Project page	דף הפרויקט
+Push the pointer against the edge to bring the dock back	דחוף את המצביע אל הקצה כדי להחזיר את תחנת העגינה
+Quick	מהיר
+Quick Controls	פקדים מהירים
+Quick settings	הגדרות מהירות
+Quick settings button	לחצן ההגדרות המהירות
+Quit	יציאה
+RAM	RAM
+Rain	גשם
+Ready to paste; each one is saved in your Screenshots folder too	מוכן להדבקה; כל אחד נשמר גם בתיקיית צילומי המסך שלך
+Recent	אחרונים
+Recovery	שחזור
+Reminder	תזכורת
+Remote Desktop	שולחן עבודה מרוחק
+Remove	הסר
+Remove Valtro	הסר את Valtro
+Remove Valtro from this PC?	להסיר את Valtro ממחשב זה?
+Removing. Windows may ask for your permission…	מסיר. ייתכן ש-Windows יבקש את הרשאתך…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	השאר את המצביע על האי בראש המסך כדי לפתוח אותו. הוא מופעל עם Windows; את זה ואת כל השאר אפשר לשנות בהגדרות שלו.
+Restart	הפעל מחדש
+Right	ימין
+Rose	ורד
+Same as Windows	כמו ב-Windows
+Saved as {}	נשמר בשם {}
+Saved just now	נשמר כרגע
+Saved {} ago	נשמר לפני {}
+Say Yes when Windows asks	לחץ "כן" כש-Windows ישאל
+Screen	מסך
+Screen time	זמן מסך
+Screen {}	מסך {}
+Screens	מסכים
+Screenshot	צילום מסך
+Screenshot key	מקש צילום מסך
+Screenshot taken	צילום המסך בוצע
+Scroll over the dock to turn the volume	גלול מעל תחנת העגינה כדי לשנות את עוצמת הקול
+Search	חיפוש
+Search key	מקש חיפוש
+Search on the dock	חיפוש בתחנת העגינה
+Search the web for “{}”	חפש באינטרנט את "{}"
+Second screen only	מסך שני בלבד
+Secured	מאובטח
+Set up	הגדר
+Setting up	מגדיר
+Settings	הגדרות
+Settings and clipboard history live here	ההגדרות והיסטוריית לוח ההעתקה נשמרות כאן
+Settings error	שגיאה בהגדרות
+Shape	צורה
+Show Windows taskbar	הצג את שורת המשימות של Windows
+Show Windows' taskbar	הצג את שורת המשימות של Windows
+Show desktop	הצג את שולחן העבודה
+Show hidden icons	הצג סמלים מוסתרים
+Show it	הצג
+Show notch	הצג את האי
+Show notifications	הצג הודעות
+Show tray icon	הצג סמל במגש המערכת
+Showers	ממטרים
+Shown when you have more than one; a click switches	מוצגת כשיש יותר משפה אחת; לחיצה מחליפה
+Shows when it's muted or in use; a click opens its settings	מוצג כשהוא מושתק או בשימוש; לחיצה פותחת את ההגדרות שלו
+Shrink to a thin line so it never covers tabs	התכווץ לקו דק כדי לא להסתיר כרטיסיות
+Side	צד
+Sign-in options	אפשרויות כניסה
+Size	גודל
+Snow	שלג

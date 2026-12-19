@@ -1,0 +1,250 @@
+Memory	Memoria
+Microphone	Micrófono
+Microphone in use	Micrófono en uso
+Microphone is muted	El micrófono está silenciado
+Microphone mute	Micrófono silenciado
+Microphone on the dock	Micrófono en el dock
+Minimal	Minimalista
+Mirror Windows notifications in the island	Reflejar las notificaciones de Windows en la isla
+Mobile hotspot	Punto de acceso móvil
+Mobile hotspot isn't available on this connection	El punto de acceso móvil no está disponible en esta conexión
+Mono audio	Audio mono
+More Bluetooth settings	Más configuración de Bluetooth
+More Wi-Fi settings	Más configuración de Wi-Fi
+More accessibility settings	Más configuración de accesibilidad
+More apps	Más aplicaciones
+More display settings	Más configuración de pantalla
+More files	Más archivos
+Mostly clear	Mayormente despejado
+Mouse	Mouse
+Move	Mover
+Multitasking	Multitarea
+Music	Música
+Muted	Silenciado
+Muted apps	Aplicaciones silenciadas
+NET	RED
+Narrator	Narrador
+Nature	Naturaleza
+Nearby sharing	Uso compartido en proximidad
+Needs Office or LibreOffice (free)	Necesita Office o LibreOffice (gratis)
+Needs a password: opening Windows' Wi-Fi list	Requiere contraseña: abriendo la lista Wi-Fi de Windows
+Network and internet	Red e Internet
+New note	Nueva nota
+New notifications drop down from the island	Las notificaciones nuevas bajan desde la isla
+New notifications from your apps show up here	Las notificaciones nuevas de tus aplicaciones aparecen aquí
+New wallpaper every day	Fondo de pantalla nuevo cada día
+Next to the original, which is unchanged	Junto al original, que no cambia
+Next: {}	Próximo: {}
+Night light	Luz nocturna
+Night light can't be changed on this Windows build	La luz nocturna no se puede cambiar en esta compilación de Windows
+No Wi-Fi adapter	No hay adaptador Wi-Fi
+No lyrics for this track	No hay letra para esta canción
+No matches	Sin resultados
+No more fit	No caben más
+No networks found	No se encontraron redes
+No output device	Ningún dispositivo de salida
+No paired devices	No hay dispositivos emparejados
+No place by that name	Ningún lugar con ese nombre
+No screenshot	Error de captura
+No sound device	Ningún dispositivo de sonido
+No wireless displays found	No se encontraron pantallas inalámbricas
+None. Use the bell-off button on a notification to mute its app.	Ninguna. Usa el botón de campana tachada de una notificación para silenciar su aplicación.
+Normal	Normal
+Not adjustable on this screen	No ajustable en esta pantalla
+Not all converted	No se convirtió todo
+Not available	No disponible
+Not converted	No convertido
+Not converted: {}	No convertido: {}
+Not converted: {} and {} more	No convertidos: {} y {} más
+Not read yet	Aún no leído
+Not set up	No configurado
+Not supported on this Windows build	No compatible con esta compilación de Windows
+Not there now	Ya no está ahí
+Notch	Muesca
+Notes	Notas
+Nothing came out of that file	La conversión no generó ningún archivo
+Nothing copied yet	Aún no has copiado nada
+Nothing counted here yet	Aún no se ha registrado tiempo de pantalla
+Nothing on this day	Nada este día
+Nothing playing	No suena nada
+Notification access is off	El acceso a notificaciones está desactivado
+Notifications	Notificaciones
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	Las notificaciones no están configuradas: {}. Puedes hacerlo más tarde en la pestaña Notificaciones.
+Notifications couldn't be set up: {}	No se pudieron configurar las notificaciones: {}
+Notifications in the island	Notificaciones en la isla
+Notifications need your permission	Las notificaciones necesitan tu permiso
+Notifications: not set up yet: see the Notifications tab	Notificaciones: aún sin configurar: consulta la pestaña Notificaciones
+Notifications: set up	Notificaciones: configuradas
+Ocean	Océano
+Of the words in the island, the dock and Settings	De los textos de la isla, el dock y Configuración
+Off	Desactivado
+Off: nothing is counted. It never leaves your PC.	Si desactivas la pestaña, no se registra el tiempo de pantalla. Los datos se quedan en tu PC.
+Office couldn't be started	No se pudo iniciar Office
+Office couldn't convert that file	Office no pudo convertir ese archivo
+Office took too long	Office tardó demasiado
+On	Activado
+On GitHub, every 10 minutes; they are installed when you say so	En GitHub, cada 10 minutos; se instalan cuando tú digas
+On the island, 10 minutes before each one starts	En la isla, 10 minutos antes de que empiece cada uno
+On the left, under “Settings for my calendars”, pick a calendar.	A la izquierda, en “Configuración de mis calendarios”, elige un calendario.
+One moment	Un momento
+Only icons on the buttons	Solo iconos en los botones
+Only read: Valtro never changes your calendar.	Solo lectura: Valtro nunca cambia tu calendario.
+Only that screen's	Solo las de esa pantalla
+Opacity	Opacidad
+Open	Abrir
+Open Google Calendar's settings with the button below.	Abre la configuración de Google Calendar con el botón de abajo.
+Open Outlook's shared calendar settings with the button below.	Abre la configuración de calendarios compartidos de Outlook con el botón de abajo.
+Open Valtro when you sign in	Abrir Valtro al iniciar sesión
+Open Todoist's integration settings with the button below.	Abre la configuración de integraciones de Todoist con el botón de abajo.
+Open after hovering	Abrir al pasar el puntero
+Open config file	Abrir archivo de configuración
+Open corners	Esquinas (abierta)
+Open data folder	Abrir carpeta de datos
+Open height	Alto (abierta)
+Open width	Ancho (abierta)
+Open {}	Abrir {}
+Opens Windows' search	Abre la búsqueda de Windows
+Opens the Search tab from any app	Abre la pestaña Buscar desde cualquier aplicación
+Over maximised windows	Sobre ventanas maximizadas
+PC screen only	Solo pantalla de PC
+Paired	Emparejado
+Partly cloudy	Parcialmente nublado
+Paste link	Pegar vínculo
+Paste on click	Pegar al hacer clic
+Pause notch	Pausar muesca
+Paused	En pausa
+Permission wasn't given	No se concedió el permiso
+Photos	Fotos
+Pick an area or a window, from any app	Elige un área o una ventana, desde cualquier aplicación
+Pin to taskbar	Anclar a la barra de tareas
+Pinned items are always kept	Los elementos anclados siempre se guardan
+Valtro Settings	Configuración de Valtro
+Valtro Setup	Instalación de Valtro
+Valtro is removed	Valtro se ha quitado
+Valtro is running	Valtro se está ejecutando
+Valtro is still in use: {}	Valtro aún está en uso: {}
+Valtro is still running and couldn't be closed: {}	Valtro sigue en ejecución y no se pudo cerrar: {}
+Valtro isn't in that folder any more	Valtro ya no está en esa carpeta
+Valtro needs Windows 11.	Valtro requiere Windows 11.
+Valtro's controls on the island, or Windows' quick settings	Los controles de Valtro en la isla o la configuración rápida de Windows
+Valtro's own dock	El propio dock de Valtro
+Popup time	Duración de los avisos
+Popups	Avisos emergentes
+Power and battery	Energía y batería
+Press Enter to save	Pulsa Entrar para guardar
+Preview files with Space	Vista previa de archivos con Espacio
+Printers and scanners	Impresoras y escáneres
+Privacy and security	Privacidad y seguridad
+Project	Proyectar
+Project page	Página del proyecto
+Push the pointer against the edge to bring the dock back	Empuja el puntero contra el borde para que vuelva el dock
+Quick	Rápida
+Quick Controls	Controles rápidos
+Quit	Salir
+RAM	RAM
+Rain	Lluvia
+Recent	Recientes
+Recovery	Recuperación
+Reminder	Recordatorio
+Remote Desktop	Escritorio remoto
+Remove	Quitar
+Remove Valtro	Quitar Valtro
+Remove Valtro from this PC?	¿Quitar Valtro de este PC?
+Removing. Windows may ask for your permission…	Quitando. Windows puede pedirte permiso…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Deja el puntero sobre la isla en la parte superior de la pantalla para abrirla. Se inicia con Windows; eso y todo lo demás está en su Configuración.
+Restart	Reiniciar
+Right	Derecha
+Rose	Rosa
+Same as Windows	Igual que Windows
+Saved as {}	Guardado como {}
+Saved just now	Guardado ahora mismo
+Saved {} ago	Guardado hace {}
+Say Yes when Windows asks	Di Sí cuando Windows pregunte
+Screen	Pantalla
+Screen time	Tiempo de pantalla
+Screens	Pantallas
+Screenshot	Captura de pantalla
+Screenshot key	Tecla de captura
+Screenshot taken	Captura realizada
+Search	Buscar
+Search key	Tecla de búsqueda
+Search on the dock	Búsqueda en el dock
+Search the web for “{}”	Buscar “{}” en la web
+Second screen only	Solo segunda pantalla
+Secured	Segura
+Set up	Configurar
+Setting up	Configurando
+Settings	Configuración
+Settings and clipboard history live here	La configuración y el historial del portapapeles se guardan aquí
+Settings error	Error de configuración
+Shape	Forma
+Show Windows taskbar	Mostrar barra de tareas de Windows
+Show Windows' taskbar	Mostrar la barra de tareas de Windows
+Show desktop	Mostrar escritorio
+Show hidden icons	Mostrar iconos ocultos
+Show it	Mostrar
+Show notch	Mostrar muesca
+Show notifications	Mostrar notificaciones
+Show tray icon	Mostrar icono de bandeja
+Showers	Chubascos
+Shows when it's muted or in use; a click opens its settings	Aparece si el micrófono está silenciado o en uso. Haz clic para configurarlo
+Shrink to a thin line so it never covers tabs	Reducir a una línea fina para no tapar pestañas
+Side	Lado
+Sign-in options	Opciones de inicio de sesión
+Size	Tamaño
+Snow	Nieve
+Solid when closed	Opaca al cerrarse
+Some files are still in use: {}	Algunos archivos siguen en uso: {}
+Sound	Sonido
+Sound output	Salida de sonido
+Space	Espacio
+Space between an island dock and the screen edge	Espacio entre un dock en isla y el borde de la pantalla
+Speakers	Altavoces
+Start	Inicio
+Start settings	Configuración de Inicio
+Start with Windows	Iniciar con Windows
+Startup apps	Aplicaciones de arranque
+Startup, updates and where the island shows	Inicio, actualizaciones y dónde aparece la isla
+Sticky keys	Teclas especiales
+Sticky keys aren't available	Las teclas especiales no están disponibles
+Stopped; the rest wasn't converted	Detenido; el resto no se convirtió
+Storage	Almacenamiento
+Sunset	Atardecer
+Synced lyrics	Letras sincronizadas
+Tabs	Pestañas
+Task Manager	Administrador de tareas
+Task Manager order	Orden del Administrador de tareas
+Task Manager rows	Filas del Administrador de tareas
+Taskbar	Barra de tareas
+Taskbar settings	Configuración de la barra de tareas
+Tasks	Tareas
+Temperature	Temperatura
+Text	Texto
+Text size	Tamaño del texto
+That PDF can't be read	No se puede leer ese PDF
+That calendar is here already.	Ese calendario ya está aquí.
+That device can only be connected from Windows' Bluetooth settings	Ese dispositivo solo se puede conectar desde la configuración de Bluetooth de Windows
+That didn't work	No funcionó
+That file can't be read	No se puede leer ese archivo
+That file has a password	Ese archivo tiene contraseña
+That file has no name	Ese archivo no tiene nombre
+That folder can't be written to	No se puede escribir en esa carpeta
+That isn't a calendar link: copy the link first, then press Paste link.	Eso no es un vínculo de calendario: copia primero el vínculo y pulsa Pegar vínculo.
+That kind of file can't be converted	Ese tipo de archivo no se puede convertir
+That link gives a web page, not a calendar: copy the secret (iCal) address.	Ese vínculo lleva a una página web, no a un calendario: copia la dirección secreta (iCal).
+That picture couldn't be written	No se pudo escribir esa imagen
+That time is over	Esa hora ya pasó
+The dock sits in the middle of this edge	El dock se sitúa en el centro de este borde
+The last ones show here	Aquí verás tus capturas recientes
+The link didn't answer: check the internet connection, or copy it again.	El vínculo no respondió: comprueba la conexión a Internet o vuelve a copiarlo.
+The notch already shows the time when nothing is playing	La muesca ya muestra la hora cuando no suena nada
+The picture service didn't answer	El servicio de imágenes no respondió
+The shelf is full	El estante está lleno
+The update couldn't be put in place. Nothing has changed.	No se pudo aplicar la actualización. No ha cambiado nada.
+The update is being fetched again	Se está volviendo a descargar la actualización
+The weather service didn't answer	El servicio del tiempo no respondió
+The window couldn't be opened.	No se pudo abrir la ventana.
+Theme	Tema
+Theme, shape and size of the island	Tema, forma y tamaño de la isla
+Themes	Temas
+Themes without an accent of their own use it, and follow when it changes	Los temas sin acento propio lo usan y lo siguen cuando cambia

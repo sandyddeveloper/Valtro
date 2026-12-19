@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	Cho phép kết nối Android và iPhone qua cùng Wi-Fi
+Allow paired phones to update your Windows clipboard over LAN	Cho phép điện thoại cập nhật khay nhớ tạm Windows qua LAN
+Already linked — generate a fresh QR to pair another phone	Đã kết nối — tạo mã QR mới để ghép đôi điện thoại khác
+Android & iOS over same Wi-Fi and Bluetooth	Android & iOS qua cùng Wi-Fi và Bluetooth
+Answer	Trả lời
+Audio	Âm thanh
+Auto-open received files	Tự động mở tệp đã nhận
+BT	BT
+Bluetooth settings	Cài đặt Bluetooth
+Bluetooth voice ready	Âm thanh Bluetooth sẵn sàng
+Call active on phone	Cuộc gọi đang diễn ra trên điện thoại
+Call alerts in island	Thông báo cuộc gọi trên đảo
+Clip	Clip
+Clipboard is empty	Khay nhớ tạm trống
+Clipboard sync	Đồng bộ khay nhớ tạm
+Clipboard updated from phone	Đã cập nhật khay nhớ tạm từ điện thoại
+Connect on same Wi-Fi	Kết nối trên cùng Wi-Fi
+Connected to {}	Đã kết nối với {}
+Connected: {} ({})	Đã kết nối: {} ({})
+Copy Link	Sao chép liên kết
+DND	DND
+Decline	Từ chối
+Dial	Gọi
+Dialing {} on phone	Đang gọi {} trên điện thoại
+Docs	Tài liệu
+Downloads	Tải xuống
+Incoming call on phone	Cuộc gọi đến trên điện thoại
+Incoming · BT voice ready	Gọi đến · Âm thanh BT sẵn sàng
+Live	Trực tiếp
+Media	Phương tiện
+Mobile notifications	Thông báo điện thoại
+New QR	QR mới
+Next	Tiếp
+No files on Shelf to send	Không có tệp nào trên kệ để gửi
+No phone connected	Chưa kết nối điện thoại
+No phone connected on Wi-Fi	Không có điện thoại nào kết nối Wi-Fi
+No phone files listed yet	Chưa tải danh sách tệp từ điện thoại
+No phones paired yet — open the Phone tab in the island to scan QR	Chưa ghép đôi điện thoại — mở tab Điện thoại trên đảo để quét QR
+On call · BT voice	Đang gọi · Âm thanh BT
+Open Pair to link your Android or iPhone on same Wi-Fi	Mở Ghép đôi để kết nối Android hoặc iPhone trên cùng Wi-Fi
+Open files pushed from your phone automatically after saving	Tự động mở tệp được gửi từ điện thoại sau khi lưu
+Opened link on phone	Đã mở liên kết trên điện thoại
+Opening {}…	Đang mở {}…
+Pair	Ghép đôi
+Pairing & Bluetooth voice	Ghép đôi & âm thanh Bluetooth
+Pairing link copied	Đã sao chép liên kết ghép đôi
+Phone	Điện thoại
+Phone disconnected	Đã ngắt kết nối điện thoại
+Phone notifications appear here in real time	Thông báo từ điện thoại sẽ hiển thị theo thời gian thực tại đây
+Pop the closed island open for mobile notifications and received files	Bật cửa sổ nổi trên đảo khi có thông báo hoặc tệp từ điện thoại
+Popup banners	Biểu ngữ bật lên
+Push Shelf	Gửi từ kệ
+Received folder	Thư mục đã nhận
+Received from phone	Đã nhận từ điện thoại
+Reply sent	Đã gửi trả lời
+Reply, number, or URL…	Trả lời, số hoặc URL…
+Ring	Đổ chuông
+Same Wi-Fi: {}:{} · Open Settings if needed	Cùng Wi-Fi: {}:{} · Mở Cài đặt nếu cần
+Saved {}	Đã lưu {}
+Scan with Valtro Mobile	Quét bằng Valtro Mobile
+Send	Gửi
+Sending to phone…	Đang gửi tới điện thoại…
+Sending {} file(s) to phone…	Đang gửi {} tệp tới điện thoại…
+Sent clipboard to phone	Đã gửi khay nhớ tạm tới điện thoại
+Sent {} file(s) to phone	Đã gửi {} tệp tới điện thoại
+Shelf	Kệ
+Show incoming call pill with Answer, Decline, and BT audio status	Hiển thị thanh cuộc gọi đến với Trả lời, Từ chối và trạng thái BT
+Show phone alerts in the Phone tab and reply inline	Hiển thị cảnh báo điện thoại trong tab Điện thoại và trả lời trực tiếp
+Tap BT for call audio	Nhấn BT để bật âm thanh cuộc gọi
+Type reply…	Nhập trả lời…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Dùng tab Điện thoại để quét QR; ghép Bluetooth Windows cho âm thanh gọi
+Vol+	Âm+
+Vol-	Âm-
+{} paired device(s) saved	Đã lưu {} thiết bị ghép đôi
+When any app is open	Khi có ứng dụng đang mở
+Right-side taskbar icon	Biểu tượng thanh tác vụ bên phải
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Khi có ứng dụng đang mở, hiện biểu tượng ở giữa cạnh phải để mở thanh tác vụ dọc bên phải

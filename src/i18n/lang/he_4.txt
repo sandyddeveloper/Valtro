@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	אפשר לחבר מכשירי Android ו-iPhone באותו Wi-Fi
+Allow paired phones to update your Windows clipboard over LAN	אפשר לטלפונים מחוברים לעדכן את הלוח של Windows
+Already linked — generate a fresh QR to pair another phone	כבר מחובר — צור QR חדש לחיבור טלפון נוסף
+Android & iOS over same Wi-Fi and Bluetooth	Android ו-iOS על אותו Wi-Fi ו-Bluetooth
+Answer	ענה
+Audio	שמע
+Auto-open received files	פתח קבצים שהתקבלו אוטומטית
+BT	BT
+Bluetooth settings	הגדרות Bluetooth
+Bluetooth voice ready	שמע Bluetooth מוכן
+Call active on phone	שיחה פעילה בטלפון
+Call alerts in island	התראות שיחה באי
+Clip	לוח
+Clipboard is empty	הלוח ריק
+Clipboard sync	סנכרון לוח
+Clipboard updated from phone	הלוח עודכן מהטלפון
+Connect on same Wi-Fi	חבר באותו Wi-Fi
+Connected to {}	מחובר אל {}
+Connected: {} ({})	מחובר: {} ({})
+Copy Link	העתק קישור
+DND	נא לא להפריע
+Decline	דחה
+Dial	חייג
+Dialing {} on phone	מחייג אל {} בטלפון
+Docs	מסמכים
+Downloads	הורדות
+Incoming call on phone	שיחה נכנסת בטלפון
+Incoming · BT voice ready	שיחה נכנסת · שמע BT מוכן
+Live	חי
+Media	מדיה
+Mobile notifications	התראות מהנייד
+New QR	QR חדש
+Next	הבא
+No files on Shelf to send	אין קבצים במדף לשליחה
+No phone connected	אין טלפון מחובר
+No phone connected on Wi-Fi	אין טלפון מחובר ב-Wi-Fi
+No phone files listed yet	טרם נטענו קבצים מהטלפון
+No phones paired yet — open the Phone tab in the island to scan QR	אין טלפונים מקושרים — פתח את לשונית הטלפון באי כדי לסרוק QR
+On call · BT voice	בשיחה · שמע BT
+Open Pair to link your Android or iPhone on same Wi-Fi	פתח שיוך כדי לחבר Android או iPhone באותו Wi-Fi
+Open files pushed from your phone automatically after saving	פתח אוטומטית קבצים שנשלחו מהטלפון לאחר השמירה
+Opened link on phone	הקישור נפתח בטלפון
+Opening {}…	פותח את {}…
+Pair	שיוך
+Pairing & Bluetooth voice	שיוך ושמע Bluetooth
+Pairing link copied	קישור השיוך הועתק
+Phone	טלפון
+Phone disconnected	הטלפון נותק
+Phone notifications appear here in real time	התראות מהטלפון יופיעו כאן בזמן אמת
+Pop the closed island open for mobile notifications and received files	הקפץ את האי הסגור עבור התראות נייד וקבצים שהתקבלו
+Popup banners	באנרים קופצים
+Push Shelf	שלח מדף
+Received folder	תיקיית קבצים שהתקבלו
+Received from phone	התקבל מהטלפון
+Reply sent	התגובה נשלחה
+Reply, number, or URL…	תשובה, מספר או קישור…
+Ring	צלצל
+Same Wi-Fi: {}:{} · Open Settings if needed	אותו Wi-Fi: {}:{} · פתח הגדרות במידת הצורך
+Saved {}	נשמר {}
+Scan with Valtro Mobile	סרוק עם Valtro Mobile
+Send	שלח
+Sending to phone…	שולח לטלפון…
+Sending {} file(s) to phone…	שולח {} קבצים לטלפון…
+Sent clipboard to phone	הלוח נשלח לטלפון
+Sent {} file(s) to phone	נשלחו {} קבצים לטלפון
+Shelf	מדף
+Show incoming call pill with Answer, Decline, and BT audio status	הצג בועת שיחה עם מענה, דחייה ומצב שמע BT
+Show phone alerts in the Phone tab and reply inline	הצג התראות נייד בלשונית הטלפון והשב ישירות
+Tap BT for call audio	לחץ BT לשמע שיחה
+Type reply…	הקלד תשובה…
+URL	קישור
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	השתמש בלשונית הטלפון לסריקת QR וב-Bluetooth ב-Windows לשיחות
+Vol+	עוצמה+
+Vol-	עוצמה-
+{} paired device(s) saved	נשמרו {} מכשירים מקושרים
+When any app is open	כאשר אפליקציה פתוחה
+Right-side taskbar icon	סמל שורת המשימות בצד ימין
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	כאשר אפליקציה פתוחה, הצג סמל ממורכז בקצה הימני לפתיחת שורת המשימות אנכית בצד ימין

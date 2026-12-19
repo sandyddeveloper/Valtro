@@ -1,0 +1,243 @@
+Then go to another folder or app and drag them out again	फिर किसी दूसरे फ़ोल्डर या ऐप में जाकर उन्हें फिर से बाहर खींचें
+There is no room for the pictures	चित्रों के लिए जगह नहीं है
+There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
+There is no update	कोई अपडेट नहीं है
+There is no wallpaper of your own to go back to	वापस जाने के लिए आपका अपना कोई वॉलपेपर नहीं है
+These never pop up	इन ऐप्स की सूचनाएँ आइलैंड पर पॉप अप नहीं होंगी
+Thin line	पतली लाइन
+Thin line thickness	पतली लाइन की मोटाई
+This file can't be made into that format	यह फ़ाइल उस फ़ॉर्मेट में नहीं बदली जा सकती
+This file can't be read: {}	यह फ़ाइल पढ़ी नहीं जा सकती: {}
+This file couldn't be converted	यह फ़ाइल कन्वर्ट नहीं हो सकी
+This file isn't whole ({} names)	यह फ़ाइल पूरी नहीं है ({} नाम)
+This is Valtro {}	यह Valtro {} है
+This is the newest	यह नवीनतम है
+This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Office या LibreOffice चाहिए
+Thunderstorm	आँधी-तूफ़ान
+Time's up	समय समाप्त
+Timer	टाइमर
+To drag out again anywhere	कहीं भी फिर से बाहर खींचने के लिए
+To {}  ·  {}%	{} में  ·  {}%
+Today	आज
+Today {} to {}	आज {} से {}
+Today's	आज का
+Tomorrow	कल
+Tools	टूल्स
+Top	ऊपर
+Touchpad	टचपैड
+Town or city	कस्बा या शहर
+Troubleshoot	समस्या निवारण
+Try again	फिर से प्रयास करें
+Try another word, or another tab	कोई दूसरा शब्द या दूसरा टैब आज़माएँ
+Turn auto-hide off	स्वतः छिपाना बंद करें
+Turn auto-hide on	स्वतः छिपाना चालू करें
+Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
+Turn on the color filter shortcut in Settings once	सेटिंग्स में एक बार रंग फ़िल्टर शॉर्टकट चालू करें
+Type your town to see it here	यहाँ देखने के लिए अपना शहर लिखें
+Typing	टाइपिंग
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	“Publish a calendar” के नीचे, एक कैलेंडर और “Can view all details” चुनें, फिर Publish दबाएँ।
+Under the record: the apps' icons, without their names	रिकॉर्ड के नीचे: ऐप्स के आइकन, उनके नाम के बिना
+Unknown title	अज्ञात शीर्षक
+Unpin from taskbar	टास्कबार से अनपिन करें
+Unread badges	अपठित बैज
+Until {}	{} तक
+Untitled window	बिना शीर्षक की विंडो
+Up to 8 calendars can be followed.	अधिकतम 8 कैलेंडर फ़ॉलो किए जा सकते हैं।
+Update	अपडेट
+Update ready	अपडेट तैयार है
+Updated	अपडेट हो गया
+Updates	अपडेट
+Updates come from the Microsoft Store	अपडेट Microsoft Store से आते हैं
+Use Valtro's taskbar	Valtro का टास्कबार उपयोग करें
+VPN	VPN
+Version {}	संस्करण {}
+Violet	बैंगनी
+Voice access	वॉइस एक्सेस
+Volume	वॉल्यूम
+Volume mixer	वॉल्यूम मिक्सर
+Wait for this one first	पहले इसके पूरा होने की प्रतीक्षा करें
+Wallpaper	वॉलपेपर
+Wallpapers	वॉलपेपर
+Weather	मौसम
+What drops down from the island	आइलैंड से क्या नीचे आता है
+What the closed island shows	बंद आइलैंड क्या दिखाता है
+What you copy, kept for later	आप जो कॉपी करते हैं, वह बाद के लिए रखा जाता है
+Whatever you start shows up here	आप जो भी चलाएँगे, वह यहाँ दिखेगा
+When nothing is playing	जब कुछ नहीं चल रहा हो
+Where Valtro goes	Valtro कहाँ इंस्टॉल हो
+Where things are kept, and the version	चीज़ें कहाँ रखी हैं, और संस्करण
+Which monitor shows the island	आइलैंड किस मॉनिटर पर दिखे
+Which tabs the open island has, and their keys	खुले आइलैंड में कौन-से टैब हों, और उनकी कुंजियाँ
+While something plays	कुछ चलने के दौरान
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi बंद है
+Widgets	विजेट
+Windows	Windows
+Windows Security	Windows सुरक्षा
+Windows Update	Windows अपडेट
+Windows accent colour	Windows का एक्सेंट रंग
+Windows asks for your permission once	Windows एक बार आपकी अनुमति माँगता है
+Windows asks once; Valtro then restarts	Windows एक बार पूछता है; फिर Valtro पुनः प्रारंभ होता है
+Windows behind don't show through; music colours still do	पीछे की विंडो नहीं झलकतीं; संगीत के रंग फिर भी दिखते हैं
+Windows can't read that picture	Windows वह चित्र नहीं पढ़ सकता
+Windows couldn't join {}	Windows {} से कनेक्ट नहीं हो सका
+Windows couldn't list Wi-Fi networks	Windows Wi-Fi नेटवर्क की सूची नहीं बना सका
+Windows couldn't switch the display mode	Windows डिस्प्ले मोड नहीं बदल सका
+Windows didn't allow it just now	Windows ने अभी इसकी अनुमति नहीं दी
+Windows didn't change the mobile hotspot	Windows ने मोबाइल हॉटस्पॉट नहीं बदला
+Windows didn't take the certificate	Windows ने प्रमाणपत्र स्वीकार नहीं किया
+Windows didn't take the picture	Windows ने चित्र स्वीकार नहीं किया
+Windows didn't turn {} on	Windows ने {} चालू नहीं किया
+Windows has no support for this file's format	Windows इस फ़ाइल के फ़ॉर्मेट का समर्थन नहीं करता
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows को आपके Bluetooth डिवाइस नहीं मिले। अगर उसका अपना Bluetooth पेज भी खोजता रहता है, तो Windows समस्या का पता लगा सकता है।
+Windows kept {} on	Windows ने {} चालू रखा
+Windows notifications in the island	आइलैंड में Windows सूचनाएँ
+Windows refused the change	Windows ने बदलाव अस्वीकार किया
+Windows refused the change ({})	Windows ने बदलाव अस्वीकार किया ({})
+Windows' folder wasn't found	Windows का फ़ोल्डर नहीं मिला
+Windows' picture support is missing	Windows में चित्र समर्थन नहीं है
+Windows' search isn't running, so files are left out	Windows खोज नहीं चल रही, इसलिए फ़ाइलें छोड़ दी गई हैं
+With Auto-hide on	स्वतः छिपाएँ चालू होने पर
+With more than one screen	एक से अधिक स्क्रीन होने पर
+Working on it…	काम चल रहा है…
+Write something down…	कुछ लिखें…
+W{}	सप्ताह {}
+Yesterday	बीता कल
+You're all caught up	आपने सब देख लिया
+Your calendars	आपके कैलेंडर
+Your info	आपकी जानकारी
+Your {} minute timer	आपका {} मिनट का टाइमर
+Yours	आपका
+admin	व्यवस्थापक
+min	मिनट
+not on this PC yet	अभी इस PC पर नहीं
+now	अभी
+permission wasn't given	अनुमति नहीं दी गई
+there is no app to update	अपडेट करने के लिए कोई ऐप नहीं
+under 1 min	1 मिनट से कम
+{} PDFs	{} PDF
+{} a day	{} प्रतिदिन
+{} bytes	{} बाइट
+{} days ago	{} दिन पहले
+{} documents	{} दस्तावेज़
+{} events	{} इवेंट
+{} files saved	{} फ़ाइलें सहेजी गईं
+{} free	{} खाली
+{} h	{} घं.
+{} h {} min	{} घं. {} मिनट
+{} is out of range	{} रेंज से बाहर है
+{} is ready	{} तैयार है
+{} is taken by another app. Pick other keys in Settings.	{} किसी दूसरे ऐप द्वारा उपयोग में है। सेटिंग्स में दूसरी कुंजियाँ चुनें।
+{} min	{} मिनट
+{} more, scroll here	{} और, यहाँ स्क्रॉल करें
+{} on the shelf	शेल्फ़ पर {}
+{} pictures	{} चित्र
+{} presentations	{} प्रस्तुतियाँ
+{} sound files	{} ध्वनि फ़ाइलें
+{} spreadsheets	{} स्प्रेडशीट
+{} videos	{} वीडियो
+{} — {} windows	{} — {} विंडो
+{}, feels like {}	{}, महसूस होता है {}
+{}: open the island and click Update	{}: आइलैंड खोलें और अपडेट पर क्लिक करें
+{}d	{}दि
+{}h	{}घं
+{}m	{}मि
+Open network	खुला नेटवर्क
+Clear sky	साफ़ आसमान
+Thin line while music plays	संगीत चलते समय पतली लाइन
+The closed island stays a thin line; hover it to see the music	बंद आइलैंड पतली लाइन ही रहता है; संगीत देखने के लिए पॉइंटर ले जाएँ
+Song title on the closed island	बंद आइलैंड पर गाने का नाम
+Wider while music plays, with the title and artist beside the cover	संगीत चलते समय चौड़ा, कवर के पास गाने का नाम और कलाकार के साथ
+Windows go under the dock	विंडो डॉक के नीचे तक जाएँ
+With Auto-hide off: maximised windows fill the screen	स्वतः छिपाएँ बंद होने पर: अधिकतम विंडो पूरी स्क्रीन भरती हैं
+Line on Show desktop	डेस्कटॉप दिखाएँ पर लाइन
+Without it, the strip lights up only under the pointer	इसके बिना पट्टी सिर्फ़ पॉइंटर के नीचे चमकती है
+Volume with the wheel	व्हील से वॉल्यूम
+Scroll over the dock to turn the volume	वॉल्यूम बदलने के लिए डॉक पर स्क्रॉल करें
+End task	कार्य समाप्त करें
+Keyboard language	कीबोर्ड भाषा
+Shown when you have more than one; a click switches	एक से ज़्यादा कीबोर्ड भाषाएँ होने पर दिखता है। भाषा बदलने के लिए क्लिक करें
+Start button	स्टार्ट बटन
+The Windows logo in your accent colour, or in Windows' blue	Windows लोगो आपके एक्सेंट रंग में या Windows के नीले रंग में
+Windows blue	Windows नीला
+Keep room for the island	आइलैंड के लिए जगह छोड़ें
+Maximised and snapped windows stop below it	बड़ी और स्नैप की गई विंडो उसके नीचे रुकती हैं
+Volume per app	हर ऐप का वॉल्यूम
+No app is playing sound	कोई ऐप आवाज़ नहीं चला रहा
+Length	लंबाई
+Fitted to its apps, or along the whole edge like Windows' taskbar	ऐप्स जितना, या Windows टास्कबार की तरह पूरे किनारे पर
+Fit	फ़िट
+Full width	पूरी चौड़ाई
+Full over maximised windows	बड़ी विंडो पर पूरी चौड़ाई
+Network on the dock	डॉक पर नेटवर्क
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi या केबल कनेक्शन की गति देखने के लिए क्लिक करें
+Network speed always shown	नेटवर्क स्पीड हमेशा दिखाएँ
+Down and up beside the icon, every second	आइकन के पास डाउनलोड और अपलोड, हर सेकंड
+Sound on the dock	डॉक पर ध्वनि
+Its level; a click opens the volume, the wheel over it turns it	आवाज़ का स्तर दिखाता है; क्लिक से वॉल्यूम खुलता है, ऊपर व्हील घुमाने से बदलता है
+Quick settings	त्वरित सेटिंग्स
+Wired	केबल
+Not connected	कनेक्ट नहीं है
+Mono	मोनो
+Quick settings button	त्वरित सेटिंग्स बटन
+Never	कभी नहीं
+Add a reminder, e.g. Meeting 15:30	रिमाइंडर जोड़ें, जैसे मीटिंग 15:30
+Volume, Wi-Fi and more in one click	वॉल्यूम, Wi-Fi और बहुत कुछ एक क्लिक में
+Desktop PCs only	सिर्फ़ डेस्कटॉप PC
+Find an app	ऐप ढूँढें
+No app matches	कोई ऐप नहीं मिला
+Apps not kept	बाहर रखे गए ऐप
+Their copies stay out of the history	इन ऐप से कॉपी की गई सामग्री इतिहास में नहीं दिखेगी।
+None. Use the button on a clipboard item to skip its app.	कोई नहीं। किसी ऐप को बाहर रखने के लिए उससे कॉपी किए गए आइटम के बटन पर क्लिक करें।
+Ready to paste; each one is saved in your Screenshots folder too	पेस्ट के लिए तैयार; हर एक आपके Screenshots फ़ोल्डर में भी सहेजा जाता है
+Without it, right-click the island for Settings and Quit	इसके बिना, सेटिंग्स और बंद करने के लिए आइलैंड पर राइट-क्लिक करें
+AI apps on this PC, a website, or any program	इस पीसी पर AI ऐप, कोई वेबसाइट या कोई भी प्रोग्राम
+Add a task, e.g. Pay rent friday	कार्य जोड़ें, जैसे किराया भरना 18:00
+Add your own	अपने जोड़ें
+Apps show up here once they play something.	कुछ चलाते ही ऐप यहाँ दिखते हैं।
+Assistants	असिस्टेंट
+Automatic	अपने-आप
+Click one to show or hide it in the AI tab	AI टैब में किसी असिस्टेंट को दिखाने या छिपाने के लिए उस पर क्लिक करें
+Click to add	जोड़ने के लिए क्लिक करें
+It is in the AI tab already.	यह असिस्टेंट पहले से AI टैब में है।
+Looking for apps on this PC…	इस पीसी पर ऐप खोजे जा रहे हैं…
+No AI apps found on this PC.	इस पीसी पर कोई AI ऐप नहीं मिला।
+Nothing to do	कोई कार्य नहीं
+Or copy a website's link or a program's path, then press Paste link.	या किसी वेबसाइट का लिंक या किसी प्रोग्राम का पाथ कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
+Player to follow	पसंदीदा प्लेयर
+The AI tab is full: hide one to add another.	AI टैब भरा हुआ है। नया असिस्टेंट जोड़ने के लिए पहले किसी असिस्टेंट को छिपाएँ।
+The clipboard has no link or program path.	क्लिपबोर्ड में कोई लिंक या प्रोग्राम पाथ नहीं है।
+The one playing	सक्रिय प्लेयर
+Website	वेबसाइट
+When several apps have music, the island shows this one	कई ऐप में संगीत चलने पर आइलैंड में चुना हुआ प्लेयर दिखता है
+Which assistants the AI tab shows	AI टैब कौन से असिस्टेंट दिखाता है
+Pop up when Windows' banners are off	Windows के बैनर बंद होने पर भी सूचनाएँ दिखाएँ
+Turn off an app's banners in Windows to see it only here	सूचनाएँ सिर्फ़ आइलैंड पर देखने के लिए Windows में उस ऐप के बैनर बंद करें
+Support Valtro	Valtro का समर्थन करें
+Start on the dock	डॉक पर Start
+Off: the Windows key still opens Start	बंद: Windows कुंजी से Start अब भी खुलता है
+Todo	कार्य सूची
+{} done	{} पूरे
+Clock while music plays	संगीत चलते समय घड़ी
+On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
+Disconnected	डिस्कनेक्ट हुआ
+When a network connects or disconnects	जब कोई नेटवर्क कनेक्ट या डिस्कनेक्ट हो
+Bluetooth devices disconnecting	ब्लूटूथ डिवाइस डिस्कनेक्ट होने पर
+Frequent	बार-बार
+Pinned	पिन किए गए
+Tray icons	ट्रे आइकन
+Hidden	छिपा हुआ
+Centred	केंद्रित
+From the top	ऊपर से
+Icons on a side dock	किनारे के डॉक पर आइकन
+Start at the top and add below, or centred along the side	ऊपर से शुरू करें और नीचे जोड़ें, या किनारे के साथ केंद्र में रखें
+Player doesn't report progress	प्लेयर प्रगति की जानकारी नहीं देता
+Lyrics on closed island	बंद आइलैंड पर लिरिक्स
+Show the current line on the closed island while playing	प्ले करते समय बंद आइलैंड पर वर्तमान लाइन दिखाएं
+Always show clock in fullscreen	फ़ुलस्क्रीन में घड़ी हमेशा दिखाएँ
+Keeps the clock pill visible even when a fullscreen app is open	फ़ुलस्क्रीन ऐप खुले होने पर भी घड़ी पिल दिखाई देती रहती है
+Dock style	डॉक शैली
+Choose how the bottom glass dock looks	नीचे के ग्लास डॉक का रूप चुनें
+Frosted Capsules	फ्रॉस्टेड कैप्सूल
+macOS Dock	macOS डॉक
+Win11 Strip	Win11 स्ट्रिप

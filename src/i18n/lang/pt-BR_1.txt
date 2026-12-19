@@ -1,0 +1,250 @@
+# PixelPerch translations: Português (Brasil) (pt-BR)
+#
+# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
+# Keep every {} : a number or a name goes there. You may move it within the sentence,
+# or write {0}, {1}... to put the values in another order.
+# Lines starting with # are comments. Text with no line here shows in English.
+# Don't translate PixelPerch, Windows, or names of other products.
++{} background	+{} em segundo plano
++{} more	+{} mais
+0 min	0 min
+1 event	1 evento
+7 days	7 dias
+A note before events	Um aviso antes dos eventos
+A thin strip at the end of the dock	Uma faixa fina no fim do dock
+AI	IA
+About this PC	Sobre este PC
+Accent colour	Cor de destaque
+Accessibility	Acessibilidade
+Activation	Ativação
+Add a time, like 6pm or tomorrow	Adicione um horário, como 18:00
+Airplane mode	Modo avião
+All	Tudo
+All apps	Todos os aplicativos
+All day	Dia inteiro
+Allow it in Windows Settings › Privacy & security › Notifications	Permita em Configurações do Windows › Privacidade e segurança › Notificações
+Alt+`	Alt+`
+Alt+Space	Alt+Espaço
+Always	Sempre
+Animation speed	Velocidade da animação
+Anime	Anime
+App	Aplicativo
+Appearance	Aparência
+Apps listed in the Task Manager tab	Aplicativos listados na guia Gerenciador de Tarefas
+Apps on each screen	Aplicativos em cada tela
+Apps, Windows settings and your files, by name	Aplicativos, configurações do Windows e seus arquivos, por nome
+Area	Área
+Auto	Automático
+Auto-hide	Ocultar automaticamente
+Background	Tela de fundo
+Battery opens	A bateria abre
+Behaviour	Comportamento
+Black	Preto
+Bluetooth	Bluetooth
+Bluetooth and devices	Bluetooth e dispositivos
+Bluetooth devices	Dispositivos Bluetooth
+Bluetooth is off	O Bluetooth está desativado
+Bottom	Inferior
+Brightness	Brilho
+Built-in screen	Tela integrada
+Click	Clique
+Ctrl+Shift+Space	Ctrl+Shift+Espaço
+Hover	Passar o ponteiro
+Open island	Abrir a ilha
+Open island key	Tecla para abrir a ilha
+Opens or closes the island from any app	Abre ou fecha a ilha a partir de qualquer aplicativo
+Point at the closed island, or click it	Aponte para a ilha fechada ou clique nela
+Screen {}	Tela {}
+Brightness can't be changed on this screen	Não é possível mudar o brilho desta tela
+Busy	Ocupado
+CPU	CPU
+Calendar	Calendário
+Calm	Calma
+Camera	Câmera
+Can't be read	Não pode ser lido
+Cancel	Cancelar
+Caps Lock	Caps Lock
+Cast	Transmitir
+Change	Alterar
+Changing…	Alterando…
+Check for updates	Verificar atualizações
+Checking the link…	Verificando o link…
+Choose files	Escolher arquivos
+City	Cidade
+Clear	Limpar
+Clear all	Limpar tudo
+Clear all?	Limpar tudo?
+Clear unpinned?	Limpar não fixados?
+Clear?	Limpar?
+Clicking an item also pastes it where you were typing	Clicar em um item também o cola onde você estava digitando
+Clipboard	Área de transferência
+Clipboard history	Histórico da área de transferência
+Clipboard history, screenshots and wallpapers	Histórico da área de transferência, capturas de tela e papéis de parede
+Clipboard settings	Configurações da área de transferência
+Clock	Relógio
+Clock on the dock	Relógio no dock
+Close	Fechar
+Close after leaving	Fechar ao sair
+Close all windows	Fechar todas as janelas
+Close window	Fechar janela
+Closed corners	Cantos (fechada)
+Closed height	Altura (fechada)
+Clock size	Tamanho do relógio
+Closed width	Largura (fechada)
+Closing…	Fechando…
+Cloudy	Nublado
+Color filters	Filtros de cor
+Colors	Cores
+Colours of the island	Cores da ilha
+Connect	Conectar
+Connected	Conectado
+Connected, secured	Conectado, protegida
+Convert	Converter
+Convert files	Converter arquivos
+Converted	Convertido
+Copied, and kept in the Tools tab	Copiado e guardado na guia Ferramentas
+Copy	Copiar
+Copy screenshots	Copiar capturas de tela
+Copy text, links, pictures or files and they show up here	Copie textos, links, imagens ou arquivos e eles aparecem aqui
+Copy the ICS link, then press Paste link.	Copie o link ICS e pressione Colar link.
+Copy the link, then press Paste link.	Copie o link e pressione Colar link.
+Copy “Secret address in iCal format”, then press Paste link.	Copie “Endereço secreto no formato iCal” e pressione Colar link.
+Couldn't be opened	Não foi possível abrir
+Couldn't keep a copy of your own wallpaper, so nothing was changed	Não foi possível guardar uma cópia do seu papel de parede, então nada foi alterado
+Couldn't save the picture	Não foi possível salvar a imagem
+Couldn't save the picture: {}	Não foi possível salvar a imagem: {}
+Counts an app's new notifications on its icon	Conta as novas notificações de um aplicativo no ícone dele
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Space	Ctrl+Espaço
+DISK	DISCO
+Daily	Diário
+Data & about	Dados e sobre
+Data folder	Pasta de dados
+Data usage	Uso de dados
+Date and time	Data e hora
+Default apps	Aplicativos padrão
+Delete it?	Excluir?
+Delete settings and history too	Excluir também configurações e histórico
+Disconnect	Desconectar
+Display	Tela
+Drag all	Arrastar tudo
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	Arraste sobre uma área ou clique em uma janela  ·  Enter captura tudo  ·  Esc
+Drive {}	Unidade {}
+Drives	Unidades
+Drizzle	Garoa
+Drop files here	Solte arquivos aqui
+Drop pictures, videos or documents here	Solte imagens, vídeos ou documentos aqui
+Duplicate	Duplicar
+Dynamic Island and dock	Dynamic Island e dock
+Empty pill	Pílula vazia
+End	Finalizar
+Energy saver	Economia de energia
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter abre  ·  Ctrl+Enter mostra a pasta  ·  Esc fecha
+Events from the calendars you use	Eventos dos calendários que você usa
+Every screen	Todas as telas
+Extend	Estender
+Fetched from LRCLIB using only the song title and artist	Obtida do LRCLIB usando só o título e o artista da música
+File shelf	Prateleira de arquivos
+Files	Arquivos
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Encontre “URL de assinatura do calendário” (ou o “Feed do calendário do projeto” de um projeto).
+Floating	Flutuante
+Floating shape only	Só na forma flutuante
+Fog	Neblina
+Folder	Pasta
+Folder with 1 item	Pasta com 1 item
+Folder with 10,000 items or more	Pasta com 10.000 itens ou mais
+Folder with {} items	Pasta com {} itens
+Follow mouse	Seguir o mouse
+Fonts	Fontes
+For the weather in the Widgets tab	Para o clima na guia Widgets
+Force end	Forçar fim
+Forest	Floresta
+Found 1 event in {} ✓	1 evento encontrado em {} ✓
+Found {} events in {} ✓	{} eventos encontrados em {} ✓
+From the section you switch "Daily" on for in the Wallpapers tab	Da seção em que você ativa "Diário" na guia Papéis de parede
+GPU	GPU
+Game Mode	Modo de Jogo
+Games and videos get the whole screen	Jogos e vídeos ficam com a tela inteira
+Gap from edge	Margem da borda
+Gap from top	Margem superior
+General	Geral
+Get LibreOffice	Obter o LibreOffice
+Getting today's pictures…	Buscando as imagens de hoje…
+Ghibli	Ghibli
+GitHub couldn't be asked	Não foi possível consultar o GitHub
+Glass	Vidro
+Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook ou Todoist, pelo link secreto
+Graphite	Grafite
+Hang from the edge like the notch, or float above it	Preso à borda como o notch, ou flutuando acima dela
+Hanging	Suspensa
+Hanging joins the top edge like a laptop notch	Suspensa se une à borda superior como o notch de um notebook
+Heavy rain	Chuva forte
+Hidden (password). Click to copy it again.	Oculto (senha). Clique para copiar de novo.
+Hidden on screen and encrypted for your Windows account	Ocultas na tela e criptografadas para sua conta do Windows
+Hide in fullscreen	Ocultar em tela cheia
+Hide the dock	Ocultar o dock
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Oculta a barra de tarefas do Windows enquanto ativado. Clique com o botão direito no dock para Mostrar barra de tarefas do Windows.
+Hold it down and drag	Mantenha pressionado e arraste
+How fast the dock moves	A rapidez com que o dock se move
+How large the app icons are	O tamanho dos ícones dos aplicativos
+How long the pointer rests before it opens	Quanto tempo o ponteiro fica parado antes de abrir
+How long volume, caps lock… popups stay	Quanto tempo ficam os pop-ups de volume, caps lock…
+How quickly the island opens and closes	A rapidez com que a ilha abre e fecha
+How thick the dock is	A espessura do dock
+How thick the line is over maximised windows	A espessura da linha sobre janelas maximizadas
+Icon size	Tamanho dos ícones
+Icon zoom	Zoom dos ícones
+Icons grow under the pointer	Os ícones crescem sob o ponteiro
+Images	Imagens
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	No Explorador e na área de trabalho; as setas avançam, Espaço ou Esc fecha
+In {} days	Em {} dias
+Install	Instalar
+Install and restart	Instalar e reiniciar
+Install update	Instalar atualização
+Installed apps	Aplicativos instalados
+Installing. Windows asks for your permission for notifications…	Instalando. O Windows pede sua permissão para notificações…
+Installing…	Instalando…
+Into Word it needs Office or LibreOffice	Para Word, precisa do Office ou LibreOffice
+Into another format	Para outro formato
+Island	Ilha
+Island in the music's colour	Ilha na cor da música
+It couldn't be put in that folder: {}	Não foi possível colocar nessa pasta: {}
+It couldn't be saved	Não foi possível salvar a captura
+It couldn't be started: {}	Não foi possível iniciar: {}
+It is in {}	Está em {}
+It starts with Windows, for this account only.	Ele inicia com o Windows, só nesta conta.
+It stays on your PC. Off in Settings, Tabs.	Os dados ficam no seu PC. Desative o registro em Configurações › Guias.
+Items to keep	Itens a manter
+Its settings and history are gone too.	As configurações e o histórico também foram apagados.
+Its settings are kept for the next time.	As configurações ficam guardadas para a próxima vez.
+Keep on the shelf	Manter na prateleira
+Keep password copies	Guardar cópias de senhas
+Keep pill	Manter pílula
+Keep what you copy	Guardar o que você copia
+Kept in the Tools tab	Guardado na guia Ferramentas
+Language	Idioma
+Language and region	Idioma e região
+Last: {}	Última: {}
+Last: {} · {}	Última: {} · {}
+Left	Esquerda
+LibreOffice couldn't convert that file	O LibreOffice não conseguiu converter esse arquivo
+LibreOffice isn't there any more	O LibreOffice não está mais instalado
+LibreOffice took too long	O LibreOffice demorou demais
+Light	Claro
+Links	Links
+Live captions	Legenda ao vivo
+Loading controls…	Carregando controles…
+Location	Localização
+Lock screen	Tela de bloqueio
+Look for updates	Procurar atualizações
+Looking outside…	Olhando lá fora…
+Looking…	Procurando…
+Looking… Windows may ask for your location first	Procurando… O Windows pode pedir sua localização antes
+Lower shows more of what is behind the island and the dock	Mais baixa mostra mais do que está atrás da ilha e do dock
+Lyrics and colours while something plays	Letras e cores enquanto algo toca
+Magnifier	Lupa
+Main screen	Tela principal
+Make it…	Converter em…
+Make them… (one PDF for all)	Converter em… (um PDF para todas)
+Measuring…	Medindo…

@@ -1,0 +1,250 @@
+Make them… (one PDF for all)	Chuyển sang… (gộp thành một tệp PDF)
+Measuring…	Đang đo…
+Memory	Bộ nhớ
+Microphone	Micrô
+Microphone in use	Micrô đang được dùng
+Microphone is muted	Micrô đang tắt tiếng
+Microphone mute	Tắt tiếng micrô
+Microphone on the dock	Micrô trên dock
+Minimal	Tối giản
+Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
+Mobile hotspot	Điểm phát sóng di động
+Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
+Mono audio	Âm thanh đơn âm
+More Bluetooth settings	Thêm cài đặt Bluetooth
+More Wi-Fi settings	Thêm cài đặt Wi-Fi
+More accessibility settings	Thêm cài đặt hỗ trợ tiếp cận
+More apps	Thêm ứng dụng
+More display settings	Thêm cài đặt hiển thị
+More files	Thêm tệp
+Mostly clear	Phần lớn trời quang
+Mouse	Chuột
+Move	Di chuyển
+Multitasking	Đa nhiệm
+Music	Nhạc
+Muted	Đã tắt tiếng
+Muted apps	Ứng dụng bị tắt tiếng
+NET	MẠNG
+Narrator	Trình tường thuật
+Nature	Thiên nhiên
+Nearby sharing	Chia sẻ lân cận
+Needs Office or LibreOffice (free)	Cần Office hoặc LibreOffice (miễn phí)
+Needs a password: opening Windows' Wi-Fi list	Cần mật khẩu: đang mở danh sách Wi-Fi của Windows
+Network and internet	Mạng & Internet
+New note	Ghi chú mới
+New notifications drop down from the island	Thông báo mới trượt xuống từ island
+New notifications from your apps show up here	Thông báo mới từ ứng dụng của bạn sẽ hiện ở đây
+New wallpaper every day	Hình nền mới mỗi ngày
+Next to the original, which is unchanged	Lưu cạnh tệp gốc và giữ nguyên tệp gốc
+Next: {}	Tiếp theo: {}
+Night light	Ánh sáng ban đêm
+Night light can't be changed on this Windows build	Không thể đổi Ánh sáng ban đêm trên bản dựng Windows này
+No Wi-Fi adapter	Không có bộ điều hợp Wi-Fi
+No lyrics for this track	Không có lời cho bài hát này
+No matches	Không có kết quả khớp
+No more fit	Không còn chỗ chứa thêm
+No networks found	Không tìm thấy mạng nào
+No output device	Không có thiết bị đầu ra
+No paired devices	Không có thiết bị đã ghép nối
+No place by that name	Không có địa điểm nào mang tên đó
+No screenshot	Không thể chụp màn hình
+No sound device	Không có thiết bị âm thanh
+No wireless displays found	Không tìm thấy màn hình không dây
+None. Use the bell-off button on a notification to mute its app.	Không có. Dùng nút chuông gạch chéo trên thông báo để tắt thông báo của ứng dụng đó.
+Normal	Bình thường
+Not adjustable on this screen	Không thể điều chỉnh trên màn hình này
+Not all converted	Chưa chuyển đổi hết
+Not available	Không khả dụng
+Not converted	Chưa chuyển đổi
+Not converted: {}	Chưa chuyển đổi: {}
+Not converted: {} and {} more	Chưa chuyển đổi: {} và {} tệp khác
+Not read yet	Chưa đọc
+Not set up	Chưa thiết lập
+Not supported on this Windows build	Không được hỗ trợ trên bản dựng Windows này
+Not there now	Hiện không còn ở đó
+Notch	Notch
+Notes	Ghi chú
+Nothing came out of that file	Không lấy được gì từ tệp đó
+Nothing copied yet	Chưa sao chép gì
+Nothing counted here yet	Chưa ghi nhận thời gian sử dụng
+Nothing on this day	Không có gì trong ngày này
+Nothing playing	Không có gì đang phát
+Notification access is off	Quyền truy cập thông báo đang tắt
+Notifications	Thông báo
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	Thông báo chưa được thiết lập: {}. Bạn có thể làm sau trong tab Thông báo.
+Notifications couldn't be set up: {}	Không thể thiết lập thông báo: {}
+Notifications in the island	Thông báo trong island
+Notifications need your permission	Thông báo cần được bạn cho phép
+Notifications: not set up yet: see the Notifications tab	Thông báo: chưa thiết lập: xem tab Thông báo
+Notifications: set up	Thông báo: đã thiết lập
+Ocean	Đại dương
+Of the words in the island, the dock and Settings	Ngôn ngữ của island, dock và Cài đặt
+Off	Tắt
+Off: nothing is counted. It never leaves your PC.	Khi tắt, thời gian sử dụng không được ghi lại. Dữ liệu chỉ lưu trên máy.
+Office couldn't be started	Không thể khởi động Office
+Office couldn't convert that file	Office không thể chuyển đổi tệp đó
+Office took too long	Office mất quá nhiều thời gian
+On	Bật
+On GitHub, every 10 minutes; they are installed when you say so	Kiểm tra trên GitHub mỗi 10 phút. Chỉ cài đặt khi bạn đồng ý
+On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
+On the left, under “Settings for my calendars”, pick a calendar.	Ở bên trái, dưới “Cài đặt cho lịch của tôi” (“Settings for my calendars”), hãy chọn một lịch.
+One moment	Chờ một chút
+Only icons on the buttons	Chỉ biểu tượng trên các nút
+Only read: Valtro never changes your calendar.	Chỉ đọc: Valtro không bao giờ thay đổi lịch của bạn.
+Only that screen's	Chỉ của màn hình đó
+Opacity	Độ mờ đục
+Open	Mở
+Open Google Calendar's settings with the button below.	Mở cài đặt Google Calendar bằng nút bên dưới.
+Open Outlook's shared calendar settings with the button below.	Mở cài đặt lịch chia sẻ của Outlook bằng nút bên dưới.
+Open Valtro when you sign in	Mở Valtro khi bạn đăng nhập
+Open Todoist's integration settings with the button below.	Mở cài đặt tích hợp của Todoist bằng nút bên dưới.
+Open after hovering	Mở sau khi di chuột
+Open config file	Mở tệp cấu hình
+Open corners	Góc khi mở
+Open data folder	Mở thư mục dữ liệu
+Open height	Chiều cao khi mở
+Open network	Mạng mở
+Open width	Chiều rộng khi mở
+Open {}	Mở {}
+Opens the Search tab from any app	Mở tab Tìm kiếm từ mọi ứng dụng
+Over maximised windows	Trên cửa sổ phóng to
+PC screen only	Chỉ màn hình PC
+Paired	Đã ghép nối
+Partly cloudy	Có mây rải rác
+Paste link	Dán liên kết
+Paste on click	Dán khi nhấp
+Pause notch	Tạm dừng notch
+Paused	Đã tạm dừng
+Permission wasn't given	Chưa được cấp quyền
+Photos	Ảnh
+Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, từ bất kỳ ứng dụng nào
+Pin to taskbar	Ghim vào thanh tác vụ
+Pinned items are always kept	Các mục đã ghim luôn được giữ lại
+Valtro Settings	Cài đặt Valtro
+Valtro Setup	Trình cài đặt Valtro
+Valtro is removed	Valtro đã được gỡ
+Valtro is running	Valtro đang chạy
+Valtro is still in use: {}	Valtro vẫn đang được sử dụng: {}
+Valtro is still running and couldn't be closed: {}	Valtro vẫn đang chạy và không thể đóng: {}
+Valtro isn't in that folder any more	Valtro không còn ở trong thư mục đó nữa
+Valtro needs Windows 11.	Valtro cần Windows 11.
+Valtro's controls on the island, or Windows' quick settings	Các điều khiển của Valtro trên island, hoặc cài đặt nhanh của Windows
+Valtro's own dock	Dock riêng của Valtro
+Popup time	Thời gian hiện popup
+Popups	Popup
+Power and battery	Nguồn & pin
+Press Enter to save	Nhấn Enter để lưu
+Preview files with Space	Xem trước tệp bằng Space
+Printers and scanners	Máy in & máy quét
+Privacy and security	Quyền riêng tư & bảo mật
+Project	Chiếu
+Project page	Trang dự án
+Push the pointer against the edge to bring the dock back	Đẩy con trỏ vào cạnh màn hình để hiện lại dock
+Quick	Nhanh
+Quick Controls	Điều khiển nhanh
+Quit	Thoát
+RAM	RAM
+Rain	Mưa
+Recent	Gần đây
+Recovery	Khôi phục
+Reminder	Lời nhắc
+Remote Desktop	Máy tính từ xa
+Remove	Gỡ
+Remove Valtro	Gỡ Valtro
+Remove Valtro from this PC?	Gỡ Valtro khỏi máy này?
+Removing. Windows may ask for your permission…	Đang gỡ. Windows có thể xin phép bạn…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Đặt con trỏ lên island ở đầu màn hình để mở nó. Nó chạy cùng Windows; điều đó và mọi thứ khác đều nằm trong Cài đặt của nó.
+Restart	Khởi động lại
+Right	Phải
+Rose	Hồng
+Same as Windows	Giống Windows
+Saved as {}	Đã lưu thành {}
+Saved just now	Vừa lưu xong
+Saved {} ago	Đã lưu {} trước
+Say Yes when Windows asks	Chọn Có khi Windows hỏi
+Screen	Màn hình
+Screen time	Thời gian sử dụng
+Screens	Màn hình
+Screenshot	Ảnh chụp màn hình
+Screenshot key	Phím chụp màn hình
+Screenshot taken	Đã chụp màn hình
+Scroll over the dock to turn the volume	Cuộn trên dock để chỉnh âm lượng
+Search	Tìm kiếm
+Search key	Phím tìm kiếm
+Search the web for “{}”	Tìm “{}” trên web
+Second screen only	Chỉ màn hình thứ hai
+Secured	Có bảo mật
+Set up	Thiết lập
+Setting up	Đang thiết lập
+Settings	Cài đặt
+Settings and clipboard history live here	Cài đặt và lịch sử bảng nhớ tạm được lưu ở đây
+Settings error	Lỗi cài đặt
+Shape	Hình dạng
+Show Windows taskbar	Hiện thanh tác vụ Windows
+Show Windows' taskbar	Hiện thanh tác vụ của Windows
+Show desktop	Hiện màn hình nền
+Show hidden icons	Hiện biểu tượng ẩn
+Show it	Hiện nó
+Show notch	Hiện notch
+Show notifications	Hiện thông báo
+Show tray icon	Hiện biểu tượng khay hệ thống
+Showers	Mưa rào
+Shows when it's muted or in use; a click opens its settings	Hiện khi micrô bị tắt tiếng hoặc đang được dùng. Nhấp để mở cài đặt micrô
+Shrink to a thin line so it never covers tabs	Thu nhỏ thành đường mỏng để không bao giờ che các tab
+Side	Cạnh
+Sign-in options	Tùy chọn đăng nhập
+Size	Kích thước
+Snow	Tuyết
+Solid when closed	Không trong suốt khi đóng
+Some files are still in use: {}	Một số tệp vẫn đang được sử dụng: {}
+Sound	Âm thanh
+Sound output	Đầu ra âm thanh
+Space	Vũ trụ
+Space between an island dock and the screen edge	Khoảng cách giữa dock dạng island và cạnh màn hình
+Speakers	Loa
+Start	Bắt đầu
+Start settings	Cài đặt Bắt đầu
+Start with Windows	Chạy cùng Windows
+Startup apps	Ứng dụng khởi động
+Startup, updates and where the island shows	Khởi động, cập nhật và nơi island hiển thị
+Sticky keys	Phím cố định
+Sticky keys aren't available	Phím cố định không khả dụng
+Stopped; the rest wasn't converted	Đã dừng; phần còn lại chưa được chuyển đổi
+Storage	Lưu trữ
+Sunset	Hoàng hôn
+Synced lyrics	Lời bài hát đồng bộ
+Tabs	Tab
+Task Manager	Trình quản lý tác vụ
+Task Manager order	Thứ tự Trình quản lý tác vụ
+Task Manager rows	Số hàng Trình quản lý tác vụ
+Taskbar	Thanh tác vụ
+Taskbar settings	Cài đặt thanh tác vụ
+Tasks	Tác vụ
+Temperature	Nhiệt độ
+Text	Văn bản
+Text size	Cỡ chữ
+That PDF can't be read	Không đọc được PDF đó
+That calendar is here already.	Lịch đó đã có ở đây rồi.
+That device can only be connected from Windows' Bluetooth settings	Thiết bị đó chỉ có thể kết nối từ cài đặt Bluetooth của Windows
+That didn't work	Không thành công
+That file can't be read	Không đọc được tệp đó
+That file has a password	Tệp đó có mật khẩu
+That file has no name	Tệp đó không có tên
+That folder can't be written to	Không thể ghi vào thư mục đó
+That isn't a calendar link: copy the link first, then press Paste link.	Đó không phải liên kết lịch: hãy sao chép liên kết trước, rồi nhấn Dán liên kết.
+That kind of file can't be converted	Không thể chuyển đổi loại tệp đó
+That link gives a web page, not a calendar: copy the secret (iCal) address.	Liên kết đó trả về một trang web, không phải lịch: hãy sao chép địa chỉ bí mật (iCal).
+That picture couldn't be written	Không thể ghi ảnh đó
+That time is over	Thời điểm đó đã qua
+The closed island stays a thin line; hover it to see the music	Island khi đóng chỉ là một đường mỏng; di chuột vào để xem nhạc
+Song title on the closed island	Tên bài hát trên đảo khi đóng
+Themes without an accent of their own use it, and follow when it changes	Giao diện không có màu nhấn riêng sẽ dùng màu này và đổi theo khi nó thay đổi
+Wider while music plays, with the title and artist beside the cover	Rộng hơn khi phát nhạc, có tên bài và nghệ sĩ cạnh ảnh bìa
+The dock sits in the middle of this edge	Dock nằm ở giữa cạnh này
+The last ones show here	Ảnh chụp màn hình gần đây sẽ hiện ở đây
+The link didn't answer: check the internet connection, or copy it again.	Liên kết không phản hồi: hãy kiểm tra kết nối internet, hoặc sao chép lại.
+The notch already shows the time when nothing is playing	Notch đã hiện giờ khi không phát gì
+The picture service didn't answer	Dịch vụ ảnh không phản hồi
+The shelf is full	Ngăn tệp đã đầy
+The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
+The update is being fetched again	Bản cập nhật đang được tải lại

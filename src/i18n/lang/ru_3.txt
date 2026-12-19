@@ -1,0 +1,243 @@
+Then go to another folder or app and drag them out again	Затем перейдите в другую папку или приложение и перетащите их туда
+There is no room for the pictures	Недостаточно места для изображений
+There is no room to work in	Не удалось создать временную папку
+There is no update	Обновлений нет
+There is no wallpaper of your own to go back to	Нет ваших собственных обоев, чтобы вернуться к ним
+These never pop up	Уведомления этих приложений не всплывают на острове
+Thin line	Тонкая линия
+Thin line thickness	Толщина тонкой линии
+This file can't be made into that format	Этот файл нельзя преобразовать в этот формат
+This file can't be read: {}	Не удается прочитать этот файл: {}
+This file couldn't be converted	Не удалось преобразовать этот файл
+This file isn't whole ({} names)	Файл поврежден (имен: {})
+This is Valtro {}	Это Valtro {}
+This is the newest	Это последняя версия
+This needs Microsoft Office or LibreOffice	Для этого нужен Microsoft Office или LibreOffice
+Thunderstorm	Гроза
+Time's up	Время вышло
+Timer	Таймер
+To drag out again anywhere	Чтобы потом перетащить куда угодно
+To {}  ·  {}%	В {}  ·  {}%
+Today	Сегодня
+Today {} to {}	Сегодня от {} до {}
+Today's	Обои дня
+Tomorrow	Завтра
+Tools	Инструменты
+Top	Сверху
+Touchpad	Сенсорная панель
+Town or city	Город или населенный пункт
+Troubleshoot	Устранение неполадок
+Try again	Повторить
+Try another word, or another tab	Попробуйте другое слово или другую вкладку
+Turn auto-hide off	Выключить автоскрытие
+Turn auto-hide on	Включить автоскрытие
+Turn on location for desktop apps to see networks	Включите доступ к расположению для классических приложений, чтобы видеть сети
+Turn on the color filter shortcut in Settings once	Один раз включите сочетание клавиш для цветовых фильтров в Параметрах
+Type your town to see it here	Введите свой город, чтобы видеть погоду здесь
+Typing	Ввод
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	В разделе «Опубликовать календарь» выберите календарь и «Может просматривать все сведения», затем нажмите «Опубликовать».
+Under the record: the apps' icons, without their names	Под пластинкой: значки приложений, без их названий
+Unknown title	Без названия
+Unpin from taskbar	Открепить от панели задач
+Unread badges	Значки непрочитанного
+Until {}	До {}
+Untitled window	Окно без названия
+Up to 8 calendars can be followed.	Можно подписаться не более чем на 8 календарей.
+Update	Обновить
+Update ready	Обновление готово
+Updated	Обновлено
+Updates	Обновления
+Updates come from the Microsoft Store	Обновления приходят из Microsoft Store
+Use Valtro's taskbar	Использовать панель задач Valtro
+VPN	VPN
+Version {}	Версия {}
+Violet	Фиалка
+Voice access	Голосовой доступ
+Volume	Громкость
+Volume mixer	Микшер громкости
+Wait for this one first	Сначала дождитесь завершения этого
+Wallpaper	Обои
+Wallpapers	Обои
+Weather	Погода
+What drops down from the island	Что выпадает из острова
+What the closed island shows	Что показывает закрытый остров
+What you copy, kept for later	Скопированное, сохраненное на потом
+Whatever you start shows up here	Здесь появится все, что вы запустите
+When nothing is playing	Когда ничего не играет
+Where Valtro goes	Куда установить Valtro
+Where things are kept, and the version	Где хранятся данные, и версия
+Which monitor shows the island	На каком мониторе показывать остров
+Which tabs the open island has, and their keys	Какие вкладки есть у открытого острова и их клавиши
+While something plays	Во время воспроизведения
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi выключен
+Widgets	Виджеты
+Windows	Windows
+Windows Security	Безопасность Windows
+Windows Update	Центр обновления Windows
+Windows accent colour	Акцентный цвет Windows
+Windows asks for your permission once	Windows запросит разрешение один раз
+Windows asks once; Valtro then restarts	Windows спросит один раз, затем Valtro перезапустится
+Windows behind don't show through; music colours still do	Окна позади не просвечивают, а цвета музыки — да
+Windows can't read that picture	Windows не удается прочитать это изображение
+Windows couldn't join {}	Windows не удалось подключиться к {}
+Windows couldn't list Wi-Fi networks	Windows не удалось получить список сетей Wi-Fi
+Windows couldn't switch the display mode	Windows не удалось переключить режим отображения
+Windows didn't allow it just now	Windows сейчас не разрешила это
+Windows didn't change the mobile hotspot	Windows не изменила мобильный хот-спот
+Windows didn't take the certificate	Windows не приняла сертификат
+Windows didn't take the picture	Windows не приняла изображение
+Windows didn't turn {} on	Не удалось включить: {}
+Windows has no support for this file's format	Windows не поддерживает формат этого файла
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows не нашла ваши устройства Bluetooth. Если ее собственная страница Bluetooth тоже продолжает поиск, Windows может найти проблему.
+Windows kept {} on	Не удалось выключить: {}
+Windows notifications in the island	Уведомления Windows на острове
+Windows refused the change	Windows отклонила изменение
+Windows refused the change ({})	Windows отклонила изменение ({})
+Windows' folder wasn't found	Папка Windows не найдена
+Windows' picture support is missing	В Windows нет поддержки изображений
+Windows' search isn't running, so files are left out	Поиск Windows не запущен, поэтому файлы не показываются
+With Auto-hide on	При включенном автоскрытии
+With more than one screen	При нескольких экранах
+Working on it…	Выполняется…
+Write something down…	Запишите что-нибудь…
+W{}	Нед. {}
+Yesterday	Вчера
+You're all caught up	Новых уведомлений нет
+Your calendars	Ваши календари
+Your info	Ваши данные
+Your {} minute timer	Таймер на {} мин
+Yours	Ваши
+admin	админ
+min	мин
+not on this PC yet	пока нет на этом компьютере
+now	сейчас
+permission wasn't given	разрешение не получено
+there is no app to update	нет приложения для обновления
+under 1 min	менее 1 мин
+{} PDFs	PDF: {}
+{} a day	{} в день
+{} bytes	{} Б
+{} days ago	{} дн. назад
+{} documents	Документов: {}
+{} events	Событий: {}
+{} files saved	Сохранено файлов: {}
+{} free	Свободно: {}
+{} h	{} ч
+{} h {} min	{} ч {} мин
+{} is out of range	{} вне зоны доступа
+{} is ready	Версия {} готова
+{} is taken by another app. Pick other keys in Settings.	Сочетание {} занято другим приложением. Выберите другие клавиши в Параметрах.
+{} min	{} мин
+{} more, scroll here	Еще {}, прокрутите
+{} on the shelf	На полке: {}
+{} pictures	Изображений: {}
+{} presentations	Презентаций: {}
+{} sound files	Аудиофайлов: {}
+{} spreadsheets	Таблиц: {}
+{} videos	Видео: {}
+{} — {} windows	{} — окон: {}
+{}, feels like {}	{}, ощущается как {}
+{}: open the island and click Update	{}: откройте остров и нажмите «Обновить»
+{}d	{} дн.
+{}h	{} ч
+{}m	{} мин
+Open network	Открытая сеть
+Clear sky	Ясно
+Thin line while music plays	Тонкая линия во время музыки
+The closed island stays a thin line; hover it to see the music	Закрытый остров остаётся тонкой линией; наведите указатель, чтобы увидеть музыку
+Song title on the closed island	Название песни на закрытом острове
+Wider while music plays, with the title and artist beside the cover	Шире, пока играет музыка: название и исполнитель рядом с обложкой
+Windows go under the dock	Окна заходят под док
+With Auto-hide off: maximised windows fill the screen	При выключенном автоскрытии: развернутые окна занимают весь экран
+Line on Show desktop	Линия на «Показать рабочий стол»
+Without it, the strip lights up only under the pointer	Без неё полоса подсвечивается только под указателем
+Volume with the wheel	Громкость колёсиком
+Scroll over the dock to turn the volume	Прокрутите над доком, чтобы изменить громкость
+End task	Снять задачу
+Keyboard language	Язык клавиатуры
+Shown when you have more than one; a click switches	Виден при нескольких языках ввода. Щелчок меняет язык
+Start button	Кнопка «Пуск»
+The Windows logo in your accent colour, or in Windows' blue	Логотип Windows в цвете акцента или в синем цвете Windows
+Windows blue	Синий Windows
+Keep room for the island	Оставлять место для острова
+Maximised and snapped windows stop below it	Развёрнутые и прикреплённые окна начинаются под ним
+Volume per app	Громкость приложений
+No app is playing sound	Ни одно приложение не воспроизводит звук
+Length	Длина
+Fitted to its apps, or along the whole edge like Windows' taskbar	По размеру приложений или вдоль всего края, как панель задач Windows
+Fit	По размеру
+Full width	Во всю ширину
+Full over maximised windows	Во всю ширину над развёрнутыми окнами
+Network on the dock	Сеть в доке
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi или кабель. Щёлкните, чтобы увидеть скорость сети
+Network speed always shown	Всегда показывать скорость сети
+Down and up beside the icon, every second	Загрузка и отдача рядом со значком, каждую секунду
+Sound on the dock	Звук в доке
+Its level; a click opens the volume, the wheel over it turns it	Показывает громкость; щелчок открывает её, колёсико над значком меняет
+Quick settings	Быстрые настройки
+Wired	Кабель
+Not connected	Нет подключения
+Mono	Серый
+Quick settings button	Кнопка быстрых настроек
+Never	Никогда
+Add a reminder, e.g. Meeting 15:30	Добавьте напоминание, например: Встреча 15:30
+Volume, Wi-Fi and more in one click	Громкость, Wi-Fi и другое в один щелчок
+Desktop PCs only	Только настольные ПК
+Find an app	Найти приложение
+No app matches	Нет подходящих приложений
+Apps not kept	Исключённые приложения
+Their copies stay out of the history	Содержимое, скопированное из этих приложений, не попадает в журнал.
+None. Use the button on a clipboard item to skip its app.	Нет. Чтобы исключить приложение, нажмите кнопку у скопированного из него элемента буфера обмена.
+Ready to paste; each one is saved in your Screenshots folder too	Готовы для вставки; каждый также сохраняется в папке «Снимки экрана»
+Without it, right-click the island for Settings and Quit	Без него щёлкните остров правой кнопкой для настроек и выхода
+AI apps on this PC, a website, or any program	ИИ-приложения на этом ПК, сайт или любая программа
+Add a task, e.g. Pay rent friday	Добавьте задачу, например: Оплатить аренду 18:00
+Add your own	Добавить свои
+Apps show up here once they play something.	Приложения появятся здесь, когда что-то воспроизведут.
+Assistants	Ассистенты
+Automatic	Автоматически
+Click one to show or hide it in the AI tab	Нажмите на ассистента, чтобы показать или скрыть его на вкладке ИИ
+Click to add	Нажмите, чтобы добавить
+It is in the AI tab already.	Этот ассистент уже на вкладке ИИ.
+Looking for apps on this PC…	Поиск приложений на этом ПК…
+No AI apps found on this PC.	ИИ-приложения на этом ПК не найдены.
+Nothing to do	Задач нет
+Or copy a website's link or a program's path, then press Paste link.	Или скопируйте ссылку на сайт или путь к программе и нажмите «Вставить ссылку».
+Player to follow	Предпочитаемый плеер
+The AI tab is full: hide one to add another.	Вкладка ИИ заполнена. Чтобы добавить ассистента, скройте другого.
+The clipboard has no link or program path.	В буфере обмена нет ссылки или пути к программе.
+The one playing	Активный плеер
+Website	Сайт
+When several apps have music, the island shows this one	Если музыку воспроизводят несколько приложений, на острове виден выбранный плеер
+Which assistants the AI tab shows	Какие ассистенты показывает вкладка ИИ
+Pop up when Windows' banners are off	Показывать уведомления и без баннеров Windows
+Turn off an app's banners in Windows to see it only here	Отключите баннеры приложения в Windows, чтобы видеть уведомления только на острове
+Support Valtro	Поддержать Valtro
+Start on the dock	«Пуск» на доке
+Off: the Windows key still opens Start	Выкл.: клавиша Windows по-прежнему открывает «Пуск»
+Todo	Задачи
+{} done	Выполнено: {}
+Clock while music plays	Часы во время музыки
+On the closed island, between the cover and the bars	На закрытом острове, между обложкой и полосками
+Disconnected	Отключено
+When a network connects or disconnects	Когда сеть подключается или отключается
+Bluetooth devices disconnecting	Отключение устройств Bluetooth
+Frequent	Частые
+Pinned	Закреплённые
+Tray icons	Значки в трее
+Hidden	Скрыт
+Centred	По центру
+From the top	Сверху
+Icons on a side dock	Значки на боковой панели
+Start at the top and add below, or centred along the side	Начинать сверху и добавлять ниже, или выравнивать по центру вдоль края
+Player doesn't report progress	Плеер не передаёт прогресс воспроизведения
+Lyrics on closed island	Текст песни на закрытом острове
+Show the current line on the closed island while playing	Показывать текущую строку на закрытом острове во время воспроизведения
+Always show clock in fullscreen	Всегда показывать часы в полноэкранном режиме
+Keeps the clock pill visible even when a fullscreen app is open	Оставляет капсулу часов видимой даже в полноэкранных приложениях
+Dock style	Стиль дока
+Choose how the bottom glass dock looks	Выберите внешний вид нижней стеклянной панели
+Frosted Capsules	Матовые капсулы
+macOS Dock	Док macOS
+Win11 Strip	Панель Win11

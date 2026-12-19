@@ -1,0 +1,41 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Enforce 300-line file limit
+        shell: pwsh
+        run: |
+          $over = Get-ChildItem -Path src, package, companion -Recurse -File |
+            Where-Object { $_.Extension -in '.rs','.txt','.xml','.kt','.swift','.json' } |
+            ForEach-Object {
+              $count = (Get-Content $_.FullName).Count
+              if ($count -gt 300) { "$($_.FullName): $count lines" }
+            }
+          if ($over) {
+            $over | Write-Error
+            exit 1
+          }
+
+      - name: Check default & store targets
+        run: |
+          cargo check --locked
+          cargo check --locked --features store
+
+      - name: Run unit tests (skip host-privileged registry/media tests)
+        run: cargo test --locked --features store -- --skip both_ways_write_the_same --skip a_sound_becomes_every_format_offered_for_sounds

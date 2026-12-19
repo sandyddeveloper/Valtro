@@ -1,0 +1,250 @@
+Memory	मेमोरी
+Microphone	माइक्रोफ़ोन
+Microphone in use	माइक्रोफ़ोन उपयोग में है
+Microphone is muted	माइक्रोफ़ोन म्यूट है
+Microphone mute	माइक्रोफ़ोन म्यूट
+Microphone on the dock	डॉक पर माइक्रोफ़ोन
+Minimal	न्यूनतम
+Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
+Mobile hotspot	मोबाइल हॉटस्पॉट
+Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
+Mono audio	मोनो ऑडियो
+More Bluetooth settings	अधिक Bluetooth सेटिंग्स
+More Wi-Fi settings	अधिक Wi-Fi सेटिंग्स
+More accessibility settings	अधिक पहुँच-योग्यता सेटिंग्स
+More apps	अधिक ऐप्स
+More display settings	अधिक डिस्प्ले सेटिंग्स
+More files	अधिक फ़ाइलें
+Mostly clear	अधिकतर साफ़
+Mouse	माउस
+Move	ले जाएँ
+Multitasking	मल्टीटास्किंग
+Music	संगीत
+Muted	म्यूट
+Muted apps	म्यूट किए गए ऐप्स
+NET	नेटवर्क
+Narrator	कथावाचक
+Nature	प्रकृति
+Nearby sharing	आस-पास साझाकरण
+Needs Office or LibreOffice (free)	Office या LibreOffice (निःशुल्क) चाहिए
+Needs a password: opening Windows' Wi-Fi list	पासवर्ड चाहिए: Windows की Wi-Fi सूची खोली जा रही है
+Network and internet	नेटवर्क और इंटरनेट
+New note	नया नोट
+New notifications drop down from the island	नई सूचनाएँ आइलैंड से नीचे आती हैं
+New notifications from your apps show up here	आपके ऐप्स की नई सूचनाएँ यहाँ दिखती हैं
+New wallpaper every day	हर दिन नया वॉलपेपर
+Next to the original, which is unchanged	मूल फ़ाइल के बगल में, जो अपरिवर्तित रहती है
+Next: {}	अगला: {}
+Night light	रात्रि प्रकाश
+Night light can't be changed on this Windows build	इस Windows बिल्ड पर रात्रि प्रकाश नहीं बदला जा सकता
+No Wi-Fi adapter	कोई Wi-Fi एडैप्टर नहीं
+No lyrics for this track	इस गाने के बोल नहीं हैं
+No matches	कोई मिलान नहीं
+No more fit	और जगह नहीं
+No networks found	कोई नेटवर्क नहीं मिला
+No output device	कोई आउटपुट डिवाइस नहीं
+No paired devices	कोई युग्मित डिवाइस नहीं
+No place by that name	इस नाम की कोई जगह नहीं
+No screenshot	स्क्रीनशॉट नहीं लिया जा सका
+No sound device	कोई ध्वनि डिवाइस नहीं
+No wireless displays found	कोई वायरलेस डिस्प्ले नहीं मिला
+None. Use the bell-off button on a notification to mute its app.	कोई नहीं। किसी ऐप को म्यूट करने के लिए उसकी सूचना पर घंटी-बंद बटन का उपयोग करें।
+Normal	सामान्य
+Not adjustable on this screen	इस स्क्रीन पर समायोजित नहीं किया जा सकता
+Not all converted	सभी कन्वर्ट नहीं हुए
+Not available	उपलब्ध नहीं
+Not converted	कन्वर्ट नहीं हुआ
+Not converted: {}	कन्वर्ट नहीं हुआ: {}
+Not converted: {} and {} more	कन्वर्ट नहीं हुए: {} और {} अन्य
+Not read yet	अभी पढ़ा नहीं गया
+Not set up	सेट अप नहीं है
+Not supported on this Windows build	इस Windows बिल्ड पर समर्थित नहीं
+Not there now	अब यहाँ नहीं है
+Notch	नॉच
+Notes	नोट्स
+Nothing came out of that file	रूपांतरण से कोई फ़ाइल नहीं बनी
+Nothing copied yet	अभी तक कुछ कॉपी नहीं किया गया
+Nothing counted here yet	अभी तक स्क्रीन टाइम दर्ज नहीं हुआ है
+Nothing on this day	इस दिन कुछ नहीं
+Nothing playing	कुछ नहीं चल रहा
+Notification access is off	सूचना पहुँच बंद है
+Notifications	सूचनाएँ
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	सूचनाएँ सेट अप नहीं हैं: {}। आप इसे बाद में सूचनाएँ टैब में कर सकते हैं।
+Notifications couldn't be set up: {}	सूचनाएँ सेट अप नहीं की जा सकीं: {}
+Notifications in the island	आइलैंड में सूचनाएँ
+Notifications need your permission	सूचनाओं के लिए आपकी अनुमति चाहिए
+Notifications: not set up yet: see the Notifications tab	सूचनाएँ: अभी सेट अप नहीं: सूचनाएँ टैब देखें
+Notifications: set up	सूचनाएँ: सेट अप हैं
+Ocean	समुद्र
+Of the words in the island, the dock and Settings	आइलैंड, डॉक और सेटिंग्स में दिखने वाले शब्दों की
+Off	बंद
+Off: nothing is counted. It never leaves your PC.	टैब बंद होने पर स्क्रीन टाइम दर्ज नहीं होता। डेटा आपके PC पर ही रहता है।
+Office couldn't be started	Office प्रारंभ नहीं हो सका
+Office couldn't convert that file	Office वह फ़ाइल कन्वर्ट नहीं कर सका
+Office took too long	Office ने बहुत समय लिया
+On	चालू
+On GitHub, every 10 minutes; they are installed when you say so	GitHub पर, हर 10 मिनट में; आपके कहने पर इंस्टॉल होते हैं
+On the island, 10 minutes before each one starts	आइलैंड पर, हर इवेंट शुरू होने से 10 मिनट पहले
+On the left, under “Settings for my calendars”, pick a calendar.	बाईं ओर, “Settings for my calendars” के नीचे एक कैलेंडर चुनें।
+One moment	एक क्षण
+Only icons on the buttons	बटनों पर केवल आइकन
+Only read: Valtro never changes your calendar.	केवल पढ़ता है: Valtro आपका कैलेंडर कभी नहीं बदलता।
+Only that screen's	केवल उस स्क्रीन के
+Opacity	अपारदर्शिता
+Open	खोलें
+Open Google Calendar's settings with the button below.	नीचे दिए बटन से Google Calendar की सेटिंग्स खोलें।
+Open Outlook's shared calendar settings with the button below.	नीचे दिए बटन से Outlook की साझा कैलेंडर सेटिंग्स खोलें।
+Open Valtro when you sign in	साइन इन करने पर Valtro खोलें
+Open Todoist's integration settings with the button below.	नीचे दिए बटन से Todoist की इंटीग्रेशन सेटिंग्स खोलें।
+Open after hovering	होवर करने के बाद खोलें
+Open config file	कॉन्फ़िग फ़ाइल खोलें
+Open corners	खुलने पर कोने
+Open data folder	डेटा फ़ोल्डर खोलें
+Open height	खुलने पर ऊँचाई
+Open width	खुलने पर चौड़ाई
+Open {}	{} खोलें
+Opens Windows' search	Windows खोज खोलता है
+Opens the Search tab from any app	किसी भी ऐप से खोज टैब खोलता है
+Over maximised windows	अधिकतम विंडो पर
+PC screen only	केवल PC स्क्रीन
+Paired	युग्मित
+Partly cloudy	आंशिक बादल
+Paste link	लिंक पेस्ट करें
+Paste on click	क्लिक पर पेस्ट करें
+Pause notch	नॉच रोकें
+Paused	रुका हुआ
+Permission wasn't given	अनुमति नहीं दी गई
+Photos	फ़ोटो
+Pick an area or a window, from any app	किसी भी ऐप से क्षेत्र या विंडो चुनें
+Pin to taskbar	टास्कबार पर पिन करें
+Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
+Valtro Settings	Valtro सेटिंग्स
+Valtro Setup	Valtro सेटअप
+Valtro is removed	Valtro हटा दिया गया
+Valtro is running	Valtro चल रहा है
+Valtro is still in use: {}	Valtro अभी भी उपयोग में है: {}
+Valtro is still running and couldn't be closed: {}	Valtro अभी भी चल रहा है और बंद नहीं हो सका: {}
+Valtro isn't in that folder any more	Valtro अब उस फ़ोल्डर में नहीं है
+Valtro needs Windows 11.	Valtro के लिए Windows 11 चाहिए।
+Valtro's controls on the island, or Windows' quick settings	आइलैंड पर Valtro के नियंत्रण या Windows की त्वरित सेटिंग्स
+Valtro's own dock	Valtro का अपना डॉक
+Popup time	पॉपअप समय
+Popups	पॉपअप
+Power and battery	पावर और बैटरी
+Press Enter to save	सहेजने के लिए Enter दबाएँ
+Preview files with Space	Space से फ़ाइलों का पूर्वावलोकन
+Printers and scanners	प्रिंटर और स्कैनर
+Privacy and security	गोपनीयता और सुरक्षा
+Project	प्रोजेक्ट
+Project page	प्रोजेक्ट पेज
+Push the pointer against the edge to bring the dock back	डॉक वापस लाने के लिए पॉइंटर को किनारे पर ले जाएँ
+Quick	तेज़
+Quick Controls	त्वरित नियंत्रण
+Quit	बाहर निकलें
+RAM	RAM
+Rain	बारिश
+Recent	हाल के
+Recovery	पुनर्प्राप्ति
+Reminder	रिमाइंडर
+Remote Desktop	रिमोट डेस्कटॉप
+Remove	हटाएँ
+Remove Valtro	Valtro हटाएँ
+Remove Valtro from this PC?	इस PC से Valtro हटाएँ?
+Removing. Windows may ask for your permission…	हटाया जा रहा है। Windows आपकी अनुमति माँग सकता है…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	इसे खोलने के लिए स्क्रीन के ऊपर आइलैंड पर पॉइंटर रखें। यह Windows के साथ शुरू होता है; यह और बाकी सब इसकी सेटिंग्स में है।
+Restart	पुनः प्रारंभ करें
+Right	दाएँ
+Rose	गुलाबी
+Same as Windows	Windows के समान
+Saved as {}	{} के रूप में सहेजा गया
+Saved just now	अभी सहेजा गया
+Saved {} ago	{} पहले सहेजा गया
+Say Yes when Windows asks	Windows पूछे तो हाँ चुनें
+Screen	स्क्रीन
+Screen time	स्क्रीन टाइम
+Screens	स्क्रीन
+Screenshot	स्क्रीनशॉट
+Screenshot key	स्क्रीनशॉट कुंजी
+Screenshot taken	स्क्रीनशॉट लिया गया
+Search	खोज
+Search key	खोज कुंजी
+Search on the dock	डॉक पर खोज
+Search the web for “{}”	वेब पर “{}” खोजें
+Second screen only	केवल दूसरी स्क्रीन
+Secured	सुरक्षित
+Set up	सेट अप करें
+Setting up	सेट अप हो रहा है
+Settings	सेटिंग्स
+Settings and clipboard history live here	सेटिंग्स और क्लिपबोर्ड इतिहास यहाँ रहते हैं
+Settings error	सेटिंग्स त्रुटि
+Shape	आकृति
+Show Windows taskbar	Windows टास्कबार दिखाएँ
+Show Windows' taskbar	Windows का टास्कबार दिखाएँ
+Show desktop	डेस्कटॉप दिखाएँ
+Show hidden icons	छिपे हुए आइकन दिखाएँ
+Show it	फ़ोल्डर में दिखाएँ
+Show notch	नॉच दिखाएँ
+Show notifications	सूचनाएँ दिखाएँ
+Show tray icon	ट्रे आइकन दिखाएँ
+Showers	बौछारें
+Shows when it's muted or in use; a click opens its settings	माइक्रोफ़ोन म्यूट या इस्तेमाल में होने पर दिखता है। इसकी सेटिंग्स खोलने के लिए क्लिक करें
+Shrink to a thin line so it never covers tabs	पतली लाइन में सिमट जाए ताकि टैब कभी न ढकें
+Side	किनारा
+Sign-in options	साइन-इन विकल्प
+Size	आकार
+Snow	बर्फ़
+Solid when closed	बंद होने पर ठोस
+Some files are still in use: {}	कुछ फ़ाइलें अभी भी उपयोग में हैं: {}
+Sound	ध्वनि
+Sound output	ध्वनि आउटपुट
+Space	अंतरिक्ष
+Space between an island dock and the screen edge	आइलैंड डॉक और स्क्रीन के किनारे के बीच की दूरी
+Speakers	स्पीकर
+Start	प्रारंभ
+Start settings	प्रारंभ सेटिंग्स
+Start with Windows	Windows के साथ प्रारंभ करें
+Startup apps	स्टार्टअप ऐप्स
+Startup, updates and where the island shows	स्टार्टअप, अपडेट और आइलैंड कहाँ दिखे
+Sticky keys	स्टिकी कुंजियाँ
+Sticky keys aren't available	स्टिकी कुंजियाँ उपलब्ध नहीं हैं
+Stopped; the rest wasn't converted	रोका गया; बाकी कन्वर्ट नहीं हुए
+Storage	संग्रहण
+Sunset	सूर्यास्त
+Synced lyrics	सिंक किए गए बोल
+Tabs	टैब
+Task Manager	कार्य प्रबंधक
+Task Manager order	कार्य प्रबंधक क्रम
+Task Manager rows	कार्य प्रबंधक पंक्तियाँ
+Taskbar	टास्कबार
+Taskbar settings	टास्कबार सेटिंग्स
+Tasks	कार्य
+Temperature	तापमान
+Text	टेक्स्ट
+Text size	टेक्स्ट आकार
+That PDF can't be read	वह PDF पढ़ा नहीं जा सकता
+That calendar is here already.	वह कैलेंडर पहले से यहाँ है।
+That device can only be connected from Windows' Bluetooth settings	वह डिवाइस केवल Windows की Bluetooth सेटिंग्स से कनेक्ट हो सकता है
+That didn't work	वह काम नहीं किया
+That file can't be read	वह फ़ाइल पढ़ी नहीं जा सकती
+That file has a password	उस फ़ाइल पर पासवर्ड है
+That file has no name	उस फ़ाइल का कोई नाम नहीं है
+That folder can't be written to	उस फ़ोल्डर में लिखा नहीं जा सकता
+That isn't a calendar link: copy the link first, then press Paste link.	यह कैलेंडर लिंक नहीं है: पहले लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
+That kind of file can't be converted	इस प्रकार की फ़ाइल कन्वर्ट नहीं की जा सकती
+That link gives a web page, not a calendar: copy the secret (iCal) address.	वह लिंक कैलेंडर नहीं, वेब पेज देता है: गुप्त (iCal) पता कॉपी करें।
+That picture couldn't be written	वह चित्र लिखा नहीं जा सका
+That time is over	वह समय बीत चुका है
+The dock sits in the middle of this edge	डॉक इस किनारे के बीच में रहता है
+The last ones show here	हाल के स्क्रीनशॉट यहाँ दिखेंगे
+The link didn't answer: check the internet connection, or copy it again.	लिंक ने जवाब नहीं दिया: इंटरनेट कनेक्शन जाँचें या इसे फिर से कॉपी करें।
+The notch already shows the time when nothing is playing	कुछ न चलने पर नॉच पहले से समय दिखाता है
+The picture service didn't answer	चित्र सेवा ने जवाब नहीं दिया
+The shelf is full	शेल्फ़ भर गया है
+The update couldn't be put in place. Nothing has changed.	अपडेट लागू नहीं किया जा सका। कुछ नहीं बदला।
+The update is being fetched again	अपडेट फिर से लाया जा रहा है
+The weather service didn't answer	मौसम सेवा ने जवाब नहीं दिया
+The window couldn't be opened.	विंडो खोली नहीं जा सकी।
+Theme	थीम
+Theme, shape and size of the island	आइलैंड की थीम, आकृति और आकार
+Themes	थीम
+Themes without an accent of their own use it, and follow when it changes	जिन थीम का अपना एक्सेंट नहीं है, वे इसे इस्तेमाल करती हैं और बदलने पर इसके साथ बदलती हैं

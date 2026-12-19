@@ -1,0 +1,250 @@
+Memory	メモリ
+Microphone	マイク
+Microphone in use	マイク使用中
+Microphone is muted	マイクはミュート中
+Microphone mute	マイクのミュート
+Microphone on the dock	ドックのマイク
+Minimal	ミニマル
+Mirror Windows notifications in the island	Windows の通知をアイランドにも表示
+Mobile hotspot	モバイル ホットスポット
+Mobile hotspot isn't available on this connection	この接続ではモバイル ホットスポットを使用できません
+Mono audio	モノラル オーディオ
+More Bluetooth settings	その他の Bluetooth 設定
+More Wi-Fi settings	その他の Wi-Fi 設定
+More accessibility settings	その他のアクセシビリティ設定
+More apps	その他のアプリ
+More display settings	その他のディスプレイ設定
+More files	その他のファイル
+Mostly clear	おおむね晴れ
+Mouse	マウス
+Move	移動
+Multitasking	マルチタスク
+Music	音楽
+Muted	ミュート
+Muted apps	ミュートしたアプリ
+NET	ネット
+Narrator	ナレーター
+Nature	自然
+Nearby sharing	近距離共有
+Needs Office or LibreOffice (free)	Office または LibreOffice（無料）が必要です
+Needs a password: opening Windows' Wi-Fi list	パスワードが必要です：Windows の Wi-Fi 一覧を開きます
+Network and internet	ネットワークとインターネット
+New note	新しいメモ
+New notifications drop down from the island	新しい通知がアイランドから表示されます
+New notifications from your apps show up here	アプリからの新しい通知がここに表示されます
+New wallpaper every day	毎日新しい壁紙
+Next to the original, which is unchanged	元のファイルの隣に保存（元のファイルはそのまま）
+Next: {}	次：{}
+Night light	夜間モード
+Night light can't be changed on this Windows build	この Windows ビルドでは夜間モードを変更できません
+No Wi-Fi adapter	Wi-Fi アダプターがありません
+No lyrics for this track	この曲の歌詞はありません
+No matches	一致する項目はありません
+No more fit	いっぱいです
+No networks found	ネットワークが見つかりません
+No output device	出力デバイスがありません
+No paired devices	ペアリングされたデバイスはありません
+No place by that name	その名前の場所は見つかりません
+No screenshot	スクリーンショットの撮影に失敗
+No sound device	サウンド デバイスがありません
+No wireless displays found	ワイヤレス ディスプレイが見つかりません
+None. Use the bell-off button on a notification to mute its app.	ありません。通知のベル オフ ボタンで、そのアプリをミュートできます。
+Normal	標準
+Not adjustable on this screen	この画面では調整できません
+Not all converted	一部を変換できませんでした
+Not available	利用できません
+Not converted	変換できませんでした
+Not converted: {}	変換できませんでした：{}
+Not converted: {} and {} more	変換できませんでした：{} ほか {} 件
+Not read yet	まだ読み込まれていません
+Not set up	未設定
+Not supported on this Windows build	この Windows ビルドではサポートされていません
+Not there now	元の場所にありません
+Notch	ノッチ
+Notes	メモ
+Nothing came out of that file	変換後のファイルが生成されませんでした
+Nothing copied yet	まだ何もコピーしていません
+Nothing counted here yet	スクリーン タイムはまだ記録されていません
+Nothing on this day	この日の予定はありません
+Nothing playing	再生していません
+Notification access is off	通知へのアクセスはオフです
+Notifications	通知
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	通知は設定されていません：{}。後で通知タブから設定できます。
+Notifications couldn't be set up: {}	通知を設定できませんでした：{}
+Notifications in the island	アイランドの通知
+Notifications need your permission	通知には許可が必要です
+Notifications: not set up yet: see the Notifications tab	通知：未設定です。通知タブを確認してください
+Notifications: set up	通知：設定済み
+Ocean	オーシャン
+Of the words in the island, the dock and Settings	アイランド、ドック、設定の表示言語
+Off	オフ
+Off: nothing is counted. It never leaves your PC.	オフにするとスクリーン タイムの記録が停止します。データは PC 内にのみ保存されます。
+Office couldn't be started	Office を起動できませんでした
+Office couldn't convert that file	Office でそのファイルを変換できませんでした
+Office took too long	Office の処理に時間がかかりすぎました
+On	オン
+On GitHub, every 10 minutes; they are installed when you say so	GitHub で 10 分ごとに確認。インストールは指示したときだけ
+On the island, 10 minutes before each one starts	各予定の 10 分前にアイランドに表示
+On the left, under “Settings for my calendars”, pick a calendar.	左側の「マイカレンダーの設定」でカレンダーを選びます。
+One moment	お待ちください
+Only icons on the buttons	ボタンにはアイコンのみ
+Only read: Valtro never changes your calendar.	読み取りのみ：Valtro がカレンダーを変更することはありません。
+Only that screen's	その画面のアプリのみ
+Opacity	不透明度
+Open	開く
+Open Google Calendar's settings with the button below.	下のボタンで Google カレンダーの設定を開きます。
+Open Outlook's shared calendar settings with the button below.	下のボタンで Outlook の共有カレンダーの設定を開きます。
+Open Valtro when you sign in	サインイン時に Valtro を開く
+Open Todoist's integration settings with the button below.	下のボタンで Todoist の連携設定を開きます。
+Open after hovering	ホバーしてから開くまで
+Open config file	構成ファイルを開く
+Open corners	開いたときの角
+Open data folder	データ フォルダーを開く
+Open height	開いたときの高さ
+Open width	開いたときの幅
+Open {}	{} を開く
+Opens Windows' search	Windows の検索を開きます
+Opens the Search tab from any app	どのアプリからでも検索タブを開きます
+Over maximised windows	ウィンドウ最大化時
+PC screen only	PC 画面のみ
+Paired	ペアリング済み
+Partly cloudy	晴れ時々くもり
+Paste link	リンクを貼り付け
+Paste on click	クリックで貼り付け
+Pause notch	ノッチを一時停止
+Paused	一時停止中
+Permission wasn't given	許可されませんでした
+Photos	写真
+Pick an area or a window, from any app	どのアプリからでも範囲やウィンドウを選択
+Pin to taskbar	タスクバーにピン留めする
+Pinned items are always kept	ピン留めした項目は常に保持されます
+Valtro Settings	Valtro の設定
+Valtro Setup	Valtro セットアップ
+Valtro is removed	Valtro を削除しました
+Valtro is running	Valtro は実行中です
+Valtro is still in use: {}	Valtro はまだ使用中です：{}
+Valtro is still running and couldn't be closed: {}	Valtro はまだ実行中で、閉じられませんでした：{}
+Valtro isn't in that folder any more	Valtro はそのフォルダーにありません
+Valtro needs Windows 11.	Valtro には Windows 11 が必要です。
+Valtro's controls on the island, or Windows' quick settings	アイランドの Valtro コントロール、または Windows のクイック設定
+Valtro's own dock	Valtro 独自のドック
+Popup time	ポップアップの表示時間
+Popups	ポップアップ
+Power and battery	電源とバッテリー
+Press Enter to save	Enter で保存
+Preview files with Space	Space でファイルをプレビュー
+Printers and scanners	プリンターとスキャナー
+Privacy and security	プライバシーとセキュリティ
+Project	投影
+Project page	プロジェクト ページ
+Push the pointer against the edge to bring the dock back	ポインターを端に押し当てるとドックが戻ります
+Quick	速い
+Quick Controls	クイック コントロール
+Quit	終了
+RAM	RAM
+Rain	雨
+Recent	最近
+Recovery	回復
+Reminder	リマインダー
+Remote Desktop	リモート デスクトップ
+Remove	削除
+Remove Valtro	Valtro を削除
+Remove Valtro from this PC?	この PC から Valtro を削除しますか？
+Removing. Windows may ask for your permission…	削除しています。Windows から許可を求められる場合があります…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	画面上部のアイランドにポインターを置くと開きます。Windows と一緒に起動します。これを含むすべての項目は設定にあります。
+Restart	再起動
+Right	右
+Rose	ローズ
+Same as Windows	Windows と同じ
+Saved as {}	{} として保存しました
+Saved just now	たった今保存しました
+Saved {} ago	{}前に保存しました
+Say Yes when Windows asks	Windows から確認されたら [はい] を選んでください
+Screen	画面
+Screen time	スクリーン タイム
+Screens	複数の画面
+Screenshot	スクリーンショット
+Screenshot key	スクリーンショットのキー
+Screenshot taken	スクリーンショットを撮りました
+Search	検索
+Search key	検索のキー
+Search on the dock	ドックの検索
+Search the web for “{}”	「{}」を Web で検索
+Second screen only	セカンド スクリーンのみ
+Secured	セキュリティ保護あり
+Set up	設定する
+Setting up	設定中
+Settings	設定
+Settings and clipboard history live here	設定とクリップボードの履歴がここに保存されます
+Settings error	設定エラー
+Shape	形状
+Show Windows taskbar	Windows タスクバーを表示
+Show Windows' taskbar	Windows のタスクバーを表示
+Show desktop	デスクトップの表示
+Show hidden icons	隠れているインジケーターを表示
+Show it	ファイルを表示
+Show notch	ノッチを表示
+Show notifications	通知を表示
+Show tray icon	トレイアイコンを表示
+Showers	にわか雨
+Shows when it's muted or in use; a click opens its settings	マイクのミュート中や使用中に表示し、クリックでマイクの設定を開きます
+Shrink to a thin line so it never covers tabs	細い線に縮めて、タブを隠さないようにします
+Side	位置
+Sign-in options	サインイン オプション
+Size	サイズ
+Snow	雪
+Solid when closed	閉じたときは不透明
+Some files are still in use: {}	一部のファイルはまだ使用中です：{}
+Sound	サウンド
+Sound output	サウンド出力
+Space	宇宙
+Space between an island dock and the screen edge	アイランド型ドックと画面端の間隔
+Speakers	スピーカー
+Start	スタート
+Start settings	スタートの設定
+Start with Windows	Windows と一緒に起動
+Startup apps	スタートアップ アプリ
+Startup, updates and where the island shows	起動、更新、アイランドの表示場所
+Sticky keys	固定キー
+Sticky keys aren't available	固定キーは利用できません
+Stopped; the rest wasn't converted	停止しました。残りは変換されていません
+Storage	ストレージ
+Sunset	サンセット
+Synced lyrics	同期歌詞
+Tabs	タブ
+Task Manager	タスク マネージャー
+Task Manager order	タスク マネージャーの並び順
+Task Manager rows	タスク マネージャーの行数
+Taskbar	タスクバー
+Taskbar settings	タスクバーの設定
+Tasks	タスク
+Temperature	温度
+Text	テキスト
+Text size	テキストのサイズ
+That PDF can't be read	その PDF を読み取れません
+That calendar is here already.	そのカレンダーは追加済みです。
+That device can only be connected from Windows' Bluetooth settings	そのデバイスは Windows の Bluetooth 設定からのみ接続できます
+That didn't work	うまくいきませんでした
+That file can't be read	そのファイルを読み取れません
+That file has a password	そのファイルにはパスワードがかかっています
+That file has no name	そのファイルには名前がありません
+That folder can't be written to	そのフォルダーに書き込めません
+That isn't a calendar link: copy the link first, then press Paste link.	カレンダーのリンクではありません。先にリンクをコピーしてから [リンクを貼り付け] を押してください。
+That kind of file can't be converted	その種類のファイルは変換できません
+That link gives a web page, not a calendar: copy the secret (iCal) address.	そのリンクはカレンダーではなく Web ページです。非公開（iCal）アドレスをコピーしてください。
+That picture couldn't be written	その画像を書き込めませんでした
+That time is over	その時刻は過ぎています
+The dock sits in the middle of this edge	ドックはこの端の中央に配置されます
+The last ones show here	最近のスクリーンショットがここに表示されます
+The link didn't answer: check the internet connection, or copy it again.	リンクから応答がありません。インターネット接続を確認するか、もう一度コピーしてください。
+The notch already shows the time when nothing is playing	何も再生していないときは、ノッチに時刻が表示されます
+The picture service didn't answer	画像サービスから応答がありません
+The shelf is full	シェルフがいっぱいです
+The update couldn't be put in place. Nothing has changed.	更新を適用できませんでした。何も変更されていません。
+The update is being fetched again	更新を再取得しています
+The weather service didn't answer	天気サービスから応答がありません
+The window couldn't be opened.	ウィンドウを開けませんでした。
+Theme	テーマ
+Theme, shape and size of the island	アイランドのテーマ、形状、サイズ
+Themes	テーマ
+Themes without an accent of their own use it, and follow when it changes	独自のアクセントを持たないテーマはこの色を使い、変更にも追従します

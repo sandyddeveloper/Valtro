@@ -1,0 +1,141 @@
+//! Quick search: apps, Windows' settings pages and files by name, as you type.
+
+pub mod calc;
+#[cfg(test)]
+mod calc_tests;
+pub mod index;
+#[cfg(test)]
+mod index_tests;
+mod local;
+pub mod pages;
+pub mod panel;
+pub mod recent;
+pub mod shell;
+#[cfg(test)]
+mod tests;
+
+use std::collections::HashMap;
+
+use crate::i18n::{Lang, tr, trf};
+use local::local_page;
+use pages::PAGES;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AppItem {
+    pub name: String,
+    pub id: String,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Target {
+    App(String),
+    Page(&'static str),
+    File(String),
+    Web(String),
+    Answer(String),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Found {
+    pub name: String,
+    pub detail: String,
+    pub target: Target,
+}
+
+impl Found {
+    pub fn shown_name(&self) -> &str {
+        match self.target {
+            Target::Page(_) => tr(&self.name),
+            _ => &self.name,
+        }
+    }
+
+    pub fn shown_detail(&self) -> &str {
+        match self.target {
+            Target::File(_) => &self.detail,
+            _ => tr(&self.detail),
+        }
+    }
+}
+
+#[derive(Debug)]
+pub enum News {
+    Apps(Vec<AppItem>),
+    Files { asked: u64, paths: Option<Vec<String>> },
+    Icon { of: String, size: (u32, u32), pixels: Vec<u8> },
+}
+
+const MOST: usize = 14;
+const PAGE_AFTER: u32 = 2;
+const FILE_AFTER: u32 = 4;
+const SAME_NAME: usize = 2;
+
+pub fn score(name: &str, query: &str) -> Option<u32> {
+    let (name, query) = (name.to_lowercase(), query.trim().to_lowercase());
+    if query.is_empty() {
+        return None;
+    }
+    if name == query {
+        return Some(0);
+    }
+    if name.starts_with(&query) {
+        return Some(10);
+    }
+    let words: Vec<&str> = name.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect();
+    let asked: Vec<&str> = query.split_whitespace().collect();
+    if asked.iter().all(|q| words.iter().any(|w| w.starts_with(q))) {
+        return Some(20);
+    }
+    let initials: String = words.iter().filter_map(|w| w.chars().next()).collect();
+    if query.chars().count() > 1 && initials.starts_with(&query) {
+        return Some(30);
+    }
+    (query.chars().count() > 2 && asked.iter().all(|q| name.contains(q))).then_some(50)
+}
+
+pub fn split_path(path: &str) -> (&str, &str) {
+    path.rsplit_once('\\').map_or((path, ""), |(dir, name)| (name, dir))
+}
+
+fn short_folder(dir: &str) -> String {
+    let parts: Vec<&str> = dir.split('\\').collect();
+    match parts.as_slice() {
+        [drive, _, .., a, b] => format!("{drive}\\…\\{a}\\{b}"),
+        _ => dir.to_string(),
+    }
+}
+
+pub fn rank(apps: &[AppItem], files: &[String], query: &str) -> Vec<Found> {
+    rank_in(apps, files, query, crate::i18n::current())
+}
+
+fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<Found> {
+    let query = query.trim();
+    if query.is_empty() {
+        return Vec::new();
+    }
+    let of_apps = apps.iter().filter_map(|a| {
+        let s = score(&a.name, query)?;
+        Some((s, Found { name: a.name.clone(), detail: k!("App").into(), target: Target::App(a.id.clone()) }))
+    });
+    let local = local_page(lang, query);
+    let of_pages = PAGES.iter().filter_map(|p| {
+        let named = score(tr(p.name), query).into_iter().chain(score(p.name, query)).min();
+        let alias = if local == Some(p.name) { Some(5) } else { None };
+        let s = named.into_iter().chain(alias).min().or_else(|| p.also.split(',').filter_map(|w| score(w, query)).min().map(|s| s + 5))?;
+        Some((s + PAGE_AFTER, Found { name: p.name.into(), detail: k!("Settings").into(), target: Target::Page(p.address) }))
+    });
+    let mut seen: HashMap<String, usize> = HashMap::new();
+    let of_files = files.iter().filter_map(|path| {
+        let (name, dir) = split_path(path);
+        let times = seen.entry(name.to_lowercase()).or_default();
+        *times += 1;
+        let s = score(name, query).unwrap_or(40).max(10);
+        (*times <= SAME_NAME).then(|| (s + FILE_AFTER, Found { name: name.into(), detail: short_folder(dir), target: Target::File(path.clone()) }))
+    });
+    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_files).collect();
+    all.sort_by_key(|(s, _)| *s);
+    let web = Found { name: trf("Search the web for “{}”", &[&query]), detail: String::new(), target: Target::Web(query.into()) };
+    let answer = calc::eval(query).map(|v| Found { name: format!("= {}", calc::shown(v)), detail: k!("Copy").into(), target: Target::Answer(calc::shown(v)) });
+    answer.into_iter().chain(all.into_iter().map(|(_, f)| f).take(MOST)).chain([web]).collect()
+}

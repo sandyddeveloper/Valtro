@@ -1,0 +1,250 @@
+Memory	Память
+Microphone	Микрофон
+Microphone in use	Микрофон используется
+Microphone is muted	Микрофон выключен
+Microphone mute	Отключение микрофона
+Microphone on the dock	Микрофон в доке
+Minimal	Минимализм
+Mirror Windows notifications in the island	Дублировать уведомления Windows на острове
+Mobile hotspot	Мобильный хот-спот
+Mobile hotspot isn't available on this connection	Мобильный хот-спот недоступен для этого подключения
+Mono audio	Монозвук
+More Bluetooth settings	Другие параметры Bluetooth
+More Wi-Fi settings	Другие параметры Wi-Fi
+More accessibility settings	Другие специальные возможности
+More apps	Другие приложения
+More display settings	Другие параметры дисплея
+More files	Другие файлы
+Mostly clear	Преимущественно ясно
+Mouse	Мышь
+Move	Переместить
+Multitasking	Многозадачность
+Music	Музыка
+Muted	Без звука
+Muted apps	Заглушенные приложения
+NET	СЕТЬ
+Narrator	Экранный диктор
+Nature	Природа
+Nearby sharing	Обмен с устройствами поблизости
+Needs Office or LibreOffice (free)	Нужен Office или LibreOffice (бесплатно)
+Needs a password: opening Windows' Wi-Fi list	Нужен пароль: открываем список Wi-Fi Windows
+Network and internet	Сеть и Интернет
+New note	Новая заметка
+New notifications drop down from the island	Новые уведомления выпадают из острова
+New notifications from your apps show up here	Здесь появляются новые уведомления от приложений
+New wallpaper every day	Новые обои каждый день
+Next to the original, which is unchanged	Рядом с оригиналом, который не изменяется
+Next: {}	Далее: {}
+Night light	Ночной свет
+Night light can't be changed on this Windows build	В этой сборке Windows нельзя изменить ночной свет
+No Wi-Fi adapter	Нет адаптера Wi-Fi
+No lyrics for this track	Нет текста для этой песни
+No matches	Нет совпадений
+No more fit	Больше не помещается
+No networks found	Сети не найдены
+No output device	Нет устройства вывода
+No paired devices	Нет сопряженных устройств
+No place by that name	Место с таким названием не найдено
+No screenshot	Не удалось сделать снимок
+No sound device	Нет звукового устройства
+No wireless displays found	Беспроводные дисплеи не найдены
+None. Use the bell-off button on a notification to mute its app.	Нет. Чтобы заглушить приложение, нажмите кнопку с перечеркнутым колокольчиком в его уведомлении.
+Normal	Обычная
+Not adjustable on this screen	Не настраивается на этом экране
+Not all converted	Преобразовано не все
+Not available	Недоступно
+Not converted	Не преобразовано
+Not converted: {}	Не преобразовано: {}
+Not converted: {} and {} more	Не преобразовано: {} и еще {}
+Not read yet	Еще не прочитано
+Not set up	Не настроено
+Not supported on this Windows build	Не поддерживается в этой сборке Windows
+Not there now	Больше нет на месте
+Notch	Вырез
+Notes	Заметки
+Nothing came out of that file	При преобразовании не создано ни одного файла
+Nothing copied yet	Пока ничего не скопировано
+Nothing counted here yet	Экранное время ещё не записано
+Nothing on this day	В этот день ничего нет
+Nothing playing	Ничего не воспроизводится
+Notification access is off	Доступ к уведомлениям выключен
+Notifications	Уведомления
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	Уведомления не настроены: {}. Это можно сделать позже на вкладке «Уведомления».
+Notifications couldn't be set up: {}	Не удалось настроить уведомления: {}
+Notifications in the island	Уведомления на острове
+Notifications need your permission	Для уведомлений нужно ваше разрешение
+Notifications: not set up yet: see the Notifications tab	Уведомления: еще не настроены, см. вкладку «Уведомления»
+Notifications: set up	Уведомления: настроены
+Ocean	Океан
+Of the words in the island, the dock and Settings	Текста на острове, в доке и в параметрах
+Off	Откл.
+Off: nothing is counted. It never leaves your PC.	Если отключить вкладку, учёт экранного времени остановится. Данные останутся на ПК.
+Office couldn't be started	Не удалось запустить Office
+Office couldn't convert that file	Office не удалось преобразовать этот файл
+Office took too long	Office слишком долго не отвечал
+On	Вкл.
+On GitHub, every 10 minutes; they are installed when you say so	На GitHub, каждые 10 минут; устанавливаются по вашей команде
+On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
+On the left, under “Settings for my calendars”, pick a calendar.	Слева в разделе «Настройки моих календарей» выберите календарь.
+One moment	Минутку
+Only icons on the buttons	Только значки на кнопках
+Only read: Valtro never changes your calendar.	Только чтение: Valtro никогда не изменяет ваш календарь.
+Only that screen's	Только этого экрана
+Opacity	Непрозрачность
+Open	Открыть
+Open Google Calendar's settings with the button below.	Откройте настройки Google Календаря кнопкой ниже.
+Open Outlook's shared calendar settings with the button below.	Откройте параметры общих календарей Outlook кнопкой ниже.
+Open Valtro when you sign in	Открывать Valtro при входе в систему
+Open Todoist's integration settings with the button below.	Откройте настройки интеграций Todoist кнопкой ниже.
+Open after hovering	Открывать после наведения
+Open config file	Открыть файл конфигурации
+Open corners	Углы в открытом виде
+Open data folder	Открыть папку данных
+Open height	Высота в открытом виде
+Open width	Ширина в открытом виде
+Open {}	Открыть {}
+Opens Windows' search	Открывает поиск Windows
+Opens the Search tab from any app	Открывает вкладку «Поиск» из любого приложения
+Over maximised windows	Над развернутыми окнами
+PC screen only	Только экран компьютера
+Paired	Сопряжено
+Partly cloudy	Переменная облачность
+Paste link	Вставить ссылку
+Paste on click	Вставлять по щелчку
+Pause notch	Приостановить вырез
+Paused	Пауза
+Permission wasn't given	Разрешение не получено
+Photos	Фотографии
+Pick an area or a window, from any app	Выберите область или окно в любом приложении
+Pin to taskbar	Закрепить на панели задач
+Pinned items are always kept	Закрепленные элементы сохраняются всегда
+Valtro Settings	Параметры Valtro
+Valtro Setup	Установка Valtro
+Valtro is removed	Valtro удален
+Valtro is running	Valtro запущен
+Valtro is still in use: {}	Valtro все еще используется: {}
+Valtro is still running and couldn't be closed: {}	Valtro все еще работает, и его не удалось закрыть: {}
+Valtro isn't in that folder any more	Valtro больше нет в этой папке
+Valtro needs Windows 11.	Для Valtro нужна Windows 11.
+Valtro's controls on the island, or Windows' quick settings	Элементы управления Valtro на острове или быстрые параметры Windows
+Valtro's own dock	Собственный док Valtro
+Popup time	Время показа окон
+Popups	Всплывающие окна
+Power and battery	Питание и батарея
+Press Enter to save	Нажмите Enter, чтобы сохранить
+Preview files with Space	Просмотр файлов клавишей Пробел
+Printers and scanners	Принтеры и сканеры
+Privacy and security	Конфиденциальность и защита
+Project	Проецирование
+Project page	Страница проекта
+Push the pointer against the edge to bring the dock back	Подведите указатель к краю, чтобы вернуть док
+Quick	Быстрая
+Quick Controls	Быстрое управление
+Quit	Выход
+RAM	ОЗУ
+Rain	Дождь
+Recent	Недавние
+Recovery	Восстановление
+Reminder	Напоминание
+Remote Desktop	Удаленный рабочий стол
+Remove	Удалить
+Remove Valtro	Удалить Valtro
+Remove Valtro from this PC?	Удалить Valtro с этого компьютера?
+Removing. Windows may ask for your permission…	Удаление. Windows может запросить разрешение…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Наведите указатель на остров вверху экрана, чтобы открыть его. Он запускается вместе с Windows; это и все остальное настраивается в его параметрах.
+Restart	Перезапустить
+Right	Справа
+Rose	Роза
+Same as Windows	Как в Windows
+Saved as {}	Сохранено как {}
+Saved just now	Сохранено только что
+Saved {} ago	Сохранено {} назад
+Say Yes when Windows asks	Нажмите «Да», когда Windows спросит
+Screen	Экран
+Screen time	Экранное время
+Screens	Экраны
+Screenshot	Снимок экрана
+Screenshot key	Клавиши снимка экрана
+Screenshot taken	Снимок экрана сделан
+Search	Поиск
+Search key	Клавиши поиска
+Search on the dock	Поиск в доке
+Search the web for “{}”	Искать «{}» в Интернете
+Second screen only	Только второй экран
+Secured	Защищено
+Set up	Настроить
+Setting up	Настройка
+Settings	Параметры
+Settings and clipboard history live here	Здесь хранятся параметры и журнал буфера обмена
+Settings error	Ошибка параметров
+Shape	Форма
+Show Windows taskbar	Показать панель задач Windows
+Show Windows' taskbar	Показать панель задач Windows
+Show desktop	Показать рабочий стол
+Show hidden icons	Показать скрытые значки
+Show it	Показать
+Show notch	Показать вырез
+Show notifications	Показывать уведомления
+Show tray icon	Показывать значок в трее
+Showers	Ливни
+Shows when it's muted or in use; a click opens its settings	Виден, когда микрофон отключён или занят. Щелчок открывает параметры микрофона
+Shrink to a thin line so it never covers tabs	Сжимать в тонкую линию, чтобы не закрывать вкладки
+Side	Сторона
+Sign-in options	Варианты входа
+Size	Размер
+Snow	Снег
+Solid when closed	Непрозрачный в закрытом виде
+Some files are still in use: {}	Некоторые файлы еще используются: {}
+Sound	Звук
+Sound output	Вывод звука
+Space	Космос
+Space between an island dock and the screen edge	Расстояние между доком-островом и краем экрана
+Speakers	Динамики
+Start	Пуск
+Start settings	Параметры меню «Пуск»
+Start with Windows	Запускать вместе с Windows
+Startup apps	Автозагрузка
+Startup, updates and where the island shows	Запуск, обновления и где показывается остров
+Sticky keys	Залипание клавиш
+Sticky keys aren't available	Залипание клавиш недоступно
+Stopped; the rest wasn't converted	Остановлено; остальное не преобразовано
+Storage	Память
+Sunset	Закат
+Synced lyrics	Синхронизированный текст
+Tabs	Вкладки
+Task Manager	Диспетчер задач
+Task Manager order	Порядок в диспетчере задач
+Task Manager rows	Строки диспетчера задач
+Taskbar	Панель задач
+Taskbar settings	Параметры панели задач
+Tasks	Задачи
+Temperature	Температура
+Text	Текст
+Text size	Размер текста
+That PDF can't be read	Не удается прочитать этот PDF
+That calendar is here already.	Этот календарь уже добавлен.
+That device can only be connected from Windows' Bluetooth settings	Это устройство можно подключить только в параметрах Bluetooth Windows
+That didn't work	Не получилось
+That file can't be read	Не удается прочитать этот файл
+That file has a password	Этот файл защищен паролем
+That file has no name	У этого файла нет имени
+That folder can't be written to	В эту папку нельзя записывать
+That isn't a calendar link: copy the link first, then press Paste link.	Это не ссылка на календарь: сначала скопируйте ссылку, затем нажмите «Вставить ссылку».
+That kind of file can't be converted	Файлы такого типа нельзя преобразовать
+That link gives a web page, not a calendar: copy the secret (iCal) address.	Эта ссылка ведет на веб-страницу, а не на календарь: скопируйте секретный адрес (iCal).
+That picture couldn't be written	Не удалось записать изображение
+That time is over	Это время уже прошло
+The dock sits in the middle of this edge	Док располагается посередине этого края
+The last ones show here	Здесь появятся последние снимки экрана
+The link didn't answer: check the internet connection, or copy it again.	Ссылка не отвечает: проверьте подключение к Интернету или скопируйте ее снова.
+The notch already shows the time when nothing is playing	Вырез и так показывает время, когда ничего не играет
+The picture service didn't answer	Сервис изображений не ответил
+The shelf is full	Полка заполнена
+The update couldn't be put in place. Nothing has changed.	Не удалось установить обновление. Ничего не изменилось.
+The update is being fetched again	Обновление загружается повторно
+The weather service didn't answer	Сервис погоды не ответил
+The window couldn't be opened.	Не удалось открыть окно.
+Theme	Тема
+Theme, shape and size of the island	Тема, форма и размер острова
+Themes	Темы
+Themes without an accent of their own use it, and follow when it changes	Темы без собственного акцента используют его и следуют за ним при смене

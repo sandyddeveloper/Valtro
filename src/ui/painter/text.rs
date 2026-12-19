@@ -1,0 +1,143 @@
+//! DirectWrite text formatting, measuring, multiline layout, icons, and RTL detection.
+
+use windows::Foundation::Numerics::Vector2;
+use windows::Win32::Graphics::Direct2D::{D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT};
+use windows::Win32::Graphics::DirectWrite::{
+    DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_WEIGHT,
+    DWRITE_MEASURING_MODE_NATURAL, DWRITE_PARAGRAPH_ALIGNMENT_CENTER,
+    DWRITE_PARAGRAPH_ALIGNMENT_NEAR, DWRITE_READING_DIRECTION_RIGHT_TO_LEFT,
+    DWRITE_TEXT_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_TEXT_ALIGNMENT_TRAILING,
+    DWRITE_TRIMMING, DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_WORD_WRAPPING_NO_WRAP,
+    DWRITE_WORD_WRAPPING_WRAP, IDWriteTextFormat, IDWriteTextLayout,
+};
+use windows::core::{HSTRING, w};
+
+use super::{Align, Family, Painter, TextStyle, d2d_rect};
+use crate::config::Rgba;
+use crate::i18n::Lang;
+use crate::layout::RectF;
+
+impl Painter<'_> {
+    pub(crate) fn format(
+        &self,
+        size: f32,
+        weight: u16,
+        fam: Family,
+        align: Align,
+        single: bool,
+        rtl: bool,
+    ) -> Option<IDWriteTextFormat> {
+        let lang = crate::i18n::current();
+        let key = ((size * 10.0) as u32, weight, fam, align, single, lang, rtl);
+        if let Some(f) = self.cache.formats.borrow().get(&key) {
+            return Some(f.clone());
+        }
+        let family = match fam {
+            Family::Text => w!("Segoe UI Variable Text"),
+            Family::Icon => w!("Segoe Fluent Icons"),
+            Family::Mono => w!("Consolas"),
+        };
+        unsafe {
+            let f = self
+                .dwrite
+                .CreateTextFormat(
+                    family,
+                    None,
+                    DWRITE_FONT_WEIGHT(weight as i32),
+                    DWRITE_FONT_STYLE_NORMAL,
+                    DWRITE_FONT_STRETCH_NORMAL,
+                    size,
+                    &HSTRING::from(lang.locale()),
+                )
+                .ok()?;
+            if rtl {
+                let _ = f.SetReadingDirection(DWRITE_READING_DIRECTION_RIGHT_TO_LEFT);
+            }
+            let _ = f.SetTextAlignment(match (align, rtl) {
+                (Align::Left, false) | (Align::Right, true) => DWRITE_TEXT_ALIGNMENT_LEADING,
+                (Align::Center, _) => DWRITE_TEXT_ALIGNMENT_CENTER,
+                (Align::Right, false) | (Align::Left, true) => DWRITE_TEXT_ALIGNMENT_TRAILING,
+            });
+            let _ = f.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            if single {
+                let _ = f.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+                if let Ok(sign) = self.dwrite.CreateEllipsisTrimmingSign(&f) {
+                    let trim = DWRITE_TRIMMING { granularity: DWRITE_TRIMMING_GRANULARITY_CHARACTER, ..Default::default() };
+                    let _ = f.SetTrimming(&trim, &sign);
+                }
+            } else {
+                let _ = f.SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
+            }
+            self.cache.formats.borrow_mut().insert(key, f.clone());
+            Some(f)
+        }
+    }
+
+    pub fn text(&mut self, s: &str, r: RectF, st: &TextStyle) {
+        let fam = if st.mono { Family::Mono } else { Family::Text };
+        self.draw_string(s, r, st.size, st.weight, fam, st.align, st.ellipsis, st.color);
+    }
+
+    pub fn text_width(&self, s: &str, st: &TextStyle) -> f32 {
+        if s.is_empty() {
+            return 0.0;
+        }
+        let fam = if st.mono { Family::Mono } else { Family::Text };
+        let Some(f) = self.format(st.size, st.weight, fam, Align::Left, true, false) else {
+            return 0.0;
+        };
+        let wide: Vec<u16> = s.encode_utf16().collect();
+        unsafe {
+            let Ok(layout) = self.dwrite.CreateTextLayout(&wide, &f, f32::MAX, st.size * 2.0) else {
+                return 0.0;
+            };
+            let mut m = windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_METRICS::default();
+            match layout.GetMetrics(&mut m) {
+                Ok(()) => m.widthIncludingTrailingWhitespace,
+                Err(_) => 0.0,
+            }
+        }
+    }
+
+    pub fn lines(&self, s: &str, w: f32, st: &TextStyle) -> Option<IDWriteTextLayout> {
+        let f = self.format(st.size, st.weight, Family::Text, Align::Left, false, right_to_left(s))?;
+        let wide: Vec<u16> = s.encode_utf16().collect();
+        unsafe {
+            let layout = self.dwrite.CreateTextLayout(&wide, &f, w, 0.0).ok()?;
+            layout.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR).ok()?;
+            Some(layout)
+        }
+    }
+
+    pub fn draw_lines(&mut self, lines: &IDWriteTextLayout, x: f32, y: f32, c: Rgba) {
+        self.set(c);
+        unsafe {
+            self.ctx.DrawTextLayout(Vector2 { x, y }, lines, &self.brush, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
+        }
+    }
+
+    pub fn icon(&mut self, glyph: char, r: RectF, size: f32, c: Rgba) {
+        let mut buf = [0u8; 4];
+        self.draw_string(glyph.encode_utf8(&mut buf), r, size, 400, Family::Icon, Align::Center, true, c);
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn draw_string(&mut self, s: &str, r: RectF, size: f32, weight: u16, fam: Family, align: Align, single: bool, c: Rgba) {
+        let rtl = fam == Family::Text && right_to_left(s);
+        let Some(f) = self.format(size, weight, fam, align, single, rtl) else { return };
+        self.set(c);
+        let wide = HSTRING::from(s);
+        unsafe {
+            self.ctx.DrawText(&wide, &f, &d2d_rect(r), &self.brush, D2D1_DRAW_TEXT_OPTIONS_CLIP, DWRITE_MEASURING_MODE_NATURAL);
+        }
+    }
+}
+
+pub(crate) fn right_to_left(s: &str) -> bool {
+    reads_rtl(s, crate::i18n::current() == Lang::He)
+}
+
+pub(crate) fn reads_rtl(s: &str, hebrew: bool) -> bool {
+    let rtl = |c: &char| matches!(c, '\u{0590}'..='\u{08FF}' | '\u{FB1D}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFF}');
+    s.chars().find(|c| c.is_alphabetic()).is_some_and(|c| rtl(&c)) || (hebrew && s.chars().any(|c| rtl(&c)))
+}

@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	Android- und iPhone-Begleiter im lokalen WLAN verbinden lassen
+Allow paired phones to update your Windows clipboard over LAN	Gekoppelte Telefone dürfen die Windows-Zwischenablage im WLAN aktualisieren
+Already linked — generate a fresh QR to pair another phone	Bereits verbunden — neuen QR-Code für weiteres Telefon erstellen
+Android & iOS over same Wi-Fi and Bluetooth	Android & iOS über dasselbe WLAN und Bluetooth
+Answer	Annehmen
+Audio	Audio
+Auto-open received files	Empfangene Dateien automatisch öffnen
+BT	BT
+Bluetooth settings	Bluetooth-Einstellungen
+Bluetooth voice ready	Bluetooth-Sprache bereit
+Call active on phone	Aktiver Anruf auf dem Telefon
+Call alerts in island	Anrufhinweise in der Insel
+Clip	Ablage
+Clipboard is empty	Zwischenablage ist leer
+Clipboard sync	Zwischenablage-Sync
+Clipboard updated from phone	Zwischenablage vom Telefon aktualisiert
+Connect on same Wi-Fi	Im selben WLAN verbinden
+Connected to {}	Verbunden mit {}
+Connected: {} ({})	Verbunden: {} ({})
+Copy Link	Link kopieren
+DND	Bitte nicht stören
+Decline	Ablehnen
+Dial	Wählen
+Dialing {} on phone	Wähle {} auf dem Telefon
+Docs	Dokumente
+Downloads	Downloads
+Incoming call on phone	Eingehender Anruf auf dem Telefon
+Incoming · BT voice ready	Eingehend · BT-Sprache bereit
+Live	Live
+Media	Medien
+Mobile notifications	Mobile Benachrichtigungen
+New QR	Neuer QR
+Next	Weiter
+No files on Shelf to send	Keine Dateien im Regal zum Senden
+No phone connected	Kein Telefon verbunden
+No phone connected on Wi-Fi	Kein Telefon im WLAN verbunden
+No phone files listed yet	Noch keine Telefondateien geladen
+No phones paired yet — open the Phone tab in the island to scan QR	Noch kein Telefon gekoppelt — Telefon-Tab in der Insel öffnen und QR scannen
+On call · BT voice	Im Gespräch · BT-Audio
+Open Pair to link your Android or iPhone on same Wi-Fi	Öffne Koppeln, um Android oder iPhone im selben WLAN zu verbinden
+Open files pushed from your phone automatically after saving	Vom Telefon gesendete Dateien nach dem Speichern automatisch öffnen
+Opened link on phone	Link auf dem Telefon geöffnet
+Opening {}…	Öffne {}…
+Pair	Koppeln
+Pairing & Bluetooth voice	Kopplung & Bluetooth-Sprache
+Pairing link copied	Kopplungslink kopiert
+Phone	Telefon
+Phone disconnected	Telefon getrennt
+Phone notifications appear here in real time	Telefon-Benachrichtigungen erscheinen hier in Echtzeit
+Pop the closed island open for mobile notifications and received files	Geschlossene Insel bei mobilen Benachrichtigungen und Dateien aufpoppen lassen
+Popup banners	Popup-Banner
+Push Shelf	Regal senden
+Received folder	Empfangsordner
+Received from phone	Vom Telefon empfangen
+Reply sent	Antwort gesendet
+Reply, number, or URL…	Antwort, Nummer oder URL…
+Ring	Klingeln
+Same Wi-Fi: {}:{} · Open Settings if needed	Gleiches WLAN: {}:{} · Bei Bedarf Einstellungen öffnen
+Saved {}	Gespeichert: {}
+Scan with Valtro Mobile	Mit Valtro Mobile scannen
+Send	Senden
+Sending to phone…	Sende ans Telefon…
+Sending {} file(s) to phone…	Sende {} Datei(en) ans Telefon…
+Sent clipboard to phone	Zwischenablage ans Telefon gesendet
+Sent {} file(s) to phone	{} Datei(en) ans Telefon gesendet
+Shelf	Regal
+Show incoming call pill with Answer, Decline, and BT audio status	Anruf-Pille mit Annehmen, Ablehnen und BT-Audiostatus anzeigen
+Show phone alerts in the Phone tab and reply inline	Telefon-Benachrichtigungen im Telefon-Tab anzeigen und direkt beantworten
+Tap BT for call audio	Tippe BT für Anrufaudio
+Type reply…	Antwort eingeben…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Nutze den Telefon-Tab für QR-Kopplung; kopple Windows-Bluetooth für Anruf-Audio
+Vol+	Laut+
+Vol-	Laut-
+{} paired device(s) saved	{} gekoppelte(s) Gerät(e) gespeichert
+When any app is open	Wenn eine App geöffnet ist
+Right-side taskbar icon	Taskleistensymbol rechts
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Wenn eine App geöffnet ist, ein zentriertes Symbol am rechten Rand anzeigen, um die Taskleiste vertikal rechts zu öffnen

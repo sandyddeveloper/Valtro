@@ -1,0 +1,223 @@
+//! Tray icons on the dock: the ones the person keeps there, the "^"
+//! flyout with the rest, clicks passed to their apps, and the tips that
+//! name what the pointer rests on.
+
+mod interact;
+#[cfg(test)]
+mod tests;
+
+use std::collections::{HashMap, HashSet};
+
+use windows::Win32::Foundation::{LPARAM, POINT, RECT};
+use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
+use windows::Win32::UI::WindowsAndMessaging::{GetCursorPos, GetWindowRect};
+
+use super::bar::{BarHit, TRAY_ICON};
+use super::flyout::{self, FlyoutKind};
+use super::tray::host::Icon;
+use super::tray::parse::TrayId;
+use super::tray::settings::{self, IconSetting};
+use super::tray::{in_order, is_mic_sign, order_key, split_icons};
+use super::{Host, icons};
+use crate::config::BarMonitors;
+use crate::layout::RectI;
+use crate::log;
+use crate::render::image::icon_bitmap;
+
+/// How often an icon's open menu is looked for.
+pub(super) const TRAY_MENU_MS: u32 = 150;
+/// How long an app may take to put up its menu.
+const MENU_COMES_MS: u64 = 700;
+
+/// What the dock knows of the tray between redraws.
+#[derive(Default)]
+pub(in super::super) struct TrayView {
+    /// On the dock, and under "^", in the order apps added them.
+    pub shown: Vec<Icon>,
+    pub more: Vec<Icon>,
+    /// An app is using the microphone: what Windows says about it.
+    pub mic_use: Option<String>,
+    /// Windows' choices, read again when the set of icons changes.
+    settings: Vec<IconSetting>,
+    ids: Vec<TrayId>,
+    /// Pictures by icon, picture and size (a failed one is remembered).
+    bitmaps: HashMap<(TrayId, isize, i32), Option<ID2D1Bitmap1>>,
+    /// The left button's next release ends a double click already sent.
+    pub(super) swallow_up: bool,
+}
+
+fn guid_of(id: TrayId) -> Option<u128> {
+    match id {
+        TrayId::Guid(g) => Some(g),
+        TrayId::Window(..) => None,
+    }
+}
+
+pub(super) fn cursor() -> (i32, i32) {
+    let mut p = POINT::default();
+    unsafe {
+        let _ = GetCursorPos(&mut p);
+    }
+    (p.x, p.y)
+}
+
+pub(super) fn point(lp: LPARAM) -> (i32, i32) {
+    ((lp.0 & 0xFFFF) as i16 as i32, ((lp.0 >> 16) & 0xFFFF) as i16 as i32)
+}
+
+/// Whether the "^" flyout stays, `since` ms after a right click in it.
+pub(super) fn waits_for_menu(since: u64, open: impl FnOnce() -> bool) -> bool {
+    since < MENU_COMES_MS || open()
+}
+
+/// Whether dock `i` shows the tray icons and "^" button.
+pub(in super::super) fn bar_shows_tray(mode: BarMonitors, main: Option<usize>, i: usize) -> bool {
+    match mode {
+        BarMonitors::All => true,
+        BarMonitors::Primary => main == Some(i),
+    }
+}
+
+/// Whether Windows' own "microphone in use" icon leaves the dock's tray:
+/// when the dock's mic is off in Settings (no mic shows at all), or when
+/// the dock's own mic button already says it.
+fn hides_windows_mic(dock_mic: bool, own_button: bool) -> bool {
+    !dock_mic || own_button
+}
+
+impl Host {
+    /// Tray icon `from`, on the dock or (`in_more`) in the "^" flyout,
+    /// dragged to where icon `to` is.
+    pub(in super::super) fn move_tray_icon(&mut self, in_more: bool, from: usize, to: usize) {
+        let keys = |v: &[Icon]| v.iter().map(order_key).collect::<Vec<String>>();
+        let (dock, more) = (keys(&self.tray_view.shown), keys(&self.tray_view.more));
+        let len = if in_more { more.len() } else { dock.len() };
+        if from == to || from >= len || to >= len {
+            return;
+        }
+        self.cfg.tray_order = super::drag::tray_order_after(&dock, &more, &self.cfg.tray_order, in_more, from, to);
+        self.refresh_tray();
+        self.refresh_overflow();
+    }
+
+    /// Windows' choice of icons may have changed (the person was just in
+    /// Settings): read it again, and redraw if the dock's icons change.
+    pub(in super::super) fn recheck_tray_settings(&mut self) {
+        if self.tray.is_none() {
+            return;
+        }
+        let before: Vec<TrayId> = self.tray_view.shown.iter().map(|i| i.id).collect();
+        self.tray_view.ids.clear();
+        self.refresh_tray();
+        let after: Vec<TrayId> = self.tray_view.shown.iter().map(|i| i.id).collect();
+        if before != after {
+            self.refresh_overflow();
+            self.redraw_tray_bars();
+        }
+    }
+
+    /// Drops the icons of apps that are gone, and shows the rest.
+    pub(in super::super) fn sweep_tray(&mut self) {
+        if self.tray.as_ref().is_some_and(|t| t.remove_dead()) {
+            self.on_tray_changed();
+        }
+    }
+
+    /// Reads the icons again from the receiver.
+    pub(in super::super) fn refresh_tray(&mut self) {
+        let Some(t) = &self.tray else {
+            self.tray_view = TrayView::default();
+            return;
+        };
+        let all = t.snapshot();
+        let view = &mut self.tray_view;
+        let ids: Vec<TrayId> = all.iter().map(|i| i.id).collect();
+        if ids != view.ids {
+            view.settings = settings::read_settings();
+            view.ids = ids;
+        }
+        let s = &view.settings;
+        let (shown, more) = split_icons(&all, |i| settings::is_promoted(s, guid_of(i.id), i.uid, &i.exe));
+        let shown = in_order(shown, &self.cfg.tray_order);
+        let more = in_order(more, &self.cfg.tray_order);
+        view.mic_use = shown.iter().find(|i| is_mic_sign(i.id)).map(|i| i.tip.clone());
+        view.shown = shown;
+        view.more = more;
+        if hides_windows_mic(self.cfg.mic, self.mic_button().is_some()) {
+            self.tray_view.shown.retain(|i| !is_mic_sign(i.id));
+        }
+        let view = &mut self.tray_view;
+        // Pictures of icons that changed or went are forgotten.
+        let live: HashSet<(TrayId, isize)> = all.iter().filter_map(|i| Some((i.id, i.icon.as_ref()?.handle().0 as isize))).collect();
+        view.bitmaps.retain(|(id, h, _), _| live.contains(&(*id, *h)));
+    }
+
+    pub(super) fn tray_bitmap(&mut self, icon: &Icon, scale: f32) -> Option<ID2D1Bitmap1> {
+        let h = icon.icon.as_ref()?.handle();
+        let px = icons::native_icon_px(TRAY_ICON, scale);
+        let key = (icon.id, h.0 as isize, px);
+        if let Some(b) = self.tray_view.bitmaps.get(&key) {
+            return b.clone();
+        }
+        let b = icon_bitmap(&self.dev, h, px.max(1) as u32).map_err(|e| log::debug(&format!("tray icon picture failed: {e}"))).ok();
+        self.tray_view.bitmaps.insert(key, b.clone());
+        b
+    }
+
+    /// The main dock: the primary monitor's (or the first when none is marked).
+    pub(in super::super) fn main_bar(&self) -> Option<usize> {
+        self.bars.iter().position(|b| b.monitor.primary).or((!self.bars.is_empty()).then_some(0))
+    }
+
+    /// Whether dock `i` shows the tray icons and "^" button.
+    pub(in super::super) fn bar_has_tray(&self, i: usize) -> bool {
+        bar_shows_tray(self.cfg.tray, self.main_bar(), i)
+    }
+
+    /// Redraws every dock that shows the tray.
+    pub(in super::super) fn redraw_tray_bars(&mut self) {
+        for i in 0..self.bars.len() {
+            if self.bar_has_tray(i) {
+                self.redraw(i);
+            }
+        }
+    }
+
+    /// What dock `i` shows of the tray: its icons' pictures, and the "^"
+    /// button (whether its flyout is open on this dock) when some are kept off it.
+    pub(in super::super) fn tray_scene(&mut self, i: usize) -> (Vec<Option<ID2D1Bitmap1>>, Option<bool>) {
+        if !self.bar_has_tray(i) {
+            return (Vec::new(), None);
+        }
+        let scale = self.bars[i].monitor.scale;
+        let shown = self.tray_view.shown.clone();
+        let cells = shown.iter().map(|ic| self.tray_bitmap(ic, scale)).collect();
+        let open = self.flyout.as_ref().is_some_and(|f| f.flyout.kind == FlyoutKind::TrayOverflow && f.bar == i);
+        (cells, (!self.tray_view.more.is_empty()).then_some(open))
+    }
+
+    /// Tells the receiver where the shown icons are, for apps that ask.
+    /// When `bar` is given (e.g. a click or hover on another screen), its
+    /// rects are reported so apps open their popups on that screen.
+    pub(in super::super) fn publish_tray_rects_for(&self, bar: Option<usize>) {
+        let Some(t) = &self.tray else { return };
+        let mut rects = Vec::new();
+        let target = bar.filter(|&i| i < self.bars.len() && self.bar_has_tray(i)).or_else(|| self.main_bar());
+        if let Some(i) = target {
+            for (k, ic) in self.tray_view.shown.iter().enumerate() {
+                rects.extend(self.bars[i].part_on_screen(BarHit::Tray(k)).map(|r| (ic.id, r)));
+            }
+        }
+        if let Some(f) = self.flyout.as_ref().filter(|f| f.flyout.kind == FlyoutKind::TrayOverflow) {
+            let mut win = RECT::default();
+            if unsafe { GetWindowRect(f.flyout.hwnd, &mut win) }.is_ok() {
+                let (s, px) = (f.flyout.scale(), |v: f32, s: f32| (v * s).round() as i32);
+                for (c, ic) in flyout::overflow_cells(f.tray.len()).iter().zip(&f.tray) {
+                    let r = RectI { left: win.left + px(c.x, s), top: win.top + px(c.y, s), right: win.left + px(c.x + c.w, s), bottom: win.top + px(c.y + c.h, s) };
+                    rects.push((ic.id, r));
+                }
+            }
+        }
+        t.set_rects(rects);
+    }
+}

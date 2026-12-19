@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	로컬 Wi-Fi에서 Android 및 iPhone 연결 허용
+Allow paired phones to update your Windows clipboard over LAN	페어링된 휴대폰이 Windows 클립보드를 업데이트하도록 허용
+Already linked — generate a fresh QR to pair another phone	이미 연결됨 — 다른 휴대폰을 연결하려면 새 QR을 생성하세요
+Android & iOS over same Wi-Fi and Bluetooth	동일 Wi-Fi 및 Bluetooth로 Android · iOS 연결
+Answer	받기
+Audio	오디오
+Auto-open received files	받은 파일 자동으로 열기
+BT	BT
+Bluetooth settings	Bluetooth 설정
+Bluetooth voice ready	Bluetooth 통화 오디오 준비됨
+Call active on phone	휴대폰에서 통화 중
+Call alerts in island	아일랜드에 통화 알림 표시
+Clip	클립
+Clipboard is empty	클립보드가 비어 있습니다
+Clipboard sync	클립보드 동기화
+Clipboard updated from phone	휴대폰에서 클립보드가 업데이트됨
+Connect on same Wi-Fi	같은 Wi-Fi에서 연결
+Connected to {}	{}에 연결됨
+Connected: {} ({})	연결됨: {} ({})
+Copy Link	링크 복사
+DND	방해금지
+Decline	거절
+Dial	전화 걸기
+Dialing {} on phone	휴대폰에서 {}로 전화 거는 중
+Docs	문서
+Downloads	다운로드
+Incoming call on phone	휴대폰 수신 전화
+Incoming · BT voice ready	수신 중 · BT 음성 준비됨
+Live	라이브
+Media	미디어
+Mobile notifications	모바일 알림
+New QR	새 QR
+Next	다음
+No files on Shelf to send	전송할 파일이 선반에 없습니다
+No phone connected	연결된 휴대폰 없음
+No phone connected on Wi-Fi	Wi-Fi에 연결된 휴대폰이 없습니다
+No phone files listed yet	휴대폰 파일 목록이 아직 없습니다
+No phones paired yet — open the Phone tab in the island to scan QR	연결된 휴대폰 없음 — 아일랜드의 휴대폰 탭에서 QR을 스캔하세요
+On call · BT voice	통화 중 · BT 음성
+Open Pair to link your Android or iPhone on same Wi-Fi	같은 Wi-Fi의 Android 또는 iPhone을 연결하려면 페어링을 여세요
+Open files pushed from your phone automatically after saving	휴대폰에서 보낸 파일을 저장 후 자동으로 열기
+Opened link on phone	휴대폰에서 링크를 열었습니다
+Opening {}…	{} 여는 중…
+Pair	페어링
+Pairing & Bluetooth voice	페어링 및 Bluetooth 통화
+Pairing link copied	페어링 링크가 복사되었습니다
+Phone	휴대폰
+Phone disconnected	휴대폰 연결 해제됨
+Phone notifications appear here in real time	휴대폰 알림이 여기에 실시간으로 표시됩니다
+Pop the closed island open for mobile notifications and received files	모바일 알림 및 파일 수신 시 닫힌 아일랜드에 팝업 표시
+Popup banners	팝업 배너
+Push Shelf	선반 보내기
+Received folder	받은 폴더
+Received from phone	휴대폰에서 수신함
+Reply sent	답장을 보냈습니다
+Reply, number, or URL…	답장, 번호 또는 URL…
+Ring	벨 울리기
+Same Wi-Fi: {}:{} · Open Settings if needed	같은 Wi-Fi: {}:{} · 필요 시 설정 열기
+Saved {}	{} 저장됨
+Scan with Valtro Mobile	Valtro Mobile로 스캔하세요
+Send	보내기
+Sending to phone…	휴대폰으로 보내는 중…
+Sending {} file(s) to phone…	{}개 파일을 휴대폰으로 보내는 중…
+Sent clipboard to phone	클립보드를 휴대폰으로 보냈습니다
+Sent {} file(s) to phone	{}개 파일을 휴대폰으로 보냈습니다
+Shelf	선반
+Show incoming call pill with Answer, Decline, and BT audio status	받기, 거절 및 BT 오디오 상태가 포함된 수신 전화 알약 표시
+Show phone alerts in the Phone tab and reply inline	휴대폰 탭에 알림을 표시하고 바로 답장
+Tap BT for call audio	통화 오디오를 위해 BT를 누르세요
+Type reply…	답장 입력…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	QR 페어링은 아일랜드 휴대폰 탭, 통화 음성은 Windows Bluetooth를 사용하세요
+Vol+	음량+
+Vol-	음량-
+{} paired device(s) saved	페어링된 기기 {}대 저장됨
+When any app is open	앱이 열려 있을 때
+Right-side taskbar icon	오른쪽 작업 표시줄 아이콘
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	앱이 열려 있을 때 오른쪽 가장자리 중앙에 아이콘을 표시하여 작업 표시줄을 오른쪽 세로로 엽니다

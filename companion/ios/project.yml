@@ -1,0 +1,30 @@
+name: PixelPerchMobile
+options:
+  bundleIdPrefix: com.pixelperch
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  PixelPerchMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: PixelPerchMobile
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelperch.mobile
+        SWIFT_VERSION: "5.10"
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "PixelPerch connects to your Windows PC over the same Wi-Fi network for file sharing, handoff, and sync."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Scan the PixelPerch QR code displayed on your Windows PC."
+    dependencies:
+      - target: ShareExtension
+  ShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelperch.mobile.share
+        SWIFT_VERSION: "5.10"

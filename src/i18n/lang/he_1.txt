@@ -1,0 +1,250 @@
+# PixelPerch translations: עברית (Hebrew) (he)
+#
+# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
+# Keep every {} : a number or a name goes there. You may move it within the sentence,
+# or write {0}, {1}... to put the values in another order.
+# Lines starting with # are comments. Text with no line here shows in English.
+# Don't translate PixelPerch, Windows, or names of other products.
+# Terms follow Windows 11 in Hebrew. The island is "האי", the dock is "תחנת העגינה".
++{} background	+{} ברקע
++{} more	+{} נוספים
+0 min	0 דק'
+1 event	אירוע אחד
+7 days	7 ימים
+A note before events	תזכורת לפני אירועים
+A thin strip at the end of the dock	פס דק בקצה תחנת העגינה
+AI	בינה מלאכותית
+AI apps on this PC, a website, or any program	יישומי בינה מלאכותית במחשב זה, אתר אינטרנט או כל תוכנה
+About this PC	אודות
+Accent colour	צבע הדגשה
+Accessibility	נגישות
+Activation	הפעלה
+Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
+Add a task, e.g. Pay rent friday	הוסף משימה, לדוגמה Pay rent friday
+Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
+Add your own	הוסף משלך
+Airplane mode	מצב טיסה
+All	הכול
+All apps	כל היישומים
+All day	כל היום
+Allow it in Windows Settings › Privacy & security › Notifications	אפשר זאת בהגדרות Windows › פרטיות ואבטחה › הודעות
+Alt+`	Alt+`
+Alt+Space	Alt+רווח
+Always	תמיד
+Animation speed	מהירות הנפשה
+Anime	אנימה
+App	יישום
+Appearance	מראה
+Apps listed in the Task Manager tab	היישומים שמוצגים בכרטיסיית מנהל המשימות
+Apps not kept	יישומים שלא נשמרים
+Apps on each screen	יישומים בכל מסך
+Apps show up here once they play something.	יישומים יופיעו כאן כשהם ינגנו משהו.
+Apps, Windows settings and your files, by name	יישומים, הגדרות Windows והקבצים שלך, לפי שם
+Area	אזור
+Assistants	עוזרים
+Auto	אוטומטי
+Auto-hide	הסתרה אוטומטית
+Automatic	אוטומטי
+Background	רקע
+Battery opens	לחיצה על הסוללה פותחת
+Behaviour	התנהגות
+Black	שחור
+Bluetooth	Bluetooth
+Bluetooth and devices	Bluetooth והתקנים
+Bluetooth devices	התקני Bluetooth
+Bluetooth devices disconnecting	ניתוק התקני Bluetooth
+Bluetooth is off	Bluetooth כבוי
+Bottom	למטה
+Brightness	בהירות
+Brightness can't be changed on this screen	לא ניתן לשנות את הבהירות במסך זה
+Built-in screen	מסך מובנה
+Busy	תפוס
+Click	לחיצה
+CPU	CPU
+Calendar	לוח שנה
+Calm	רגוע
+Camera	מצלמה
+Can't be read	לא ניתן לקרוא
+Cancel	ביטול
+Caps Lock	Caps Lock
+Cast	העברה
+Change	שנה
+Changing…	משנה…
+Check for updates	בדוק אם יש עדכונים
+Checking the link…	בודק את הקישור…
+Choose files	בחר קבצים
+City	עיר
+Clear	נקה
+Clear all	נקה הכול
+Clear all?	לנקות הכול?
+Clear sky	שמיים בהירים
+Clear unpinned?	לנקות את מה שלא הוצמד?
+Clear?	לנקות?
+Click one to show or hide it in the AI tab	לחץ על אחד כדי להציג או להסתיר אותו בכרטיסיית הבינה המלאכותית
+Click to add	לחץ כדי להוסיף
+Clicking an item also pastes it where you were typing	לחיצה על פריט גם מדביקה אותו במקום שבו הקלדת
+Clipboard	לוח העתקה
+Clipboard history	היסטוריית לוח ההעתקה
+Clipboard history, screenshots and wallpapers	היסטוריית לוח ההעתקה, צילומי מסך ותמונות רקע
+Clipboard settings	הגדרות לוח ההעתקה
+Clock	שעון
+Clock on the dock	שעון בתחנת העגינה
+Clock while music plays	שעון בזמן נגינת מוזיקה
+Close	סגור
+Close after leaving	סגירה אחרי יציאה
+Close all windows	סגור את כל החלונות
+Close window	סגור חלון
+Closed corners	פינות במצב סגור
+Closed height	גובה במצב סגור
+Clock size	גודל השעון
+Closed width	רוחב במצב סגור
+Closing…	סוגר…
+Cloudy	מעונן
+Color filters	מסנני צבע
+Colors	צבעים
+Colours of the island	צבעי האי
+Connect	התחבר
+Connected	מחובר
+Connected, secured	מחובר, מאובטח
+Convert	המר
+Convert files	המרת קבצים
+Converted	הומר
+Copied, and kept in the Tools tab	הועתק ונשמר בכרטיסיית הכלים
+Copy	העתק
+Copy screenshots	העתק צילומי מסך
+Copy text, links, pictures or files and they show up here	העתק טקסט, קישורים, תמונות או קבצים והם יופיעו כאן
+Copy the ICS link, then press Paste link.	העתק את קישור ה-ICS ולאחר מכן לחץ על "הדבק קישור".
+Copy the link, then press Paste link.	העתק את הקישור ולאחר מכן לחץ על "הדבק קישור".
+Copy “Secret address in iCal format”, then press Paste link.	העתק את "כתובת סודית בפורמט iCal" ולאחר מכן לחץ על "הדבק קישור".
+Couldn't be opened	לא ניתן היה לפתוח
+Couldn't keep a copy of your own wallpaper, so nothing was changed	לא ניתן היה לשמור עותק של תמונת הרקע שלך, ולכן לא שונה דבר
+Couldn't save the picture	לא ניתן היה לשמור את התמונה
+Couldn't save the picture: {}	לא ניתן היה לשמור את התמונה: {}
+Counts an app's new notifications on its icon	סופר את ההודעות החדשות של יישום על הסמל שלו
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Shift+Space	Ctrl+Shift+רווח
+Ctrl+Space	Ctrl+רווח
+DISK	דיסק
+Daily	יומי
+Data & about	נתונים ואודות
+Data folder	תיקיית הנתונים
+Data usage	שימוש בנתונים
+Date and time	תאריך ושעה
+Default apps	יישומי ברירת מחדל
+Delete it?	למחוק?
+Delete settings and history too	מחק גם הגדרות והיסטוריה
+Desktop PCs only	למחשבים שולחניים בלבד
+Disconnect	התנתק
+Disconnected	מנותק
+Display	תצוגה
+Down and up beside the icon, every second	הורדה והעלאה ליד הסמל, בכל שנייה
+Drag all	גרור הכול
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	גרור על אזור או לחץ על חלון  ·  Enter מצלם הכול  ·  Esc
+Drive {}	כונן {}
+Drives	כוננים
+Drizzle	טפטוף
+Drop files here	שחרר קבצים כאן
+Drop pictures, videos or documents here	שחרר כאן תמונות, סרטונים או מסמכים
+Duplicate	שכפל
+Dynamic Island and dock	אי דינמי ותחנת עגינה
+Empty pill	גלולה ריקה
+End	סיים
+End task	סיים משימה
+Energy saver	חיסכון באנרגיה
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter פותח  ·  Ctrl+Enter מציג את התיקייה  ·  Esc סוגר
+Events from the calendars you use	אירועים מלוחות השנה שבהם אתה משתמש
+Every screen	כל המסכים
+Extend	הרחב
+Fetched from LRCLIB using only the song title and artist	מתקבלות מ-LRCLIB לפי שם השיר והאמן בלבד
+File shelf	מדף קבצים
+Files	קבצים
+Find an app	חפש יישום
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	מצא את "Calendar Subscription URL" (או את "Project calendar feed" של פרויקט).
+Fit	מותאם
+Fitted to its apps, or along the whole edge like Windows' taskbar	לפי היישומים, או לאורך כל הקצה כמו ב-Windows
+Floating	צף
+Floating shape only	בצורה צפה בלבד
+Fog	ערפל
+Folder	תיקייה
+Folder with 1 item	תיקייה עם פריט אחד
+Folder with 10,000 items or more	תיקייה עם 10,000 פריטים או יותר
+Folder with {} items	תיקייה עם {} פריטים
+Follow mouse	עקוב אחר העכבר
+Fonts	גופנים
+For the weather in the Widgets tab	למזג האוויר בכרטיסיית הווידג'טים
+Force end	סיים בכוח
+Forest	יער
+Found 1 event in {} ✓	נמצא אירוע אחד ב-{} ✓
+Found {} events in {} ✓	נמצאו {} אירועים ב-{} ✓
+Frequent	תכופים
+From the section you switch "Daily" on for in the Wallpapers tab	מהקטגוריה שבה הפעלת "יומי" בכרטיסיית תמונות הרקע
+Full over maximised windows	מלא מעל חלונות מוגדלים
+Full width	רוחב מלא
+GPU	GPU
+Game Mode	מצב משחק
+Games and videos get the whole screen	משחקים וסרטונים מקבלים את כל המסך
+Gap from edge	מרווח מהקצה
+Gap from top	מרווח מלמעלה
+General	כללי
+Get LibreOffice	הורד את LibreOffice
+Getting today's pictures…	מוריד את התמונות של היום…
+Ghibli	ג'יבלי
+GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
+Glass	זכוכית
+Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
+Graphite	גרפיט
+Hang from the edge like the notch, or float above it	תלויה מהקצה כמו האי, או צפה מעליו
+Hanging	תלוי
+Hanging joins the top edge like a laptop notch	תלוי מתחבר לקצה העליון כמו מגרעת במסך של מחשב נייד
+Heavy rain	גשם כבד
+Hidden	מוסתר
+Hidden (password). Click to copy it again.	מוסתר (סיסמה). לחץ כדי להעתיק שוב.
+Hidden on screen and encrypted for your Windows account	מוסתרים במסך ומוצפנים עבור חשבון Windows שלך
+Hide in fullscreen	הסתר במסך מלא
+Hide the dock	הסתר את תחנת העגינה
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	מסתיר את שורת המשימות של Windows. לחיצה ימנית על תחנת העגינה מציגה אותה.
+Hold it down and drag	החזק לחוץ וגרור
+Hover	ריחוף
+How fast the dock moves	באיזו מהירות תחנת העגינה זזה
+How large the app icons are	גודל סמלי היישומים
+How long the pointer rests before it opens	כמה זמן המצביע צריך להישאר לפני שהאי נפתח
+How long volume, caps lock… popups stay	כמה זמן נשארים חלונות כמו עוצמת קול ו-Caps Lock
+How quickly the island opens and closes	באיזו מהירות האי נפתח ונסגר
+How thick the dock is	עובי תחנת העגינה
+How thick the line is over maximised windows	עובי הקו מעל חלונות מוגדלים
+Icon size	גודל סמלים
+Icon zoom	הגדלת סמלים
+Icons grow under the pointer	סמלים גדלים מתחת למצביע
+Images	תמונות
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	בסייר הקבצים ובשולחן העבודה; מקשי החצים עוברים הלאה, רווח או Esc סוגרים
+In {} days	בעוד {} ימים
+Install	התקן
+Install and restart	התקן והפעל מחדש
+Install update	התקן עדכון
+Installed apps	יישומים מותקנים
+Installing. Windows asks for your permission for notifications…	מתקין. Windows מבקש את הרשאתך להודעות…
+Installing…	מתקין…
+Into Word it needs Office or LibreOffice	להמרה ל-Word נדרש Office או LibreOffice
+Into another format	לפורמט אחר
+Island	אי
+Island in the music's colour	האי בצבע המוזיקה
+It couldn't be put in that folder: {}	לא ניתן היה להתקין בתיקייה זו: {}
+It couldn't be saved	לא ניתן היה לשמור
+It couldn't be started: {}	לא ניתן היה להפעיל: {}
+It is in the AI tab already.	הוא כבר נמצא בכרטיסיית הבינה המלאכותית.
+It is in {}	הוא נמצא ב-{}
+It starts with Windows, for this account only.	הוא מופעל עם Windows, בחשבון זה בלבד.
+It stays on your PC. Off in Settings, Tabs.	הוא נשאר במחשב שלך. ניתן לכבות בהגדרות, כרטיסיות.
+Items to keep	פריטים לשמירה
+Its level; a click opens the volume, the wheel over it turns it	העוצמה; לחיצה פותחת את עוצמת הקול, גלגלת העכבר מעליו משנה אותה
+Its settings and history are gone too.	גם ההגדרות וההיסטוריה שלו נמחקו.
+Its settings are kept for the next time.	ההגדרות שלו נשמרות לפעם הבאה.
+Keep on the shelf	שמור על המדף
+Keep password copies	שמור העתקות של סיסמאות
+Keep pill	השאר גלולה
+Keep room for the island	שמור מקום לאי
+Keep what you copy	שמור את מה שאתה מעתיק
+Kept in the Tools tab	נשמר בכרטיסיית הכלים
+Keyboard language	שפת המקלדת
+Language	שפה

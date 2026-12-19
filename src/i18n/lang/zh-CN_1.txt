@@ -1,0 +1,250 @@
+# PixelPerch translations: 简体中文 (Chinese, Simplified) (zh-CN)
+#
+# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
+# Keep every {} : a number or a name goes there. You may move it within the sentence,
+# or write {0}, {1}... to put the values in another order.
+# Lines starting with # are comments. Text with no line here shows in English.
+# Don't translate PixelPerch, Windows, or names of other products.
++{} background	+{} 后台
++{} more	+{} 项
+0 min	0 分钟
+1 event	1 个日程
+7 days	7 天
+A note before events	日程前提醒
+A thin strip at the end of the dock	程序坞末端的细条
+AI	AI
+About this PC	系统信息
+Accent colour	主题色
+Accessibility	辅助功能
+Activation	激活
+Add a time, like 6pm or tomorrow	请加上时间，例如 6pm 或 tomorrow
+Airplane mode	飞行模式
+All	全部
+All apps	所有应用
+All day	全天
+Allow it in Windows Settings › Privacy & security › Notifications	请在 Windows 设置 › 隐私和安全性 › 通知中允许
+Alt+`	Alt+`
+Alt+Space	Alt+Space
+Always	始终
+Animation speed	动画速度
+Anime	动漫
+App	应用
+Appearance	外观
+Apps listed in the Task Manager tab	任务管理器标签页中显示的应用数
+Apps on each screen	每个屏幕上的应用
+Apps, Windows settings and your files, by name	按名称查找应用、Windows 设置和文件
+Area	区域
+Auto	自动
+Auto-hide	自动隐藏
+Background	背景
+Battery opens	单击电池时打开
+Behaviour	行为
+Black	黑色
+Bluetooth	蓝牙
+Bluetooth and devices	蓝牙和其他设备
+Bluetooth devices	蓝牙设备
+Bluetooth is off	蓝牙已关闭
+Bottom	底部
+Brightness	亮度
+Built-in screen	内置屏幕
+Click	点击
+Ctrl+Shift+Space	Ctrl+Shift+Space
+Hover	悬停
+Open island	打开岛屿
+Open island key	打开岛屿的按键
+Opens or closes the island from any app	从任何应用程序打开或关闭岛屿
+Point at the closed island, or click it	将光标置于关闭的岛屿上，或点击它
+Screen {}	屏幕 {}
+Brightness can't be changed on this screen	无法更改此屏幕的亮度
+Busy	忙碌
+CPU	CPU
+Calendar	日历
+Calm	舒缓
+Camera	摄像头
+Can't be read	无法读取
+Cancel	取消
+Caps Lock	大写锁定
+Cast	投放
+Change	更改
+Changing…	正在更改…
+Check for updates	检查更新
+Checking the link…	正在检查链接…
+Choose files	选择文件
+City	城市
+Clear	清除
+Clear all	全部清除
+Clear all?	全部清除？
+Clear unpinned?	清除未固定项？
+Clear?	清除？
+Clicking an item also pastes it where you were typing	单击项目时，也会将其粘贴到你正在输入的位置
+Clipboard	剪贴板
+Clipboard history	剪贴板历史记录
+Clipboard history, screenshots and wallpapers	剪贴板历史记录、屏幕截图和壁纸
+Clipboard settings	剪贴板设置
+Clock	时钟
+Clock on the dock	程序坞上的时钟
+Close	关闭
+Close after leaving	离开后关闭
+Close all windows	关闭所有窗口
+Close window	关闭窗口
+Closed corners	收起时圆角
+Closed height	收起时高度
+Clock size	时钟大小
+Closed width	收起时宽度
+Closing…	正在关闭…
+Cloudy	阴
+Color filters	颜色滤镜
+Colors	颜色
+Colours of the island	灵动岛的颜色
+Connect	连接
+Connected	已连接
+Connected, secured	已连接，安全
+Convert	转换
+Convert files	转换文件
+Converted	已转换
+Copied, and kept in the Tools tab	已复制，并保存在“工具”标签页中
+Copy	复制
+Copy screenshots	复制屏幕截图
+Copy text, links, pictures or files and they show up here	复制文本、链接、图片或文件后，它们会显示在这里
+Copy the ICS link, then press Paste link.	复制 ICS 链接，然后按“粘贴链接”。
+Copy the link, then press Paste link.	复制链接，然后按“粘贴链接”。
+Copy “Secret address in iCal format”, then press Paste link.	复制“iCal 格式的私密地址”，然后按“粘贴链接”。
+Couldn't be opened	无法打开
+Couldn't keep a copy of your own wallpaper, so nothing was changed	无法保留你自己的壁纸副本，因此未做任何更改
+Couldn't save the picture	无法保存图片
+Couldn't save the picture: {}	无法保存图片：{}
+Counts an app's new notifications on its icon	在应用图标上显示新通知数
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Space	Ctrl+Space
+DISK	磁盘
+Daily	每日
+Data & about	数据和关于
+Data folder	数据文件夹
+Data usage	数据使用量
+Date and time	日期和时间
+Default apps	默认应用
+Delete it?	删除？
+Delete settings and history too	同时删除设置和历史记录
+Disconnect	断开连接
+Display	屏幕
+Drag all	全部拖动
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	拖动选择区域，或单击窗口  ·  Enter 截取全部  ·  Esc
+Drive {}	驱动器 {}
+Drives	驱动器
+Drizzle	毛毛雨
+Drop files here	将文件拖放到此处
+Drop pictures, videos or documents here	将图片、视频或文档拖放到此处
+Duplicate	复制
+Dynamic Island and dock	灵动岛和程序坞
+Empty pill	空胶囊
+End	结束
+Energy saver	节能模式
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter 打开  ·  Ctrl+Enter 显示所在文件夹  ·  Esc 关闭
+Events from the calendars you use	来自你所用日历的日程
+Every screen	所有屏幕
+Extend	扩展
+Fetched from LRCLIB using only the song title and artist	仅凭歌曲名和歌手从 LRCLIB 获取
+File shelf	文件架
+Files	文件
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	找到“日历订阅 URL”（或项目的“项目日历源”）。
+Floating	悬浮
+Floating shape only	仅限悬浮形状
+Fog	雾
+Folder	文件夹
+Folder with 1 item	文件夹（1 个项目）
+Folder with 10,000 items or more	文件夹（10,000 个或更多项目）
+Folder with {} items	文件夹（{} 个项目）
+Follow mouse	跟随鼠标
+Fonts	字体
+For the weather in the Widgets tab	用于“小组件”标签页中的天气
+Force end	强制结束
+Forest	森林
+Found 1 event in {} ✓	在 {} 中找到 1 个日程 ✓
+Found {} events in {} ✓	在 {1} 中找到 {0} 个日程 ✓
+From the section you switch "Daily" on for in the Wallpapers tab	来自你在“壁纸”标签页中开启了“每日”的分类
+GPU	GPU
+Game Mode	游戏模式
+Games and videos get the whole screen	让游戏和视频占满整个屏幕
+Gap from edge	与边缘的间距
+Gap from top	与顶部的间距
+General	常规
+Get LibreOffice	获取 LibreOffice
+Getting today's pictures…	正在获取今日图片…
+Ghibli	吉卜力
+GitHub couldn't be asked	无法连接 GitHub
+Glass	玻璃
+Google Calendar, Outlook or Todoist, by their secret link	通过私密链接添加 Google 日历、Outlook 或 Todoist
+Graphite	石墨
+Hang from the edge like the notch, or float above it	像刘海一样贴住边缘，或悬浮在边缘上方
+Hanging	贴边
+Hanging joins the top edge like a laptop notch	贴边时会像笔记本电脑的刘海一样连接顶部边缘
+Heavy rain	大雨
+Hidden (password). Click to copy it again.	已隐藏（密码）。单击可再次复制。
+Hidden on screen and encrypted for your Windows account	在屏幕上隐藏，并针对你的 Windows 帐户加密
+Hide in fullscreen	全屏时隐藏
+Hide the dock	隐藏程序坞
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	开启后会隐藏 Windows 任务栏。右键单击程序坞可选择“显示 Windows 任务栏”。
+Hold it down and drag	按住并拖动
+How fast the dock moves	程序坞的移动速度
+How large the app icons are	应用图标的大小
+How long the pointer rests before it opens	指针停留多久后打开
+How long volume, caps lock… popups stay	音量、大写锁定等弹窗的显示时长
+How quickly the island opens and closes	灵动岛打开和关闭的速度
+How thick the dock is	程序坞的粗细
+How thick the line is over maximised windows	窗口最大化时细线的粗细
+Icon size	图标大小
+Icon zoom	图标放大
+Icons grow under the pointer	指针下方的图标会放大
+Images	图片
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	在文件资源管理器和桌面中；方向键切换，空格键或 Esc 关闭
+In {} days	{} 天后
+Install	安装
+Install and restart	安装并重启
+Install update	安装更新
+Installed apps	已安装的应用
+Installing. Windows asks for your permission for notifications…	正在安装。Windows 会请求通知权限…
+Installing…	正在安装…
+Into Word it needs Office or LibreOffice	转换为 Word 需要 Office 或 LibreOffice
+Into another format	转为其他格式
+Island	灵动岛
+Island in the music's colour	灵动岛随音乐变色
+It couldn't be put in that folder: {}	无法放入该文件夹：{}
+It couldn't be saved	无法保存截图
+It couldn't be started: {}	无法启动：{}
+It is in {}	位于 {}
+It starts with Windows, for this account only.	仅对此帐户随 Windows 启动。
+It stays on your PC. Off in Settings, Tabs.	数据仅保存在本机。可在“设置 › 标签页”中关闭统计。
+Items to keep	保留项目数
+Its settings and history are gone too.	其设置和历史记录也已删除。
+Its settings are kept for the next time.	其设置已保留，供下次使用。
+Keep on the shelf	放到文件架
+Keep password copies	保留复制的密码
+Keep pill	保留胶囊
+Keep what you copy	保留复制的内容
+Kept in the Tools tab	已保存在“工具”标签页中
+Language	语言
+Language and region	语言和区域
+Last: {}	上次：{}
+Last: {} · {}	上次：{} · {}
+Left	左侧
+LibreOffice couldn't convert that file	LibreOffice 无法转换该文件
+LibreOffice isn't there any more	LibreOffice 已不存在
+LibreOffice took too long	LibreOffice 耗时过长
+Light	浅色
+Links	链接
+Live captions	实时辅助字幕
+Loading controls…	正在加载控件…
+Location	位置
+Lock screen	锁屏界面
+Look for updates	自动检查更新
+Looking outside…	正在获取天气…
+Looking…	正在查找…
+Looking… Windows may ask for your location first	正在查找… Windows 可能会先请求你的位置
+Lower shows more of what is behind the island and the dock	越低，越能看到灵动岛和程序坞后面的内容
+Lyrics and colours while something plays	播放时显示歌词和颜色
+Magnifier	放大镜
+Main screen	主屏幕
+Make it…	转换为…
+Make them… (one PDF for all)	转换为…（全部合成一个 PDF）
+Measuring…	正在测量…

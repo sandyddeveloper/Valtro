@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi	Autoriser les compagnons Android et iPhone sur le Wi-Fi local
+Allow paired phones to update your Windows clipboard over LAN	Autoriser les téléphones associés à mettre à jour le presse-papiers Windows
+Already linked — generate a fresh QR to pair another phone	Déjà lié — générez un nouveau QR pour associer un autre téléphone
+Android & iOS over same Wi-Fi and Bluetooth	Android et iOS via le même Wi-Fi et Bluetooth
+Answer	Répondre
+Audio	Audio
+Auto-open received files	Ouvrir automatiquement les fichiers reçus
+BT	BT
+Bluetooth settings	Paramètres Bluetooth
+Bluetooth voice ready	Voix Bluetooth prête
+Call active on phone	Appel en cours sur le téléphone
+Call alerts in island	Alertes d'appel dans l'îlot
+Clip	Presse
+Clipboard is empty	Le presse-papiers est vide
+Clipboard sync	Sync. presse-papiers
+Clipboard updated from phone	Presse-papiers mis à jour depuis le téléphone
+Connect on same Wi-Fi	Connecter sur le même Wi-Fi
+Connected to {}	Connecté à {}
+Connected: {} ({})	Connecté : {} ({})
+Copy Link	Copier le lien
+DND	NPD
+Decline	Refuser
+Dial	Appeler
+Dialing {} on phone	Appel de {} sur le téléphone
+Docs	Docs
+Downloads	Téléchargements
+Incoming call on phone	Appel entrant sur le téléphone
+Incoming · BT voice ready	Entrant · Voix BT prête
+Live	En direct
+Media	Média
+Mobile notifications	Notifications mobiles
+New QR	Nouveau QR
+Next	Suivant
+No files on Shelf to send	Aucun fichier sur l'étagère à envoyer
+No phone connected	Aucun téléphone connecté
+No phone connected on Wi-Fi	Aucun téléphone connecté en Wi-Fi
+No phone files listed yet	Aucun fichier du téléphone listé
+No phones paired yet — open the Phone tab in the island to scan QR	Aucun téléphone associé — ouvrez l'onglet Téléphone dans l'îlot pour scanner le QR
+On call · BT voice	En appel · Voix BT
+Open Pair to link your Android or iPhone on same Wi-Fi	Ouvrez Associer pour lier votre Android ou iPhone sur le même Wi-Fi
+Open files pushed from your phone automatically after saving	Ouvrir automatiquement les fichiers envoyés par le téléphone après sauvegarde
+Opened link on phone	Lien ouvert sur le téléphone
+Opening {}…	Ouverture de {}…
+Pair	Associer
+Pairing & Bluetooth voice	Appairage et voix Bluetooth
+Pairing link copied	Lien d'appairage copié
+Phone	Téléphone
+Phone disconnected	Téléphone déconnecté
+Phone notifications appear here in real time	Les notifications du téléphone s'affichent ici en temps réel
+Pop the closed island open for mobile notifications and received files	Afficher les notifications mobiles et fichiers reçus sur l'îlot fermé
+Popup banners	Bannières contextuelles
+Push Shelf	Envoyer étagère
+Received folder	Dossier des reçus
+Received from phone	Reçu du téléphone
+Reply sent	Réponse envoyée
+Reply, number, or URL…	Réponse, numéro ou URL…
+Ring	Sonner
+Same Wi-Fi: {}:{} · Open Settings if needed	Même Wi-Fi : {}:{} · Ouvrez Réglages si besoin
+Saved {}	Enregistré : {}
+Scan with Valtro Mobile	Scannez avec Valtro Mobile
+Send	Envoyer
+Sending to phone…	Envoi vers le téléphone…
+Sending {} file(s) to phone…	Envoi de {} fichier(s) vers le téléphone…
+Sent clipboard to phone	Presse-papiers envoyé au téléphone
+Sent {} file(s) to phone	{} fichier(s) envoyé(s) au téléphone
+Shelf	Étagère
+Show incoming call pill with Answer, Decline, and BT audio status	Afficher la pilule d'appel avec Répondre, Refuser et statut audio BT
+Show phone alerts in the Phone tab and reply inline	Afficher les alertes mobiles dans l'onglet Téléphone et répondre directement
+Tap BT for call audio	Touchez BT pour l'audio d'appel
+Type reply…	Écrire une réponse…
+URL	URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Utilisez l'onglet Téléphone pour le QR et Bluetooth Windows pour les appels
+Vol+	Vol+
+Vol-	Vol-
+{} paired device(s) saved	{} appareil(s) associé(s) enregistré(s)
+When any app is open	Lorsqu'une application est ouverte
+Right-side taskbar icon	Icône de barre des tâches à droite
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Lorsqu'une application est ouverte, afficher une icône centrée sur le bord droit pour ouvrir la barre verticalement

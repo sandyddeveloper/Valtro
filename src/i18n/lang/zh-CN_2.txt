@@ -1,0 +1,250 @@
+Memory	内存
+Microphone	麦克风
+Microphone in use	麦克风正在使用
+Microphone is muted	麦克风已静音
+Microphone mute	麦克风静音
+Microphone on the dock	程序坞上的麦克风
+Minimal	极简
+Mirror Windows notifications in the island	在灵动岛中同步显示 Windows 通知
+Mobile hotspot	移动热点
+Mobile hotspot isn't available on this connection	此连接无法使用移动热点
+Mono audio	单声道音频
+More Bluetooth settings	更多蓝牙设置
+More Wi-Fi settings	更多 WLAN 设置
+More accessibility settings	更多辅助功能设置
+More apps	更多应用
+More display settings	更多显示设置
+More files	更多文件
+Mostly clear	大部晴朗
+Mouse	鼠标
+Move	移动
+Multitasking	多任务处理
+Music	音乐
+Muted	已静音
+Muted apps	已静音的应用
+NET	网络
+Narrator	讲述人
+Nature	自然
+Nearby sharing	就近共享
+Needs Office or LibreOffice (free)	需要 Office 或 LibreOffice（免费）
+Needs a password: opening Windows' Wi-Fi list	需要密码：正在打开 Windows 的 WLAN 列表
+Network and internet	网络和 Internet
+New note	新建笔记
+New notifications drop down from the island	新通知会从灵动岛下拉显示
+New notifications from your apps show up here	应用的新通知会显示在这里
+New wallpaper every day	每天换新壁纸
+Next to the original, which is unchanged	保存在原文件旁边，原文件不变
+Next: {}	下一个：{}
+Night light	夜间模式
+Night light can't be changed on this Windows build	此 Windows 版本无法更改夜间模式
+No Wi-Fi adapter	没有 WLAN 适配器
+No lyrics for this track	此曲目没有歌词
+No matches	无匹配项
+No more fit	已满
+No networks found	未找到网络
+No output device	没有输出设备
+No paired devices	没有已配对的设备
+No place by that name	找不到该地点
+No screenshot	截图失败
+No sound device	没有声音设备
+No wireless displays found	未找到无线显示器
+None. Use the bell-off button on a notification to mute its app.	无。在通知上使用静音铃铛按钮，即可将其应用静音。
+Normal	正常
+Not adjustable on this screen	此屏幕不可调节
+Not all converted	未全部转换
+Not available	不可用
+Not converted	未转换
+Not converted: {}	未转换：{}
+Not converted: {} and {} more	未转换：{} 及另外 {} 个
+Not read yet	尚未读取
+Not set up	未设置
+Not supported on this Windows build	此 Windows 版本不支持
+Not there now	已不在原处
+Notch	刘海
+Notes	笔记
+Nothing came out of that file	转换后未生成文件
+Nothing copied yet	尚未复制任何内容
+Nothing counted here yet	尚未记录屏幕使用时间
+Nothing on this day	这一天没有日程
+Nothing playing	未在播放
+Notification access is off	通知访问权限已关闭
+Notifications	通知
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	通知未设置：{}。你可以稍后在“通知”标签页中设置。
+Notifications couldn't be set up: {}	无法设置通知：{}
+Notifications in the island	灵动岛中的通知
+Notifications need your permission	通知需要你的许可
+Notifications: not set up yet: see the Notifications tab	通知：尚未设置，请查看“通知”标签页
+Notifications: set up	通知：已设置
+Ocean	海洋
+Of the words in the island, the dock and Settings	灵动岛、程序坞和设置中的文字
+Off	关
+Off: nothing is counted. It never leaves your PC.	关闭此标签页后将停止统计屏幕使用时间。数据仅保存在本机。
+Office couldn't be started	无法启动 Office
+Office couldn't convert that file	Office 无法转换该文件
+Office took too long	Office 耗时过长
+On	开
+On GitHub, every 10 minutes; they are installed when you say so	每 10 分钟在 GitHub 上检查一次；经你同意后才安装
+On the island, 10 minutes before each one starts	在每个日程开始前 10 分钟显示在灵动岛上
+On the left, under “Settings for my calendars”, pick a calendar.	在左侧“我的日历的设置”下，选择一个日历。
+One moment	请稍候
+Only icons on the buttons	按钮上仅显示图标
+Only read: Valtro never changes your calendar.	只读：Valtro 绝不会更改你的日历。
+Only that screen's	仅该屏幕上的
+Opacity	不透明度
+Open	打开
+Open Google Calendar's settings with the button below.	使用下面的按钮打开 Google 日历的设置。
+Open Outlook's shared calendar settings with the button below.	使用下面的按钮打开 Outlook 的共享日历设置。
+Open Valtro when you sign in	登录时打开 Valtro
+Open Todoist's integration settings with the button below.	使用下面的按钮打开 Todoist 的集成设置。
+Open after hovering	悬停后打开
+Open config file	打开配置文件
+Open corners	展开时圆角
+Open data folder	打开数据文件夹
+Open height	展开时高度
+Open width	展开时宽度
+Open {}	打开 {}
+Opens Windows' search	打开 Windows 搜索
+Opens the Search tab from any app	在任何应用中打开“搜索”标签页
+Over maximised windows	窗口最大化时
+PC screen only	仅电脑屏幕
+Paired	已配对
+Partly cloudy	多云
+Paste link	粘贴链接
+Paste on click	单击即粘贴
+Pause notch	暂停刘海
+Paused	已暂停
+Permission wasn't given	未获得许可
+Photos	照片
+Pick an area or a window, from any app	在任何应用中选择区域或窗口
+Pin to taskbar	固定到任务栏
+Pinned items are always kept	已固定的项目始终保留
+Valtro Settings	Valtro 设置
+Valtro Setup	Valtro 安装程序
+Valtro is removed	Valtro 已卸载
+Valtro is running	Valtro 正在运行
+Valtro is still in use: {}	Valtro 仍在使用中：{}
+Valtro is still running and couldn't be closed: {}	Valtro 仍在运行，无法关闭：{}
+Valtro isn't in that folder any more	Valtro 已不在该文件夹中
+Valtro needs Windows 11.	Valtro 需要 Windows 11。
+Valtro's controls on the island, or Windows' quick settings	灵动岛上的 Valtro 控件，或 Windows 快速设置
+Valtro's own dock	Valtro 自己的程序坞
+Popup time	弹窗时长
+Popups	弹窗
+Power and battery	电源和电池
+Press Enter to save	按 Enter 保存
+Preview files with Space	按空格键预览文件
+Printers and scanners	打印机和扫描仪
+Privacy and security	隐私和安全性
+Project	投影
+Project page	项目主页
+Push the pointer against the edge to bring the dock back	将指针推向边缘即可唤回程序坞
+Quick	快速
+Quick Controls	快捷控制
+Quit	退出
+RAM	RAM
+Rain	雨
+Recent	最近
+Recovery	恢复
+Reminder	提醒
+Remote Desktop	远程桌面
+Remove	卸载
+Remove Valtro	卸载 Valtro
+Remove Valtro from this PC?	要从此电脑卸载 Valtro 吗？
+Removing. Windows may ask for your permission…	正在卸载。Windows 可能会请求你的许可…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	将指针停在屏幕顶部的灵动岛上即可打开。它会随 Windows 启动；此项及其他所有选项都在其设置中。
+Restart	重启
+Right	右侧
+Rose	玫瑰
+Same as Windows	与 Windows 相同
+Saved as {}	已另存为 {}
+Saved just now	刚刚已保存
+Saved {} ago	{}前已保存
+Say Yes when Windows asks	Windows 询问时，请选择“是”
+Screen	屏幕
+Screen time	屏幕使用时间
+Screens	多个屏幕
+Screenshot	屏幕截图
+Screenshot key	截图快捷键
+Screenshot taken	已截图
+Search	搜索
+Search key	搜索快捷键
+Search on the dock	程序坞上的搜索
+Search the web for “{}”	在网上搜索“{}”
+Second screen only	仅第二屏幕
+Secured	安全
+Set up	设置
+Setting up	正在设置
+Settings	设置
+Settings and clipboard history live here	设置和剪贴板历史记录保存在这里
+Settings error	设置错误
+Shape	形状
+Show Windows taskbar	显示 Windows 任务栏
+Show Windows' taskbar	显示 Windows 任务栏
+Show desktop	显示桌面
+Show hidden icons	显示隐藏的图标
+Show it	显示文件
+Show notch	显示刘海
+Show notifications	显示通知
+Show tray icon	显示托盘图标
+Showers	阵雨
+Shows when it's muted or in use; a click opens its settings	麦克风静音或使用中时显示，单击可打开麦克风设置
+Shrink to a thin line so it never covers tabs	缩成细线，避免遮挡标签页
+Side	位置
+Sign-in options	登录选项
+Size	大小
+Snow	雪
+Solid when closed	收起时不透明
+Some files are still in use: {}	部分文件仍在使用中：{}
+Sound	声音
+Sound output	声音输出
+Space	太空
+Space between an island dock and the screen edge	灵动岛样式程序坞与屏幕边缘的间距
+Speakers	扬声器
+Start	开始
+Start settings	“开始”设置
+Start with Windows	随 Windows 启动
+Startup apps	启动应用
+Startup, updates and where the island shows	启动、更新和灵动岛显示位置
+Sticky keys	粘滞键
+Sticky keys aren't available	粘滞键不可用
+Stopped; the rest wasn't converted	已停止；其余文件未转换
+Storage	存储
+Sunset	日落
+Synced lyrics	同步歌词
+Tabs	标签页
+Task Manager	任务管理器
+Task Manager order	任务管理器排序
+Task Manager rows	任务管理器行数
+Taskbar	任务栏
+Taskbar settings	任务栏设置
+Tasks	任务
+Temperature	温度
+Text	文本
+Text size	文本大小
+That PDF can't be read	无法读取该 PDF
+That calendar is here already.	该日历已添加。
+That device can only be connected from Windows' Bluetooth settings	该设备只能从 Windows 蓝牙设置中连接
+That didn't work	操作未成功
+That file can't be read	无法读取该文件
+That file has a password	该文件受密码保护
+That file has no name	该文件没有名称
+That folder can't be written to	无法写入该文件夹
+That isn't a calendar link: copy the link first, then press Paste link.	这不是日历链接：请先复制链接，再按“粘贴链接”。
+That kind of file can't be converted	无法转换此类文件
+That link gives a web page, not a calendar: copy the secret (iCal) address.	该链接指向网页而非日历：请复制私密（iCal）地址。
+That picture couldn't be written	无法写入该图片
+That time is over	该时间已过
+The dock sits in the middle of this edge	程序坞位于此边缘的中间
+The last ones show here	最近的截图会显示在这里
+The link didn't answer: check the internet connection, or copy it again.	链接无响应：请检查网络连接，或重新复制。
+The notch already shows the time when nothing is playing	未播放时，刘海已会显示时间
+The picture service didn't answer	图片服务无响应
+The shelf is full	文件架已满
+The update couldn't be put in place. Nothing has changed.	无法应用更新。未做任何更改。
+The update is being fetched again	正在重新下载更新
+The weather service didn't answer	天气服务无响应
+The window couldn't be opened.	无法打开窗口。
+Theme	主题
+Theme, shape and size of the island	灵动岛的主题、形状和大小
+Themes	主题
+Themes without an accent of their own use it, and follow when it changes	没有自己强调色的主题会使用它，并在它变化时跟随

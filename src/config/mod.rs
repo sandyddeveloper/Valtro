@@ -1,0 +1,194 @@
+//! Live-reloaded TOML configuration manager (`data/config.toml`).
+
+pub mod accent;
+pub mod bar_style;
+pub mod phone;
+pub mod sections;
+pub mod taskbar;
+pub mod theme;
+pub mod types;
+pub mod watch;
+
+#[cfg(test)]
+mod tests_core;
+#[cfg(test)]
+mod tests_taskbar;
+
+use std::collections::BTreeMap;
+use std::fmt;
+use std::path::PathBuf;
+
+use serde::Deserialize;
+
+pub use sections::{
+    AiApp, AiCfg, CalendarCfg, ClipboardCfg, LATER_PANELS, MusicCfg, NotificationsCfg, PANELS,
+    PANELS_VERSION, PopupsCfg, PreviewCfg, ScreenshotsCfg, SearchCfg, TaskMgrCfg, TempUnit,
+    WallpapersCfg, WidgetsCfg, with_panel,
+};
+pub use phone::PhoneCfg;
+pub use bar_style::{BarStyle, BarStyleSpec};
+pub use taskbar::{
+    BarApps, BarEdge, BarHide, BarMonitors, BarShape, BarSpeed, BarWidth, BatteryOpens,
+    DEFAULT_STATUS_ORDER, QuickButton, StartLogo, StatusItem, TaskbarCfg, VerticalAlign,
+    resolved_status_order,
+};
+#[cfg(test)]
+pub use taskbar::normalize_status_order;
+pub use theme::{OPACITY_MIN, Theme, ThemeRegistry, WALLPAPER_THEME, set_wallpaper_theme};
+pub use types::{
+    Backdrop, CLOCK_SIZE_MAX, CLOCK_SIZE_MIN, Dodge, FollowMode, General, Idle, IslandCfg,
+    OpenOn, Rgba, Shape, SortBy,
+};
+
+/// Root application configuration deserialized from `data/config.toml`.
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Config {
+    pub general: General,
+    pub island: IslandCfg,
+    pub theme: String,
+    pub themes: BTreeMap<String, Theme>,
+    pub panels: Vec<String>,
+    pub panels_version: u32,
+    pub popups: PopupsCfg,
+    pub music: MusicCfg,
+    pub calendar: CalendarCfg,
+    pub clipboard: ClipboardCfg,
+    pub notifications: NotificationsCfg,
+    pub taskmgr: TaskMgrCfg,
+    pub taskbar: TaskbarCfg,
+    pub phone: PhoneCfg,
+    pub widgets: WidgetsCfg,
+    pub wallpapers: WallpapersCfg,
+    pub search: SearchCfg,
+    pub preview: PreviewCfg,
+    pub screenshots: ScreenshotsCfg,
+    pub ai: AiCfg,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        let mut cfg = Self {
+            general: General::default(),
+            island: IslandCfg::default(),
+            theme: "glass".into(),
+            themes: BTreeMap::new(),
+            panels: PANELS.map(String::from).to_vec(),
+            panels_version: 0,
+            popups: PopupsCfg::default(),
+            music: MusicCfg::default(),
+            calendar: CalendarCfg::default(),
+            clipboard: ClipboardCfg::default(),
+            notifications: NotificationsCfg::default(),
+            taskmgr: TaskMgrCfg::default(),
+            taskbar: TaskbarCfg::default(),
+            phone: PhoneCfg::default(),
+            widgets: WidgetsCfg::default(),
+            wallpapers: WallpapersCfg::default(),
+            search: SearchCfg::default(),
+            preview: PreviewCfg::default(),
+            screenshots: ScreenshotsCfg::default(),
+            ai: AiCfg::default(),
+        };
+        cfg.add_builtin_themes();
+        cfg
+    }
+}
+
+impl Config {
+    fn add_builtin_themes(&mut self) {
+        for (name, theme) in ThemeRegistry::builtins() {
+            self.themes.entry(name.to_string()).or_insert(theme);
+        }
+    }
+
+    /// Returns theme names ordered with built-in palettes first, followed by custom user themes.
+    pub fn theme_names(&self) -> Vec<&str> {
+        let built_in = ThemeRegistry::builtins().map(|(name, _)| name);
+        let own = self.themes.keys().map(String::as_str).filter(|name| !built_in.contains(name));
+        built_in.into_iter().chain(own).collect()
+    }
+
+    fn add_later_panels(&mut self) {
+        if self.panels.is_empty() {
+            return;
+        }
+        for (name, since) in LATER_PANELS {
+            if since > self.panels_version && !self.panels.iter().any(|p| p.eq_ignore_ascii_case(name)) {
+                self.panels = with_panel(&self.panels, name);
+            }
+        }
+    }
+
+    /// Returns the active theme, falling back to `glass` if missing.
+    pub fn active_theme(&self) -> &Theme {
+        self.themes
+            .get(&self.theme)
+            .or_else(|| self.themes.get("glass"))
+            .expect("built-in glass theme is always present")
+    }
+}
+
+/// Structured TOML parse error carrying an optional 1-based line number.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ConfigError {
+    pub line: Option<usize>,
+    pub message: String,
+}
+
+impl fmt::Display for ConfigError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.line {
+            Some(l) => write!(f, "config.toml line {l}: {}", self.message),
+            None => write!(f, "config.toml: {}", self.message),
+        }
+    }
+}
+
+/// Parses TOML config text, populating defaults, themes, Windows accent, and panel migrations.
+pub fn parse(text: &str) -> Result<Config, ConfigError> {
+    let mut cfg: Config = toml::from_str(text).map_err(|err| ConfigError {
+        line: err.span().map(|s| text[..s.start.min(text.len())].matches('\n').count() + 1),
+        message: err.message().to_string(),
+    })?;
+    cfg.add_builtin_themes();
+    accent::apply(&mut cfg, text);
+    if let Some(percent) = cfg.island.opacity {
+        cfg.themes = cfg.themes.iter().map(|(name, t)| (name.clone(), t.with_opacity(percent))).collect();
+    }
+    cfg.add_later_panels();
+    Ok(cfg)
+}
+
+/// Returns `<exe dir>\data` (or the Store local folder when packaged), creating it if missing.
+pub fn data_dir() -> PathBuf {
+    if let Some(dir) = crate::store::folder() {
+        return dir;
+    }
+    let beside = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.join("data")));
+    let dir = beside.unwrap_or_else(|| PathBuf::from("data"));
+    let _ = std::fs::create_dir_all(&dir);
+    dir
+}
+
+/// Returns the full path to `config.toml`.
+pub fn config_path() -> PathBuf {
+    data_dir().join("config.toml")
+}
+
+/// Holds the active `Config` and preserves the last valid configuration if a reload fails.
+pub struct ConfigHolder {
+    pub current: Config,
+}
+
+impl ConfigHolder {
+    pub fn new(current: Config) -> Self {
+        Self { current }
+    }
+
+    /// Parses `text` and replaces `current` only if parsing succeeds.
+    pub fn reload(&mut self, text: &str) -> Result<(), ConfigError> {
+        self.current = parse(text)?;
+        Ok(())
+    }
+}

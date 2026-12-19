@@ -1,0 +1,243 @@
+Then go to another folder or app and drag them out again	然后切换到其他文件夹或应用，再将其拖出
+There is no room for the pictures	没有空间存放图片
+There is no room to work in	无法创建临时文件夹
+There is no update	没有可用更新
+There is no wallpaper of your own to go back to	没有可恢复的你自己的壁纸
+These never pop up	这些应用的通知不会在灵动岛弹出
+Thin line	细线
+Thin line thickness	细线粗细
+This file can't be made into that format	此文件无法转换为该格式
+This file can't be read: {}	无法读取此文件：{}
+This file couldn't be converted	无法转换此文件
+This file isn't whole ({} names)	此文件不完整（{} 个名称）
+This is Valtro {}	这是 Valtro {}
+This is the newest	已是最新版本
+This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
+Thunderstorm	雷暴
+Time's up	时间到
+Timer	计时器
+To drag out again anywhere	可随时拖出到任意位置
+To {}  ·  {}%	转换为 {}  ·  {}%
+Today	今天
+Today {} to {}	今天 {} 至 {}
+Today's	今日
+Tomorrow	明天
+Tools	工具
+Top	顶部
+Touchpad	触摸板
+Town or city	城镇或城市
+Troubleshoot	疑难解答
+Try again	重试
+Try another word, or another tab	换个词，或换个标签页试试
+Turn auto-hide off	关闭自动隐藏
+Turn auto-hide on	开启自动隐藏
+Turn on location for desktop apps to see networks	开启桌面应用的位置访问权限以查看网络
+Turn on the color filter shortcut in Settings once	请先在设置中开启一次颜色滤镜快捷键
+Type your town to see it here	输入你所在的城镇即可在此显示
+Typing	输入
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	在“发布日历”下，选择一个日历和“可以查看所有详细信息”，然后点击“发布”。
+Under the record: the apps' icons, without their names	唱片下方：应用的图标，不显示名称
+Unknown title	未知标题
+Unpin from taskbar	从任务栏取消固定
+Unread badges	未读徽章
+Until {}	直到 {}
+Untitled window	无标题窗口
+Up to 8 calendars can be followed.	最多可关注 8 个日历。
+Update	更新
+Update ready	更新已就绪
+Updated	已更新
+Updates	更新
+Updates come from the Microsoft Store	更新来自 Microsoft Store
+Use Valtro's taskbar	使用 Valtro 的任务栏
+VPN	VPN
+Version {}	版本 {}
+Violet	紫罗兰
+Voice access	语音访问
+Volume	音量
+Volume mixer	音量合成器
+Wait for this one first	请先等待当前任务完成
+Wallpaper	壁纸
+Wallpapers	壁纸
+Weather	天气
+What drops down from the island	从灵动岛下拉显示的内容
+What the closed island shows	灵动岛收起时显示的内容
+What you copy, kept for later	保留你复制的内容，供以后使用
+Whatever you start shows up here	你启动的任何程序都会显示在这里
+When nothing is playing	未播放时
+Where Valtro goes	Valtro 的安装位置
+Where things are kept, and the version	数据存放位置和版本
+Which monitor shows the island	在哪个显示器上显示灵动岛
+Which tabs the open island has, and their keys	灵动岛展开后的标签页及其快捷键
+While something plays	播放时
+Wi-Fi	WLAN
+Wi-Fi is off	WLAN 已关闭
+Widgets	小组件
+Windows	Windows
+Windows Security	Windows 安全中心
+Windows Update	Windows 更新
+Windows accent colour	Windows 强调色
+Windows asks for your permission once	Windows 会请求一次你的许可
+Windows asks once; Valtro then restarts	Windows 会询问一次，随后 Valtro 将重启
+Windows behind don't show through; music colours still do	后方窗口不会透出；音乐颜色仍会显示
+Windows can't read that picture	Windows 无法读取该图片
+Windows couldn't join {}	Windows 无法连接到 {}
+Windows couldn't list Wi-Fi networks	Windows 无法列出 WLAN 网络
+Windows couldn't switch the display mode	Windows 无法切换显示模式
+Windows didn't allow it just now	Windows 刚刚未允许此操作
+Windows didn't change the mobile hotspot	Windows 未更改移动热点
+Windows didn't take the certificate	Windows 未接受该证书
+Windows didn't take the picture	Windows 未接受该图片
+Windows didn't turn {} on	Windows 未能开启 {}
+Windows has no support for this file's format	Windows 不支持此文件的格式
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows 未找到你的蓝牙设备。如果 Windows 自己的蓝牙页面也一直在搜索，可以让 Windows 查找问题。
+Windows kept {} on	Windows 使 {} 保持开启
+Windows notifications in the island	灵动岛中的 Windows 通知
+Windows refused the change	Windows 拒绝了此更改
+Windows refused the change ({})	Windows 拒绝了此更改（{}）
+Windows' folder wasn't found	未找到 Windows 文件夹
+Windows' picture support is missing	缺少 Windows 图片支持组件
+Windows' search isn't running, so files are left out	Windows 搜索未运行，因此不包括文件
+With Auto-hide on	开启自动隐藏时
+With more than one screen	有多个屏幕时
+Working on it…	正在处理…
+Write something down…	写点什么…
+W{}	第 {} 周
+Yesterday	昨天
+You're all caught up	已全部查看
+Your calendars	你的日历
+Your info	帐户信息
+Your {} minute timer	你的 {} 分钟计时器
+Yours	你的
+admin	管理员
+min	分钟
+not on this PC yet	尚未下载到此电脑
+now	刚刚
+permission wasn't given	未获得许可
+there is no app to update	没有要更新的应用
+under 1 min	不到 1 分钟
+{} PDFs	{} 个 PDF
+{} a day	每天 {}
+{} bytes	{} 字节
+{} days ago	{} 天前
+{} documents	{} 个文档
+{} events	{} 个日程
+{} files saved	已保存 {} 个文件
+{} free	可用 {}
+{} h	{} 小时
+{} h {} min	{} 小时 {} 分钟
+{} is out of range	{} 不在范围内
+{} is ready	{} 已就绪
+{} is taken by another app. Pick other keys in Settings.	{} 已被其他应用占用。请在“设置”中选择其他快捷键。
+{} min	{} 分钟
+{} more, scroll here	还有 {} 项，在此滚动
+{} on the shelf	文件架上有 {} 项
+{} pictures	{} 张图片
+{} presentations	{} 个演示文稿
+{} sound files	{} 个音频文件
+{} spreadsheets	{} 个电子表格
+{} videos	{} 个视频
+{} — {} windows	{} — {} 个窗口
+{}, feels like {}	{}，体感 {}
+{}: open the island and click Update	{}：打开灵动岛并单击“更新”
+{}d	{}天
+{}h	{}小时
+{}m	{}分钟
+Open network	开放网络
+Clear sky	晴
+Thin line while music plays	播放音乐时保持细线
+The closed island stays a thin line; hover it to see the music	收起的灵动岛保持为细线；悬停即可查看音乐
+Song title on the closed island	收起的灵动岛上显示歌名
+Wider while music plays, with the title and artist beside the cover	播放音乐时变宽，在封面旁显示歌名和歌手
+Windows go under the dock	窗口延伸到程序坞下方
+With Auto-hide off: maximised windows fill the screen	关闭自动隐藏时：最大化的窗口占满整个屏幕
+Line on Show desktop	显示桌面上的线条
+Without it, the strip lights up only under the pointer	关闭后，该区域仅在指针经过时亮起
+Volume with the wheel	用滚轮调节音量
+Scroll over the dock to turn the volume	在程序坞上滚动以调节音量
+End task	结束任务
+Keyboard language	键盘语言
+Shown when you have more than one; a click switches	有多种键盘语言时显示，单击可切换语言
+Start button	开始按钮
+The Windows logo in your accent colour, or in Windows' blue	Windows 徽标使用你的主题色或 Windows 蓝色
+Windows blue	Windows 蓝色
+Keep room for the island	为灵动岛预留空间
+Maximised and snapped windows stop below it	最大化和贴靠的窗口停在它下方
+Volume per app	按应用调节音量
+No app is playing sound	没有应用在播放声音
+Length	长度
+Fitted to its apps, or along the whole edge like Windows' taskbar	适应应用，或像 Windows 任务栏一样占满整条边
+Fit	适应
+Full width	全宽
+Full over maximised windows	有最大化窗口时全宽
+Network on the dock	程序坞上的网络
+Wi-Fi or cable; a click shows how fast it is	显示 Wi-Fi 或有线连接，单击可查看网速
+Network speed always shown	始终显示网速
+Down and up beside the icon, every second	在图标旁显示下载和上传速度，每秒更新
+Sound on the dock	程序坞上的声音
+Its level; a click opens the volume, the wheel over it turns it	显示音量；单击打开音量，在其上滚动滚轮可调节
+Quick settings	快速设置
+Wired	有线
+Not connected	未连接
+Mono	黑白
+Quick settings button	快速设置按钮
+Never	从不
+Add a reminder, e.g. Meeting 15:30	添加提醒，例如：会议 15:30
+Volume, Wi-Fi and more in one click	一键调整音量、Wi-Fi 等
+Desktop PCs only	仅台式电脑
+Find an app	查找应用
+No app matches	没有匹配的应用
+Apps not kept	已排除的应用
+Their copies stay out of the history	从这些应用复制的内容不会保存在历史记录中。
+None. Use the button on a clipboard item to skip its app.	暂无。点击剪贴板条目旁的按钮，即可排除复制该内容的来源应用。
+Ready to paste; each one is saved in your Screenshots folder too	可直接粘贴；每张也会保存在“屏幕截图”文件夹中
+Without it, right-click the island for Settings and Quit	关闭后，右键单击岛以打开设置和退出
+AI apps on this PC, a website, or any program	此电脑上的 AI 应用、网站或任何程序
+Add a task, e.g. Pay rent friday	添加待办，例如：交房租 18:00
+Add your own	添加你自己的
+Apps show up here once they play something.	应用播放内容后会显示在这里。
+Assistants	助手
+Automatic	自动
+Click one to show or hide it in the AI tab	点击助手即可在 AI 标签页中显示或隐藏该助手
+Click to add	点击添加
+It is in the AI tab already.	该助手已在 AI 标签页中。
+Looking for apps on this PC…	正在查找此电脑上的应用…
+No AI apps found on this PC.	此电脑上未找到 AI 应用。
+Nothing to do	没有待办
+Or copy a website's link or a program's path, then press Paste link.	或复制网站链接或程序路径，然后按“粘贴链接”。
+Player to follow	优先显示的播放器
+The AI tab is full: hide one to add another.	AI 标签页已满。请先隐藏一个助手，再添加新助手。
+The clipboard has no link or program path.	剪贴板中没有链接或程序路径。
+The one playing	正在播放的应用
+Website	网站
+When several apps have music, the island shows this one	多个应用同时播放音乐时，灵动岛会显示所选播放器
+Which assistants the AI tab shows	AI 标签页显示哪些助手
+Pop up when Windows' banners are off	关闭 Windows 通知横幅后仍弹出提醒
+Turn off an app's banners in Windows to see it only here	在 Windows 中关闭该应用的通知横幅，即可只在灵动岛查看提醒
+Support Valtro	支持 Valtro
+Start on the dock	在程序坞上显示“开始”
+Off: the Windows key still opens Start	关闭：仍可用 Windows 键打开“开始”
+Todo	待办
+{} done	已完成 {} 项
+Clock while music plays	播放音乐时显示时钟
+On the closed island, between the cover and the bars	在收起的灵动岛上，位于封面和音柱之间
+Disconnected	已断开
+When a network connects or disconnects	网络连接或断开时
+Bluetooth devices disconnecting	蓝牙设备断开连接
+Frequent	常用
+Pinned	已固定
+Tray icons	托盘图标
+Hidden	隐藏
+Centred	居中
+From the top	顶部
+Icons on a side dock	侧边程序坞上的图标
+Start at the top and add below, or centred along the side	从顶部开始并向下添加，或沿侧边居中
+Player doesn't report progress	该播放器未向系统上报进度
+Lyrics on closed island	关闭状态的灵动岛显示歌词
+Show the current line on the closed island while playing	播放时在关闭状态的灵动岛上显示当前行
+Always show clock in fullscreen	全屏模式下常驻显示时钟
+Keeps the clock pill visible even when a fullscreen app is open	打开全屏应用或视频时仍保持顶部时钟胶囊可见
+Dock style	Dock 样式
+Choose how the bottom glass dock looks	选择底部毛玻璃 Dock 的外观样式
+Frosted Capsules	磨砂胶囊
+macOS Dock	macOS 风格
+Win11 Strip	Win11 风格

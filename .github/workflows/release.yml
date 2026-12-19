@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build standard & store release binaries
+        run: |
+          cargo build --release --locked --target-dir target\build
+          cargo build --release --features store --locked --target-dir target\store
+
+      - name: Package Setup, Portable ZIP, and Store MSIX
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target\build\release\pixelperch.exe dist\PixelPerch-Setup.exe -Force
+          Compress-Archive -Path target\build\release\pixelperch.exe -DestinationPath dist\PixelPerch-portable-x64.zip -Force
+          Copy-Item target\store\release\pixelperch.exe package\content\pixelperch.exe -Force
+          $makeappx = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $makeappx) { throw "makeappx.exe not found" }
+          $ver = "${{ github.ref_name }}".TrimStart('v')
+          & $makeappx.FullName pack /o /d package\content /p "dist\PixelPerch-Store-$ver.msix"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-github-release@v2
+        with:
+          files: |
+            dist\PixelPerch-Setup.exe
+            dist\PixelPerch-portable-x64.zip
+            dist\PixelPerch-Store-*.msix
+          generate_release_notes: true

@@ -1,0 +1,250 @@
+Lock screen	Kilit ekranı
+Look for updates	Güncellemeleri ara
+Looking outside…	Hava durumu alınıyor…
+Looking…	Aranıyor…
+Looking… Windows may ask for your location first	Aranıyor… Windows önce konumunuzu sorabilir
+Lower shows more of what is behind the island and the dock	Düşürdükçe ada ve dock'un arkası daha çok görünür
+Lyrics and colours while something plays	Bir şey çalarken şarkı sözleri ve renkler
+Magnifier	Büyüteç
+Main screen	Ana ekran
+Make it…	Dönüştür…
+Make them… (one PDF for all)	Dönüştür… (hepsi tek PDF)
+Maximised and snapped windows stop below it	Büyütülmüş ve kenara yaslanmış pencereler adanın altında başlar
+Measuring…	Ölçülüyor…
+Memory	Bellek
+Microphone	Mikrofon
+Microphone in use	Mikrofon kullanımda
+Microphone is muted	Mikrofon sessiz
+Microphone mute	Mikrofonu sessize al
+Microphone on the dock	Dock'ta mikrofon
+Minimal	Minimal
+Mirror Windows notifications in the island	Windows bildirimlerini adada göster
+Mobile hotspot	Mobil etkin nokta
+Mobile hotspot isn't available on this connection	Bu bağlantıda mobil etkin nokta kullanılamıyor
+Mono	Tek renk
+Mono audio	Mono ses
+More Bluetooth settings	Diğer Bluetooth ayarları
+More Wi-Fi settings	Diğer Wi-Fi ayarları
+More accessibility settings	Diğer erişilebilirlik ayarları
+More apps	Diğer uygulamalar
+More display settings	Diğer ekran ayarları
+More files	Diğer dosyalar
+Mostly clear	Çoğunlukla açık
+Mouse	Fare
+Move	Taşı
+Multitasking	Çoklu görev
+Music	Müzik
+Muted	Sessiz
+Muted apps	Sessize alınan uygulamalar
+NET	AĞ
+Narrator	Ekran Okuyucusu
+Nature	Doğa
+Nearby sharing	Yakındaki paylaşım
+Needs Office or LibreOffice (free)	Office veya LibreOffice (ücretsiz) gerekir
+Needs a password: opening Windows' Wi-Fi list	Parola gerekiyor: Windows Wi-Fi listesi açılıyor
+Network and internet	Ağ ve internet
+Network on the dock	Dock'ta ağ
+Never	Hiçbir zaman
+New note	Yeni not
+New notifications drop down from the island	Yeni bildirimler adadan aşağı açılır
+New notifications from your apps show up here	Uygulamalarınızdan gelen yeni bildirimler burada görünür
+New wallpaper every day	Her gün yeni duvar kağıdı
+Next to the original, which is unchanged	Orijinal dosya değişmez. Yeni dosya yanına kaydedilir
+Next: {}	Sıradaki: {}
+Night light	Gece ışığı
+Night light can't be changed on this Windows build	Bu Windows derlemesinde gece ışığı değiştirilemez
+No Wi-Fi adapter	Wi-Fi bağdaştırıcısı yok
+No app is playing sound	Ses çalan uygulama yok
+No lyrics for this track	Bu parça için şarkı sözü yok
+No matches	Eşleşme yok
+No more fit	Yer kalmadı
+No networks found	Ağ bulunamadı
+No output device	Çıkış cihazı yok
+No paired devices	Eşleştirilmiş cihaz yok
+No place by that name	Bu adla bir yer bulunamadı
+No screenshot	Ekran görüntüsü alınamadı
+No sound device	Ses cihazı yok
+No wireless displays found	Kablosuz ekran bulunamadı
+None. Use the bell-off button on a notification to mute its app.	Yok. Bir uygulamayı sessize almak için bildirimindeki üstü çizili zil düğmesini kullanın.
+Normal	Normal
+Not adjustable on this screen	Bu ekranda ayarlanamaz
+Not all converted	Tümü dönüştürülmedi
+Not available	Kullanılamıyor
+Not connected	Bağlı değil
+Not converted	Dönüştürülmedi
+Not converted: {}	Dönüştürülmedi: {}
+Not converted: {} and {} more	Dönüştürülmedi: {} ve {} tane daha
+Not read yet	Henüz okunmadı
+Not set up	Ayarlanmadı
+Not supported on this Windows build	Bu Windows derlemesinde desteklenmiyor
+Not there now	Artık orada değil
+Notch	Çentik
+Notes	Notlar
+Nothing came out of that file	Dönüştürme sonucunda dosya oluşturulamadı
+Nothing copied yet	Henüz bir şey kopyalanmadı
+Nothing counted here yet	Henüz ekran süresi kaydedilmedi
+Nothing on this day	Bu günde bir şey yok
+Nothing playing	Çalan bir şey yok
+Notification access is off	Bildirim erişimi kapalı
+Notifications	Bildirimler
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	Bildirimler ayarlanmadı: {}. Bunu daha sonra Bildirimler sekmesinde yapabilirsiniz.
+Notifications couldn't be set up: {}	Bildirimler ayarlanamadı: {}
+Notifications in the island	Adada bildirimler
+Notifications need your permission	Bildirimler için izniniz gerekiyor
+Notifications: not set up yet: see the Notifications tab	Bildirimler: henüz ayarlanmadı: Bildirimler sekmesine bakın
+Notifications: set up	Bildirimler: ayarlandı
+Ocean	Okyanus
+Of the words in the island, the dock and Settings	Ada, dock ve Ayarlar'daki metinlerin dili
+Off	Kapalı
+Off: nothing is counted. It never leaves your PC.	Kapalıyken süre kaydedilmez. Veriler yalnızca bilgisayarınızda kalır.
+Office couldn't be started	Office başlatılamadı
+Office couldn't convert that file	Office bu dosyayı dönüştüremedi
+Office took too long	Office çok uzun sürdü
+On	Açık
+On GitHub, every 10 minutes; they are installed when you say so	GitHub her 10 dakikada bir kontrol edilir. Güncellemeler onayınızla yüklenir
+On the island, 10 minutes before each one starts	Adada, her biri başlamadan 10 dakika önce
+On the left, under “Settings for my calendars”, pick a calendar.	Solda, “Takvimlerimin ayarları” altında bir takvim seçin.
+One moment	Bir saniye
+Only icons on the buttons	Düğmelerde yalnızca simgeler
+Only read: Valtro never changes your calendar.	Salt okunur: Valtro takviminizi asla değiştirmez.
+Only that screen's	Yalnızca o ekrandakiler
+Opacity	Opaklık
+Open	Aç
+Open Google Calendar's settings with the button below.	Aşağıdaki düğmeyle Google Takvim ayarlarını açın.
+Open Outlook's shared calendar settings with the button below.	Aşağıdaki düğmeyle Outlook paylaşılan takvim ayarlarını açın.
+Open Valtro when you sign in	Oturum açınca Valtro açılsın
+Open Todoist's integration settings with the button below.	Aşağıdaki düğmeyle Todoist tümleştirme ayarlarını açın.
+Open after hovering	Üzerine gelince açılma süresi
+Open config file	Yapılandırma dosyasını aç
+Open corners	Köşeler (açık)
+Open data folder	Veri klasörünü aç
+Open height	Yükseklik (açık)
+Open network	Açık ağ
+Open width	Genişlik (açık)
+Open {}	{} sayfasını aç
+Opens the Search tab from any app	Arama sekmesini her uygulamadan açar
+Over maximised windows	Ekranı kaplayan pencerelerin üstünde
+PC screen only	Yalnızca bilgisayar ekranı
+Paired	Eşleştirildi
+Partly cloudy	Parçalı bulutlu
+Paste link	Bağlantıyı yapıştır
+Paste on click	Tıklayınca yapıştır
+Pause notch	Çentiği duraklat
+Paused	Duraklatıldı
+Permission wasn't given	İzin verilmedi
+Photos	Fotoğraflar
+Pick an area or a window, from any app	Herhangi bir uygulamadan bir alan veya pencere seçin
+Pin to taskbar	Görev çubuğuna sabitle
+Pinned items are always kept	Sabitlenen öğeler her zaman saklanır
+Valtro Settings	Valtro Ayarları
+Valtro Setup	Valtro Kurulumu
+Valtro is removed	Valtro kaldırıldı
+Valtro is running	Valtro çalışıyor
+Valtro is still in use: {}	Valtro hâlâ kullanımda: {}
+Valtro is still running and couldn't be closed: {}	Valtro hâlâ çalışıyor ve kapatılamadı: {}
+Valtro isn't in that folder any more	Valtro artık o klasörde değil
+Valtro needs Windows 11.	Valtro için Windows 11 gerekir.
+Valtro's controls on the island, or Windows' quick settings	Adadaki Valtro denetimleri veya Windows hızlı ayarları
+Valtro's own dock	Valtro'ün kendi dock'u
+Popup time	Açılır pencere süresi
+Popups	Açılır pencereler
+Power and battery	Güç ve pil
+Press Enter to save	Kaydetmek için Enter'a basın
+Preview files with Space	Space ile dosya önizleme
+Printers and scanners	Yazıcılar ve tarayıcılar
+Privacy and security	Gizlilik ve güvenlik
+Project	Yansıt
+Project page	Proje sayfası
+Push the pointer against the edge to bring the dock back	Dock'u geri getirmek için işaretçiyi kenara doğru itin
+Quick	Hızlı
+Quick Controls	Hızlı Denetimler
+Quick settings	Hızlı ayarlar
+Quick settings button	Hızlı ayarlar düğmesi
+Quit	Çıkış
+RAM	RAM
+Rain	Yağmur
+Recent	Son kullanılanlar
+Recovery	Kurtarma
+Reminder	Anımsatıcı
+Remote Desktop	Uzak Masaüstü
+Remove	Kaldır
+Remove Valtro	Valtro'ü kaldır
+Remove Valtro from this PC?	Valtro bu bilgisayardan kaldırılsın mı?
+Removing. Windows may ask for your permission…	Kaldırılıyor. Windows izninizi isteyebilir…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Açmak için işaretçiyi ekranın üstündeki adanın üzerinde bekletin. Windows ile başlar; bu ve diğer her şey Ayarlar'dadır.
+Restart	Yeniden başlat
+Right	Sağ
+Rose	Gül
+Same as Windows	Windows ile aynı
+Saved as {}	{} olarak kaydedildi
+Saved just now	Az önce kaydedildi
+Saved {} ago	{} önce kaydedildi
+Say Yes when Windows asks	Windows sorduğunda Evet deyin
+Screen	Ekran
+Screen time	Ekran süresi
+Screens	Ekranlar
+Screenshot	Ekran görüntüsü
+Screenshot key	Ekran görüntüsü tuşu
+Screenshot taken	Ekran görüntüsü alındı
+Scroll over the dock to turn the volume	Ses düzeyini değiştirmek için dock üzerinde kaydırın
+Search	Ara
+Search key	Arama tuşu
+Search the web for “{}”	Web'de ara: “{}”
+Second screen only	Yalnızca ikinci ekran
+Secured	Güvenli
+Set up	Ayarla
+Setting up	Ayarlanıyor
+Settings	Ayarlar
+Settings and clipboard history live here	Ayarlar ve pano geçmişi burada durur
+Settings error	Ayar hatası
+Shape	Şekil
+Show Windows taskbar	Windows görev çubuğunu göster
+Show Windows' taskbar	Windows görev çubuğunu göster
+Show desktop	Masaüstünü göster
+Show hidden icons	Gizli simgeleri göster
+Show it	Göster
+Show notch	Çentiği göster
+Show notifications	Bildirimleri göster
+Show tray icon	Tepsi simgesini göster
+Showers	Sağanak
+Shown when you have more than one; a click switches	Birden fazla klavye dili varsa görünür. Dili değiştirmek için tıklayın
+Shows when it's muted or in use; a click opens its settings	Mikrofon sessizdeyken veya kullanımdayken görünür. Ayarları açmak için tıklayın
+Shrink to a thin line so it never covers tabs	Sekmelerin üzerini örtmemek için ince bir çizgiye dönüşür
+Side	Kenar
+Sign-in options	Oturum açma seçenekleri
+Size	Boyut
+Snow	Kar
+Solid when closed	Kapalıyken opak
+Some files are still in use: {}	Bazı dosyalar hâlâ kullanımda: {}
+Sound	Ses
+Sound output	Ses çıkışı
+Space	Uzay
+Space between an island dock and the screen edge	Ada biçimli dock ile ekran kenarı arasındaki boşluk
+Speakers	Hoparlörler
+Start	Başlat
+Start button	Başlat düğmesi
+Start settings	Başlat ayarları
+Start with Windows	Windows ile başlat
+Startup apps	Başlangıç uygulamaları
+Startup, updates and where the island shows	Başlangıç, güncellemeler ve adanın görüneceği yer
+Sticky keys	Yapışkan Tuşlar
+Sticky keys aren't available	Yapışkan Tuşlar kullanılamıyor
+Stopped; the rest wasn't converted	Durduruldu; kalanlar dönüştürülmedi
+Storage	Depolama
+Sunset	Gün batımı
+Synced lyrics	Eşitlenmiş şarkı sözleri
+Tabs	Sekmeler
+Task Manager	Görev Yöneticisi
+Task Manager order	Görev Yöneticisi sırası
+Task Manager rows	Görev Yöneticisi satırları
+Taskbar	Görev çubuğu
+Taskbar settings	Görev çubuğu ayarları
+Tasks	Görevler
+Temperature	Sıcaklık
+Text	Metin
+Text size	Metin boyutu
+That PDF can't be read	Bu PDF okunamıyor
+That calendar is here already.	Bu takvim zaten ekli.
+That device can only be connected from Windows' Bluetooth settings	Bu cihaz yalnızca Windows Bluetooth ayarlarından bağlanabilir
+That didn't work	Bu işe yaramadı
+That file can't be read	Bu dosya okunamıyor

@@ -1,0 +1,78 @@
+Allow Android and iPhone companions to link on local Wi-Fi
+Allow paired phones to update your Windows clipboard over LAN
+Already linked — generate a fresh QR to pair another phone
+Android & iOS over same Wi-Fi and Bluetooth
+Answer
+Audio
+Auto-open received files
+BT
+Bluetooth settings
+Bluetooth voice ready
+Call active on phone
+Call alerts in island
+Clip
+Clipboard is empty
+Clipboard sync
+Clipboard updated from phone
+Connect on same Wi-Fi
+Connected to {}
+Connected: {} ({})
+Copy Link
+DND
+Decline
+Dial
+Dialing {} on phone
+Docs
+Downloads
+Incoming call on phone
+Incoming · BT voice ready
+Live
+Media
+Mobile notifications
+New QR
+Next
+No files on Shelf to send
+No phone connected
+No phone connected on Wi-Fi
+No phone files listed yet
+No phones paired yet — open the Phone tab in the island to scan QR
+On call · BT voice
+Open Pair to link your Android or iPhone on same Wi-Fi
+Open files pushed from your phone automatically after saving
+Opened link on phone
+Opening {}…
+Pair
+Pairing & Bluetooth voice
+Pairing link copied
+Phone
+Phone disconnected
+Phone notifications appear here in real time
+Pop the closed island open for mobile notifications and received files
+Popup banners
+Push Shelf
+Received folder
+Received from phone
+Reply sent
+Reply, number, or URL…
+Ring
+Same Wi-Fi: {}:{} · Open Settings if needed
+Saved {}
+Scan with Valtro Mobile
+Send
+Sending to phone…
+Sending {} file(s) to phone…
+Sent clipboard to phone
+Sent {} file(s) to phone
+Shelf
+Show incoming call pill with Answer, Decline, and BT audio status
+Show phone alerts in the Phone tab and reply inline
+Tap BT for call audio
+Type reply…
+URL
+Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice
+Vol+
+Vol-
+{} paired device(s) saved
+When any app is open
+Right-side taskbar icon
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right
