@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "PixelPerchCompanion"
+rootProject.name = "ValtroCompanion"
 include(":app")

@@ -43,7 +43,7 @@
         </activity>
 
         <service
-            android:name=".PerchLanService"
+            android:name=".ValtroLinkService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
 
