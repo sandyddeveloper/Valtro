@@ -9,11 +9,37 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.pixelperch.companion"
-        minSdk = 29
-        targetSdk = 35
-        versionCode = 1
+        applicationId = "com.valtro.companion"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 2
         versionName = "1.3.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            val ks = System.getenv("VALTRO_KEYSTORE")
+            if (!ks.isNullOrBlank()) {
+                storeFile = file(ks)
+                storePassword = System.getenv("VALTRO_STORE_PASS")
+                keyAlias = System.getenv("VALTRO_KEY_ALIAS")
+                keyPassword = System.getenv("VALTRO_KEY_PASS")
+            }
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = if (!System.getenv("VALTRO_KEYSTORE").isNullOrBlank()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+        }
     }
 
     buildFeatures {

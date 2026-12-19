@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <!-- Left silver V-arm -->
+    <path
+        android:fillColor="#EEF2FF"
+        android:pathData="M56,64h38l39,82l-16,32c-4,8-14,8-18,0L56,64z" />
+    <!-- Right violet-indigo V-wing -->
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M144,64h50l-42,68h-38l30,-68z" />
+    <!-- Orbital cyan-indigo arc -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:pathData="M48,154c24,30 132,-2 162,-54" />
+    <!-- Top-right star -->
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M202,42l5,11l11,5l-11,5l-5,11l-5,-11l-11,-5l11,-5z" />
+</vector>

@@ -72,11 +72,12 @@ jobs:
         with:
           gradle-version: 8.10.2
 
-      - name: Build Android Companion APK
+      - name: Build signed Android Release APK
         working-directory: companion/android
         run: |
-          gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk Valtro-Companion.apk
+          keytool -genkeypair -v -keystore valtro-release.jks -storepass valtro123 -keypass valtro123 -alias valtro -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Valtro Mobile,O=Valtro,C=US"
+          VALTRO_KEYSTORE="$PWD/valtro-release.jks" VALTRO_STORE_PASS="valtro123" VALTRO_KEY_ALIAS="valtro" VALTRO_KEY_PASS="valtro123" gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk Valtro-Companion.apk
 
       - uses: actions/upload-artifact@v4
         with:
