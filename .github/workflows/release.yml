@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  build-release:
+  build-windows:
     runs-on: windows-latest
     steps:
       - name: Checkout SHA-256 repository
@@ -34,6 +34,7 @@ jobs:
       - name: Package Setup, Portable ZIP, and Store MSIX
         shell: pwsh
         run: |
+          $ProgressPreference = 'SilentlyContinue'
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item target\build\release\valtro.exe dist\Valtro-Setup.exe -Force
           Compress-Archive -Path target\build\release\valtro.exe -DestinationPath dist\Valtro-portable-x64.zip -Force
@@ -44,16 +45,15 @@ jobs:
           $ver = "${{ github.ref_name }}".TrimStart('v')
           & $makeappx.FullName pack /o /d package\content /p "dist\Valtro-Store-$ver.msix"
 
-      - name: Publish GitHub Release
-        uses: softprops/action-github-release@v2
+      - uses: actions/upload-artifact@v4
         with:
-          files: |
+          name: windows-dist
+          path: |
             dist\Valtro-Setup.exe
             dist\Valtro-portable-x64.zip
             dist\Valtro-Store-*.msix
-          generate_release_notes: true
 
-  android-apk:
+  build-android:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout SHA-256 repository
@@ -78,7 +78,25 @@ jobs:
           gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk Valtro-Companion.apk
 
-      - name: Attach APK to GitHub Release
-        uses: softprops/action-github-release@v2
+      - uses: actions/upload-artifact@v4
         with:
-          files: companion/android/Valtro-Companion.apk
+          name: android-dist
+          path: companion/android/Valtro-Companion.apk
+
+  publish:
+    needs: [build-windows, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" release-assets/* \
+            --repo "${{ github.repository }}" \
+            --title "Valtro ${{ github.ref_name }}" \
+            --generate-notes
