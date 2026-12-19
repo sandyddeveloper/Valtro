@@ -4,7 +4,7 @@ use std::f32::consts::FRAC_PI_2;
 
 use windows::Foundation::Numerics::Vector2;
 
-use super::draw_items::{battery, clock, language, logo_colours, mic_look, net_look, net_speed, task, windows_logo};
+use super::draw_items::{apps_icon, battery, clock, language, logo_colours, mic_look, net_look, net_speed, task, windows_logo};
 use super::snow::DockSnow;
 use super::types::{
     BarHit, BarScene, CHEVRON, GLYPH_MORE, GLYPH_QUICK, GLYPH_SEARCH, ICON, MIC_ICON, RIM, SEARCH_ICON, TRAY_ICON, centred, chevron_glyph,
@@ -27,6 +27,7 @@ fn to_the_end(strip: RectF) -> RectF {
 pub(in crate::taskbar) fn hits_of(p: &DockParts) -> Vec<(RectF, BarHit)> {
     let mut v: Vec<(RectF, BarHit)> = has_room(p.start).then_some((p.start, BarHit::Start)).into_iter().collect();
     v.extend(p.search.map(|r| (r, BarHit::Search)));
+    v.extend(p.apps.map(|r| (r, BarHit::Apps)));
     v.extend(p.tasks.iter().enumerate().map(|(i, r)| (*r, BarHit::Task(i))));
     v.extend(p.more.map(|r| (r, BarHit::More)));
     v.extend(p.chevron.map(|r| (r, BarHit::Chevron)));
@@ -120,6 +121,9 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     }
     if let Some(cell) = parts.search {
         p.icon(GLYPH_SEARCH, cell, SEARCH_ICON * look.zoom(cell) * icon_k, theme.text);
+    }
+    if let Some(cell) = parts.apps {
+        apps_icon(p, cell, theme.text, look.zoom(cell) * icon_k);
     }
     for (cell, t) in parts.tasks.iter().zip(&scene.tasks) {
         task(p, *cell, t, scene.accent, look);

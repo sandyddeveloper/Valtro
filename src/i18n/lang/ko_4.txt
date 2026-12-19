@@ -109,3 +109,21 @@ Up	위로
 Warm embers	따뜻한 불씨
 Weather effect	날씨 효과
 Works in Safari or Chrome on same Wi-Fi	같은 Wi-Fi의 Safari 또는 Chrome에서 작동
+Apps & Folders layout	앱 및 폴더 레이아웃
+Apps on the dock	독에 앱 버튼 표시
+Clean	깔끔
+Clean desktop	깔끔한 바탕 화면
+Desktop	바탕 화면
+Desktop Apps & Folders	바탕 화면 앱 및 폴더
+Desktop apps & files	바탕 화면 앱 및 파일
+Desktop is empty	바탕 화면이 비어 있습니다
+Folders	폴더
+Grid	그리드
+Grid modal	그리드 모달
+Hide Windows desktop icons while Valtro runs	Valtro 실행 중 Windows 바탕 화면 아이콘 숨기기
+Left-side button for Desktop apps and folders	바탕 화면 앱 및 폴더용 왼쪽 버튼
+List	목록
+No matching Desktop items	일치하는 바탕 화면 항목 없음
+Search Desktop apps & folders	바탕 화면 앱 및 폴더 검색
+Show Desktop items in a grid modal or a vertical list	바탕 화면 항목을 그리드 모달 또는 세로 목록으로 표시
+Vertical	세로 목록

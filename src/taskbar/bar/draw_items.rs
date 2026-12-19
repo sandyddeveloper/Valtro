@@ -169,6 +169,22 @@ pub(super) fn windows_logo(p: &mut Painter, cell: RectF, colours: [Rgba; 4], zoo
     }
 }
 
+/// Crisp 3x3 rounded app-drawer grid centred in the Apps cell.
+pub(super) fn apps_icon(p: &mut Painter, cell: RectF, color: Rgba, zoom: f32) {
+    let size = LOGO * zoom;
+    let gap = 2.0 * zoom;
+    let tile = (size - 2.0 * gap) / 3.0;
+    let x0 = cell.x + (cell.w - size) / 2.0;
+    let y0 = cell.y + (cell.h - size) / 2.0;
+    let rad = (tile * 0.32).max(1.0);
+    for dy in 0..3 {
+        for dx in 0..3 {
+            let r = RectF { x: x0 + dx as f32 * (tile + gap), y: y0 + dy as f32 * (tile + gap), w: tile, h: tile };
+            p.round_rect(r, rad, color);
+        }
+    }
+}
+
 /// Wi-Fi by its bars, a cable when wired, a faint Wi-Fi when offline.
 pub(super) fn net_look(n: Net, theme: &Theme) -> (char, Rgba) {
     match n {

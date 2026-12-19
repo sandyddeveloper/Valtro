@@ -109,3 +109,21 @@ Up	Haut
 Warm embers	Braises chaudes
 Weather effect	Effet météo
 Works in Safari or Chrome on same Wi-Fi	Fonctionne dans Safari ou Chrome sur le même Wi-Fi
+Apps & Folders layout	Disposition Apps & dossiers
+Apps on the dock	Apps dans le dock
+Clean	Épuré
+Clean desktop	Bureau épuré
+Desktop	Bureau
+Desktop Apps & Folders	Apps & dossiers du Bureau
+Desktop apps & files	Apps & fichiers du Bureau
+Desktop is empty	Le Bureau est vide
+Folders	Dossiers
+Grid	Grille
+Grid modal	Fenêtre en grille
+Hide Windows desktop icons while Valtro runs	Masquer les icônes du Bureau Windows tant que Valtro fonctionne
+Left-side button for Desktop apps and folders	Bouton à gauche pour les apps et dossiers du Bureau
+List	Liste
+No matching Desktop items	Aucun élément correspondant sur le Bureau
+Search Desktop apps & folders	Rechercher dans le Bureau
+Show Desktop items in a grid modal or a vertical list	Afficher les éléments du Bureau en grille ou en liste verticale
+Vertical	Vertical

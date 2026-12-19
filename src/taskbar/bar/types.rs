@@ -94,6 +94,7 @@ pub(super) const GLYPH_APP: char = '\u{ECAA}';
 pub enum BarHit {
     Start,
     Search,
+    Apps,
     Task(usize),
     More,
     Tray(usize),
@@ -163,6 +164,8 @@ pub struct BarScene {
     pub hover: Option<BarHit>,
     /// With the button for Windows' search.
     pub search: bool,
+    /// Left-side Desktop Apps & Folders button.
+    pub apps: bool,
     /// `None` on a PC without one, or when its button is off.
     pub mic: Option<Mic>,
     /// The keyboard language, with more than one to switch between.

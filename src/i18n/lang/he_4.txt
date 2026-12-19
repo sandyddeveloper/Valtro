@@ -109,3 +109,21 @@ Up	למעלה
 Warm embers	גחלים חמות
 Weather effect	אפקט מזג אוויר
 Works in Safari or Chrome on same Wi-Fi	עובד ב-Safari או Chrome באותו Wi-Fi
+Apps & Folders layout	פריסת אפליקציות ותיקיות
+Apps on the dock	אפליקציות במזח
+Clean	נקי
+Clean desktop	שולחן עבודה נקי
+Desktop	שולחן עבודה
+Desktop Apps & Folders	אפליקציות ותיקיות שולחן העבודה
+Desktop apps & files	אפליקציות וקבצי שולחן העבודה
+Desktop is empty	שולחן העבודה ריק
+Folders	תיקיות
+Grid	רשת
+Grid modal	חלון רשת
+Hide Windows desktop icons while Valtro runs	הסתר את סמלי שולחן העבודה של Windows בזמן ש-Valtro פועל
+Left-side button for Desktop apps and folders	כפתור משמאל לאפליקציות ותיקיות שולחן העבודה
+List	רשימה
+No matching Desktop items	לא נמצאו פריטים תואמים בשולחן העבודה
+Search Desktop apps & folders	חפש אפליקציות ותיקיות
+Show Desktop items in a grid modal or a vertical list	הצג פריטי שולחן עבודה בחלון רשת או ברשימה אנכית
+Vertical	אנכי

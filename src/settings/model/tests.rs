@@ -45,7 +45,7 @@ fn taskbar_page_edits_the_taskbar_section() {
         keys,
         [
             "enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "right_handle", "under",
-            "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic",
+            "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "apps_button", "clean_desktop", "apps_layout", "mic",
             "network", "net_speed", "sound", "language", "battery", "quick", "clock",
             "wheel_volume", "desktop", "desktop_line", "zoom", "snow", "effect", "snow_wind", "snow_density", "speed", "height", "icons", "gap",
         ]

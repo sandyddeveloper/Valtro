@@ -109,3 +109,21 @@ Up	Hoch
 Warm embers	Warme Glut
 Weather effect	Wettereffekt
 Works in Safari or Chrome on same Wi-Fi	Funktioniert in Safari oder Chrome im selben WLAN
+Apps & Folders layout	Apps- & Ordner-Layout
+Apps on the dock	Apps im Dock
+Clean	Sauber
+Clean desktop	Aufgeräumter Desktop
+Desktop	Desktop
+Desktop Apps & Folders	Desktop-Apps & Ordner
+Desktop apps & files	Desktop-Apps & Dateien
+Desktop is empty	Der Desktop ist leer
+Folders	Ordner
+Grid	Raster
+Grid modal	Raster-Modal
+Hide Windows desktop icons while Valtro runs	Windows-Desktopsymbole ausblenden, solange Valtro läuft
+Left-side button for Desktop apps and folders	Linke Schaltfläche für Desktop-Apps und Ordner
+List	Liste
+No matching Desktop items	Keine passenden Desktop-Einträge
+Search Desktop apps & folders	Desktop-Apps & Ordner durchsuchen
+Show Desktop items in a grid modal or a vertical list	Desktop-Elemente als Raster-Modal oder vertikale Liste anzeigen
+Vertical	Vertikal

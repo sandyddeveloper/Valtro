@@ -109,3 +109,21 @@ Up	ऊपर
 Warm embers	गर्म अंगारे
 Weather effect	मौसम प्रभाव
 Works in Safari or Chrome on same Wi-Fi	एक ही Wi-Fi पर Safari या Chrome में काम करता है
+Apps & Folders layout	ऐप्स और फ़ोल्डर लेआउट
+Apps on the dock	डॉक पर ऐप्स बटन
+Clean	साफ़
+Clean desktop	साफ़ डेस्कटॉप
+Desktop	डेस्कटॉप
+Desktop Apps & Folders	डेस्कटॉप ऐप्स और फ़ोल्डर
+Desktop apps & files	डेस्कटॉप ऐप्स और फ़ाइलें
+Desktop is empty	डेस्कटॉप खाली है
+Folders	फ़ोल्डर
+Grid	ग्रिड
+Grid modal	ग्रिड मोडल
+Hide Windows desktop icons while Valtro runs	Valtro चलते समय Windows डेस्कटॉप आइकन छिपाएँ
+Left-side button for Desktop apps and folders	डेस्कटॉप ऐप्स और फ़ोल्डर के लिए बाईं ओर बटन
+List	सूची
+No matching Desktop items	कोई मेल खाने वाला डेस्कटॉप आइटम नहीं
+Search Desktop apps & folders	डेस्कटॉप ऐप्स और फ़ोल्डर खोजें
+Show Desktop items in a grid modal or a vertical list	डेस्कटॉप आइटम ग्रिड मोडल या वर्टिकल सूची में दिखाएँ
+Vertical	वर्टिकल

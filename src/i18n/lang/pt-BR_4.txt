@@ -109,3 +109,21 @@ Up	Acima
 Warm embers	Brasas quentes
 Weather effect	Efeito climático
 Works in Safari or Chrome on same Wi-Fi	Funciona no Safari ou Chrome no mesmo Wi-Fi
+Apps & Folders layout	Layout de Apps e pastas
+Apps on the dock	Apps no dock
+Clean	Limpo
+Clean desktop	Área de trabalho limpa
+Desktop	Área de Trabalho
+Desktop Apps & Folders	Apps e pastas da Área de Trabalho
+Desktop apps & files	Apps e arquivos
+Desktop is empty	A Área de Trabalho está vazia
+Folders	Pastas
+Grid	Grade
+Grid modal	Modal em grade
+Hide Windows desktop icons while Valtro runs	Ocultar ícones da área de trabalho do Windows enquanto o Valtro estiver ativo
+Left-side button for Desktop apps and folders	Botão à esquerda para apps e pastas da Área de Trabalho
+List	Lista
+No matching Desktop items	Nenhum item correspondente na Área de Trabalho
+Search Desktop apps & folders	Buscar apps e pastas
+Show Desktop items in a grid modal or a vertical list	Mostrar itens da Área de Trabalho em grade ou lista vertical
+Vertical	Vertical

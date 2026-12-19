@@ -41,6 +41,7 @@ impl Host {
     }
 
     pub(super) fn on_displays_changed(&mut self) {
+        self.close_apps_modal();
         let all = monitors::enumerate();
         let wanted = geometry::wanted_monitors(&all, self.cfg.monitors);
         let ids: Vec<String> = self.bars.iter().map(|b| b.monitor.id.clone()).collect();

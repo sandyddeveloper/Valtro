@@ -109,3 +109,21 @@ Up	上へ
 Warm embers	焚き火の火の粉
 Weather effect	季節エフェクト
 Works in Safari or Chrome on same Wi-Fi	同じWi-FiのSafariまたはChromeで動作します
+Apps & Folders layout	アプリとフォルダーのレイアウト
+Apps on the dock	ドックのアプリボタン
+Clean	クリーン
+Clean desktop	クリーンデスクトップ
+Desktop	デスクトップ
+Desktop Apps & Folders	デスクトップのアプリとフォルダー
+Desktop apps & files	デスクトップのアプリとファイル
+Desktop is empty	デスクトップは空です
+Folders	フォルダー
+Grid	グリッド
+Grid modal	グリッドモーダル
+Hide Windows desktop icons while Valtro runs	Valtro の実行中は Windows デスクトップアイコンを非表示にする
+Left-side button for Desktop apps and folders	デスクトップのアプリやフォルダーを開く左側のボタン
+List	リスト
+No matching Desktop items	一致するデスクトップ項目はありません
+Search Desktop apps & folders	デスクトップのアプリとフォルダーを検索
+Show Desktop items in a grid modal or a vertical list	デスクトップ項目をグリッドまたは縦並びリストで表示
+Vertical	垂直

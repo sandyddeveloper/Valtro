@@ -109,3 +109,21 @@ Up	Вверх
 Warm embers	Тёплые угли
 Weather effect	Погодный эффект
 Works in Safari or Chrome on same Wi-Fi	Работает в Safari и Chrome в одной сети Wi-Fi
+Apps & Folders layout	Вид приложений и папок
+Apps on the dock	Кнопка приложений на панели
+Clean	Чисто
+Clean desktop	Чистый рабочий стол
+Desktop	Рабочий стол
+Desktop Apps & Folders	Приложения и папки рабочего стола
+Desktop apps & files	Приложения и файлы
+Desktop is empty	Рабочий стол пуст
+Folders	Папки
+Grid	Сетка
+Grid modal	Окно-сетка
+Hide Windows desktop icons while Valtro runs	Скрывать значки рабочего стола Windows во время работы Valtro
+Left-side button for Desktop apps and folders	Левая кнопка для приложений и папок рабочего стола
+List	Список
+No matching Desktop items	Совпадений на рабочем столе не найдено
+Search Desktop apps & folders	Поиск приложений и папок
+Show Desktop items in a grid modal or a vertical list	Показывать элементы рабочего стола в сетке или вертикальном списке
+Vertical	Вертикально

@@ -98,6 +98,9 @@ pub(super) const TIMER_SNOW: usize = 18;
 pub(super) const SNOW_MS: u32 = 33;
 pub(super) const LANG_MS: u32 = 300;
 pub(super) const DEAD_MS: u32 = 1000;
+pub(super) mod apps_modal;
+pub mod desktop_hide;
+
 /// How many looks: a big app can take a few seconds to end.
 pub(super) const DEAD_LOOKS: u32 = 4;
 pub(super) const LOOK_MS: u32 = 500;

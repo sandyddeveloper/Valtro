@@ -109,3 +109,21 @@ Up	Subir
 Warm embers	Brasas cálidas
 Weather effect	Efecto climático
 Works in Safari or Chrome on same Wi-Fi	Funciona en Safari o Chrome en el mismo Wi-Fi
+Apps & Folders layout	Diseño de Apps y carpetas
+Apps on the dock	Apps en el dock
+Clean	Limpio
+Clean desktop	Escritorio limpio
+Desktop	Escritorio
+Desktop Apps & Folders	Apps y carpetas del escritorio
+Desktop apps & files	Apps y archivos del escritorio
+Desktop is empty	El escritorio está vacío
+Folders	Carpetas
+Grid	Cuadrícula
+Grid modal	Modal en cuadrícula
+Hide Windows desktop icons while Valtro runs	Ocultar iconos del escritorio mientras Valtro esté activo
+Left-side button for Desktop apps and folders	Botón izquierdo para las apps y carpetas del escritorio
+List	Lista
+No matching Desktop items	No hay elementos coincidentes
+Search Desktop apps & folders	Buscar apps y carpetas del escritorio
+Show Desktop items in a grid modal or a vertical list	Mostrar elementos del escritorio en cuadrícula o lista vertical
+Vertical	Vertical

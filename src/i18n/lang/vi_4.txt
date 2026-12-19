@@ -109,3 +109,21 @@ Up	Lên
 Warm embers	Than hồng ấm
 Weather effect	Hiệu ứng thời tiết
 Works in Safari or Chrome on same Wi-Fi	Mở bằng Safari hoặc Chrome trên cùng Wi-Fi
+Apps & Folders layout	Bố cục Ứng dụng & Thư mục
+Apps on the dock	Nút Ứng dụng trên dock
+Clean	Sạch
+Clean desktop	Màn hình sạch
+Desktop	Màn hình nền
+Desktop Apps & Folders	Ứng dụng & Thư mục màn hình
+Desktop apps & files	Ứng dụng & tệp trên màn hình
+Desktop is empty	Màn hình nền trống
+Folders	Thư mục
+Grid	Lưới
+Grid modal	Cửa sổ lưới
+Hide Windows desktop icons while Valtro runs	Ẩn biểu tượng màn hình Windows khi Valtro đang chạy
+Left-side button for Desktop apps and folders	Nút bên trái cho ứng dụng và thư mục màn hình
+List	Danh sách
+No matching Desktop items	Không có mục màn hình nào khớp
+Search Desktop apps & folders	Tìm ứng dụng & thư mục màn hình
+Show Desktop items in a grid modal or a vertical list	Hiển thị mục màn hình theo dạng lưới hoặc danh sách dọc
+Vertical	Dọc

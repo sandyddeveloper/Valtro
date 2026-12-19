@@ -150,6 +150,9 @@ impl Host {
         if self.flyout.as_ref().is_some_and(|f| f.flyout.hwnd.0 as isize == w) {
             self.on_flyout_left();
         }
+        if self.apps_modal.as_ref().is_some_and(|m| m.hwnd.0 as isize == w) {
+            self.close_apps_modal();
+        }
     }
 
     pub(super) fn set_hover(&mut self, i: usize, part: Option<BarHit>) {

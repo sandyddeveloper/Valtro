@@ -57,6 +57,9 @@ pub fn run(pid: u32) {
         log::debug("watchdog: Valtro stopped with Windows' taskbar hidden; restoring it");
         explorer::restore(&m, &[]);
     }
+    if should_restore(true, shutting_down) {
+        super::desktop_hide::restore_if_marked();
+    }
 }
 
 /// Whether to give Windows' taskbar back once Valtro has stopped. Not

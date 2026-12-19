@@ -109,3 +109,21 @@ Up	Yukarı
 Warm embers	Sıcak korlar
 Weather effect	Hava efekti
 Works in Safari or Chrome on same Wi-Fi	Aynı Wi-Fi'de Safari veya Chrome'da çalışır
+Apps & Folders layout	Uygulamalar ve Klasörler düzeni
+Apps on the dock	Dock'ta Uygulamalar
+Clean	Temiz
+Clean desktop	Temiz masaüstü
+Desktop	Masaüstü
+Desktop Apps & Folders	Masaüstü Uygulamaları ve Klasörleri
+Desktop apps & files	Masaüstü uygulamaları ve dosyalar
+Desktop is empty	Masaüstü boş
+Folders	Klasörler
+Grid	Izgara
+Grid modal	Izgara pencere
+Hide Windows desktop icons while Valtro runs	Valtro çalışırken Windows masaüstü simgelerini gizle
+Left-side button for Desktop apps and folders	Masaüstü uygulamaları ve klasörleri için sol düğme
+List	Liste
+No matching Desktop items	Eşleşen masaüstü öğesi yok
+Search Desktop apps & folders	Masaüstü uygulamaları ve klasörlerde ara
+Show Desktop items in a grid modal or a vertical list	Masaüstü öğelerini ızgara pencerede veya dikey listede göster
+Vertical	Dikey

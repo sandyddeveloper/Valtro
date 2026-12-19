@@ -2,7 +2,7 @@
 
 use serde::Deserialize;
 
-use super::bar_style::BarStyle;
+use super::bar_style::{AppsLayout, BarStyle};
 use super::types::AmbientEffect;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
@@ -188,6 +188,9 @@ pub struct TaskbarCfg {
     pub language: bool,
     pub start_logo: StartLogo,
     pub start: bool,
+    pub apps_button: bool,
+    pub clean_desktop: bool,
+    pub apps_layout: AppsLayout,
     pub width: BarWidth,
     pub clock: bool,
     pub wheel_volume: bool,
@@ -235,6 +238,9 @@ impl Default for TaskbarCfg {
             language: true,
             start_logo: StartLogo::Accent,
             start: true,
+            apps_button: true,
+            clean_desktop: true,
+            apps_layout: AppsLayout::Modal,
             width: BarWidth::Fit,
             clock: true,
             wheel_volume: false,

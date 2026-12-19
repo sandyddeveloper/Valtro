@@ -109,3 +109,21 @@ Up
 Warm embers
 Weather effect
 Works in Safari or Chrome on same Wi-Fi
+Apps & Folders layout
+Apps on the dock
+Clean
+Clean desktop
+Desktop
+Desktop Apps & Folders
+Desktop apps & files
+Desktop is empty
+Folders
+Grid
+Grid modal
+Hide Windows desktop icons while Valtro runs
+Left-side button for Desktop apps and folders
+List
+No matching Desktop items
+Search Desktop apps & folders
+Show Desktop items in a grid modal or a vertical list
+Vertical

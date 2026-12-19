@@ -109,3 +109,21 @@ Up	上一级
 Warm embers	暖炉余烬
 Weather effect	氛围特效
 Works in Safari or Chrome on same Wi-Fi	同一 Wi-Fi 下可用 Safari 或 Chrome 打开
+Apps & Folders layout	应用与文件夹布局
+Apps on the dock	程序坞中的桌面应用
+Clean	简洁
+Clean desktop	隐藏桌面图标
+Desktop	桌面
+Desktop Apps & Folders	桌面应用与文件夹
+Desktop apps & files	桌面应用与文件
+Desktop is empty	桌面为空
+Folders	文件夹
+Grid	网格
+Grid modal	网格弹窗
+Hide Windows desktop icons while Valtro runs	在 Valtro 运行时隐藏 Windows 桌面图标
+Left-side button for Desktop apps and folders	左侧桌面应用与文件夹入口按钮
+List	列表
+No matching Desktop items	没有匹配的桌面项目
+Search Desktop apps & folders	搜索桌面应用与文件夹
+Show Desktop items in a grid modal or a vertical list	以网格弹窗或垂直列表展示桌面项目
+Vertical	垂直

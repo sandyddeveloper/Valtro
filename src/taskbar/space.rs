@@ -116,6 +116,7 @@ impl Host {
                 let hidden = explorer::hide().map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
                 self.keeper = hidden.and_then(|_| explorer::Keeper::start());
             }
+            super::desktop_hide::resync_if_active(self.cfg.clean_desktop);
             if let Some(t) = &self.tray {
                 t.ensure_first();
                 t.adopt_missing_later();

@@ -75,7 +75,7 @@ fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: boo
             BatteryOpens::Island => tx.send(AppEvent::OpenControls),
             BatteryOpens::Windows => quick::toggle(quick_was_open),
         },
-        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::Net => {}
+        BarHit::Task(_) | BarHit::Apps | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::Net => {}
     }
 }
 
@@ -86,6 +86,9 @@ impl Host {
         }
         if self.peek.as_ref().is_some_and(|p| p.hwnd == hwnd) {
             return self.on_peek(msg, lp);
+        }
+        if self.apps_modal.as_ref().is_some_and(|m| m.hwnd == hwnd) {
+            return self.on_apps_modal(msg, wp, lp);
         }
         if let Some(res) = self.on_handle_message(hwnd, msg) {
             return Some(res);
@@ -207,6 +210,7 @@ impl Host {
                 let anchor = self.bars[i].part_on_screen(h);
                 self.click_task(i, g, anchor);
             }
+            Some(BarHit::Apps) => self.toggle_apps_modal(i),
             Some(BarHit::More) => self.more_menu(i),
             Some(BarHit::Lang) => self.lang_menu(i),
             Some(BarHit::Net) => self.toggle_speed(i),

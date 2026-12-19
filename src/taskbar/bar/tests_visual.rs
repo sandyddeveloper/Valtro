@@ -142,6 +142,7 @@ fn picture(name: &str, h: f32, lens: impl Fn(f32) -> Lens) {
             accent: theme.accent,
             hover: None,
             search: true,
+            apps: true,
             mic: Some(Mic { muted: false, in_use: false }),
             lang: Some(crate::taskbar::lang::LangLabel { lang: "ENG".into(), region: "IN".into() }),
             start_logo: StartLogo::Accent,

@@ -108,6 +108,9 @@ fn run() -> Result<()> {
         if !taskbar::takes_over(&cfg.taskbar) {
             taskbar::explorer::recover_at_startup();
         }
+        if !cfg.taskbar.clean_desktop || (!cfg.taskbar.enabled && !cfg.taskbar.preview) {
+            taskbar::desktop_hide::restore_if_marked();
+        }
         store::come_back_after_updates();
         let _queue = ui_thread()?;
 

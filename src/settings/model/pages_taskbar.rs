@@ -150,6 +150,18 @@ pub(super) fn taskbar_page() -> Page {
             ),
             row(k!("Start on the dock"), k!("Off: the Windows key still opens Start"), toggle("taskbar", "start", |c| c.taskbar.start)),
             row(k!("Search on the dock"), k!("Opens Windows' search"), toggle("taskbar", "search", |c| c.taskbar.search)),
+            row(k!("Apps on the dock"), k!("Left-side button for Desktop apps and folders"), toggle("taskbar", "apps_button", |c| c.taskbar.apps_button)),
+            row(k!("Clean desktop"), k!("Hide Windows desktop icons while Valtro runs"), toggle("taskbar", "clean_desktop", |c| c.taskbar.clean_desktop)),
+            row(
+                k!("Apps & Folders layout"),
+                k!("Show Desktop items in a grid modal or a vertical list"),
+                Control::Choice {
+                    table: "taskbar",
+                    key: "apps_layout",
+                    options: &[("modal", k!("Grid modal")), ("vertical", k!("Vertical"))],
+                    get: |c| c.taskbar.apps_layout.as_str(),
+                },
+            ),
             row(k!("Microphone on the dock"), k!("Shows when it's muted or in use; a click opens its settings"), toggle("taskbar", "mic", |c| c.taskbar.mic)),
             row(k!("Network on the dock"), k!("Wi-Fi or cable; a click shows how fast it is"), toggle("taskbar", "network", |c| c.taskbar.network)),
             row(k!("Network speed always shown"), k!("Down and up beside the icon, every second"), toggle("taskbar", "net_speed", |c| c.taskbar.net_speed)),

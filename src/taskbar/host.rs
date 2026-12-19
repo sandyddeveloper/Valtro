@@ -89,6 +89,8 @@ pub(super) struct Host {
     pub(super) flyout: Option<buttons::OpenFlyout>,
     /// The last flyout to close, which bar it was on, and when (ms since boot).
     pub(super) last_close: Option<(flyout::FlyoutKind, usize, u64)>,
+    pub(super) apps_modal: Option<apps_modal::AppsModal>,
+    pub(super) last_apps_close: Option<(usize, u64)>,
     /// When a right click went to an icon in the "^" flyout (ms since boot):
     /// its menu is coming.
     pub(super) tray_menu: Option<u64>,
@@ -164,6 +166,8 @@ impl Host {
             icons: icons::IconCache::default(),
             flyout: None,
             last_close: None,
+            apps_modal: None,
+            last_apps_close: None,
             tray_menu: None,
             fading: Vec::new(),
             tray: None,
@@ -186,6 +190,7 @@ impl Host {
             h.keeper = h.marker.and_then(|_| explorer::Keeper::start());
         }
         h.explorer = explorer::explorer_main_tray().map(|t| t.0 as isize);
+        super::desktop_hide::sync(h.cfg.clean_desktop);
         h.add_bars(geometry::wanted_monitors(&monitors::enumerate(), h.cfg.monitors));
         if h.bars.is_empty() {
             log::debug("taskbar: no bar could be created; leaving Windows' taskbar as it was");
@@ -224,6 +229,7 @@ impl Drop for Host {
         self.tip.hide();
         self.peek = None;
         self.flyout = None;
+        self.apps_modal = None;
         self.fading.clear();
         self.handles.clear();
         self.unwatch_power();
@@ -239,6 +245,7 @@ impl Drop for Host {
         {
             explorer::restore(&m, &self.held);
         }
+        super::desktop_hide::restore_if_marked();
         self.watchdog = None;
     }
 }

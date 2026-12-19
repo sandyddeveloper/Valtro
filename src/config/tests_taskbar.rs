@@ -178,3 +178,17 @@ fn taskbar_tray_defaults_to_primary_and_parses_all() {
     assert_eq!(parse("[taskbar]\ntray = \"all\"\n").unwrap().taskbar.tray, BarMonitors::All);
     assert_eq!(parse("[taskbar]\ntray = \"primary\"\n").unwrap().taskbar.tray, BarMonitors::Primary);
 }
+
+#[test]
+fn clean_desktop_and_apps_modal_defaults_and_parse() {
+    let d = TaskbarCfg::default();
+    assert!(d.clean_desktop);
+    assert!(d.apps_button);
+    assert_eq!(d.apps_layout, AppsLayout::Modal);
+    let c = parse("[taskbar]\nclean_desktop = false\napps_button = false\napps_layout = \"vertical\"\n").unwrap().taskbar;
+    assert!(!c.clean_desktop);
+    assert!(!c.apps_button);
+    assert_eq!(c.apps_layout, AppsLayout::Vertical);
+    assert_eq!(AppsLayout::Modal.as_str(), "modal");
+    assert_eq!(AppsLayout::Vertical.as_str(), "vertical");
+}

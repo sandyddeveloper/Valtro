@@ -82,6 +82,7 @@ impl Bar {
             tray: scene.tray.len(),
             chevron: scene.chevron.is_some(),
             search: scene.search,
+            apps: scene.apps,
             mic: scene.mic.is_some(),
             lang: scene.lang.is_some(),
             net: scene.net.is_some(),
@@ -182,7 +183,7 @@ impl Bar {
                 Some(t) => RectF { y: 0.0, h: t, ..*r },
                 None => *r,
             };
-            let app = matches!(hit, BarHit::Start | BarHit::Search | BarHit::Task(_));
+            let app = matches!(hit, BarHit::Start | BarHit::Search | BarHit::Apps | BarHit::Task(_));
             let grows = app && full.is_some();
             let base = if app { spec.icon / 20.0 } else { 1.0 };
             let r = match hit {
@@ -193,7 +194,7 @@ impl Bar {
             };
             RectF { x: r.x * s, y: r.y * s, w: r.w * s, h: r.h * s }
         });
-        let radius = if spec.dot_only && matches!(part, Some(BarHit::Start | BarHit::Search | BarHit::Task(_))) {
+        let radius = if spec.dot_only && matches!(part, Some(BarHit::Start | BarHit::Search | BarHit::Apps | BarHit::Task(_))) {
             cell.map_or(spec.highlight_r, |c| (c.w.min(c.h) / 2.0) / s)
         } else {
             spec.highlight_r

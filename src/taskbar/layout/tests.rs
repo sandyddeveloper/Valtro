@@ -126,3 +126,14 @@ fn a_dock_with_no_room_to_stretch_stays_as_it_is() {
     let last = full.tasks.last().unwrap();
     assert!(last.x + last.w <= full.divider.x + 0.01);
 }
+
+#[test]
+fn left_side_apps_button_sits_after_search_and_before_tasks() {
+    let with_apps = layout_dock(48.0, 1536.0, false, Contents { search: true, apps: true, tasks: 2, ..ENDS }, BUTTON_W);
+    let without = layout_dock(48.0, 1536.0, false, Contents { search: true, apps: false, tasks: 2, ..ENDS }, BUTTON_W);
+    let apps = with_apps.apps.expect("apps slot allocated");
+    let search = with_apps.search.expect("search slot allocated");
+    assert_eq!(apps.x, search.x + search.w);
+    assert_eq!(with_apps.tasks[0].x, apps.x + apps.w);
+    assert_eq!(with_apps.len, without.len + BUTTON_W);
+}

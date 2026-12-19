@@ -129,6 +129,12 @@ fn sync_slot(slot: &mut Option<Host>, cfg: &Config, dev: &RenderDevice, tx: &Eve
         }
         h.set_theme(cfg.active_theme());
         h.lang = shown_lang(h.cfg.language);
+        desktop_hide::sync(h.cfg.clean_desktop);
+        if !h.cfg.apps_button {
+            h.close_apps_modal();
+        } else if let Some(m) = h.apps_modal.as_mut() {
+            m.sync_cfg(&h.cfg, dev, &h.text, cfg.active_theme());
+        }
         h.refresh_tray();
         if h.flyout.as_ref().is_some_and(|f| f.flyout.kind == flyout::FlyoutKind::TrayOverflow && !h.bar_has_tray(f.bar)) {
             h.close_flyout();

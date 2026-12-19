@@ -26,7 +26,7 @@ pub use sections::{
     WallpapersCfg, WidgetsCfg, with_panel,
 };
 pub use phone::PhoneCfg;
-pub use bar_style::{BarStyle, BarStyleSpec};
+pub use bar_style::{AppsLayout, BarStyle, BarStyleSpec};
 pub use taskbar::{
     BarApps, BarEdge, BarHide, BarMonitors, BarShape, BarSpeed, BarWidth, BatteryOpens,
     DEFAULT_STATUS_ORDER, QuickButton, StartLogo, StatusItem, TaskbarCfg, VerticalAlign,

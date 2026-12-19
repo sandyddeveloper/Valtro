@@ -50,6 +50,7 @@ pub struct DockParts {
     pub start: RectF,
     /// None when it's switched off.
     pub search: Option<RectF>,
+    pub apps: Option<RectF>,
     pub tasks: Vec<RectF>,
     /// Shown when not every app fits; lists the rest.
     pub more: Option<RectF>,
@@ -81,6 +82,7 @@ pub struct Contents {
     /// Start's button switched off: it takes no room (#40).
     pub no_start: bool,
     pub search: bool,
+    pub apps: bool,
     pub tasks: usize,
     pub tray: usize,
     pub chevron: bool,
@@ -102,6 +104,7 @@ impl Contents {
     pub(super) const EMPTY: Self = Self {
         no_start: false,
         search: false,
+        apps: false,
         tasks: 0,
         tray: 0,
         chevron: false,
@@ -134,7 +137,7 @@ pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents,
 pub fn layout_dock_with(thick: f32, max_len: f32, vertical: bool, contents: Contents, metrics: LayoutMetrics) -> DockParts {
     let button = metrics.button;
     let pad = metrics.pad;
-    let Contents { no_start, search, tasks, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, desktop, status_order } = contents;
+    let Contents { no_start, search, apps, tasks, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, desktop, status_order } = contents;
     let cell = |at: f32, size: f32| {
         if vertical { RectF { x: 0.0, y: at, w: thick, h: size } } else { RectF { x: at, y: 0.0, w: size, h: thick } }
     };
@@ -163,8 +166,9 @@ pub fn layout_dock_with(thick: f32, max_len: f32, vertical: bool, contents: Cont
     };
     let tail = divider_len + status_gap + if chevron { CHEVRON_W } else { 0.0 } + TRAY_W * tray as f32 + mic_len + lang_len + icons_len + battery_len + clock_len + desktop_len;
     let search_len = if search { button } else { 0.0 };
+    let apps_len = if apps { button } else { 0.0 };
     let start_len = if no_start { 0.0 } else { button };
-    let fixed = pad + start_len + search_len + tail + pad;
+    let fixed = pad + start_len + search_len + apps_len + tail + pad;
 
     // When the apps don't fit, keep a slot for "more".
     let (shown, more) = if fixed + button * tasks as f32 <= max_len {
@@ -181,10 +185,11 @@ pub fn layout_dock_with(thick: f32, max_len: f32, vertical: bool, contents: Cont
     };
     let start = take(start_len);
     let search = search.then(|| take(search_len));
+    let apps = apps.then(|| take(apps_len));
     let task_cells = (0..shown).map(|_| take(button)).collect();
     let more = more.then(|| take(button));
     let divider = take(divider_len);
-    let mut parts = DockParts { start, search, tasks: task_cells, more, divider, ..DockParts::default() };
+    let mut parts = DockParts { start, search, apps, tasks: task_cells, more, divider, ..DockParts::default() };
     let mut took_status = false;
     for item in status_order {
         match item {
@@ -232,7 +237,7 @@ pub fn stretch(parts: &DockParts, span: f32, vertical: bool, top: bool) -> DockP
         return parts.clone();
     }
     let along = |r: &RectF| if vertical { (r.y, r.h) } else { (r.x, r.w) };
-    let last = parts.more.or(parts.tasks.last().copied()).unwrap_or(parts.start);
+    let last = parts.more.or(parts.tasks.last().copied()).or(parts.apps).or(parts.search).unwrap_or(parts.start);
     let (from, _) = along(&parts.start);
     let (at, len) = along(&last);
     let head = if vertical && top { 0.0 } else { ((span - from - (at + len)) / 2.0).clamp(0.0, room) };
@@ -242,6 +247,7 @@ pub fn stretch(parts: &DockParts, span: f32, vertical: bool, top: bool) -> DockP
         len: span,
         start: h(parts.start),
         search: parts.search.map(h),
+        apps: parts.apps.map(h),
         tasks: parts.tasks.iter().copied().map(h).collect(),
         more: parts.more.map(h),
         divider: t(parts.divider),
@@ -267,6 +273,7 @@ impl DockParts {
             len: self.len,
             start: m(self.start),
             search: self.search.map(m),
+            apps: self.apps.map(m),
             tasks: self.tasks.iter().copied().map(m).collect(),
             more: self.more.map(m),
             divider: m(self.divider),
