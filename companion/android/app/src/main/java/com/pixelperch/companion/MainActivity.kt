@@ -1,7 +1,6 @@
 package com.pixelperch.companion
 
 import android.Manifest
-import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -90,11 +89,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun hasNotifAccess(): Boolean {
-        val cn = ComponentName(this, PerchNotifService::class.java).flattenToString()
-        return Settings.Secure.getString(contentResolver, "enabled_notification_listeners").orEmpty().contains(cn)
-    }
-
     private fun pairWithUri(raw: String): String {
         val inv = PairInvite.parse(raw.trim()) ?: return "Invalid pairing link"
         startForegroundService(Intent(this, PerchLanService::class.java).putExtra("pair_uri", raw.trim()))
@@ -107,7 +101,6 @@ class MainActivity : ComponentActivity() {
         var showManual by remember { mutableStateOf(false) }
         var scanning by remember { mutableStateOf(false) }
         var connected by remember { mutableStateOf(PerchLanService.isConnected) }
-        var notifEnabled by remember { mutableStateOf(hasNotifAccess()) }
         var invite by remember { mutableStateOf(PerchLanService.savedInvite(this)) }
         var statusLine by remember { mutableStateOf("Ready for local Wi-Fi transfer") }
         var lastFile by remember { mutableStateOf("No recent transfer yet") }
@@ -115,7 +108,6 @@ class MainActivity : ComponentActivity() {
         LaunchedEffect(Unit) {
             while (true) {
                 connected = PerchLanService.isConnected
-                notifEnabled = hasNotifAccess()
                 invite = PerchLanService.savedInvite(this@MainActivity)
                 delay(1500)
             }
@@ -214,10 +206,18 @@ class MainActivity : ComponentActivity() {
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     StitchActionTile(
-                        "Notifications", if (notifEnabled) "Mirroring active" else "Tap to enable",
-                        ValtroColors.SurfaceLow, ValtroColors.Primary, "◉",
-                        trailing = if (notifEnabled) "ON" else "OFF", modifier = Modifier.weight(1f)
-                    ) { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
+                        "Push Clipboard", "Send copied text to PC",
+                        ValtroColors.SurfaceLow, ValtroColors.Primary, "⎘", modifier = Modifier.weight(1f)
+                    ) {
+                        val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                        val clip = cm.primaryClip?.getItemAt(0)?.coerceToText(this@MainActivity)?.toString().orEmpty()
+                        if (clip.isNotBlank()) {
+                            PerchLanService.push(org.json.JSONObject().put("type", "clipboard_push").put("text", clip))
+                            lastFile = "Clipboard sent to PC"
+                        } else {
+                            statusLine = "Clipboard is empty"
+                        }
+                    }
                     StitchActionTile("Bluetooth Audio", "Route PC sound here", ValtroColors.SecondaryContainer, ValtroColors.Secondary, "♫", dot = true, modifier = Modifier.weight(1f)) {
                         startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
                     }
