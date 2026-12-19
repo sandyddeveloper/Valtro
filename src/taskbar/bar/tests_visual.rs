@@ -1,5 +1,6 @@
 use super::draw::{Look, paint};
 use super::draw_items::{battery_spots, highlight_rect, icon_scale, pill_rect, speed_spots, tray_highlight};
+use super::snow::DockSnow;
 use super::types::{
     BarScene, DOCK_RADIUS, HIGHLIGHT_EDGE, ICON, Mic, Net, SPEED_GAP, SPEED_TEXT_MAX, Sound, TaskCell, WIDE_INSET, centred,
 };
@@ -156,7 +157,17 @@ fn picture(name: &str, h: f32, lens: impl Fn(f32) -> Lens) {
             desktop: true,
             desktop_line: true,
         };
-        let look = Look { theme: &theme, side: Side::Bottom, style: crate::config::BarStyle::Win11, lens, hair: 0.5, icons: 1.0, radius: DOCK_RADIUS, snow: false };
+        let look = Look {
+            theme: &theme,
+            side: Side::Bottom,
+            style: crate::config::BarStyle::Win11,
+            lens,
+            hair: 0.5,
+            icons: 1.0,
+            radius: DOCK_RADIUS,
+            snow: DockSnow::from_cfg(&crate::config::TaskbarCfg { snow: false, ..Default::default() }),
+            outer_cap: false,
+        };
         paint(p, &parts, RectF { x: 0.0, y: h - thick, w, h: thick }, &scene, &look);
     });
 }

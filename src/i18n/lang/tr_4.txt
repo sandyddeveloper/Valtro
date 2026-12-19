@@ -85,3 +85,27 @@ Browser QR	Tarayıcı QR
 Snowfall	Kar yağışı
 Animated falling snow and frosted ice cap on the island	Adada animasyonlu kar yağışı ve buz katmanı
 Animated falling snow and frosted ice cap on the dock	Dock üzerinde animasyonlu kar yağışı ve buz katmanı
+Blizzard	Tipi
+Cherry blossoms	Kiraz çiçeği
+Copy link	Bağlantıyı kopyala
+Downloading {} file(s)…	{} dosya indiriliyor…
+Effect density	Efekt yoğunluğu
+Effect wind	Efekt rüzgarı
+Filter files…	Dosyaları filtrele…
+Filter {}…	{} filtrele…
+Frost only	Yalnızca kırağı
+Horizontal drift velocity for falling particles	Düşen parçacıkların yatay rüzgar hızı
+Mixer	Karıştırıcı
+Particle amount and outer snow ridge thickness	Parçacık miktarı ve dış kar kalınlığı
+Pull ({})	Al ({})
+Save	Kaydet
+Scan with phone camera	Telefon kamerasıyla tarayın
+Select all	Tümünü seç
+Share QR	QR paylaş
+Snow, blizzard, frost only, warm embers, or cherry blossoms	Kar, tipi, kırağı, kor veya kiraz çiçeği
+Transfer cancelled	Aktarım iptal edildi
+Type a prompt, then pick an AI…	İstemi yazın ve bir YZ seçin…
+Up	Yukarı
+Warm embers	Sıcak korlar
+Weather effect	Hava efekti
+Works in Safari or Chrome on same Wi-Fi	Aynı Wi-Fi'de Safari veya Chrome'da çalışır

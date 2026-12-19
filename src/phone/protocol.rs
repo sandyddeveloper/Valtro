@@ -186,9 +186,15 @@ pub enum WireMsg {
     },
     BrowseReq {
         scope: BrowseScope,
+        #[serde(default)]
+        folder_id: Option<String>,
     },
     BrowseResp {
         scope: BrowseScope,
+        #[serde(default)]
+        folder_id: Option<String>,
+        #[serde(default)]
+        path_label: String,
         entries: Vec<RemoteEntry>,
     },
     PullFile {

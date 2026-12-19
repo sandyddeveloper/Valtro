@@ -99,6 +99,8 @@ fn protocol_envelopes_and_transfer_tokens_round_trip() {
         }),
         WireMsg::BrowseResp {
             scope: BrowseScope::Downloads,
+            folder_id: None,
+            path_label: String::new(),
             entries: vec![RemoteEntry {
                 id: "e1".into(),
                 name: "invoice.pdf".into(),

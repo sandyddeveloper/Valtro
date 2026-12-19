@@ -23,7 +23,7 @@ const ROW_H: f32 = 28.0;
 pub(super) const OUTPUT_ROW_H: f32 = 25.0;
 pub(super) const OUTPUT_GAP: f32 = 2.0;
 pub(super) const APP_ROW_H: f32 = 38.0;
-const APPS_BTN: f32 = 28.0;
+const APPS_BTN: f32 = 66.0;
 pub(super) const WHEEL_STEP: f32 = 42.0;
 pub(super) const DANGER: Rgba = Rgba(0xFF, 0x45, 0x3A, 0xFF);
 pub(super) const ON_ICON: Rgba = Rgba(0x10, 0x10, 0x12, 0xFF);
@@ -167,8 +167,10 @@ impl ControlsPanel {
             return;
         }
         let apps = RectF { x: chip.x + chip.w + 6.0, w: APPS_BTN, ..chip };
-        p.round_rect(apps, 12.0, fade(theme.text, 0x10));
-        p.icon(GLYPH_APPS, apps, 11.0, theme.subtext);
+        let mix = if st.apps.is_empty() { tr("Mixer").to_string() } else { format!("{} ({})", tr("Mixer"), st.apps.len()) };
+        p.round_rect(apps, 12.0, if st.apps.is_empty() { fade(theme.text, 0x10) } else { fade(theme.accent, 0x26) });
+        p.icon(GLYPH_APPS, RectF { x: apps.x + 6.0, w: 14.0, ..apps }, 10.5, if st.apps.is_empty() { theme.subtext } else { theme.accent });
+        p.text(&mix, RectF { x: apps.x + 20.0, w: apps.w - 24.0, ..apps }, &TextStyle { size: 10.5, weight: 600, color: if st.apps.is_empty() { theme.subtext } else { theme.text }, ..TextStyle::default() });
         hits.push(HitRegion { rect: apps, action: Action::Ctl(CtlAction::ShowApps), drag: false });
         let name = st.outputs.iter().find(|o| o.default).map_or(tr("No output device"), |o| o.name.as_str());
         p.round_rect(chip, 12.0, fade(theme.text, 0x10));
@@ -266,7 +268,8 @@ impl ControlsPanel {
         let mut y = body.y - self.apps_scroll;
         for (i, a) in st.apps.iter().enumerate() {
             if y + APP_ROW_H >= body.y && y <= body.y + body.h {
-                p.text(&a.name, RectF { x: body.x, y, w: body.w, h: 16.0 }, &name);
+                p.text(&a.name, RectF { x: body.x, y, w: body.w - 42.0, h: 16.0 }, &name);
+                p.text(&percent(a.level), RectF { x: body.x + body.w - 40.0, y, w: 40.0, h: 16.0 }, &TextStyle { size: 10.5, color: theme.subtext, align: Align::Right, mono: true, ..TextStyle::default() });
                 let (mute, bar) = app_row_rects(body, y);
                 p.icon(volume_glyph(a.level, a.muted), mute, 12.0, if a.muted { theme.subtext } else { theme.text });
                 hits.push(HitRegion { rect: mute, action: Action::Ctl(CtlAction::AppMute(i)), drag: false });

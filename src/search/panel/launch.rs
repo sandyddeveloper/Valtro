@@ -124,7 +124,7 @@ pub(super) fn open(t: &Target, name: &str) -> bool {
         Target::File(path) => return pins::launch(path),
         Target::Page(address) => system::open(address),
         Target::Web(words) => system::open(&format!("{WEB}{}", url_encode(words))),
-        Target::Answer(_) => return false,
+        Target::Answer(_) | Target::Color(_, _) | Target::PhoneFile { .. } => return false,
     }
     true
 }

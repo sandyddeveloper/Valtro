@@ -136,6 +136,7 @@ impl Host {
             self.tip.hide();
             return;
         }
+        self.bars[i].set_snow_hover(None);
         self.move_lens(i, None);
         self.set_hover(i, None);
     }

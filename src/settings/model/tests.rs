@@ -47,7 +47,7 @@ fn taskbar_page_edits_the_taskbar_section() {
             "enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "right_handle", "under",
             "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic",
             "network", "net_speed", "sound", "language", "battery", "quick", "clock",
-            "wheel_volume", "desktop", "desktop_line", "zoom", "snow", "speed", "height", "icons", "gap",
+            "wheel_volume", "desktop", "desktop_line", "zoom", "snow", "effect", "snow_wind", "snow_density", "speed", "height", "icons", "gap",
         ]
     );
 }
@@ -81,7 +81,7 @@ fn cards_of(title: &str) -> Vec<std::ops::Range<usize>> {
 fn rows_are_grouped_into_cards() {
     assert_eq!(cards_of("General"), [0..3, 3..9, 9..12, 12..13]);
     // The theme cards stand alone; sizes and corners each have their own card.
-    assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..11, 11..14]);
+    assert_eq!(cards_of("Appearance"), [0..1, 1..9, 9..14, 14..17]);
     let behaviour = cards_of("Behaviour");
     assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..5));
     assert_eq!(cards_of("Data & about"), [0..1, 1..2]);

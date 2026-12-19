@@ -1,13 +1,15 @@
 //! Interactive `Panel` controller for the Dynamic Island `Phone` tab (`PanelId::Phone`).
 
+use std::collections::HashSet;
 use std::path::PathBuf;
+use std::time::{Duration, Instant};
 
-use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RETURN};
+use windows::Win32::UI::Input::KeyboardAndMouse::VIRTUAL_KEY;
 
 use super::bt_bridge::{BtPhoneStatus, open_local_file, status_for};
 use super::protocol::{BrowseScope, CallActionCmd, CallPhase, DeviceCmd, MobileCall, MobileNotif, PhoneCaps, RemoteEntry, WireMsg};
 use super::store::{PairSession, PairedDevice};
-use super::{PhoneNews, begin_pairing, connected_device, reply_notif, send_files};
+use super::{PhoneNews, TransferView, begin_pairing, connected_device, reply_notif, send_files, set_cached_entries};
 use crate::clipboard::watch::{self, Payload};
 use crate::config::{Rgba, data_dir};
 use crate::events::AppEvent;
@@ -43,6 +45,13 @@ pub enum PhoneAction {
     SendReply,
     DismissNotif(String),
     Browse(BrowseScope),
+    OpenFolder { id: String, name: String },
+    FolderUp,
+    FocusFilter,
+    ToggleSelect(String),
+    SelectAllFiles,
+    PullSelected,
+    CancelTransfer,
     PullOpen { id: String, name: String, size: u64 },
     RefreshPair,
     CopyPairUri,
@@ -62,14 +71,20 @@ pub struct PhonePanel {
     pub call: MobileCall,
     pub notifs: Vec<MobileNotif>,
     pub scope: BrowseScope,
+    pub folder_stack: Vec<(Option<String>, String)>,
+    pub current_folder: Option<String>,
+    pub folder_label: String,
+    pub filter: Field,
+    pub selected: HashSet<String>,
     pub entries: Vec<RemoteEntry>,
     pub reply_to: Option<String>,
     pub input: Field,
     pub pair: Option<PairSession>,
     pub web_qr: bool,
     pub web_share: Option<(String, String, u16, Option<super::qr::QrMatrix>)>,
-    pub transfer: Option<(String, u64, u64, bool)>,
+    pub transfer: Option<TransferView>,
     pub status: Option<String>,
+    pub status_at: Option<Instant>,
     pub scroll: f32,
     pending_popups: Vec<PopupKind>,
 }
@@ -83,6 +98,11 @@ impl PhonePanel {
             s.bt = status_for(&d.name);
         }
         s
+    }
+
+    pub(super) fn set_status(&mut self, msg: String) {
+        self.status = Some(msg);
+        self.status_at = Some(Instant::now());
     }
 
     fn on_wire(&mut self, msg: &WireMsg, ctx: &mut Ctx) {
@@ -115,9 +135,12 @@ impl PhonePanel {
                 let _ = watch::write(ctx.hwnd, Payload::Text(text));
                 self.status = Some(tr("Clipboard updated from phone").into());
             }
-            WireMsg::BrowseResp { scope, entries } => {
+            WireMsg::BrowseResp { scope, folder_id, path_label, entries } => {
                 self.scope = *scope;
+                self.current_folder = folder_id.clone();
+                self.folder_label = path_label.clone();
                 self.entries = entries.clone();
+                set_cached_entries(entries.clone());
             }
             _ => {}
         }
@@ -153,10 +176,16 @@ impl Panel for PhonePanel {
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
         self.status = None;
+        self.status_at = None;
         self.input.release();
+        self.filter.release();
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
+        if self.status_at.is_some_and(|t| t.elapsed() >= Duration::from_secs(4)) {
+            self.status = None;
+            self.status_at = None;
+        }
         super::render::draw_panel(p, area, self, hits);
     }
 
@@ -184,8 +213,9 @@ impl Panel for PhonePanel {
                 self.status = Some(tr("Phone disconnected").into());
             }
             PhoneNews::Disconnected(_) => {}
-            PhoneNews::TransferProgress { name, done, total, sending } => {
-                self.transfer = Some((name.clone(), *done, *total, *sending));
+            PhoneNews::TransferProgress { name, done, total, sending, bps, index, count } => {
+                self.status_at = None;
+                self.transfer = Some(TransferView { name: name.clone(), done: *done, total: *total, sending: *sending, bps: *bps, index: *index, count: *count });
             }
             PhoneNews::Wire(w) => self.on_wire(w, ctx),
             PhoneNews::FileReceived { path, name, auto_open } => {
@@ -196,15 +226,15 @@ impl Panel for PhonePanel {
                 if *auto_open {
                     open_local_file(path);
                 }
-                self.status = Some(trf("Saved {}", &[name]));
+                self.set_status(trf("Saved {}", &[name]));
             }
             PhoneNews::FileSent { count, trouble } => {
                 self.transfer = None;
-                self.status = Some(trouble.clone().unwrap_or_else(|| trf("Sent {} file(s) to phone", &[count])));
+                self.set_status(trouble.clone().unwrap_or_else(|| trf("Sent {} file(s) to phone", &[count])));
             }
             PhoneNews::TransferTrouble(msg) => {
                 self.transfer = None;
-                self.status = Some(msg.clone());
+                self.set_status(msg.clone());
             }
         }
         true
@@ -219,36 +249,19 @@ impl Panel for PhonePanel {
     }
 
     fn on_char(&mut self, c: char, _ctx: &mut Ctx) -> bool {
-        if !self.input.active() {
-            return false;
-        }
-        self.input.type_char(c);
-        true
+        super::actions::on_char(self, c)
     }
 
     fn on_key(&mut self, key: VIRTUAL_KEY, _ctx: &mut Ctx) -> bool {
-        if !self.input.active() {
-            return false;
-        }
-        if key == VK_ESCAPE {
-            self.reply_to = None;
-            self.input.text.clear();
-            self.input.release();
-            return true;
-        }
-        if key == VK_RETURN && let Some(id) = self.reply_to.take() {
-            let text = self.input.text.trim().to_string();
-            if !text.is_empty() {
-                reply_notif(&id, &text);
-            }
-            self.input.text.clear();
-            return true;
-        }
-        false
+        super::actions::on_key(self, key)
     }
 
     fn holds_open(&self) -> bool {
-        self.input.active()
+        self.input.active() || self.filter.active()
+    }
+
+    fn tick_ms(&self) -> Option<u32> {
+        self.status_at.map(|_| 500)
     }
 
     fn on_wheel(&mut self, delta: i32) -> bool {

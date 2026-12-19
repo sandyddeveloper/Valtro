@@ -36,7 +36,7 @@ pub use taskbar::{
 pub use taskbar::normalize_status_order;
 pub use theme::{OPACITY_MIN, Theme, ThemeRegistry, WALLPAPER_THEME, set_wallpaper_theme};
 pub use types::{
-    Backdrop, CLOCK_SIZE_MAX, CLOCK_SIZE_MIN, Dodge, FollowMode, General, Idle, IslandCfg,
+    AmbientEffect, Backdrop, CLOCK_SIZE_MAX, CLOCK_SIZE_MIN, Dodge, FollowMode, General, Idle, IslandCfg,
     OpenOn, Rgba, Shape, SortBy,
 };
 

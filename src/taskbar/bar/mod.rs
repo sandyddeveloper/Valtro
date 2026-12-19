@@ -13,6 +13,7 @@
 mod draw;
 mod draw_items;
 mod layout_paint;
+mod snow;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
@@ -23,5 +24,6 @@ mod window;
 
 #[cfg(test)]
 pub(in crate::taskbar) use draw::{hit_at, hits_of};
+pub use snow::DockSnow;
 pub use types::{BarHit, BarScene, ICON, Mic, Net, Sound, TRAY_ICON, TaskCell, centred};
 pub use window::Bar;

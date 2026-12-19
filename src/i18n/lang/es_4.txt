@@ -85,3 +85,27 @@ Browser QR	QR Web
 Snowfall	Nevada
 Animated falling snow and frosted ice cap on the island	Nieve animada y borde helado en la isla
 Animated falling snow and frosted ice cap on the dock	Nieve animada y borde helado en la barra
+Blizzard	Ventisca
+Cherry blossoms	Flores de cerezo
+Copy link	Copiar enlace
+Downloading {} file(s)…	Descargando {} archivo(s)…
+Effect density	Densidad del efecto
+Effect wind	Viento del efecto
+Filter files…	Filtrar archivos…
+Filter {}…	Filtrar {}…
+Frost only	Solo escarcha
+Horizontal drift velocity for falling particles	Velocidad horizontal de las partículas
+Mixer	Mezclador
+Particle amount and outer snow ridge thickness	Cantidad de partículas y grosor del borde
+Pull ({})	Traer ({})
+Save	Guardar
+Scan with phone camera	Escanear con la cámara del móvil
+Select all	Todo
+Share QR	QR web
+Snow, blizzard, frost only, warm embers, or cherry blossoms	Nieve, ventisca, escarcha, brasas o cerezos
+Transfer cancelled	Transferencia cancelada
+Type a prompt, then pick an AI…	Escribe un prompt y elige una IA…
+Up	Subir
+Warm embers	Brasas cálidas
+Weather effect	Efecto climático
+Works in Safari or Chrome on same Wi-Fi	Funciona en Safari o Chrome en el mismo Wi-Fi

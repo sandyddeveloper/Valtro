@@ -5,6 +5,7 @@ use std::f32::consts::FRAC_PI_2;
 use windows::Foundation::Numerics::Vector2;
 
 use super::draw_items::{battery, clock, language, logo_colours, mic_look, net_look, net_speed, task, windows_logo};
+use super::snow::DockSnow;
 use super::types::{
     BarHit, BarScene, CHEVRON, GLYPH_MORE, GLYPH_QUICK, GLYPH_SEARCH, ICON, MIC_ICON, RIM, SEARCH_ICON, TRAY_ICON, centred, chevron_glyph,
 };
@@ -86,7 +87,8 @@ pub(super) struct Look<'a> {
     pub icons: f32,
     /// Its corners (DIP): square while it lies flat.
     pub radius: f32,
-    pub snow: bool,
+    pub snow: DockSnow,
+    pub outer_cap: bool,
 }
 
 impl Look<'_> {
@@ -107,14 +109,9 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     let (lit, dark) = (rim_point(body, 0.0, 0.0, side), rim_point(body, look.radius, 0.0, side));
     p.fading_stroke(&rim_path(body, look.radius, hair / 2.0, side), hair, RIM, lit, dark);
     draw_capsules(p, parts, body, look);
-    let snow_now = if look.snow { WinterSnow::now_ms() } else { 0 };
-    let snow_spec = SnowSpec {
-        cap_h: if side.is_vertical() { 4.5 } else { 6.8 },
-        corner_r: look.radius,
-        frost_corners: look.radius > 0.0,
-        density: 1.15,
-    };
-    if look.snow {
+    let snow_now = if look.snow.enabled { WinterSnow::now_ms() } else { 0 };
+    let snow_spec = look.snow.spec(look.side, look.radius, look.outer_cap);
+    if look.snow.enabled {
         WinterSnow::paint_back(p, body, snow_spec, snow_now);
     }
     let icon_k = spec.icon / ICON;
@@ -178,7 +175,7 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     if let Some(cell) = parts.desktop.filter(|_| scene.desktop_line) {
         p.round_rect(desktop_mark(cell, side), 1.0, faint);
     }
-    if look.snow {
+    if look.snow.enabled {
         WinterSnow::paint_cap(p, body, snow_spec, snow_now);
     }
 }

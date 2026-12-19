@@ -32,6 +32,7 @@ impl App {
             }
             WM_MOUSELEAVE => {
                 self.ptr.tracking_leave = false;
+                self.hover_x = None;
                 self.ptr.hover.set_pointer(None);
                 self.apply_hover();
                 self.schedule_collapse();
@@ -156,11 +157,14 @@ impl App {
         self.collapse_pending = false;
         unsafe { let _ = KillTimer(Some(self.hwnd()), TIMER_COLLAPSE); }
         self.track_leave();
-        if self.size == SizeClass::Expanded && !touch::from_finger() {
+        if !touch::from_finger() {
             let (x, y) = self.dip_from_lparam(lparam);
-            self.ptr.hover.set_pointer(Some((x, y)));
-            self.apply_hover();
-            self.wake_scrollbar_if_due(x, y);
+            self.hover_x = Some(x);
+            if self.size == SizeClass::Expanded {
+                self.ptr.hover.set_pointer(Some((x, y)));
+                self.apply_hover();
+                self.wake_scrollbar_if_due(x, y);
+            }
         }
         Some(LRESULT(0))
     }

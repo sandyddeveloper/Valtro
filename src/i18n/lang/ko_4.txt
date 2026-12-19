@@ -85,3 +85,27 @@ Browser QR	브라우저 QR
 Snowfall	눈 내림
 Animated falling snow and frosted ice cap on the island	아일랜드에 내리는 눈과 서리 캡 애니메이션
 Animated falling snow and frosted ice cap on the dock	독에 내리는 눈과 서리 캡 애니메이션
+Blizzard	눈보라
+Cherry blossoms	벚꽃
+Copy link	링크 복사
+Downloading {} file(s)…	{}개 파일 다운로드 중…
+Effect density	효과 밀도
+Effect wind	바람 속도
+Filter files…	파일 필터…
+Filter {}…	{} 필터…
+Frost only	서리만
+Horizontal drift velocity for falling particles	입자 수평 이동 속도
+Mixer	믹서
+Particle amount and outer snow ridge thickness	입자 수 및 바깥쪽 눈 두께
+Pull ({})	가져오기 ({})
+Save	저장
+Scan with phone camera	휴대폰 카메라로 스캔
+Select all	전체 선택
+Share QR	QR 공유
+Snow, blizzard, frost only, warm embers, or cherry blossoms	눈, 눈보라, 서리, 불씨 또는 벚꽃
+Transfer cancelled	전송 취소됨
+Type a prompt, then pick an AI…	프롬프트 입력 후 AI 선택…
+Up	위로
+Warm embers	따뜻한 불씨
+Weather effect	날씨 효과
+Works in Safari or Chrome on same Wi-Fi	같은 Wi-Fi의 Safari 또는 Chrome에서 작동

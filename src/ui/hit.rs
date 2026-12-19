@@ -25,6 +25,7 @@ pub enum Action {
     Shelf(crate::shelf::panel::ShelfAction),
     Time(crate::screentime::panel::TimeAction),
     Ai(usize),
+    AiPrompt(crate::ai::prompts::PromptAction),
     Listen(usize),
     VolumeBar,
     SetVolume(f32),

@@ -111,6 +111,18 @@ fn handle_conn(mut stream: TcpStream, token: &str, dir_fn: &dyn Fn() -> PathBuf,
             let html = page_html(token, &list_files(&dir_fn()));
             let _ = write_resp(&mut stream, "200 OK", "text/html; charset=utf-8", html.as_bytes());
         }
+        ("GET", "/shelf") => {
+            let html = super::web_shelf::shelf_page_html(token);
+            let _ = write_resp(&mut stream, "200 OK", "text/html; charset=utf-8", html.as_bytes());
+        }
+        ("GET", p) if p.starts_with("/shelf/dl/") => {
+            if let Ok(idx) = p["/shelf/dl/".len()..].parse::<usize>()
+                && super::web_shelf::serve_shelf_download(&mut stream, idx)
+            {
+                return;
+            }
+            let _ = write_resp(&mut stream, "404 Not Found", "text/plain", b"File not found");
+        }
         ("GET", p) if p.starts_with("/download/") => {
             let name = percent_decode(&p["/download/".len()..]);
             let safe = safe_filename(&name);

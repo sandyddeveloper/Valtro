@@ -85,3 +85,27 @@ Browser QR	QR דפדפן
 Snowfall	שלג
 Animated falling snow and frosted ice cap on the island	שלג מונפש וציפוי כפור באי
 Animated falling snow and frosted ice cap on the dock	שלג מונפש וציפוי כפור במעגן
+Blizzard	סופת שלגים
+Cherry blossoms	פריחת הדובדבן
+Copy link	העתק קישור
+Downloading {} file(s)…	מוריד {} קבצים…
+Effect density	צפיפות אפקט
+Effect wind	רוח אפקט
+Filter files…	סנן קבצים…
+Filter {}…	סנן {}…
+Frost only	כפור בלבד
+Horizontal drift velocity for falling particles	מהירות סחיפה אופקית לחלקיקים
+Mixer	מיקסר
+Particle amount and outer snow ridge thickness	כמות חלקיקים ועובי שכבת השלג
+Pull ({})	הורד ({})
+Save	שמור
+Scan with phone camera	סרוק עם מצלמת הטלפון
+Select all	בחר הכל
+Share QR	שתף QR
+Snow, blizzard, frost only, warm embers, or cherry blossoms	שלג, סופה, כפור, גחלים או פריחת דובדבן
+Transfer cancelled	ההעברה בוטלה
+Type a prompt, then pick an AI…	הקלד הנחיה ובחר בינה מלאכותית…
+Up	למעלה
+Warm embers	גחלים חמות
+Weather effect	אפקט מזג אוויר
+Works in Safari or Chrome on same Wi-Fi	עובד ב-Safari או Chrome באותו Wi-Fi

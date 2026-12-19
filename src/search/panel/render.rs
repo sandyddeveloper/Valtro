@@ -79,7 +79,7 @@ pub fn icon_of(t: &Target) -> Option<String> {
     match t {
         Target::App(id) => Some(format!("shell:AppsFolder\\{id}")),
         Target::File(path) => Some(path.clone()),
-        Target::Page(_) | Target::Web(_) | Target::Answer(_) => None,
+        Target::Page(_) | Target::Web(_) | Target::Answer(_) | Target::Color(_, _) | Target::PhoneFile { .. } => None,
     }
 }
 
@@ -89,7 +89,8 @@ fn glyph_of(t: &Target) -> char {
         Target::Page(_) => GLYPH_SETTINGS,
         Target::File(_) => GLYPH_FILE,
         Target::Web(_) => GLYPH_WEB,
-        Target::Answer(_) => GLYPH_SUM,
+        Target::Answer(_) | Target::Color(_, _) => GLYPH_SUM,
+        Target::PhoneFile { .. } => '\u{E8EA}',
     }
 }
 
@@ -163,6 +164,11 @@ impl SearchPanel {
     fn draw_icon(&self, p: &mut Painter, r: RectF, f: &Found) -> f32 {
         let icon = RectF { x: r.x + 9.0, y: r.y + (r.h - ICON) / 2.0, w: ICON, h: ICON };
         let color = p.theme.subtext;
+        if let Target::Color(rgba, _) = &f.target {
+            p.round_rect(icon, 5.0, *rgba);
+            p.round_rect_stroke(icon, 5.0, 1.0, faint(p.theme.text, 0x45));
+            return icon.x + ICON + 10.0;
+        }
         match icon_of(&f.target).and_then(|of| self.icons.get(&of)) {
             Some(bmp) => p.scaled_image(bmp, icon),
             None => p.icon(glyph_of(&f.target), icon, 14.0, color),

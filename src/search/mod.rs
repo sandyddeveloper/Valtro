@@ -3,6 +3,7 @@
 pub mod calc;
 #[cfg(test)]
 mod calc_tests;
+pub mod convert;
 pub mod index;
 #[cfg(test)]
 mod index_tests;
@@ -33,6 +34,8 @@ pub enum Target {
     File(String),
     Web(String),
     Answer(String),
+    Color(crate::config::Rgba, String),
+    PhoneFile { id: String, name: String, size: u64 },
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -133,9 +136,24 @@ fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<F
         let s = score(name, query).unwrap_or(40).max(10);
         (*times <= SAME_NAME).then(|| (s + FILE_AFTER, Found { name: name.into(), detail: short_folder(dir), target: Target::File(path.clone()) }))
     });
-    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_files).collect();
+    let of_phone = crate::phone::cached_entries()
+        .into_iter()
+        .filter(|e| !e.is_dir)
+        .filter_map(|e| {
+            let s = score(&e.name, query)?;
+            Some((
+                s + PAGE_AFTER + 2,
+                Found {
+                    name: e.name.clone(),
+                    detail: k!("Phone").into(),
+                    target: Target::PhoneFile { id: e.id, name: e.name, size: e.size },
+                },
+            ))
+        });
+    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_files).chain(of_phone).collect();
     all.sort_by_key(|(s, _)| *s);
     let web = Found { name: trf("Search the web for “{}”", &[&query]), detail: String::new(), target: Target::Web(query.into()) };
-    let answer = calc::eval(query).map(|v| Found { name: format!("= {}", calc::shown(v)), detail: k!("Copy").into(), target: Target::Answer(calc::shown(v)) });
+    let answer = convert::eval_smart(query)
+        .or_else(|| calc::eval(query).map(|v| Found { name: format!("= {}", calc::shown(v)), detail: k!("Copy").into(), target: Target::Answer(calc::shown(v)) }));
     answer.into_iter().chain(all.into_iter().map(|(_, f)| f).take(MOST)).chain([web]).collect()
 }

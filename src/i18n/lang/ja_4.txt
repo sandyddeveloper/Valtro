@@ -85,3 +85,27 @@ Browser QR	ブラウザQR
 Snowfall	降雪
 Animated falling snow and frosted ice cap on the island	アイランドに降る雪と氷のキャップを表示
 Animated falling snow and frosted ice cap on the dock	ドックに降る雪と氷のキャップを表示
+Blizzard	吹雪
+Cherry blossoms	桜吹雪
+Copy link	リンクをコピー
+Downloading {} file(s)…	{} 個のファイルをダウンロード中…
+Effect density	エフェクト密度
+Effect wind	風の強さ
+Filter files…	ファイルを絞り込む…
+Filter {}…	{} を絞り込む…
+Frost only	霜のみ
+Horizontal drift velocity for falling particles	粒子の水平方向の風速
+Mixer	ミキサー
+Particle amount and outer snow ridge thickness	粒子の数と外側の積雪の厚み
+Pull ({})	取得 ({})
+Save	保存
+Scan with phone camera	スマホのカメラでスキャン
+Select all	すべて選択
+Share QR	QR共有
+Snow, blizzard, frost only, warm embers, or cherry blossoms	雪・吹雪・霜・火の粉・桜から選択
+Transfer cancelled	転送をキャンセルしました
+Type a prompt, then pick an AI…	プロンプトを入力してAIを選択…
+Up	上へ
+Warm embers	焚き火の火の粉
+Weather effect	季節エフェクト
+Works in Safari or Chrome on same Wi-Fi	同じWi-FiのSafariまたはChromeで動作します

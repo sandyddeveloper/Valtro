@@ -105,10 +105,25 @@ object ValtroTransfer {
         onActivity("Received $safeName from PC")
     }
 
+    private fun findInTree(root: DocumentFile, targetUri: String, depth: Int = 0): DocumentFile? {
+        if (depth > 5) return null
+        val files = root.listFiles()
+        for (f in files) {
+            if (f.uri.toString() == targetUri) return f
+        }
+        for (f in files) {
+            if (f.isDirectory) {
+                val found = findInTree(f, targetUri, depth + 1)
+                if (found != null) return found
+            }
+        }
+        return null
+    }
+
     private fun serveSharedFile(ctx: Context, remoteId: String, name: String, size: Long, out: OutputStream, onActivity: (String) -> Unit) {
         val treeStr = ctx.getSharedPreferences("valtro_companion", Context.MODE_PRIVATE).getString("shared_tree_uri", null) ?: return
         val tree = DocumentFile.fromTreeUri(ctx, Uri.parse(treeStr)) ?: return
-        val target = tree.listFiles().firstOrNull { it.uri.toString() == remoteId } ?: return
+        val target = findInTree(tree, remoteId)?.takeIf { !it.isDirectory } ?: return
         ctx.contentResolver.openInputStream(target.uri)?.use { inp ->
             if (streamWithProgress(name, size, sending = true, digest = null, inp, out)) {
                 out.flush()
@@ -180,31 +195,37 @@ object ValtroTransfer {
         }
     }
 
-    fun browseSharedFolder(ctx: Context, scope: String = "recent"): List<JSONObject> {
-        val treeStr = ctx.getSharedPreferences("valtro_companion", Context.MODE_PRIVATE).getString("shared_tree_uri", null) ?: return emptyList()
-        val tree = runCatching { DocumentFile.fromTreeUri(ctx, Uri.parse(treeStr)) }.getOrNull() ?: return emptyList()
-        return tree.listFiles().asSequence()
-            .filter { !it.isDirectory && it.name != null }
+    fun browseSharedFolder(ctx: Context, scope: String = "recent", folderId: String? = null): Pair<String, List<JSONObject>> {
+        val treeStr = ctx.getSharedPreferences("valtro_companion", Context.MODE_PRIVATE).getString("shared_tree_uri", null)
+            ?: return "Shared" to emptyList()
+        val tree = runCatching { DocumentFile.fromTreeUri(ctx, Uri.parse(treeStr)) }.getOrNull()
+            ?: return "Shared" to emptyList()
+        val current = folderId?.takeIf { it.isNotBlank() }?.let { findInTree(tree, it)?.takeIf { d -> d.isDirectory } } ?: tree
+        val label = current.name ?: "Shared"
+        val items = current.listFiles().asSequence()
+            .filter { it.name != null }
             .filter { f ->
+                if (f.isDirectory) return@filter true
                 val mime = f.type.orEmpty()
                 val name = f.name.orEmpty().lowercase()
                 when (scope) {
-                    "photos" -> mime.startsWith("image/") || mime.startsWith("video/") || name.endsWith(".jpg") || name.endsWith(".png")
-                    "documents" -> mime.startsWith("application/") || mime.startsWith("text/") || name.endsWith(".pdf") || name.endsWith(".docx")
+                    "photos" -> mime.startsWith("image/") || mime.startsWith("video/") || name.endsWith(".jpg") || name.endsWith(".png") || name.endsWith(".webp")
+                    "documents" -> mime.startsWith("application/") || mime.startsWith("text/") || name.endsWith(".pdf") || name.endsWith(".docx") || name.endsWith(".txt")
                     else -> true
                 }
             }
-            .sortedByDescending { it.lastModified() }
-            .take(40)
+            .sortedWith(compareByDescending<DocumentFile> { it.isDirectory }.thenByDescending { if (it.isDirectory) 0L else it.lastModified() }.thenBy { it.name.orEmpty().lowercase() })
+            .take(60)
             .map { f ->
                 JSONObject()
                     .put("id", f.uri.toString())
                     .put("name", f.name!!)
-                    .put("size", f.length())
-                    .put("is_dir", false)
-                    .put("mime", f.type ?: "application/octet-stream")
+                    .put("size", if (f.isDirectory) 0L else f.length())
+                    .put("is_dir", f.isDirectory)
+                    .put("mime", if (f.isDirectory) "inode/directory" else f.type ?: "application/octet-stream")
                     .put("modified_ms", f.lastModified())
             }.toList()
+        return label to items
     }
 
     private fun readHeaderLine(inp: InputStream): String? {

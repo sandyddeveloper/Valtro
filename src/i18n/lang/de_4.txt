@@ -85,3 +85,27 @@ Browser QR	Browser-QR
 Snowfall	Schneefall
 Animated falling snow and frosted ice cap on the island	Animierter Schneefall und Eiskappe auf dem Island
 Animated falling snow and frosted ice cap on the dock	Animierter Schneefall und Eiskappe auf dem Dock
+Blizzard	Schneesturm
+Cherry blossoms	Kirschblüten
+Copy link	Link kopieren
+Downloading {} file(s)…	{} Datei(en) werden geladen…
+Effect density	Effektdichte
+Effect wind	Effektwind
+Filter files…	Dateien filtern…
+Filter {}…	{} filtern…
+Frost only	Nur Frost
+Horizontal drift velocity for falling particles	Horizontale Driftgeschwindigkeit der Partikel
+Mixer	Mixer
+Particle amount and outer snow ridge thickness	Partikelmenge und Dicke der Schneekante
+Pull ({})	Laden ({})
+Save	Speichern
+Scan with phone camera	Mit Handykamera scannen
+Select all	Alle wählen
+Share QR	QR teilen
+Snow, blizzard, frost only, warm embers, or cherry blossoms	Schnee, Blizzard, nur Frost, Glut oder Kirschblüten
+Transfer cancelled	Übertragung abgebrochen
+Type a prompt, then pick an AI…	Prompt eingeben und KI wählen…
+Up	Hoch
+Warm embers	Warme Glut
+Weather effect	Wettereffekt
+Works in Safari or Chrome on same Wi-Fi	Funktioniert in Safari oder Chrome im selben WLAN

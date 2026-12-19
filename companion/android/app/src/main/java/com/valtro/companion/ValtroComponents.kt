@@ -221,3 +221,44 @@ fun TransferProgressCard(t: TransferProgress) {
         }
     }
 }
+
+@Composable
+fun UpdateBannerCard(
+    update: AppUpdate,
+    onInstall: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF10223E)),
+        border = BorderStroke(1.dp, ValtroColors.Primary.copy(alpha = 0.45f)),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Update Available · ${update.tag}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ValtroColors.OnSurface)
+                Spacer(modifier = Modifier.height(2.dp))
+                Text("Tap to download signed Valtro APK", fontSize = 11.5.sp, color = ValtroColors.OnSurfaceVariant)
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(
+                onClick = onInstall,
+                shape = RoundedCornerShape(10.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = ValtroColors.Primary),
+            ) {
+                Text("Update APK", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                "×",
+                fontSize = 18.sp,
+                color = ValtroColors.OnSurfaceVariant,
+                modifier = Modifier.clickable(onClick = onDismiss).padding(horizontal = 6.dp, vertical = 2.dp),
+            )
+        }
+    }
+}

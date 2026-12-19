@@ -26,6 +26,8 @@ impl App {
 
     /// Lightweight animation frame redraw for continuous snowfall without resetting idle/lyric timers.
     pub(super) fn redraw_snow(&mut self) {
+        let active = self.cfg.current.island.snow && self.size != SizeClass::Slim;
+        crate::render::snow::WinterSnow::step_accumulation(&mut self.snow_acc, active, self.hover_x.is_some(), SNOW_MS as f32 / 1000.0);
         self.redraw_core(false);
     }
 
@@ -35,13 +37,23 @@ impl App {
         let sh = shoulder_dip(&self.cfg.current.island, self.size);
         let full = RectF { x: sh, y: 0.0, w: cw - 2.0 * sh, h: ch };
         let size = self.size;
-        let snow_on = self.cfg.current.island.snow && size != SizeClass::Slim;
+        let island_cfg = &self.cfg.current.island;
+        let snow_on = island_cfg.snow && size != SizeClass::Slim;
         let snow_now = if snow_on { WinterSnow::now_ms() } else { 0 };
+        let outer_cap = snow_on
+            && island_cfg.shape == crate::config::Shape::Floating
+            && island_cfg.top_offset >= 5.5
+            && island_cfg.effect != crate::config::AmbientEffect::Embers;
         let snow_spec = SnowSpec {
-            cap_h: if size == SizeClass::Expanded { 7.6 } else { 5.0 },
-            corner_r: if size == SizeClass::Expanded { self.cfg.current.island.radius_expanded } else { self.cfg.current.island.radius_collapsed },
+            cap_h: if size == SizeClass::Expanded { 7.6 } else { 5.2 },
+            corner_r: if size == SizeClass::Expanded { island_cfg.radius_expanded } else { island_cfg.radius_collapsed },
             frost_corners: true,
-            density: if size == SizeClass::Expanded { 1.15 } else { 1.0 },
+            density: if size == SizeClass::Expanded { 1.15 } else { 1.0 } * island_cfg.snow_density,
+            effect: island_cfg.effect,
+            wind: island_cfg.snow_wind,
+            hover_x: self.hover_x,
+            accumulation: self.snow_acc,
+            outer_cap,
         };
         let active = self.active;
         let marker = self.ptr.tab_slide.frame(Self::now_ms());
@@ -118,6 +130,18 @@ impl App {
         if let Err(e) = res {
             log::debug(&format!("redraw failed: {e}"));
         }
+        let frost_spec = if snow_on && self.visual.is_seen() { Some(snow_spec) } else { None };
+        if let Err(e) = self.visual.paint_frost(
+            &self.dev,
+            self.monitor.scale,
+            ((cw - 2.0 * sh) * self.monitor.scale).round(),
+            &theme,
+            &self.text,
+            frost_spec,
+            snow_now,
+        ) {
+            log::debug(&format!("frost cap failed: {e}"));
+        }
         let seen = crate::ui::scroll::take();
         self.hits = hits;
         self.ptr.hover.set_shapes(shapes);
@@ -183,6 +207,7 @@ impl App {
                 if want_snow {
                     SetTimer(Some(self.hwnd()), TIMER_SNOW, SNOW_MS, None);
                 } else {
+                    self.snow_acc = 0.65;
                     let _ = KillTimer(Some(self.hwnd()), TIMER_SNOW);
                 }
             }

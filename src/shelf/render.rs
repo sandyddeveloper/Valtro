@@ -85,6 +85,9 @@ impl ShelfPanel {
             right = b.x - GAP;
         };
         pill(p, None, tr("Clear"), ShelfAction::Clear);
+        if !self.items.is_empty() && crate::phone::shelf_share_url().is_some() {
+            pill(p, Some('\u{ED14}'), tr("Share QR"), ShelfAction::ToggleQr);
+        }
         if crate::phone::connected_device().is_some() && !self.items.is_empty() {
             pill(p, Some('\u{E8EA}'), tr("Phone"), ShelfAction::SendPhone);
         }
@@ -138,15 +141,24 @@ impl ShelfPanel {
         hits.push(HitRegion { rect: x, action: Action::Shelf(ShelfAction::Remove(i.path.clone())), drag: false });
     }
 
-    pub(super) fn draw_transfer(&self, p: &mut Painter, r: RectF) {
+    pub(super) fn draw_transfer(&self, p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
         p.round_rect(r, 8.0, faint(theme.text, 0x10));
-        if let Some((name, done, total)) = &self.transfer {
-            let pct = if *total > 0 { (*done * 100 / *total).min(100) } else { 0 };
-            let frac = if *total > 0 { *done as f32 / *total as f32 } else { 0.0 };
-            let label = format!("{name} · {pct}%");
-            p.text(&label, RectF { x: r.x + 10.0, y: r.y + 2.0, w: r.w - 20.0, h: 14.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() });
-            p.progress(RectF { x: r.x + 10.0, y: r.y + 18.0, w: r.w - 20.0, h: 4.0 }, frac, theme.accent);
+        if let Some(trv) = &self.transfer {
+            let pct = if trv.total > 0 { (trv.done * 100 / trv.total).min(100) } else { 0 };
+            let frac = if trv.total > 0 { trv.done as f32 / trv.total as f32 } else { 0.0 };
+            let q = if trv.count > 1 { format!("{}/{} · ", trv.index, trv.count) } else { String::new() };
+            let spd = crate::phone::format_bps(trv.bps);
+            let tail = if spd.is_empty() { String::new() } else { format!(" · {spd}") };
+            let label = format!("{q}{} · {pct}%{tail}", trv.name);
+            let cancel_w = 56.0;
+            let bar_w = (r.w - 28.0 - cancel_w).max(60.0);
+            p.text(&label, RectF { x: r.x + 10.0, y: r.y + 2.0, w: bar_w, h: 14.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() });
+            p.progress(RectF { x: r.x + 10.0, y: r.y + 18.0, w: bar_w, h: 4.0 }, frac, theme.accent);
+            let cancel_r = RectF { x: r.x + r.w - cancel_w - 8.0, y: r.y + 3.0, w: cancel_w, h: 18.0 };
+            p.round_rect(cancel_r, 5.0, Rgba(0xEF, 0x44, 0x44, 0x38));
+            p.text(tr("Cancel"), cancel_r, &TextStyle { size: 10.0, weight: 600, color: Rgba(0xFF, 0x9E, 0x9E, 0xFF), align: Align::Center, ..TextStyle::default() });
+            hits.push(HitRegion { rect: cancel_r, action: Action::Shelf(ShelfAction::CancelPhone), drag: false });
         } else if let Some(note) = &self.phone_note {
             p.text(note, RectF { x: r.x + 10.0, y: r.y + 5.0, w: r.w - 20.0, h: 16.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
         }

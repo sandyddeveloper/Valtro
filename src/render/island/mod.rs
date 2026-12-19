@@ -3,6 +3,7 @@
 pub mod anim;
 pub mod bars;
 mod effects;
+mod frost;
 #[cfg(test)]
 mod tests;
 
@@ -20,6 +21,7 @@ use self::anim::CompositorAnimations as Anim;
 use self::bars::EqualizerVisual;
 use crate::config::{Backdrop, Rgba, Theme};
 use crate::render::device::RenderDevice;
+use self::frost::FrostCap;
 use crate::render::shoulder::Shoulders;
 
 /// Encapsulates the Windows.UI.Composition tree, spring animations, glass brushes, and surface.
@@ -42,6 +44,7 @@ pub struct IslandVisual {
     pub(super) hwnd: isize,
     pub(super) dev_compositor: Compositor,
     pub(super) shoulders: Shoulders,
+    frost: FrostCap,
     pub(super) anchor: CompositionPropertySet,
     pub(super) content_from_island: bool,
     pub(super) content_after: Option<Vector3>,
@@ -94,6 +97,7 @@ impl IslandVisual {
         Self::bind_surface(c, &content, &surface)?;
 
         let shoulders = Shoulders::new(c, &dev.d2d_factory, &root, &island)?;
+        let frost = FrostCap::new(c, &root, &island)?;
         let anchor = c.CreatePropertySet()?;
         anchor.InsertVector3(&HSTRING::from("at"), Vector3::default())?;
         let pin = c.CreateExpressionAnimationWithExpression(&HSTRING::from("anchor.at - island.Offset"))?;
@@ -122,6 +126,7 @@ impl IslandVisual {
             hwnd: hwnd.0 as isize,
             dev_compositor: c.clone(),
             shoulders,
+            frost,
             anchor,
             content_from_island: false,
             content_after: None,
@@ -158,6 +163,21 @@ impl IslandVisual {
     pub fn set_visible(&self, visible: bool) -> Result<()> { self.root.SetIsVisible(visible) }
     pub fn is_seen(&self) -> bool { self.seen }
     pub fn content_surface(&self) -> &CompositionDrawingSurface { &self.surface }
+
+    /// Repaints or hides the unclipped outer-edge ambient cap floating above the pill top border.
+    #[allow(clippy::too_many_arguments)]
+    pub fn paint_frost(
+        &mut self,
+        dev: &RenderDevice,
+        scale: f32,
+        width_px: f32,
+        theme: &Theme,
+        text: &crate::ui::painter::TextCache,
+        spec: Option<crate::render::snow::SnowSpec>,
+        now_ms: u64,
+    ) -> Result<()> {
+        self.frost.paint(dev, scale, width_px, theme, text, spec, now_ms)
+    }
 
     pub fn settle_content(&mut self) -> Result<()> {
         match self.content_after.take() {

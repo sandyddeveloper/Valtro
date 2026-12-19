@@ -109,8 +109,13 @@ object ValtroProtocol {
     fun clipboardPushJson(text: String): JSONObject =
         JSONObject().put("type", "clipboard_push").put("text", text)
 
-    fun browseRespJson(scope: String, entries: List<JSONObject>): JSONObject =
-        JSONObject().put("type", "browse_resp").put("scope", scope).put("entries", JSONArray(entries))
+    fun browseRespJson(scope: String, folderId: String?, pathLabel: String, entries: List<JSONObject>): JSONObject =
+        JSONObject()
+            .put("type", "browse_resp")
+            .put("scope", scope)
+            .put("folder_id", folderId)
+            .put("path_label", pathLabel)
+            .put("entries", JSONArray(entries))
 
     fun transferToken(secret: ByteArray, mode: String, name: String, size: Long): String =
         ValtroCrypto.hexEncode(ValtroCrypto.hmacSha256(secret, "XFER:$mode:$name:$size".toByteArray()))

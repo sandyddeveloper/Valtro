@@ -3,7 +3,10 @@
 use std::collections::HashMap;
 use std::time::Instant;
 
+use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RETURN};
+
 use super::motion::{Drag, Motion, tile};
+use super::prompts::{PromptAction, PromptBar, copy_and_prefill};
 use super::{Face, Tile, reordered, tiles};
 use crate::config::Rgba;
 use crate::controls::system;
@@ -27,6 +30,7 @@ pub struct AiPanel {
     pub(super) motion: HashMap<String, Motion>,
     pub(super) last_step: Option<Instant>,
     pub(super) animating: bool,
+    pub(super) prompts: PromptBar,
 }
 
 impl Default for AiPanel {
@@ -40,6 +44,7 @@ impl Default for AiPanel {
             motion: HashMap::new(),
             last_step: None,
             animating: false,
+            prompts: PromptBar::default(),
         }
     }
 }
@@ -47,8 +52,9 @@ impl Default for AiPanel {
 impl AiPanel {
     fn open_tile(&self, index: usize, ctx: &mut Ctx) {
         if let Some(item) = self.tiles.get(index) {
+            let url = copy_and_prefill(ctx.hwnd, &item.target, &self.prompts.input.text);
             if super::is_site(&item.target) {
-                system::open(&item.target);
+                system::open(&url);
             } else if super::opens(&item.target) && !crate::taskbar::pins::invoke_item(&item.target) {
                 crate::log::debug("ai: the app did not start");
             }
@@ -63,6 +69,7 @@ impl Panel for AiPanel {
     }
 
     fn on_open(&mut self, ctx: &mut Ctx) {
+        self.prompts.load();
         self.tiles = tiles(&ctx.cfg.ai);
         self.drag = None;
         self.reset_motion();
@@ -72,8 +79,37 @@ impl Panel for AiPanel {
     }
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
+        self.prompts.input.release();
         self.cancel_drag();
         self.reset_motion();
+    }
+
+    fn holds_open(&self) -> bool {
+        self.prompts.input.active()
+    }
+
+    fn on_char(&mut self, c: char, _ctx: &mut Ctx) -> bool {
+        if !self.prompts.input.active() {
+            return false;
+        }
+        self.prompts.input.type_char(c);
+        true
+    }
+
+    fn on_key(&mut self, key: VIRTUAL_KEY, _ctx: &mut Ctx) -> bool {
+        if !self.prompts.input.active() {
+            return false;
+        }
+        if key == VK_ESCAPE {
+            self.prompts.input.release();
+            return true;
+        }
+        if key == VK_RETURN {
+            self.prompts.save_snippet();
+            self.prompts.input.release();
+            return true;
+        }
+        false
     }
 
     fn tick_ms(&self) -> Option<u32> {
@@ -153,16 +189,17 @@ impl Panel for AiPanel {
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
-        if self.area.is_some_and(|prev| !super::motion::same_area(prev, area)) {
+        let grid = self.prompts.draw(p, area, hits);
+        if self.area.is_some_and(|prev| !super::motion::same_area(prev, grid)) {
             self.motion.clear();
             self.floating = self.drag.as_ref().filter(|drag| drag.active).map(|drag| drag.key.clone());
         }
-        self.area = Some(area);
+        self.area = Some(grid);
 
         let animate = crate::ui::hover::animations_on();
         let now = Instant::now();
         let dt = self.last_step.map_or(0.0, |prev| now.duration_since(prev).as_secs_f32());
-        self.step_motion(area, dt, animate);
+        self.step_motion(grid, dt, animate);
         self.last_step = self.animating.then_some(now);
 
         let theme = p.theme.clone();
@@ -173,7 +210,7 @@ impl Panel for AiPanel {
         if let Some(drag) = self.drag.as_ref().filter(|drag| drag.active) {
             let lift = self.motion.get(&drag.key).map_or(1.0, |state| state.lift.pos).clamp(0.0, 1.0);
             if lift > 0.01 && drag.index < count {
-                let slot = tile(drag.index, count, area);
+                let slot = tile(drag.index, count, grid);
                 p.round_rect(slot, RADIUS, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, (16.0 * lift).round() as u8));
                 p.round_rect_stroke(slot, RADIUS, 1.25, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, (96.0 * lift).round() as u8));
             }
@@ -181,7 +218,7 @@ impl Panel for AiPanel {
 
         let mut floating_draw: Option<(usize, RectF, f32)> = None;
         for idx in 0..count {
-            let slot = tile(idx, count, area);
+            let slot = tile(idx, count, grid);
             let key = &self.tiles[idx].key;
             let (rect, lift) = match self.motion.get(key) {
                 Some(state) => (RectF { x: state.x.pos, y: state.y.pos, w: slot.w, h: slot.h }, state.lift.pos),
@@ -205,8 +242,29 @@ impl Panel for AiPanel {
     }
 
     fn on_action(&mut self, action: &Action, ctx: &mut Ctx) -> bool {
-        if let Action::Ai(index) = action {
-            self.open_tile(*index, ctx);
+        match action {
+            Action::Ai(index) => {
+                self.open_tile(*index, ctx);
+            }
+            Action::AiPrompt(pa) => match pa {
+                PromptAction::Focus => self.prompts.input.focus(ctx.hwnd),
+                PromptAction::Save => { return self.prompts.save_snippet(); }
+                PromptAction::Clear => {
+                    self.prompts.input.text.clear();
+                    return true;
+                }
+                PromptAction::Use(idx) => {
+                    if let Some(s) = self.prompts.snippets.get(*idx) {
+                        self.prompts.input.text = s.clone();
+                        return true;
+                    }
+                }
+                PromptAction::Remove(idx) => {
+                    self.prompts.remove_snippet(*idx);
+                    return true;
+                }
+            },
+            _ => {}
         }
         false
     }

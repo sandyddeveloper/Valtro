@@ -5,6 +5,7 @@ pub mod panel;
 #[cfg(test)]
 mod panel_tests;
 mod render;
+mod share_qr;
 
 use std::io::ErrorKind;
 use std::path::Path;

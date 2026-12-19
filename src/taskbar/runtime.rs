@@ -117,7 +117,12 @@ fn sync_slot(slot: &mut Option<Host>, cfg: &Config, dev: &RenderDevice, tx: &Eve
         for b in &mut h.bars {
             b.visual.set_pace(h.cfg.speed.pace());
             b.set_status_order(&h.cfg.status_order);
-            b.snow = h.cfg.snow;
+            let snow_pad_changed = b.snow.enabled != h.cfg.snow
+                || (b.snow.effect == crate::config::AmbientEffect::Embers) != (h.cfg.effect == crate::config::AmbientEffect::Embers);
+            b.snow.sync_cfg(&h.cfg);
+            if snow_pad_changed {
+                let _ = b.place(&h.dev);
+            }
         }
         if pins_changed {
             h.load_pins();

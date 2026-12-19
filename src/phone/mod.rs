@@ -4,10 +4,12 @@ pub mod actions;
 pub mod bt_bridge;
 pub mod crypto;
 pub mod discovery;
+mod files_view;
 pub mod panel;
 pub mod protocol;
 pub mod qr;
 mod qr_ecc;
+pub mod queue;
 pub mod render;
 pub mod store;
 #[cfg(test)]
@@ -15,11 +17,13 @@ mod tests;
 pub mod transfer;
 pub mod transport;
 pub mod web;
+pub mod web_shelf;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
+pub use queue::{TransferView, cached_entries, cancel_transfer, format_bps, set_cached_entries};
 use protocol::{BrowseScope, CallActionCmd, DeviceCmd, WireMsg};
 use store::{PairSession, PairedDevice, PhoneStore};
 use transport::ActiveSession;
@@ -34,7 +38,15 @@ pub enum PhoneNews {
     Connected(PairedDevice),
     Disconnected(String),
     Wire(WireMsg),
-    TransferProgress { name: String, done: u64, total: u64, sending: bool },
+    TransferProgress {
+        name: String,
+        done: u64,
+        total: u64,
+        sending: bool,
+        bps: u64,
+        index: usize,
+        count: usize,
+    },
     FileReceived { path: String, name: String, auto_open: bool },
     FileSent { count: usize, trouble: Option<String> },
     TransferTrouble(String),
@@ -157,6 +169,18 @@ pub fn web_share_url() -> Option<(String, String, u16)> {
     Some((url, ip, d.web_port))
 }
 
+pub fn set_shelf_share(paths: Vec<PathBuf>) {
+    web_shelf::set_shelf_share(paths);
+}
+
+pub fn shelf_share_url() -> Option<(String, String, u16)> {
+    let guard = slot().lock().ok()?;
+    let d = guard.as_ref()?;
+    let ip = discovery::local_ipv4();
+    let url = format!("http://{ip}:{}/shelf?t={}", d.web_port, d.web_token);
+    Some((url, ip, d.web_port))
+}
+
 /// Starts or refreshes an active QR pairing session and broadcasts a LAN announcement.
 pub fn begin_pairing() -> Option<PairSession> {
     let guard = slot().lock().ok()?;
@@ -226,7 +250,9 @@ pub fn call_cmd(action: CallActionCmd, number: Option<String>) -> bool { send_wi
 pub fn dial(number: &str) -> bool { send_wire(WireMsg::Dial { number: number.trim().to_string() }) }
 pub fn reply_notif(id: &str, text: &str) -> bool { send_wire(WireMsg::NotifReply { id: id.to_string(), text: text.to_string() }) }
 pub fn dismiss_notif(id: &str) -> bool { send_wire(WireMsg::NotifDismiss { id: id.to_string() }) }
-pub fn request_browse(scope: BrowseScope) -> bool { send_wire(WireMsg::BrowseReq { scope }) }
+pub fn request_browse(scope: BrowseScope, folder_id: Option<String>) -> bool {
+    send_wire(WireMsg::BrowseReq { scope, folder_id })
+}
 pub fn push_clipboard(text: &str) -> bool { send_wire(WireMsg::ClipboardPush { text: text.to_string() }) }
 pub fn open_url(url: &str) -> bool { send_wire(WireMsg::OpenUrl { url: url.trim().to_string() }) }
 
@@ -240,55 +266,19 @@ fn active_session(tx: &EventSender) -> Option<(ActiveSession, [u8; 32])> {
     Some((session, secret))
 }
 
-fn emit_progress(tx: &EventSender, last: &mut std::time::Instant, sending: bool, n: &str, d: u64, t: u64) {
-    if d == 0 || d == t || last.elapsed() >= std::time::Duration::from_millis(45) {
-        *last = std::time::Instant::now();
-        tx.send(AppEvent::Phone(PhoneNews::TransferProgress { name: n.to_string(), done: d, total: t, sending }));
-    }
-}
-
 /// Streams local files from PC (e.g., Shelf) to the currently connected phone.
 pub fn send_files(paths: Vec<PathBuf>, auto_open: bool, tx: EventSender) {
     let Some((session, secret)) = active_session(&tx) else { return };
-    crate::net::spawn("phone-push-files", move || {
-        let mut ok_count = 0usize;
-        let mut first_err = None;
-        for p in paths {
-            let mut last = std::time::Instant::now();
-            let res = transfer::push_file_with_progress(&session.ip, session.file_port, &session.device.id, &secret, &p, auto_open, |n, d, t| {
-                emit_progress(&tx, &mut last, true, n, d, t);
-            });
-            match res {
-                Ok(name) => {
-                    ok_count += 1;
-                    let size = std::fs::metadata(&p).map_or(0, |m| m.len());
-                    if let Ok(mut ws) = session.writer.lock() {
-                        let _ = transport::write_encrypted(&mut ws, &session.secret, &WireMsg::FileOffer {
-                            name: name.clone(), size, sha256_hex: String::new(),
-                            token: transfer::token_for(&secret, "push", &name, size), auto_open,
-                        });
-                    }
-                }
-                Err(e) if first_err.is_none() => first_err = Some(e),
-                Err(_) => {}
-            }
-        }
-        tx.send(AppEvent::Phone(PhoneNews::FileSent { count: ok_count, trouble: first_err }));
-    });
+    queue::run_send_queue(session, secret, paths, auto_open, tx);
 }
 
 /// Pulls a remote file from the connected phone and emits `FileReceived` when ready.
 pub fn pull_file(remote_id: String, name: String, size: u64, open_after: bool, download_dir: String, tx: EventSender) {
+    pull_files(vec![(remote_id, name, size)], open_after, download_dir, tx);
+}
+
+/// Pulls one or more selected remote files from the connected phone sequentially.
+pub fn pull_files(items: Vec<(String, String, u64)>, open_after: bool, download_dir: String, tx: EventSender) {
     let Some((session, secret)) = active_session(&tx) else { return };
-    crate::net::spawn("phone-pull-file", move || {
-        let dest_root = transfer::downloads_dir(&download_dir);
-        let mut last = std::time::Instant::now();
-        let res = transfer::pull_file_with_progress(&session.ip, session.file_port, &session.device.id, &secret, &remote_id, &name, size, &dest_root, |n, d, t| {
-            emit_progress(&tx, &mut last, false, n, d, t);
-        });
-        match res {
-            Ok(local) => tx.send(AppEvent::Phone(PhoneNews::FileReceived { path: local, name, auto_open: open_after })),
-            Err(e) => tx.send(AppEvent::Phone(PhoneNews::TransferTrouble(e))),
-        }
-    });
+    queue::run_pull_queue(session, secret, items, open_after, download_dir, tx);
 }

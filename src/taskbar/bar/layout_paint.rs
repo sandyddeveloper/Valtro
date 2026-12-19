@@ -120,20 +120,21 @@ impl Bar {
         if self.lens.at_rest() {
             return self.settle(dock);
         }
-        let window = self.dock_for(len, rest_swell() + BUMP);
+        let raw_win = self.dock_for(len, rest_swell() + BUMP);
+        let window = self.padded_window(raw_win);
         self.dock = Some(dock);
         self.shrinking = false;
         if self.rect != window {
-            self.set_window(window)?;
+            self.set_window(raw_win)?;
         } else {
             self.clip(None);
         }
         let (r, sh) = (self.radius_px(), self.shoulder_px());
-        self.visual.set_shape(size_of_rect(dock), offset_in(dock, window), r, self.hang, sh, false)
+        self.visual.set_shape(size_of_rect(dock), offset_in(dock, self.rect), r, self.hang, sh, false)
     }
 
     /// Paints the last scene again, where everything already is.
-    pub fn repaint(&self, dev: &RenderDevice, text: &TextCache, theme: &Theme) {
+    pub fn repaint(&mut self, dev: &RenderDevice, text: &TextCache, theme: &Theme) {
         let (Some(scene), Some(dock)) = (&self.scene, self.dock) else { return };
         let s = self.monitor.scale;
         let at = offset_in(dock, self.rect);
@@ -144,6 +145,7 @@ impl Bar {
             w: dock.width() as f32 / s - 2.0 * dx,
             h: dock.height() as f32 / s - 2.0 * dy,
         };
+        let outer_cap = self.snow.uses_outer_cap(dock, self.monitor.rect, s);
         let look = Look {
             theme,
             side: self.side,
@@ -153,10 +155,16 @@ impl Bar {
             icons: self.icons,
             radius: self.radius_dip(),
             snow: self.snow,
+            outer_cap,
         };
         let res = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| paint(p, &self.parts, body, scene, &look));
         if let Err(e) = res {
             log::debug(&format!("taskbar draw failed: {e}"));
+        }
+        let frost = self.snow.enabled.then(|| self.snow.spec(self.side, self.radius_dip(), outer_cap));
+        let now = if self.snow.enabled { crate::render::snow::WinterSnow::now_ms() } else { 0 };
+        if let Err(e) = self.visual.paint_frost(dev, s, dock.width() as f32, theme, text, frost, now) {
+            log::debug(&format!("taskbar frost cap failed: {e}"));
         }
     }
 

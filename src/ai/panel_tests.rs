@@ -18,8 +18,9 @@ fn every_assistant_has_a_tile_of_its_own_with_room_for_its_name() {
             assert!(link.url.starts_with("https://"));
         }
     });
-    assert_eq!(hits.len(), LINKS.len());
-    let last = hits.last().unwrap().rect;
+    let tiles: Vec<_> = hits.iter().filter(|h| matches!(h.action, crate::ui::hit::Action::Ai(_))).collect();
+    assert_eq!(tiles.len(), LINKS.len());
+    let last = tiles.last().unwrap().rect;
     assert!(last.x + last.w <= AREA.w + 0.01 && last.y + last.h <= AREA.h + 0.01);
 }
 

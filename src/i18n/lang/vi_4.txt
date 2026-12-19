@@ -85,3 +85,27 @@ Browser QR	QR Web
 Snowfall	Tuyết rơi
 Animated falling snow and frosted ice cap on the island	Tuyết rơi động và lớp băng trên đảo
 Animated falling snow and frosted ice cap on the dock	Tuyết rơi động và lớp băng trên thanh dock
+Blizzard	Bão tuyết
+Cherry blossoms	Hoa anh đào
+Copy link	Sao chép liên kết
+Downloading {} file(s)…	Đang tải {} tệp…
+Effect density	Mật độ hiệu ứng
+Effect wind	Gió hiệu ứng
+Filter files…	Lọc tệp…
+Filter {}…	Lọc {}…
+Frost only	Chỉ sương giá
+Horizontal drift velocity for falling particles	Tốc độ gió ngang cho hạt rơi
+Mixer	Bộ trộn
+Particle amount and outer snow ridge thickness	Lượng hạt và độ dày tuyết viền
+Pull ({})	Tải ({})
+Save	Lưu
+Scan with phone camera	Quét bằng camera điện thoại
+Select all	Chọn hết
+Share QR	Chia sẻ QR
+Snow, blizzard, frost only, warm embers, or cherry blossoms	Tuyết, bão tuyết, sương giá, than hồng hoặc hoa đào
+Transfer cancelled	Đã hủy truyền tệp
+Type a prompt, then pick an AI…	Nhập lời nhắc rồi chọn AI…
+Up	Lên
+Warm embers	Than hồng ấm
+Weather effect	Hiệu ứng thời tiết
+Works in Safari or Chrome on same Wi-Fi	Mở bằng Safari hoặc Chrome trên cùng Wi-Fi

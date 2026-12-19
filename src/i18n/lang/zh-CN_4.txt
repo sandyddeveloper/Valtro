@@ -85,3 +85,27 @@ Browser QR	网页码
 Snowfall	飘雪
 Animated falling snow and frosted ice cap on the island	在灵动岛显示动态飘雪与冰霜顶盖
 Animated falling snow and frosted ice cap on the dock	在程序坞显示动态飘雪与冰霜顶盖
+Blizzard	暴风雪
+Cherry blossoms	樱花飘落
+Copy link	复制链接
+Downloading {} file(s)…	正在下载 {} 个文件…
+Effect density	粒子密度
+Effect wind	风力方向
+Filter files…	筛选文件…
+Filter {}…	筛选 {}…
+Frost only	仅冰霜
+Horizontal drift velocity for falling particles	粒子水平飘移风速
+Mixer	音量合成器
+Particle amount and outer snow ridge thickness	粒子数量与边缘积雪厚度
+Pull ({})	下载 ({})
+Save	保存
+Scan with phone camera	使用手机相机扫码
+Select all	全选
+Share QR	扫码分享
+Snow, blizzard, frost only, warm embers, or cherry blossoms	雪花、暴风雪、冰霜、暖炉余烬或樱花
+Transfer cancelled	传输已取消
+Type a prompt, then pick an AI…	输入提示词并选择 AI…
+Up	上一级
+Warm embers	暖炉余烬
+Weather effect	氛围特效
+Works in Safari or Chrome on same Wi-Fi	同一 Wi-Fi 下可用 Safari 或 Chrome 打开

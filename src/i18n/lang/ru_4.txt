@@ -85,3 +85,27 @@ Browser QR	QR Браузер
 Snowfall	Снегопад
 Animated falling snow and frosted ice cap on the island	Анимация падающего снега и инея на островке
 Animated falling snow and frosted ice cap on the dock	Анимация падающего снега и инея на панели
+Blizzard	Метель
+Cherry blossoms	Цветы сакуры
+Copy link	Копировать ссылку
+Downloading {} file(s)…	Загрузка {} файла(ов)…
+Effect density	Плотность эффекта
+Effect wind	Ветер эффекта
+Filter files…	Фильтр файлов…
+Filter {}…	Фильтр {}…
+Frost only	Только иней
+Horizontal drift velocity for falling particles	Горизонтальная скорость сноса частиц
+Mixer	Микшер
+Particle amount and outer snow ridge thickness	Количество частиц и толщина снежного края
+Pull ({})	Скачать ({})
+Save	Сохранить
+Scan with phone camera	Сканируйте камерой телефона
+Select all	Выбрать все
+Share QR	QR ссылка
+Snow, blizzard, frost only, warm embers, or cherry blossoms	Снег, метель, иней, угли или сакура
+Transfer cancelled	Передача отменена
+Type a prompt, then pick an AI…	Введите запрос и выберите ИИ…
+Up	Вверх
+Warm embers	Тёплые угли
+Weather effect	Погодный эффект
+Works in Safari or Chrome on same Wi-Fi	Работает в Safari и Chrome в одной сети Wi-Fi

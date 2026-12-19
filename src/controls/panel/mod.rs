@@ -141,6 +141,7 @@ impl Panel for ControlsPanel {
                 self.apps_open = !self.apps_open;
                 self.apps_scroll = 0.0;
                 self.outputs_open = false;
+                if self.apps_open { self.act(ControlAction::Rescan); }
                 true
             }
             CtlAction::AppMute(i) => self.toggle_app_mute(*i),

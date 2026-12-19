@@ -13,6 +13,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{BOOL, PCWSTR, Result, w};
 
 use super::draw_items::icon_scale_for;
+use super::snow::DockSnow;
 use super::types::{BarHit, BarScene, SHOULDER, flat_style, whole_px_dip};
 use crate::config::{BarShape, BarStyle, StatusItem, TaskbarCfg, VerticalAlign, resolved_status_order};
 use crate::layout::RectI;
@@ -81,7 +82,7 @@ pub struct Bar {
     pub(super) top: bool,
     pub(super) style: BarStyle,
     pub(super) status_order: [StatusItem; 8],
-    pub(in crate::taskbar) snow: bool,
+    pub(in crate::taskbar) snow: DockSnow,
 }
 
 fn register_class() {
@@ -225,7 +226,7 @@ impl Bar {
             top,
             style,
             status_order: resolved_status_order(&cfg.status_order),
-            snow: cfg.snow,
+            snow: DockSnow::from_cfg(cfg),
         };
         bar.place(dev)?;
         drop::accept(hwnd);
@@ -238,7 +239,8 @@ impl Bar {
         let s = self.monitor.scale;
         self.area = geometry::reserve_rect(self.monitor.rect, s, self.thick + rest_swell(), self.edge_gap(), self.side);
         let more = (Lens::full(0.0).swell() * s).ceil();
-        let (mw, mh) = if self.side.is_vertical() { (more, 0.0) } else { (0.0, more) };
+        let snow_pad = self.snow.content_pad_px(s);
+        let (mw, mh) = if self.side.is_vertical() { (more, snow_pad) } else { (0.0, more + snow_pad) };
         self.visual.resize_content(dev, self.area.width() as f32 + mw, self.area.height() as f32 + mh)?;
         if self.dock.is_some() {
             self.lens = Lens::default();

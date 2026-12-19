@@ -109,6 +109,38 @@ pub(super) fn slider(table: &'static str, key: &'static str, min: f32, max: f32,
     Control::Slider { table, key, min, max, step, unit, get }
 }
 
+/// Builds the 4 seasonal/weather controls shared by the Island and Taskbar pages.
+pub(super) fn ambient_rows(
+    table: &'static str,
+    desc: &'static str,
+    get_snow: fn(&Config) -> bool,
+    get_eff: fn(&Config) -> &'static str,
+    get_wind: fn(&Config) -> f32,
+    get_dens: fn(&Config) -> f32,
+) -> [Row; 4] {
+    [
+        row(k!("Snowfall"), desc, toggle(table, "snow", get_snow)),
+        row(
+            k!("Weather effect"),
+            k!("Snow, blizzard, frost only, warm embers, or cherry blossoms"),
+            Control::Choice {
+                table,
+                key: "effect",
+                options: &[
+                    ("snowfall", k!("Snowfall")),
+                    ("blizzard", k!("Blizzard")),
+                    ("frost_only", k!("Frost only")),
+                    ("embers", k!("Warm embers")),
+                    ("blossoms", k!("Cherry blossoms")),
+                ],
+                get: get_eff,
+            },
+        ),
+        row(k!("Effect wind"), k!("Horizontal drift velocity for falling particles"), slider(table, "snow_wind", -1.0, 1.0, 0.2, "", get_wind)),
+        row(k!("Effect density"), k!("Particle amount and outer snow ridge thickness"), slider(table, "snow_density", 0.4, 2.0, 0.2, "×", get_dens)),
+    ]
+}
+
 /// Which rows share a card: a block control has one to itself, the tabs
 /// switched on and off share one, and a row marked apart starts a new one.
 pub fn cards(rows: &[Row]) -> Vec<Range<usize>> {

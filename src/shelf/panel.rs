@@ -9,12 +9,15 @@ use windows::Win32::System::Ole::{DROPEFFECT_COPY, DROPEFFECT_NONE};
 
 use super::render::{GAP, GLYPH_SHELF, HEAD, PROGRESS_H, RADIUS, TILE_H, faint, sign, zones};
 use super::{Item, News, Shelf, look, same, with, without_moved};
+use super::share_qr::ShareQr;
 use crate::clipboard::dragout::{self, DragPayload};
+use crate::clipboard::watch::{self, Payload};
 use crate::config::data_dir;
 use crate::events::{AppEvent, EventSender};
 use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::panels::{Ctx, Panel, PanelId};
+use crate::phone::TransferView;
 use crate::render::image::upload_pbgra;
 use crate::search::shell::show_in_folder;
 use crate::ui::hit::{Action, HitRegion};
@@ -32,6 +35,9 @@ pub enum ShelfAction {
     DragAll,
     Moves(bool),
     SendPhone,
+    CancelPhone,
+    ToggleQr,
+    CopyQr,
     Clear,
 }
 
@@ -47,8 +53,10 @@ pub struct ShelfPanel {
     pub(super) area: RectF,
     pub(super) scroll: f32,
     pub(super) trouble: Option<&'static str>,
-    pub(super) transfer: Option<(String, u64, u64)>,
+    pub(super) transfer: Option<TransferView>,
     pub(super) phone_note: Option<String>,
+    pub(super) note_at: Option<std::time::Instant>,
+    pub(super) share_qr: Option<ShareQr>,
 }
 
 impl ShelfPanel {
@@ -137,10 +145,16 @@ impl Panel for ShelfPanel {
         self.dragged = None;
         self.trouble = None;
         self.phone_note = None;
+        self.note_at = None;
+        self.share_qr = None;
         self.scroll = 0.0;
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
+        if self.note_at.is_some_and(|t| t.elapsed() >= Duration::from_secs(4)) {
+            self.phone_note = None;
+            self.note_at = None;
+        }
         self.area = area;
         if let Some(convert) = self.dragged {
             self.draw_zones(p, area, convert);
@@ -153,8 +167,13 @@ impl Panel for ShelfPanel {
             return;
         }
         self.draw_head(p, RectF { h: HEAD, ..area }, hits);
+        if let Some(qr) = &self.share_qr {
+            let box_r = RectF { y: area.y + HEAD + 8.0, h: (area.h - HEAD - 8.0).max(0.0), ..area };
+            qr.draw(p, box_r, hits);
+            return;
+        }
         let top_extra = if self.transfer.is_some() || self.phone_note.is_some() {
-            self.draw_transfer(p, RectF { y: area.y + HEAD + 6.0, h: PROGRESS_H, ..area });
+            self.draw_transfer(p, RectF { y: area.y + HEAD + 6.0, h: PROGRESS_H, ..area }, hits);
             PROGRESS_H + 8.0
         } else {
             0.0
@@ -177,6 +196,7 @@ impl Panel for ShelfPanel {
                 let items = self.items.iter().filter(|i| i.path != *path).cloned().collect();
                 self.trouble = None;
                 self.set(items);
+                if self.share_qr.is_some() { self.share_qr = ShareQr::from_items(&self.items); }
             }
             ShelfAction::Moves(on) => {
                 self.moves = *on;
@@ -188,12 +208,24 @@ impl Panel for ShelfPanel {
                 let paths: Vec<PathBuf> = self.items.iter().map(|i| PathBuf::from(&i.path)).filter(|p| p.exists()).collect();
                 if !paths.is_empty() {
                     self.phone_note = None;
+                    self.note_at = None;
                     crate::phone::send_files(paths, ctx.cfg.phone.auto_open_files, ctx.tx.clone());
                     self.trouble = Some(k!("Sending to phone…"));
                 }
             }
+            ShelfAction::CancelPhone => crate::phone::cancel_transfer(),
+            ShelfAction::ToggleQr => self.share_qr = if self.share_qr.is_some() { None } else { ShareQr::from_items(&self.items) },
+            ShelfAction::CopyQr => {
+                if let Some(qr) = &self.share_qr {
+                    let _ = watch::write(ctx.hwnd, Payload::Text(&qr.url));
+                    self.phone_note = Some(tr("Browser share link copied").into());
+                    self.note_at = Some(std::time::Instant::now());
+                    self.share_qr = None;
+                }
+            }
             ShelfAction::Clear => {
                 self.trouble = None;
+                self.share_qr = None;
                 self.set(Vec::new());
             }
         }
@@ -202,27 +234,7 @@ impl Panel for ShelfPanel {
 
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         if let AppEvent::Phone(pn) = e {
-            match pn {
-                crate::phone::PhoneNews::TransferProgress { name, done, total, sending: true } => {
-                    self.trouble = None;
-                    self.phone_note = None;
-                    self.transfer = Some((name.clone(), *done, *total));
-                    return true;
-                }
-                crate::phone::PhoneNews::FileSent { count, trouble } => {
-                    self.transfer = None;
-                    self.trouble = None;
-                    self.phone_note = Some(trouble.clone().unwrap_or_else(|| crate::i18n::trf("Sent {} file(s) to phone", &[count])));
-                    return true;
-                }
-                crate::phone::PhoneNews::TransferTrouble(msg) => {
-                    self.transfer = None;
-                    self.trouble = None;
-                    self.phone_note = Some(msg.clone());
-                    return true;
-                }
-                _ => return false,
-            }
+            return super::share_qr::on_phone_event(self, pn);
         }
         let AppEvent::Shelf(news) = e else { return false };
         match news {
@@ -255,6 +267,10 @@ impl Panel for ShelfPanel {
 
     fn on_hover(&mut self, x: f32, y: f32) {
         self.at = (x, y);
+    }
+
+    fn tick_ms(&self) -> Option<u32> {
+        self.note_at.map(|_| 500)
     }
 
     fn smooth_wheel(&self) -> bool {

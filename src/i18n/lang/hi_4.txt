@@ -85,3 +85,27 @@ Browser QR	ब्राउज़र QR
 Snowfall	बर्फ़बारी
 Animated falling snow and frosted ice cap on the island	आइलैंड पर एनिमेटेड बर्फ़बारी और बर्फ़ की परत
 Animated falling snow and frosted ice cap on the dock	डॉक पर एनिमेटेड बर्फ़बारी और बर्फ़ की परत
+Blizzard	बर्फीला तूफ़ान
+Cherry blossoms	चेरी ब्लॉसम
+Copy link	लिंक कॉपी करें
+Downloading {} file(s)…	{} फ़ाइल(ें) डाउनलोड हो रही हैं…
+Effect density	प्रभाव घनत्व
+Effect wind	प्रभाव हवा
+Filter files…	फ़ाइलें फ़िल्टर करें…
+Filter {}…	{} फ़िल्टर करें…
+Frost only	केवल पाला
+Horizontal drift velocity for falling particles	कणों का क्षैतिज बहाव वेग
+Mixer	मिक्सर
+Particle amount and outer snow ridge thickness	कणों की मात्रा और बाहरी बर्फ की परत
+Pull ({})	लाएं ({})
+Save	सहेजें
+Scan with phone camera	फ़ोन कैमरे से स्कैन करें
+Select all	सभी चुनें
+Share QR	QR साझा करें
+Snow, blizzard, frost only, warm embers, or cherry blossoms	बर्फ, बर्फीला तूफ़ान, पाला, अंगारे या चेरी ब्लॉसम
+Transfer cancelled	ट्रांसफ़र रद्द किया गया
+Type a prompt, then pick an AI…	प्रॉम्प्ट लिखें और AI चुनें…
+Up	ऊपर
+Warm embers	गर्म अंगारे
+Weather effect	मौसम प्रभाव
+Works in Safari or Chrome on same Wi-Fi	एक ही Wi-Fi पर Safari या Chrome में काम करता है

@@ -54,7 +54,11 @@ impl SearchPanel {
                 show_in_folder(path);
                 true
             }
-            Target::Answer(answer) => copy_answer(answer, ctx.hwnd),
+            Target::Answer(answer) | Target::Color(_, answer) => copy_answer(answer, ctx.hwnd),
+            Target::PhoneFile { id, name, size } => {
+                crate::phone::pull_file(id.clone(), name.clone(), *size, true, ctx.cfg.phone.download_dir.clone(), ctx.tx.clone());
+                true
+            }
             t => open(t, &f.name),
         };
         self.selected = i;

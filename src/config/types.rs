@@ -128,6 +128,29 @@ impl Default for General {
 
 /// Minimum and maximum idle clock scaling percentages.
 pub const CLOCK_SIZE_MIN: f32 = 100.0;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum AmbientEffect {
+    #[default]
+    Snowfall,
+    Blizzard,
+    FrostOnly,
+    Embers,
+    Blossoms,
+}
+
+impl AmbientEffect {
+    pub fn name(self) -> &'static str {
+        match self {
+            AmbientEffect::Snowfall => "snowfall",
+            AmbientEffect::Blizzard => "blizzard",
+            AmbientEffect::FrostOnly => "frost_only",
+            AmbientEffect::Embers => "embers",
+            AmbientEffect::Blossoms => "blossoms",
+        }
+    }
+}
 pub const CLOCK_SIZE_MAX: f32 = 150.0;
 
 /// Island geometry and behavior settings under `[island]` (values in DIPs).
@@ -159,6 +182,9 @@ pub struct IslandCfg {
     pub reserve: bool,
     pub clock_size: f32,
     pub snow: bool,
+    pub effect: AmbientEffect,
+    pub snow_wind: f32,
+    pub snow_density: f32,
 }
 
 impl IslandCfg {
@@ -196,6 +222,9 @@ impl Default for IslandCfg {
             reserve: false,
             clock_size: CLOCK_SIZE_MIN,
             snow: true,
+            effect: AmbientEffect::Snowfall,
+            snow_wind: 0.0,
+            snow_density: 1.0,
         }
     }
 }

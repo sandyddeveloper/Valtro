@@ -3,6 +3,7 @@
 mod motion;
 pub mod panel;
 mod panel_motion;
+pub mod prompts;
 #[cfg(test)]
 mod panel_tests;
 #[cfg(test)]

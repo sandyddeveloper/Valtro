@@ -178,7 +178,9 @@ class ValtroLinkService : Service() {
         when (msg.optString("type")) {
             "browse_req" -> {
                 val scope = msg.optString("scope", "recent")
-                push(ValtroProtocol.browseRespJson(scope, ValtroTransfer.browseSharedFolder(this, scope)))
+                val folderId = msg.optString("folder_id").takeIf { it.isNotBlank() }
+                val (label, entries) = ValtroTransfer.browseSharedFolder(this, scope, folderId)
+                push(ValtroProtocol.browseRespJson(scope, folderId, label, entries))
             }
             "ping" -> push(JSONObject().put("type", "pong").put("ts", msg.optLong("ts")))
             else -> ValtroRemoteActions.handle(this, msg) { addActivity(it) }

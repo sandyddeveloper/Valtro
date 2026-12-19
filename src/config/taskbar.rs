@@ -3,6 +3,7 @@
 use serde::Deserialize;
 
 use super::bar_style::BarStyle;
+use super::types::AmbientEffect;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
@@ -198,6 +199,9 @@ pub struct TaskbarCfg {
     pub tray_order: Vec<String>,
     pub status_order: Vec<StatusItem>,
     pub snow: bool,
+    pub effect: AmbientEffect,
+    pub snow_wind: f32,
+    pub snow_density: f32,
 }
 
 impl Default for TaskbarCfg {
@@ -242,6 +246,9 @@ impl Default for TaskbarCfg {
             tray_order: Vec::new(),
             status_order: Vec::new(),
             snow: true,
+            effect: AmbientEffect::Snowfall,
+            snow_wind: 0.0,
+            snow_density: 1.0,
         }
     }
 }

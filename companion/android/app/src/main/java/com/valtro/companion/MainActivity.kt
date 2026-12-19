@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
                 val uiState by ValtroLinkService.state.collectAsState()
                 val transfer by ValtroLinkService.transfer.collectAsState()
                 val activities by ValtroLinkService.activities.collectAsState()
+                var availableUpdate by remember { mutableStateOf<AppUpdate?>(null) }
                 val prefs = remember { getSharedPreferences("valtro_companion", MODE_PRIVATE) }
                 var folderLabel by remember {
                     mutableStateOf(
@@ -47,6 +48,9 @@ class MainActivity : ComponentActivity() {
                 }
 
                 LaunchedEffect(Unit) {
+                    ValtroUpdateChecker.checkAsync(this@MainActivity) { found ->
+                        availableUpdate = found
+                    }
                     delay(850)
                     showSplash = false
                 }
@@ -111,6 +115,14 @@ class MainActivity : ComponentActivity() {
                         onPushClipboard = { pushClipboardToPc() },
                         onBluetoothSettings = {
                             startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                        },
+                        availableUpdate = availableUpdate,
+                        onInstallUpdate = { upd ->
+                            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(upd.assetUrl)))
+                        },
+                        onDismissUpdate = { upd ->
+                            ValtroUpdateChecker.dismiss(this, upd.updatedAt)
+                            availableUpdate = null
                         },
                     )
                 }

@@ -4,7 +4,7 @@ use crate::config::{Dodge, FollowMode, Idle, OpenOn, Rgba, Shape};
 use crate::layout::{OPEN_WIDTH_MIN, SLIM_H_MAX, SLIM_H_MIN};
 use crate::window::hotkeys::Hotkey;
 
-use super::{Control, Page, row, slider, toggle};
+use super::{Control, Page, ambient_rows, row, slider, toggle};
 
 const ISLAND_KEYS: &[(&str, &str)] = &[("alt+`", k!("Alt+`")), ("ctrl+shift+space", k!("Ctrl+Shift+Space")), ("off", k!("Off"))];
 
@@ -90,44 +90,54 @@ fn general_page() -> Page {
 }
 
 fn appearance_page() -> Page {
+    let mut rows = vec![
+        row(k!("Theme"), k!("Colours of the island"), Control::Themes),
+        row(
+            k!("Windows accent colour"),
+            k!("Themes without an accent of their own use it, and follow when it changes"),
+            toggle("general", "windows_accent", |c| c.general.windows_accent),
+        ),
+        row(
+            k!("Opacity"),
+            k!("Lower shows more of what is behind the island and the dock"),
+            slider("island", "opacity", crate::config::OPACITY_MIN, 100.0, 5.0, "%", |c| c.active_theme().opacity()),
+        ),
+        row(k!("Solid when closed"), k!("Windows behind don't show through; music colours still do"), toggle("island", "solid", |c| c.island.solid)),
+    ];
+    rows.extend(ambient_rows(
+        "island",
+        k!("Animated falling snow and frosted ice cap on the island"),
+        |c| c.island.snow,
+        |c| c.island.effect.name(),
+        |c| c.island.snow_wind,
+        |c| c.island.snow_density,
+    ));
+    rows.extend([
+        row(
+            k!("Shape"),
+            k!("Hanging joins the top edge like a laptop notch"),
+            Control::Choice {
+                table: "island",
+                key: "shape",
+                options: &[("hanging", k!("Hanging")), ("floating", k!("Floating"))],
+                get: |c| if c.island.shape == Shape::Hanging { "hanging" } else { "floating" },
+            },
+        ),
+        row(k!("Closed width"), "", slider("island", "collapsed_w", 140.0, 320.0, 2.0, "", |c| c.island.collapsed_w)).apart(),
+        row(k!("Closed height"), "", slider("island", "collapsed_h", 26.0, 44.0, 1.0, "", |c| c.island.collapsed_h)),
+        row(k!("Clock size"), "", slider("island", "clock_size", crate::config::CLOCK_SIZE_MIN, crate::config::CLOCK_SIZE_MAX, 5.0, "%", |c| c.island.clock_size)),
+        row(k!("Open width"), "", slider("island", "expanded_w", OPEN_WIDTH_MIN, 800.0, 10.0, "", |c| c.island.expanded_w)),
+        row(k!("Open height"), "", slider("island", "expanded_h", 200.0, 400.0, 10.0, "", |c| c.island.expanded_h)),
+        row(k!("Closed corners"), "", slider("island", "radius_collapsed", 4.0, 22.0, 1.0, "", |c| c.island.radius_collapsed)).apart(),
+        row(k!("Open corners"), "", slider("island", "radius_expanded", 12.0, 40.0, 1.0, "", |c| c.island.radius_expanded)),
+        row(k!("Gap from top"), k!("Floating shape only"), slider("island", "top_offset", 0.0, 24.0, 1.0, "", |c| c.island.top_offset)),
+    ]);
     Page {
         title: k!("Appearance"),
         glyph: '\u{E790}',
         subtitle: k!("Theme, shape and size of the island"),
         colour: Rgba(0xC9, 0x4F, 0xE0, 0xFF),
-        rows: vec![
-            row(k!("Theme"), k!("Colours of the island"), Control::Themes),
-            row(
-                k!("Windows accent colour"),
-                k!("Themes without an accent of their own use it, and follow when it changes"),
-                toggle("general", "windows_accent", |c| c.general.windows_accent),
-            ),
-            row(
-                k!("Opacity"),
-                k!("Lower shows more of what is behind the island and the dock"),
-                slider("island", "opacity", crate::config::OPACITY_MIN, 100.0, 5.0, "%", |c| c.active_theme().opacity()),
-            ),
-            row(k!("Solid when closed"), k!("Windows behind don't show through; music colours still do"), toggle("island", "solid", |c| c.island.solid)),
-            row(k!("Snowfall"), k!("Animated falling snow and frosted ice cap on the island"), toggle("island", "snow", |c| c.island.snow)),
-            row(
-                k!("Shape"),
-                k!("Hanging joins the top edge like a laptop notch"),
-                Control::Choice {
-                    table: "island",
-                    key: "shape",
-                    options: &[("hanging", k!("Hanging")), ("floating", k!("Floating"))],
-                    get: |c| if c.island.shape == Shape::Hanging { "hanging" } else { "floating" },
-                },
-            ),
-            row(k!("Closed width"), "", slider("island", "collapsed_w", 140.0, 320.0, 2.0, "", |c| c.island.collapsed_w)).apart(),
-            row(k!("Closed height"), "", slider("island", "collapsed_h", 26.0, 44.0, 1.0, "", |c| c.island.collapsed_h)),
-            row(k!("Clock size"), "", slider("island", "clock_size", crate::config::CLOCK_SIZE_MIN, crate::config::CLOCK_SIZE_MAX, 5.0, "%", |c| c.island.clock_size)),
-            row(k!("Open width"), "", slider("island", "expanded_w", OPEN_WIDTH_MIN, 800.0, 10.0, "", |c| c.island.expanded_w)),
-            row(k!("Open height"), "", slider("island", "expanded_h", 200.0, 400.0, 10.0, "", |c| c.island.expanded_h)),
-            row(k!("Closed corners"), "", slider("island", "radius_collapsed", 4.0, 22.0, 1.0, "", |c| c.island.radius_collapsed)).apart(),
-            row(k!("Open corners"), "", slider("island", "radius_expanded", 12.0, 40.0, 1.0, "", |c| c.island.radius_expanded)),
-            row(k!("Gap from top"), k!("Floating shape only"), slider("island", "top_offset", 0.0, 24.0, 1.0, "", |c| c.island.top_offset)),
-        ],
+        rows,
     }
 }
 

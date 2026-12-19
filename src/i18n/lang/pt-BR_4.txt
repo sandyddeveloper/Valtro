@@ -85,3 +85,27 @@ Browser QR	QR Web
 Snowfall	Neve
 Animated falling snow and frosted ice cap on the island	Neve animada e camada de gelo na ilha
 Animated falling snow and frosted ice cap on the dock	Neve animada e camada de gelo no dock
+Blizzard	Nevasca
+Cherry blossoms	Flores de cerejeira
+Copy link	Copiar link
+Downloading {} file(s)…	Baixando {} arquivo(s)…
+Effect density	Densidade do efeito
+Effect wind	Vento do efeito
+Filter files…	Filtrar arquivos…
+Filter {}…	Filtrar {}…
+Frost only	Somente geada
+Horizontal drift velocity for falling particles	Velocidade horizontal das partículas
+Mixer	Mixer
+Particle amount and outer snow ridge thickness	Quantidade de partículas e espessura
+Pull ({})	Baixar ({})
+Save	Salvar
+Scan with phone camera	Escanear com a câmera do celular
+Select all	Tudo
+Share QR	QR web
+Snow, blizzard, frost only, warm embers, or cherry blossoms	Neve, nevasca, geada, brasas ou cerejeiras
+Transfer cancelled	Transferência cancelada
+Type a prompt, then pick an AI…	Digite um prompt e escolha a IA…
+Up	Acima
+Warm embers	Brasas quentes
+Weather effect	Efeito climático
+Works in Safari or Chrome on same Wi-Fi	Funciona no Safari ou Chrome no mesmo Wi-Fi

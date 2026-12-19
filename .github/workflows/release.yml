@@ -74,9 +74,23 @@ jobs:
 
       - name: Build signed Android Release APK
         working-directory: companion/android
+        env:
+          VALTRO_KEYSTORE_B64: ${{ secrets.VALTRO_KEYSTORE_B64 }}
+          VALTRO_STORE_PASS: ${{ secrets.VALTRO_STORE_PASS }}
+          VALTRO_KEY_ALIAS: ${{ secrets.VALTRO_KEY_ALIAS }}
+          VALTRO_KEY_PASS: ${{ secrets.VALTRO_KEY_PASS }}
         run: |
-          keytool -genkeypair -v -keystore valtro-release.jks -storepass valtro123 -keypass valtro123 -alias valtro -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Valtro Mobile,O=Valtro,C=US"
-          VALTRO_KEYSTORE="$PWD/valtro-release.jks" VALTRO_STORE_PASS="valtro123" VALTRO_KEY_ALIAS="valtro" VALTRO_KEY_PASS="valtro123" gradle assembleRelease --no-daemon
+          if [ -n "$VALTRO_KEYSTORE_B64" ]; then
+            echo "$VALTRO_KEYSTORE_B64" | base64 -d > valtro-release.jks
+            echo "Using persistent VALTRO_KEYSTORE_B64 secret"
+          else
+            keytool -genkeypair -v -keystore valtro-release.jks -storepass "${VALTRO_STORE_PASS:-valtro123}" -keypass "${VALTRO_KEY_PASS:-valtro123}" -alias "${VALTRO_KEY_ALIAS:-valtro}" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Valtro Mobile,O=Valtro,C=US"
+          fi
+          VALTRO_KEYSTORE="$PWD/valtro-release.jks" \
+          VALTRO_STORE_PASS="${VALTRO_STORE_PASS:-valtro123}" \
+          VALTRO_KEY_ALIAS="${VALTRO_KEY_ALIAS:-valtro}" \
+          VALTRO_KEY_PASS="${VALTRO_KEY_PASS:-valtro123}" \
+          gradle assembleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release.apk Valtro-Companion.apk
 
       - uses: actions/upload-artifact@v4

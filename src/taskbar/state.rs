@@ -143,8 +143,10 @@ impl Host {
     }
 
     pub(super) fn tick_snow(&mut self) {
-        for b in &self.bars {
+        let dt_s = SNOW_MS as f32 / 1000.0;
+        for b in &mut self.bars {
             if b.hiding.place() == Place::Out {
+                b.snow.step(dt_s);
                 b.repaint(&self.dev, &self.text, &self.theme);
             }
         }

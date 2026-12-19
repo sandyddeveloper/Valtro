@@ -85,3 +85,27 @@ Browser QR
 Snowfall
 Animated falling snow and frosted ice cap on the island
 Animated falling snow and frosted ice cap on the dock
+Blizzard
+Cherry blossoms
+Copy link
+Downloading {} file(s)…
+Effect density
+Effect wind
+Filter files…
+Filter {}…
+Frost only
+Horizontal drift velocity for falling particles
+Mixer
+Particle amount and outer snow ridge thickness
+Pull ({})
+Save
+Scan with phone camera
+Select all
+Share QR
+Snow, blizzard, frost only, warm embers, or cherry blossoms
+Transfer cancelled
+Type a prompt, then pick an AI…
+Up
+Warm embers
+Weather effect
+Works in Safari or Chrome on same Wi-Fi

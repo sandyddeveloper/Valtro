@@ -85,3 +85,27 @@ Browser QR	QR Web
 Snowfall	Chute de neige
 Animated falling snow and frosted ice cap on the island	Neige animée et givre sur l’îlot
 Animated falling snow and frosted ice cap on the dock	Neige animée et givre sur le dock
+Blizzard	Blizzard
+Cherry blossoms	Fleurs de cerisier
+Copy link	Copier le lien
+Downloading {} file(s)…	Téléchargement de {} fichier(s)…
+Effect density	Densité de l’effet
+Effect wind	Vent de l’effet
+Filter files…	Filtrer les fichiers…
+Filter {}…	Filtrer {}…
+Frost only	Givre uniquement
+Horizontal drift velocity for falling particles	Vitesse de dérive horizontale des particules
+Mixer	Mélangeur
+Particle amount and outer snow ridge thickness	Quantité de particules et épaisseur du givre
+Pull ({})	Récupérer ({})
+Save	Enregistrer
+Scan with phone camera	Scanner avec la caméra du mobile
+Select all	Tout
+Share QR	QR partage
+Snow, blizzard, frost only, warm embers, or cherry blossoms	Neige, blizzard, givre, braises ou cerisiers
+Transfer cancelled	Transfert annulé
+Type a prompt, then pick an AI…	Saisissez un prompt puis choisissez une IA…
+Up	Haut
+Warm embers	Braises chaudes
+Weather effect	Effet météo
+Works in Safari or Chrome on same Wi-Fi	Fonctionne dans Safari ou Chrome sur le même Wi-Fi

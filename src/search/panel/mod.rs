@@ -78,6 +78,7 @@ impl Panel for SearchPanel {
     fn on_open(&mut self, ctx: &mut Ctx) {
         let shell = self.shell.get_or_insert_with(|| Shell::start(ctx.tx.clone()));
         shell.apps();
+        super::super::convert::warm_fx();
         self.index.get_or_insert_with(|| Files::start(ctx.tx.clone()));
         if !self.recent.is_loaded() {
             self.recent = Recent::load(data_dir().join("search.json"));

@@ -18,6 +18,12 @@ use crate::log;
 const MAX_FILE_BYTES: u64 = 512 * 1024 * 1024;
 const CHUNK: usize = 64 * 1024;
 
+static CANCEL_TRANSFER: AtomicBool = AtomicBool::new(false);
+
+pub fn request_cancel() { CANCEL_TRANSFER.store(true, Ordering::SeqCst); }
+pub fn reset_cancel() { CANCEL_TRANSFER.store(false, Ordering::SeqCst); }
+pub fn is_cancelled() -> bool { CANCEL_TRANSFER.load(Ordering::Relaxed) }
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TransferHeader {
     pub mode: String,
@@ -104,11 +110,21 @@ pub fn run_server(
             Ok((stream, _)) => {
                 let _ = stream.set_nonblocking(false);
                 let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
-                let mut last = std::time::Instant::now();
+                let started = std::time::Instant::now();
+                let mut last = started;
                 let mut on_prog = |name: &str, done: u64, total: u64| {
                     if done == total || last.elapsed() >= Duration::from_millis(50) {
                         last = std::time::Instant::now();
-                        tx.send(AppEvent::Phone(PhoneNews::TransferProgress { name: name.to_string(), done, total, sending: false }));
+                        let bps = done.saturating_mul(1000) / started.elapsed().as_millis().max(1) as u64;
+                        tx.send(AppEvent::Phone(PhoneNews::TransferProgress {
+                            name: name.to_string(),
+                            done,
+                            total,
+                            sending: false,
+                            bps,
+                            index: 1,
+                            count: 1,
+                        }));
                     }
                 };
                 if let Some((path, name, open)) = handle_incoming(stream, &secret_for, &dest_dir, &auto_open_cfg, &mut on_prog) {
@@ -248,6 +264,9 @@ fn copy_bounded(
     let mut done = 0u64;
     on_bytes(0);
     while done < total {
+        if is_cancelled() {
+            return Err("Transfer cancelled".into());
+        }
         let want = ((total - done) as usize).min(CHUNK);
         let n = src.read(&mut buf[..want]).map_err(|e| e.to_string())?;
         if n == 0 {

@@ -50,6 +50,9 @@ fun ValtroHomeScreen(
     onPickFolder: () -> Unit,
     onPushClipboard: () -> Unit,
     onBluetoothSettings: () -> Unit,
+    availableUpdate: AppUpdate? = null,
+    onInstallUpdate: (AppUpdate) -> Unit = {},
+    onDismissUpdate: (AppUpdate) -> Unit = {},
 ) {
     var showLinkDialog by remember { mutableStateOf(false) }
     var linkInput by remember { mutableStateOf("") }
@@ -88,6 +91,15 @@ fun ValtroHomeScreen(
         }
 
         Spacer(modifier = Modifier.height(18.dp))
+
+        if (availableUpdate != null) {
+            UpdateBannerCard(
+                update = availableUpdate,
+                onInstall = { onInstallUpdate(availableUpdate) },
+                onDismiss = { onDismissUpdate(availableUpdate) },
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+        }
 
         ConnectionCard(
             uiState = uiState,

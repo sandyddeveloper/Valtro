@@ -22,7 +22,11 @@ impl Bar {
     /// edge while the dock is tucked away, and unseen while it is gone.
     pub(super) fn set_window(&mut self, r: RectI) -> Result<()> {
         let place = self.hiding.place();
-        let r = if place == Place::Tucked { hide::strip_rect(r, self.monitor.rect, STRIP_PX, self.side) } else { r };
+        let r = if place == Place::Tucked {
+            hide::strip_rect(r, self.monitor.rect, STRIP_PX, self.side)
+        } else {
+            self.padded_window(r)
+        };
         self.rect = r;
         let show = if place == Place::Gone { SWP_HIDEWINDOW } else { SWP_SHOWWINDOW };
         unsafe { SetWindowPos(self.hwnd, Some(HWND_TOPMOST), r.left, r.top, r.width(), r.height(), SWP_NOACTIVATE | show)? };
@@ -37,7 +41,7 @@ impl Bar {
         }
         self.clipped = dock;
         unsafe {
-            let region = dock.map(|d| region_in(d, self.rect)).map(|r| CreateRectRgn(r.left, r.top, r.right, r.bottom));
+            let region = dock.map(|d| region_in(self.padded_window(d), self.rect)).map(|r| CreateRectRgn(r.left, r.top, r.right, r.bottom));
             if SetWindowRgn(self.hwnd, region, true) == 0 {
                 log::debug("taskbar region failed");
             }
@@ -47,7 +51,7 @@ impl Bar {
     /// Puts the glass on `dock` at once, the window staying where it is when
     /// it has room (see `settles_in`).
     pub(super) fn settle(&mut self, dock: RectI) -> Result<()> {
-        if !settles_in(self.rect, dock, self.hiding.place()) {
+        if !settles_in(self.rect, self.padded_window(dock), self.hiding.place()) {
             return self.jump_to(dock);
         }
         self.dock = Some(dock);
@@ -126,7 +130,7 @@ impl Bar {
         self.shrinking = false;
         self.set_window(dock)?;
         let (r, sh) = (self.radius_px(), self.shoulder_px());
-        self.visual.set_shape(size_of_rect(dock), ZERO, r, self.hang, sh, false)
+        self.visual.set_shape(size_of_rect(dock), offset_in(dock, self.rect), r, self.hang, sh, false)
     }
 
     /// Springs the dock to `dock`.
@@ -137,15 +141,16 @@ impl Bar {
         }
         self.dock = Some(dock);
         let (r, hang, sh) = (self.radius_px(), self.hang, self.shoulder_px());
-        if contains(self.rect, dock) {
+        let padded = self.padded_window(dock);
+        if contains(self.rect, padded) {
             self.shrinking = true;
             self.clip(None);
             return self.visual.set_shape(size_of_rect(dock), offset_in(dock, self.rect), r, hang, sh, true);
         }
         self.shrinking = false;
-        self.visual.set_shape(size_of_rect(old), offset_in(old, dock), r, hang, sh, false)?;
+        self.visual.set_shape(size_of_rect(old), offset_in(old, padded), r, hang, sh, false)?;
         self.set_window(dock)?;
-        self.visual.set_shape(size_of_rect(dock), ZERO, r, hang, sh, true)
+        self.visual.set_shape(size_of_rect(dock), offset_in(dock, self.rect), r, hang, sh, true)
     }
 
     /// After a shrink's animation: the window follows the dock. Returns
@@ -173,5 +178,17 @@ impl Bar {
             self.hang = Some(edge_of(side));
         }
         self.place(dev)
+    }
+
+    pub(super) fn padded_window(&self, dock: RectI) -> RectI {
+        self.snow.padded_window(dock, self.monitor.rect, self.monitor.scale)
+    }
+
+    pub(in crate::taskbar) fn set_snow_hover(&mut self, x_px: Option<i32>) {
+        self.snow.hover_x = if self.side.is_vertical() {
+            None
+        } else {
+            x_px.map(|px| (px - self.dock.map_or(0, |d| d.left - self.rect.left)) as f32 / self.monitor.scale)
+        };
     }
 }

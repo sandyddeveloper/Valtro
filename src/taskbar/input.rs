@@ -143,6 +143,7 @@ impl Host {
             WM_MOUSEMOVE => {
                 let (x, y) = point(lp);
                 track_leave(self.bars[i].hwnd, TME_LEAVE);
+                self.bars[i].set_snow_hover(Some(x));
                 self.move_lens(i, Some(if self.bars[i].side.is_vertical() { y } else { x }));
                 if wp.0 & MK_LBUTTON.0 as usize == 0 {
                     self.press = None;

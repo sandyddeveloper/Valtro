@@ -2,16 +2,11 @@
 
 use crate::config::{BarApps, BarEdge, BarHide, BarMonitors, BarShape, BarSpeed, BarWidth, BatteryOpens, QuickButton, Rgba, StartLogo, VerticalAlign};
 
-use super::{Control, Page, row, slider, toggle};
+use super::{Control, Page, ambient_rows, row, slider, toggle};
 
 /// Returns the Taskbar settings page.
 pub(super) fn taskbar_page() -> Page {
-    Page {
-        title: k!("Taskbar"),
-        glyph: '\u{E75B}',
-        subtitle: k!("Valtro's own dock"),
-        colour: Rgba(0x2F, 0x7F, 0xEA, 0xFF),
-        rows: vec![
+    let rows = vec![
             row(
                 k!("Use Valtro's taskbar"),
                 k!("Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar."),
@@ -189,7 +184,18 @@ pub(super) fn taskbar_page() -> Page {
             row(k!("Show desktop"), k!("A thin strip at the end of the dock"), toggle("taskbar", "desktop", |c| c.taskbar.desktop)),
             row(k!("Line on Show desktop"), k!("Without it, the strip lights up only under the pointer"), toggle("taskbar", "desktop_line", |c| c.taskbar.desktop_line)),
             row(k!("Icon zoom"), k!("Icons grow under the pointer"), toggle("taskbar", "zoom", |c| c.taskbar.zoom)).apart(),
-            row(k!("Snowfall"), k!("Animated falling snow and frosted ice cap on the dock"), toggle("taskbar", "snow", |c| c.taskbar.snow)),
+        ];
+    let mut page_rows = Vec::new();
+    page_rows.extend(rows);
+    page_rows.extend(ambient_rows(
+        "taskbar",
+        k!("Animated falling snow and frosted ice cap on the dock"),
+        |c| c.taskbar.snow,
+        |c| c.taskbar.effect.name(),
+        |c| c.taskbar.snow_wind,
+        |c| c.taskbar.snow_density,
+    ));
+    page_rows.extend([
             row(
                 k!("Animation speed"),
                 k!("How fast the dock moves"),
@@ -207,6 +213,12 @@ pub(super) fn taskbar_page() -> Page {
             row(k!("Size"), k!("How thick the dock is"), slider("taskbar", "height", 32.0, 72.0, 2.0, "", |c| c.taskbar.height_dip())),
             row(k!("Icon size"), k!("How large the app icons are"), slider("taskbar", "icons", 100.0, 150.0, 10.0, "%", |c| c.taskbar.icons.clamp(100.0, 150.0))),
             row(k!("Gap from edge"), k!("Space between an island dock and the screen edge"), slider("taskbar", "gap", 0.0, 24.0, 1.0, "", |c| c.taskbar.gap.clamp(0.0, 24.0))),
-        ],
+        ]);
+    Page {
+        title: k!("Taskbar"),
+        glyph: '\u{E75B}',
+        subtitle: k!("Valtro's own dock"),
+        colour: Rgba(0x2F, 0x7F, 0xEA, 0xFF),
+        rows: page_rows,
     }
 }

@@ -1,8 +1,9 @@
 //! Direct2D glass renderer for the expanded `Phone` Dynamic Island tab.
 
+use super::files_view::draw_files;
 use super::paired_devices;
 use super::panel::{PhoneAction, PhonePanel, PhoneView};
-use super::protocol::{BrowseScope, CallActionCmd, CallPhase, DeviceCmd};
+use super::protocol::{CallActionCmd, CallPhase, DeviceCmd};
 use crate::config::Rgba;
 use crate::i18n::{tr, trf};
 use crate::layout::RectF;
@@ -21,14 +22,22 @@ pub(super) fn draw_panel(p: &mut Painter, area: RectF, state: &mut PhonePanel, h
         PhoneView::Files => draw_files(p, body, state, hits),
         PhoneView::Pair => draw_pair(p, body, state, hits),
     }
-    if let Some((name, done, total, _sending)) = &state.transfer {
-        let pct = if *total > 0 { (*done * 100 / *total).min(100) } else { 0 };
-        let frac = if *total > 0 { *done as f32 / *total as f32 } else { 0.0 };
-        let info = format!("{name} · {pct}% ({} / {})", human_bytes(*done), human_bytes(*total));
-        let bar_r = RectF { x: area.x + 2.0, y: area.y + area.h - 6.0, w: (area.w * 0.42).max(120.0), h: 4.0 };
+    if let Some(trv) = &state.transfer {
+        let pct = if trv.total > 0 { (trv.done * 100 / trv.total).min(100) } else { 0 };
+        let frac = if trv.total > 0 { trv.done as f32 / trv.total as f32 } else { 0.0 };
+        let q = if trv.count > 1 { format!("{}/{} · ", trv.index, trv.count) } else { String::new() };
+        let spd = super::format_bps(trv.bps);
+        let tail = if spd.is_empty() { String::new() } else { format!(" · {spd}") };
+        let info = format!("{q}{} · {pct}%{tail}", trv.name);
+        let cancel_w = 54.0;
+        let bar_r = RectF { x: area.x + 2.0, y: area.y + area.h - 6.0, w: (area.w * 0.38).max(110.0), h: 4.0 };
         p.progress(bar_r, frac, p.theme.accent);
         let st = TextStyle { size: 10.5, color: p.theme.accent, align: Align::Right, ..TextStyle::default() };
-        p.text(&info, RectF { x: area.x + area.w * 0.44, y: area.y + area.h - 14.0, w: area.w * 0.56 - 4.0, h: 14.0 }, &st);
+        p.text(&info, RectF { x: bar_r.x + bar_r.w + 6.0, y: area.y + area.h - 14.0, w: (area.w - bar_r.w - cancel_w - 16.0).max(40.0), h: 14.0 }, &st);
+        let cancel_r = RectF { x: area.x + area.w - cancel_w, y: area.y + area.h - 16.0, w: cancel_w, h: 16.0 };
+        p.round_rect(cancel_r, 4.0, Rgba(0xEF, 0x44, 0x44, 0x3A));
+        p.text(tr("Cancel"), cancel_r, &TextStyle { size: 9.5, weight: 600, color: Rgba(0xFF, 0x9E, 0x9E, 0xFF), align: Align::Center, ..TextStyle::default() });
+        hits.push(HitRegion { rect: cancel_r, action: Action::Phone(PhoneAction::CancelTransfer), drag: false });
     } else if let Some(msg) = &state.status {
         let st = TextStyle { size: 10.5, color: p.theme.accent, align: Align::Right, ..TextStyle::default() };
         p.text(msg, RectF { x: area.x + area.w * 0.45, y: area.y + area.h - 14.0, w: area.w * 0.55 - 4.0, h: 14.0 }, &st);
@@ -175,46 +184,6 @@ fn draw_notif_col(p: &mut Painter, r: RectF, state: &mut PhonePanel, hits: &mut 
     p.pop_clip();
 }
 
-fn draw_files(p: &mut Painter, r: RectF, state: &PhonePanel, hits: &mut Vec<HitRegion>) {
-    let theme = p.theme.clone();
-    let scopes = [(BrowseScope::Recent, k!("Recent")), (BrowseScope::Downloads, k!("Downloads")), (BrowseScope::Photos, k!("Photos")), (BrowseScope::Documents, k!("Docs"))];
-    let mut x = r.x;
-    for (sc, label) in scopes {
-        let b = RectF { x, y: r.y, w: 84.0, h: 24.0 };
-        let bg = if state.scope == sc { Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x42) } else { Rgba(theme.text.0, theme.text.1, theme.text.2, 0x12) };
-        p.round_rect(b, 8.0, bg);
-        p.text(tr(label), b, &TextStyle { size: 11.0, color: theme.text, align: Align::Center, ..TextStyle::default() });
-        hits.push(HitRegion { rect: b, action: Action::Phone(PhoneAction::Browse(sc)), drag: false });
-        x += 88.0;
-    }
-    let shelf_btn = RectF { x: r.x + r.w - 110.0, y: r.y, w: 110.0, h: 24.0 };
-    p.round_rect(shelf_btn, 8.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x38));
-    p.text(tr("Push Shelf"), shelf_btn, &TextStyle { size: 11.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
-    hits.push(HitRegion { rect: shelf_btn, action: Action::Phone(PhoneAction::PushShelf), drag: false });
-
-    let list_r = RectF { y: r.y + 30.0, h: (r.h - 42.0).max(0.0), ..r };
-    p.push_clip(list_r);
-    if state.entries.is_empty() {
-        p.text(tr("No phone files listed yet"), list_r, &TextStyle { size: 12.0, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
-    } else {
-        let mut y = list_r.y - state.scroll;
-        for e in &state.entries {
-            if y + 28.0 >= list_r.y && y <= list_r.y + list_r.h {
-                let row = RectF { x: list_r.x, y, w: list_r.w, h: 26.0 };
-                p.round_rect(row, 7.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x0E));
-                p.text(&e.name, RectF { x: row.x + 8.0, y: row.y + 4.0, w: row.w - 130.0, h: 18.0 }, &TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() });
-                p.text(&human_bytes(e.size), RectF { x: row.x + row.w - 122.0, y: row.y + 4.0, w: 62.0, h: 18.0 }, &TextStyle { size: 10.5, color: theme.subtext, align: Align::Right, ..TextStyle::default() });
-                let open_r = RectF { x: row.x + row.w - 54.0, y: row.y + 3.0, w: 48.0, h: 20.0 };
-                p.round_rect(open_r, 6.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x45));
-                p.text(tr("Open"), open_r, &TextStyle { size: 10.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
-                hits.push(HitRegion { rect: open_r, action: Action::Phone(PhoneAction::PullOpen { id: e.id.clone(), name: e.name.clone(), size: e.size }), drag: false });
-            }
-            y += 30.0;
-        }
-    }
-    p.pop_clip();
-}
-
 fn draw_pair(p: &mut Painter, r: RectF, state: &PhonePanel, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
     let qr_side = r.h.min(156.0);
@@ -262,7 +231,7 @@ fn draw_pair(p: &mut Painter, r: RectF, state: &PhonePanel, hits: &mut Vec<HitRe
     }
 }
 
-fn human_bytes(b: u64) -> String {
+pub(super) fn human_bytes(b: u64) -> String {
     if b >= 1 << 20 {
         format!("{:.1} MB", b as f64 / (1 << 20) as f64)
     } else if b >= 1 << 10 {
