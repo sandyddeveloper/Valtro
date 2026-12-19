@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valtro Documentation — Guides &amp; Settings Reference</title>
+  <link rel="icon" href="assets/valtro.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles/studio.css" />
+  <link rel="stylesheet" href="styles/docs.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/valtro.svg" alt="Valtro" />
+        <span>Valtro Docs</span>
+      </a>
+      <div class="docs-nav-right">
+        <div class="search-wrap">
+          <input id="docSearch" class="search-input" type="search" placeholder="Search guides & settings..." autocomplete="off" />
+          <span class="kbd-hint">Ctrl K</span>
+          <div id="searchResults" class="search-results"></div>
+        </div>
+        <a class="btn btn-light" href="index.html">Home</a>
+        <a class="btn btn-dark" href="index.html#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="docs-shell">
+    <aside id="docsSidebar" class="sidebar" aria-label="Documentation sections"></aside>
+    <article class="doc-article">
+      <div class="doc-top">
+        <div>
+          <span id="docCategory" class="doc-cat"></span>
+          <h1 id="docTitle"></h1>
+          <p id="docLead" class="doc-lead"></p>
+        </div>
+        <div class="ai-actions">
+          <button id="btnCopyMd" class="ai-btn" type="button">Copy .md</button>
+          <button id="btnChatGpt" class="ai-btn" type="button">Ask ChatGPT</button>
+          <button id="btnGemini" class="ai-btn" type="button">Ask Gemini</button>
+        </div>
+      </div>
+      <div id="docBody" class="doc-body"></div>
+    </article>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="scripts/docs-guides.js"></script>
+  <script src="scripts/docs-settings.js"></script>
+  <script src="scripts/docs-app.js"></script>
+</body>
+</html>

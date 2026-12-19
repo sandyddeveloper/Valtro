@@ -3,6 +3,7 @@
   <h1>Valtro</h1>
   <p><strong>Versatile Assistant for Live Tools, Reminders &amp; Operations</strong></p>
   <p>A lightweight, native Rust Dynamic Island notch, smart glass taskbar, productivity hub, and phone companion for Windows 11.</p>
+  <p><a href="https://sandyddeveloper.github.io/Valtro/">Website</a> · <a href="https://sandyddeveloper.github.io/Valtro/docs.html">Documentation</a> · <a href="https://github.com/sandyddeveloper/Valtro/releases">Releases</a></p>
 </div>
 
 ---

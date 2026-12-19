@@ -1,0 +1,85 @@
+.docs-nav-right { display: flex; align-items: center; gap: 10px; }
+.search-wrap { position: relative; width: 310px; max-width: 48vw; }
+.search-input {
+  width: 100%; padding: 9px 44px 9px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 13.5px; color: var(--ink); outline: none;
+}
+.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+.kbd-hint {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 11px; color: var(--muted); background: var(--surface-soft);
+  padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border);
+}
+.search-results {
+  position: absolute; top: 44px; left: 0; right: 0; z-index: 60;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow); max-height: 360px; overflow-y: auto; display: none;
+}
+.search-results.open { display: block; }
+.search-item {
+  display: block; padding: 10px 14px; border-bottom: 1px solid var(--surface-soft); cursor: pointer;
+}
+.search-item:hover { background: #eef2ff; }
+.search-item strong { display: block; font-size: 13.5px; }
+.search-item span { font-size: 12px; color: var(--muted); }
+.docs-shell {
+  max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px;
+}
+.sidebar {
+  position: sticky; top: 90px; align-self: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px; max-height: calc(100vh - 115px); overflow-y: auto;
+}
+.side-group { margin-bottom: 16px; }
+.side-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); padding: 4px 10px;
+}
+.side-link {
+  display: block; width: 100%; text-align: left; border: 0; background: transparent;
+  padding: 7px 10px; border-radius: 9px; font-size: 13.5px; color: var(--muted);
+  cursor: pointer; font-weight: 500;
+}
+.side-link:hover { background: var(--surface-soft); color: var(--ink); }
+.side-link.active { background: #eef2ff; color: var(--accent); font-weight: 600; }
+.doc-article {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 32px; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+}
+.doc-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+}
+.doc-cat { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.doc-top h1 { margin: 4px 0 6px; font-size: 30px; letter-spacing: -0.02em; }
+.doc-lead { margin: 0; color: var(--muted); font-size: 15.5px; }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+  border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+}
+.ai-btn:hover { border-color: var(--accent); background: #eef2ff; color: var(--accent); }
+.doc-body { padding-top: 22px; font-size: 15px; }
+.doc-body h2 { margin: 24px 0 10px; font-size: 19px; letter-spacing: -0.01em; }
+.doc-body ul { padding-left: 20px; }
+.doc-body li { margin: 6px 0; }
+.doc-body code {
+  background: var(--surface-soft); padding: 2px 6px; border-radius: 6px;
+  font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: #0f172a;
+}
+.set-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+.set-table th, .set-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.set-table th { font-size: 12px; text-transform: uppercase; color: var(--muted); background: var(--surface-soft); }
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 80;
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.2s;
+}
+.toast.show { opacity: 1; }
+@media (max-width: 860px) {
+  .docs-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+}
