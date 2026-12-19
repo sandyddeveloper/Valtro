@@ -58,6 +58,15 @@ object ValtroProtocol {
         return type to buf
     }
 
+    private fun capsJson(): JSONObject = JSONObject()
+        .put("notifications", false)
+        .put("inline_reply", false)
+        .put("file_share", true)
+        .put("file_browse", true)
+        .put("call_ctrl", false)
+        .put("media_ctrl", true)
+        .put("screen_mirror", false)
+
     fun pairRequestJson(devId: String, devName: String, secret: ByteArray): ByteArray {
         val proof = ValtroCrypto.hexEncode(ValtroCrypto.hmacSha256(secret, "PAIR:$devId".toByteArray()))
         return JSONObject()
@@ -65,24 +74,40 @@ object ValtroProtocol {
             .put("device_id", devId)
             .put("device_name", devName)
             .put("os", "android")
-            .put("caps", JSONObject().put("notifications", false).put("calls", false).put("files", true).put("media", true))
+            .put("caps", capsJson())
+            .put("file_port", 41822)
             .put("proof_hex", proof)
             .toString().toByteArray(Charsets.UTF_8)
     }
 
-    fun helloJson(devId: String, secret: ByteArray): ByteArray {
+    fun helloJson(devId: String, devName: String, secret: ByteArray): ByteArray {
         val nonce = ValtroCrypto.hexEncode(ValtroCrypto.randomBytes(16))
         val proof = ValtroCrypto.hexEncode(ValtroCrypto.hmacSha256(secret, "HELLO:$devId:$nonce".toByteArray()))
         return JSONObject()
             .put("type", "hello")
             .put("device_id", devId)
+            .put("device_name", devName)
+            .put("os", "android")
+            .put("caps", capsJson())
+            .put("file_port", 41822)
             .put("nonce_hex", nonce)
             .put("proof_hex", proof)
             .toString().toByteArray(Charsets.UTF_8)
     }
 
     fun telemetryJson(battery: Int, charging: Boolean, wifiName: String): JSONObject =
-        JSONObject().put("type", "telemetry").put("battery", battery).put("charging", charging).put("wifi_name", wifiName)
+        JSONObject()
+            .put("type", "telemetry")
+            .put("battery", battery)
+            .put("charging", charging)
+            .put("wifi_name", wifiName)
+            .put("rssi_dbm", 0)
+            .put("dnd", false)
+            .put("media_title", "")
+            .put("media_playing", false)
+
+    fun clipboardPushJson(text: String): JSONObject =
+        JSONObject().put("type", "clipboard_push").put("text", text)
 
     fun browseRespJson(scope: String, entries: List<JSONObject>): JSONObject =
         JSONObject().put("type", "browse_resp").put("scope", scope).put("entries", JSONArray(entries))

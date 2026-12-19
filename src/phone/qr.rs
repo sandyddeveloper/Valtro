@@ -10,6 +10,7 @@ const DATA_CW: [usize; 8] = [19, 34, 55, 80, 108, 136, 156, 194];
 const ECC_CW: [usize; 8] = [7, 10, 15, 20, 26, 18, 20, 24];
 const BLOCKS: [usize; 8] = [1, 1, 1, 1, 1, 2, 2, 2];
 const ALIGN_POS: [&[usize]; 8] = [&[], &[6, 18], &[6, 22], &[6, 26], &[6, 30], &[6, 34], &[6, 22, 38], &[6, 24, 42]];
+const VER_BITS: [u32; 2] = [0x07C94, 0x085BC];
 
 /// Encoded black-and-white QR matrix ready for crisp vector drawing in Direct2D.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -68,14 +69,14 @@ impl QrMatrix {
         self.modules.get(y * self.size + x).copied().unwrap_or(false)
     }
 
-    /// Renders this QR matrix centered inside `rect` with a clean quiet zone.
+    /// Renders this QR matrix centered inside `rect` with a standard 4-module quiet zone.
     pub fn draw(&self, p: &mut Painter, rect: RectF, ink: Rgba, paper: Rgba) {
         let side = rect.w.min(rect.h);
         let box_r = RectF { x: rect.x + (rect.w - side) / 2.0, y: rect.y + (rect.h - side) / 2.0, w: side, h: side };
         p.round_rect(box_r, 10.0, paper);
-        let mod_px = side / (self.size + 4) as f32;
-        let origin_x = box_r.x + mod_px * 2.0;
-        let origin_y = box_r.y + mod_px * 2.0;
+        let mod_px = side / (self.size + 8) as f32;
+        let origin_x = box_r.x + mod_px * 4.0;
+        let origin_y = box_r.y + mod_px * 4.0;
         for y in 0..self.size {
             for x in 0..self.size {
                 if self.is_dark(x, y) {
@@ -89,15 +90,15 @@ impl QrMatrix {
         }
     }
 
-    /// Exports this QR matrix as a crisp self-contained SVG with a 2-module quiet zone.
+    /// Exports this QR matrix as a crisp self-contained SVG with a 4-module quiet zone.
     pub fn to_svg(&self) -> String {
-        let total = self.size + 4;
+        let total = self.size + 8;
         let mut d = String::new();
         for y in 0..self.size {
             for x in 0..self.size {
                 if self.is_dark(x, y) {
                     use std::fmt::Write;
-                    let _ = write!(d, "M{},{}h1v1h-1z", x + 2, y + 2);
+                    let _ = write!(d, "M{},{}h1v1h-1z", x + 4, y + 4);
                 }
             }
         }
@@ -164,6 +165,14 @@ fn place_patterns(ver: usize, size: usize, grid: &mut [bool], res: &mut [bool]) 
         res[8 * size + (size - 1 - i)] = true;
         res[(size - 1 - i) * size + 8] = true;
     }
+    if ver >= 7 {
+        let v = VER_BITS[ver - 7];
+        for i in 0..18 {
+            let dark = ((v >> i) & 1) != 0;
+            put_mod(size, grid, res, i / 3, size - 11 + (i % 3), dark);
+            put_mod(size, grid, res, size - 11 + (i % 3), i / 3, dark);
+        }
+    }
 }
 
 fn place_data(size: usize, cw: &[u8], grid: &mut [bool], res: &[bool]) {
@@ -226,15 +235,14 @@ fn write_format(size: usize, mask: usize, grid: &mut [bool]) {
     let bit = |i: usize| ((fmt >> i) & 1) != 0;
     for i in 0..6 {
         grid[8 * size + i] = bit(14 - i);
-        grid[(size - 1 - i) * size + 8] = bit(i);
+        grid[(5 - i) * size + 8] = bit(5 - i);
     }
     grid[8 * size + 7] = bit(8);
     grid[8 * size + 8] = bit(7);
     grid[7 * size + 8] = bit(6);
-    for i in 0..6 {
-        grid[(5 - i) * size + 8] = bit(5 - i);
+    for i in 0..7 {
+        grid[(size - 1 - i) * size + 8] = bit(14 - i);
     }
-    grid[(size - 7) * size + 8] = bit(6);
     for i in 0..8 {
         grid[8 * size + (size - 8 + i)] = bit(7 - i);
     }

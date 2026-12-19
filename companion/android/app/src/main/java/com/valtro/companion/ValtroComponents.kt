@@ -125,6 +125,7 @@ fun ConnectionCard(
             Spacer(modifier = Modifier.height(4.dp))
             val sub = when {
                 uiState.connected -> "${uiState.pcIp ?: ""} • Encrypted LAN Link"
+                uiState.pcName != null -> uiState.status
                 uiState.discovered != null -> "Found ${uiState.discovered.pcName} (${uiState.discovered.ip}) on Wi-Fi"
                 else -> uiState.status
             }

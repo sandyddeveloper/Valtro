@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.BatteryManager
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONObject
@@ -30,6 +31,7 @@ data class LinkUiState(
 
 class ValtroLinkService : Service() {
     @Volatile private var running = true
+    @Volatile private var pairingInFlight = false
     @Volatile private var activeOut: DataOutputStream? = null
     @Volatile private var activeSecret: ByteArray? = null
 
@@ -44,9 +46,16 @@ class ValtroLinkService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         intent?.getStringExtra("pair_uri")?.let { raw ->
             PairInvite.parse(raw)?.let { inv ->
-                saveInvite(this, inv)
+                saveInvite(this, inv, paired = false)
+                pairingInFlight = true
                 updateState { it.copy(pcName = inv.pcName, pcIp = inv.ip, status = "Connecting to ${inv.pcName}...") }
-                Thread { runSession(inv, isFirstPair = true) }.start()
+                Thread {
+                    try {
+                        runSession(inv, isFirstPair = true)
+                    } finally {
+                        pairingInFlight = false
+                    }
+                }.start()
             }
         }
         return START_STICKY
@@ -93,7 +102,7 @@ class ValtroLinkService : Service() {
 
     private fun controlLoop() {
         while (running) {
-            val inv = savedInvite(this)
+            val inv = if (isPaired(this) && !pairingInFlight) savedInvite(this) else null
             if (inv != null && !_state.value.connected) {
                 runSession(inv, isFirstPair = false)
             }
@@ -106,13 +115,16 @@ class ValtroLinkService : Service() {
         runCatching {
             Socket().use { sock ->
                 sock.connect(InetSocketAddress(inv.ip, inv.ctrlPort), 4000)
+                sock.soTimeout = 30000
                 val inp = DataInputStream(sock.getInputStream())
                 val out = DataOutputStream(sock.getOutputStream())
                 val hs = if (isFirstPair) ValtroProtocol.pairRequestJson(devId, Build.MODEL, inv.secret)
-                else ValtroProtocol.helloJson(devId, inv.secret)
+                else ValtroProtocol.helloJson(devId, Build.MODEL, inv.secret)
                 ValtroProtocol.writeFrame(out, ValtroProtocol.FRAME_HANDSHAKE, hs)
                 val (type, _) = ValtroProtocol.readFrame(inp)
                 if (type != ValtroProtocol.FRAME_HANDSHAKE) return
+                sock.soTimeout = 0
+                if (isFirstPair) markPaired(this, true)
                 activeOut = out
                 activeSecret = inv.secret
                 updateState { it.copy(connected = true, pcName = inv.pcName, pcIp = inv.ip, status = "Connected to ${inv.pcName}") }
@@ -125,17 +137,30 @@ class ValtroLinkService : Service() {
                     }
                 }
             }
-        }.onFailure {
-            updateState { it.copy(connected = false, status = if (savedInvite(this) != null) "Reconnecting to ${inv.pcName}..." else "Scan QR on Valtro PC") }
+        }.onFailure { err ->
+            Log.w("ValtroLink", "session failed (firstPair=$isFirstPair ip=${inv.ip})", err)
+            updateState {
+                it.copy(
+                    connected = false,
+                    status = when {
+                        isFirstPair -> "Pair rejected or timed out — tap New QR on PC"
+                        isPaired(this) -> "Reconnecting to ${inv.pcName}..."
+                        else -> "Scan QR on Valtro PC"
+                    },
+                )
+            }
         }
         activeOut = null
         updateState { it.copy(connected = false) }
     }
 
     private fun handleCommand(msg: JSONObject) {
-        if (msg.optString("type") == "browse_req") {
-            val scope = msg.optString("scope", "recent")
-            push(ValtroProtocol.browseRespJson(scope, ValtroTransfer.browseSharedFolder(this)))
+        when (msg.optString("type")) {
+            "browse_req" -> {
+                val scope = msg.optString("scope", "recent")
+                push(ValtroProtocol.browseRespJson(scope, ValtroTransfer.browseSharedFolder(this)))
+            }
+            "ping" -> push(JSONObject().put("type", "pong").put("ts", msg.optLong("ts")))
         }
     }
 
@@ -183,12 +208,21 @@ class ValtroLinkService : Service() {
             }
         }
 
-        fun saveInvite(ctx: Context, inv: PairInvite) {
+        fun saveInvite(ctx: Context, inv: PairInvite, paired: Boolean = false) {
             ctx.getSharedPreferences("valtro_companion", MODE_PRIVATE).edit()
                 .putString("ip", inv.ip).putInt("p", inv.ctrlPort).putInt("fp", inv.filePort)
                 .putString("pc_id", inv.pcId).putString("pc_name", inv.pcName)
-                .putString("secret", ValtroCrypto.hexEncode(inv.secret)).apply()
+                .putString("secret", ValtroCrypto.hexEncode(inv.secret))
+                .putBoolean("paired", paired).apply()
         }
+
+        fun markPaired(ctx: Context, paired: Boolean) {
+            ctx.getSharedPreferences("valtro_companion", MODE_PRIVATE).edit()
+                .putBoolean("paired", paired).apply()
+        }
+
+        fun isPaired(ctx: Context): Boolean =
+            ctx.getSharedPreferences("valtro_companion", MODE_PRIVATE).getBoolean("paired", false)
 
         fun savedInvite(ctx: Context): PairInvite? {
             val p = ctx.getSharedPreferences("valtro_companion", MODE_PRIVATE)
@@ -206,7 +240,7 @@ class ValtroLinkService : Service() {
 
         fun unpair(ctx: Context) {
             ctx.getSharedPreferences("valtro_companion", MODE_PRIVATE).edit()
-                .remove("ip").remove("p").remove("fp").remove("pc_id").remove("pc_name").remove("secret")
+                .remove("ip").remove("p").remove("fp").remove("pc_id").remove("pc_name").remove("secret").remove("paired")
                 .apply()
             instance?.activeOut = null
             instance?.activeSecret = null
@@ -214,7 +248,7 @@ class ValtroLinkService : Service() {
         }
 
         fun pushClipboard(ctx: Context, text: String): Boolean {
-            val ok = sendJson(JSONObject().put("type", "clipboard").put("text", text))
+            val ok = sendJson(ValtroProtocol.clipboardPushJson(text))
             if (!ok) ctx.startForegroundService(Intent(ctx, ValtroLinkService::class.java))
             return ok
         }

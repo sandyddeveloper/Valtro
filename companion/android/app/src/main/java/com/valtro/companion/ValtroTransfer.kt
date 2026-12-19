@@ -43,7 +43,7 @@ object ValtroTransfer {
     }
 
     fun browseSharedFolder(ctx: Context): List<JSONObject> {
-        val treeStr = ctx.getSharedPreferences("valtro_companion", Context.MODE_PRIVATE).getString("tree_uri", null) ?: return emptyList()
+        val treeStr = ctx.getSharedPreferences("valtro_companion", Context.MODE_PRIVATE).getString("shared_tree_uri", null) ?: return emptyList()
         val tree = runCatching { DocumentFile.fromTreeUri(ctx, Uri.parse(treeStr)) }.getOrNull() ?: return emptyList()
         return tree.listFiles().take(40).mapNotNull { f ->
             val name = f.name ?: return@mapNotNull null

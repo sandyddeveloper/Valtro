@@ -31,12 +31,16 @@ fn aes_256_gcm_seals_opens_and_rejects_tampering() {
 
 #[test]
 fn qr_encoder_builds_valid_finder_matrix_for_pair_uri() {
-    let ps = PairSession::create("pc-1".into(), "Studio".into(), "192.168.1.50".into(), 41821, 41822);
+    let ps = PairSession::create("pc-0123456789abcdef".into(), "LAPTOP-TEST-STUDIO".into(), "192.168.1.50".into(), 41821, 41822);
     let qr = ps.qr.as_ref().expect("QR matrix fits pairing URI");
-    assert!(qr.size >= 29 && qr.size <= 49);
+    assert!(qr.size == 45 || qr.size == 49);
     // Top-left 7x7 finder outer ring corners must be dark modules.
     assert!(qr.is_dark(0, 0) && qr.is_dark(6, 0) && qr.is_dark(0, 6) && qr.is_dark(6, 6));
     assert!(!qr.is_dark(1, 1) && qr.is_dark(3, 3));
+    // Format strips (top-left vs bottom-left/top-right) must match identically.
+    let s1: Vec<bool> = (0..=8).filter(|&x| x != 6).map(|x| qr.is_dark(x, 8)).chain((0..=7).rev().filter(|&y| y != 6).map(|y| qr.is_dark(8, y))).collect();
+    let s2: Vec<bool> = (0..7).map(|i| qr.is_dark(8, qr.size - 1 - i)).chain((0..8).map(|i| qr.is_dark(qr.size - 8 + i, 8))).collect();
+    assert_eq!(s1, s2);
 }
 
 #[test]

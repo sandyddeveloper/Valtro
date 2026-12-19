@@ -51,6 +51,15 @@ class MainActivity : ComponentActivity() {
                     showSplash = false
                 }
 
+                LaunchedEffect(uiState.connected, uiState.status) {
+                    if (uiState.connected && uiState.pcName != null) {
+                        val msg = "Connected to ${uiState.pcName}"
+                        if (activities.firstOrNull() != msg) activities.add(0, msg)
+                    } else if (uiState.status.startsWith("Pair rejected") && activities.firstOrNull() != uiState.status) {
+                        activities.add(0, uiState.status)
+                    }
+                }
+
                 val camPermLauncher = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestPermission(),
                 ) { granted ->

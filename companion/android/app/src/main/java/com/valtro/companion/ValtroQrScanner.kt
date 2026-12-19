@@ -9,6 +9,8 @@ import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Canvas
@@ -61,6 +63,7 @@ fun ValtroQrScanner(
     val scanned = remember { AtomicBoolean(false) }
     val executor = remember { Executors.newSingleThreadExecutor() }
     var hintText by remember { mutableStateOf("Tap screen to focus on QR") }
+    var loggedFrame by remember { mutableStateOf(false) }
     val scanner = remember {
         BarcodeScanning.getClient(
             BarcodeScannerOptions.Builder()
@@ -105,10 +108,23 @@ fun ValtroQrScanner(
                     val preview = Preview.Builder().build().also {
                         it.surfaceProvider = previewView.surfaceProvider
                     }
+                    val resSelector = ResolutionSelector.Builder()
+                        .setResolutionStrategy(
+                            ResolutionStrategy(
+                                android.util.Size(1280, 720),
+                                ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
+                            ),
+                        )
+                        .build()
                     val analysis = ImageAnalysis.Builder()
+                        .setResolutionSelector(resSelector)
                         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                         .build()
                     analysis.setAnalyzer(executor) { imageProxy ->
+                        if (!loggedFrame) {
+                            loggedFrame = true
+                            Log.i("ValtroQR", "Analyzer frame ${imageProxy.width}x${imageProxy.height} rot=${imageProxy.imageInfo.rotationDegrees}")
+                        }
                         val mediaImage = imageProxy.image
                         if (mediaImage == null || scanned.get()) {
                             imageProxy.close()
@@ -122,7 +138,9 @@ fun ValtroQrScanner(
                                 if (raw.startsWith("perch://") && scanned.compareAndSet(false, true)) {
                                     ContextCompat.getMainExecutor(ctx).execute { currentOnScanned(raw) }
                                 } else if (!raw.startsWith("perch://")) {
-                                    hintText = "Not a Valtro App QR — use Settings -> Phone -> Pair"
+                                    ContextCompat.getMainExecutor(ctx).execute {
+                                        hintText = "Not a Valtro App QR — use Settings -> Phone -> Pair"
+                                    }
                                 }
                             }
                             .addOnFailureListener { e ->
