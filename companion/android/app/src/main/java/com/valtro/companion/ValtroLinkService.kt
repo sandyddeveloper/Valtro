@@ -22,6 +22,13 @@ import java.net.InetSocketAddress
 import java.net.Socket
 import java.util.UUID
 
+data class TransferProgress(
+    val name: String,
+    val done: Long,
+    val total: Long,
+    val sending: Boolean,
+)
+
 data class LinkUiState(
     val connected: Boolean = false,
     val pcName: String? = null,
@@ -214,6 +221,12 @@ class ValtroLinkService : Service() {
         val state: StateFlow<LinkUiState> = _state
         private val _activities = MutableStateFlow<List<String>>(emptyList())
         val activities: StateFlow<List<String>> = _activities
+        private val _transfer = MutableStateFlow<TransferProgress?>(null)
+        val transfer: StateFlow<TransferProgress?> = _transfer
+
+        fun updateTransfer(progress: TransferProgress?) {
+            _transfer.value = progress
+        }
 
         fun updateState(fn: (LinkUiState) -> LinkUiState) {
             _state.value = fn(_state.value)

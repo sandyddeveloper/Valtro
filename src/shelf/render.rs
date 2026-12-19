@@ -10,6 +10,7 @@ use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
 pub const HEAD: f32 = 26.0;
+pub const PROGRESS_H: f32 = 26.0;
 pub const TILE_H: f32 = 81.0;
 pub const TILE_MIN: f32 = 80.0;
 pub const GAP: f32 = 6.0;
@@ -135,6 +136,20 @@ impl ShelfPanel {
         let x = RectF { x: r.x + r.w - 21.0, y: r.y + 1.0, w: 20.0, h: 20.0 };
         p.icon(GLYPH_REMOVE, x, 8.0, theme.subtext);
         hits.push(HitRegion { rect: x, action: Action::Shelf(ShelfAction::Remove(i.path.clone())), drag: false });
+    }
+
+    pub(super) fn draw_transfer(&self, p: &mut Painter, r: RectF) {
+        let theme = p.theme.clone();
+        p.round_rect(r, 8.0, faint(theme.text, 0x10));
+        if let Some((name, done, total)) = &self.transfer {
+            let pct = if *total > 0 { (*done * 100 / *total).min(100) } else { 0 };
+            let frac = if *total > 0 { *done as f32 / *total as f32 } else { 0.0 };
+            let label = format!("{name} · {pct}%");
+            p.text(&label, RectF { x: r.x + 10.0, y: r.y + 2.0, w: r.w - 20.0, h: 14.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() });
+            p.progress(RectF { x: r.x + 10.0, y: r.y + 18.0, w: r.w - 20.0, h: 4.0 }, frac, theme.accent);
+        } else if let Some(note) = &self.phone_note {
+            p.text(note, RectF { x: r.x + 10.0, y: r.y + 5.0, w: r.w - 20.0, h: 16.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
+        }
     }
 
     pub(super) fn draw_tiles(&mut self, p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {

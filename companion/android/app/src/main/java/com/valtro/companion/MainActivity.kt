@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
                 var showSplash by remember { mutableStateOf(true) }
                 var scanning by remember { mutableStateOf(false) }
                 val uiState by ValtroLinkService.state.collectAsState()
+                val transfer by ValtroLinkService.transfer.collectAsState()
                 val activities by ValtroLinkService.activities.collectAsState()
                 val prefs = remember { getSharedPreferences("valtro_companion", MODE_PRIVATE) }
                 var folderLabel by remember {
@@ -93,6 +94,7 @@ class MainActivity : ComponentActivity() {
                     )
                     else -> ValtroHomeScreen(
                         uiState = uiState,
+                        transfer = transfer,
                         sharedFolderLabel = folderLabel,
                         activities = activities,
                         onScanQr = {

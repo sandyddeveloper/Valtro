@@ -94,22 +94,10 @@ object ValtroTransfer {
         val safeName = rawName.substringAfterLast('/').substringAfterLast('\\').ifBlank { "file.bin" }
         val (sink, savedUri) = openDownloadSink(ctx, safeName) ?: return
         val digest = MessageDigest.getInstance("SHA-256")
-        val ok = sink.use { dest ->
-            val buf = ByteArray(64 * 1024)
-            var rem = size
-            while (rem > 0) {
-                val want = minOf(rem, buf.size.toLong()).toInt()
-                val n = inp.read(buf, 0, want)
-                if (n <= 0) return@use false
-                dest.write(buf, 0, n)
-                digest.update(buf, 0, n)
-                rem -= n
-            }
-            dest.flush()
-            true
-        }
+        val ok = streamWithProgress(safeName, size, sending = false, digest, inp, sink)
+        if (!ok) return
         val actualSha = ValtroCrypto.hexEncode(digest.digest())
-        if (!ok || (expectedSha.isNotBlank() && !expectedSha.equals(actualSha, ignoreCase = true))) return
+        if (expectedSha.isNotBlank() && !expectedSha.equals(actualSha, ignoreCase = true)) return
         finalizeDownload(ctx, savedUri)
         out.write("OK\n".toByteArray())
         out.flush()
@@ -122,16 +110,10 @@ object ValtroTransfer {
         val tree = DocumentFile.fromTreeUri(ctx, Uri.parse(treeStr)) ?: return
         val target = tree.listFiles().firstOrNull { it.uri.toString() == remoteId } ?: return
         ctx.contentResolver.openInputStream(target.uri)?.use { inp ->
-            val buf = ByteArray(64 * 1024)
-            var rem = size
-            while (rem > 0) {
-                val n = inp.read(buf, 0, minOf(rem, buf.size.toLong()).toInt())
-                if (n <= 0) break
-                out.write(buf, 0, n)
-                rem -= n
+            if (streamWithProgress(name, size, sending = true, digest = null, inp, out)) {
+                out.flush()
+                onActivity("PC pulled $name")
             }
-            out.flush()
-            onActivity("PC pulled $name")
         }
     }
 
@@ -153,18 +135,49 @@ object ValtroTransfer {
                 val out = sock.getOutputStream()
                 out.write(hdr.toByteArray(Charsets.UTF_8))
                 ctx.contentResolver.openInputStream(uri)?.use { inp ->
-                    val buf = ByteArray(64 * 1024)
-                    while (true) {
-                        val n = inp.read(buf)
-                        if (n <= 0) break
-                        out.write(buf, 0, n)
-                    }
+                    streamWithProgress(name, size, sending = true, digest = null, inp, out)
                 }
                 out.flush()
                 val resp = BufferedInputStream(sock.getInputStream()).bufferedReader().readLine()
                 if (resp == "OK") name else null
             }
         }.getOrNull()
+    }
+
+    private fun streamWithProgress(
+        name: String,
+        size: Long,
+        sending: Boolean,
+        digest: MessageDigest?,
+        inp: InputStream,
+        out: OutputStream,
+    ): Boolean {
+        return try {
+            out.let { dest ->
+                val buf = ByteArray(64 * 1024)
+                var rem = size
+                var done = 0L
+                var lastEmit = 0L
+                ValtroLinkService.updateTransfer(TransferProgress(name, 0L, size, sending))
+                while (rem > 0L) {
+                    val n = inp.read(buf, 0, minOf(rem, buf.size.toLong()).toInt())
+                    if (n <= 0) break
+                    dest.write(buf, 0, n)
+                    digest?.update(buf, 0, n)
+                    rem -= n
+                    done += n
+                    val now = System.currentTimeMillis()
+                    if (rem == 0L || now - lastEmit >= 50) {
+                        lastEmit = now
+                        ValtroLinkService.updateTransfer(TransferProgress(name, done, size, sending))
+                    }
+                }
+                dest.flush()
+                done == size
+            }
+        } finally {
+            ValtroLinkService.updateTransfer(null)
+        }
     }
 
     fun browseSharedFolder(ctx: Context, scope: String = "recent"): List<JSONObject> {

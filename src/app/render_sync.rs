@@ -38,10 +38,10 @@ impl App {
         let snow_on = self.cfg.current.island.snow && size != SizeClass::Slim;
         let snow_now = if snow_on { WinterSnow::now_ms() } else { 0 };
         let snow_spec = SnowSpec {
-            cap_h: if size == SizeClass::Expanded { 4.4 } else { 3.0 },
+            cap_h: if size == SizeClass::Expanded { 7.6 } else { 5.0 },
             corner_r: if size == SizeClass::Expanded { self.cfg.current.island.radius_expanded } else { self.cfg.current.island.radius_collapsed },
             frost_corners: true,
-            density: if size == SizeClass::Expanded { 1.0 } else { 0.85 },
+            density: if size == SizeClass::Expanded { 1.15 } else { 1.0 },
         };
         let active = self.active;
         let marker = self.ptr.tab_slide.frame(Self::now_ms());

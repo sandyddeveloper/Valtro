@@ -34,6 +34,7 @@ pub enum PhoneNews {
     Connected(PairedDevice),
     Disconnected(String),
     Wire(WireMsg),
+    TransferProgress { name: String, done: u64, total: u64, sending: bool },
     FileReceived { path: String, name: String, auto_open: bool },
     FileSent { count: usize, trouble: Option<String> },
     TransferTrouble(String),
@@ -239,6 +240,13 @@ fn active_session(tx: &EventSender) -> Option<(ActiveSession, [u8; 32])> {
     Some((session, secret))
 }
 
+fn emit_progress(tx: &EventSender, last: &mut std::time::Instant, sending: bool, n: &str, d: u64, t: u64) {
+    if d == 0 || d == t || last.elapsed() >= std::time::Duration::from_millis(45) {
+        *last = std::time::Instant::now();
+        tx.send(AppEvent::Phone(PhoneNews::TransferProgress { name: n.to_string(), done: d, total: t, sending }));
+    }
+}
+
 /// Streams local files from PC (e.g., Shelf) to the currently connected phone.
 pub fn send_files(paths: Vec<PathBuf>, auto_open: bool, tx: EventSender) {
     let Some((session, secret)) = active_session(&tx) else { return };
@@ -246,22 +254,19 @@ pub fn send_files(paths: Vec<PathBuf>, auto_open: bool, tx: EventSender) {
         let mut ok_count = 0usize;
         let mut first_err = None;
         for p in paths {
-            match transfer::push_file_to_phone(&session.ip, session.file_port, &session.device.id, &secret, &p, auto_open) {
+            let mut last = std::time::Instant::now();
+            let res = transfer::push_file_with_progress(&session.ip, session.file_port, &session.device.id, &secret, &p, auto_open, |n, d, t| {
+                emit_progress(&tx, &mut last, true, n, d, t);
+            });
+            match res {
                 Ok(name) => {
                     ok_count += 1;
                     let size = std::fs::metadata(&p).map_or(0, |m| m.len());
                     if let Ok(mut ws) = session.writer.lock() {
-                        let _ = transport::write_encrypted(
-                            &mut ws,
-                            &session.secret,
-                            &WireMsg::FileOffer {
-                                name: name.clone(),
-                                size,
-                                sha256_hex: String::new(),
-                                token: transfer::token_for(&secret, "push", &name, size),
-                                auto_open,
-                            },
-                        );
+                        let _ = transport::write_encrypted(&mut ws, &session.secret, &WireMsg::FileOffer {
+                            name: name.clone(), size, sha256_hex: String::new(),
+                            token: transfer::token_for(&secret, "push", &name, size), auto_open,
+                        });
                     }
                 }
                 Err(e) if first_err.is_none() => first_err = Some(e),
@@ -277,7 +282,11 @@ pub fn pull_file(remote_id: String, name: String, size: u64, open_after: bool, d
     let Some((session, secret)) = active_session(&tx) else { return };
     crate::net::spawn("phone-pull-file", move || {
         let dest_root = transfer::downloads_dir(&download_dir);
-        match transfer::pull_file_from_phone(&session.ip, session.file_port, &session.device.id, &secret, &remote_id, &name, size, &dest_root) {
+        let mut last = std::time::Instant::now();
+        let res = transfer::pull_file_with_progress(&session.ip, session.file_port, &session.device.id, &secret, &remote_id, &name, size, &dest_root, |n, d, t| {
+            emit_progress(&tx, &mut last, false, n, d, t);
+        });
+        match res {
             Ok(local) => tx.send(AppEvent::Phone(PhoneNews::FileReceived { path: local, name, auto_open: open_after })),
             Err(e) => tx.send(AppEvent::Phone(PhoneNews::TransferTrouble(e))),
         }

@@ -21,7 +21,15 @@ pub(super) fn draw_panel(p: &mut Painter, area: RectF, state: &mut PhonePanel, h
         PhoneView::Files => draw_files(p, body, state, hits),
         PhoneView::Pair => draw_pair(p, body, state, hits),
     }
-    if let Some(msg) = &state.status {
+    if let Some((name, done, total, _sending)) = &state.transfer {
+        let pct = if *total > 0 { (*done * 100 / *total).min(100) } else { 0 };
+        let frac = if *total > 0 { *done as f32 / *total as f32 } else { 0.0 };
+        let info = format!("{name} · {pct}% ({} / {})", human_bytes(*done), human_bytes(*total));
+        let bar_r = RectF { x: area.x + 2.0, y: area.y + area.h - 6.0, w: (area.w * 0.42).max(120.0), h: 4.0 };
+        p.progress(bar_r, frac, p.theme.accent);
+        let st = TextStyle { size: 10.5, color: p.theme.accent, align: Align::Right, ..TextStyle::default() };
+        p.text(&info, RectF { x: area.x + area.w * 0.44, y: area.y + area.h - 14.0, w: area.w * 0.56 - 4.0, h: 14.0 }, &st);
+    } else if let Some(msg) = &state.status {
         let st = TextStyle { size: 10.5, color: p.theme.accent, align: Align::Right, ..TextStyle::default() };
         p.text(msg, RectF { x: area.x + area.w * 0.45, y: area.y + area.h - 14.0, w: area.w * 0.55 - 4.0, h: 14.0 }, &st);
     }

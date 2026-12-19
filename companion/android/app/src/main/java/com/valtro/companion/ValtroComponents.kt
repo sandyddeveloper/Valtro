@@ -21,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -190,6 +191,33 @@ fun ActionTile(
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ValtroColors.OnSurface)
             Spacer(modifier = Modifier.height(2.dp))
             Text(subtitle, fontSize = 11.sp, color = ValtroColors.OnSurfaceVariant, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+fun TransferProgressCard(t: TransferProgress) {
+    val pct = if (t.total > 0L) ((t.done * 100L) / t.total).coerceIn(0L, 100L) else 0L
+    val frac = if (t.total > 0L) (t.done.toFloat() / t.total.toFloat()).coerceIn(0f, 1f) else 0f
+    val verb = if (t.sending) "Sending" else "Receiving"
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = ValtroColors.SurfaceLow),
+        border = BorderStroke(1.dp, ValtroColors.Primary.copy(alpha = 0.28f)),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("$verb ${t.name}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = ValtroColors.OnSurface)
+                Text("$pct%", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = ValtroColors.Primary)
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            LinearProgressIndicator(
+                progress = { frac },
+                modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(999.dp)),
+                color = ValtroColors.Primary,
+                trackColor = ValtroColors.SurfaceVariant,
+            )
         }
     }
 }

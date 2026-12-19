@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun ValtroHomeScreen(
     uiState: LinkUiState,
+    transfer: TransferProgress?,
     sharedFolderLabel: String,
     activities: List<String>,
     onScanQr: () -> Unit,
@@ -94,6 +95,11 @@ fun ValtroHomeScreen(
             onPasteLink = { showLinkDialog = true },
             onUnpair = onUnpair,
         )
+
+        if (transfer != null) {
+            Spacer(modifier = Modifier.height(14.dp))
+            TransferProgressCard(transfer)
+        }
 
         Spacer(modifier = Modifier.height(20.dp))
         Text("Quick Actions", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ValtroColors.OnSurfaceVariant)

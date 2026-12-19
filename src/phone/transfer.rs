@@ -104,7 +104,14 @@ pub fn run_server(
             Ok((stream, _)) => {
                 let _ = stream.set_nonblocking(false);
                 let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
-                if let Some((path, name, open)) = handle_incoming(stream, &secret_for, &dest_dir, &auto_open_cfg) {
+                let mut last = std::time::Instant::now();
+                let mut on_prog = |name: &str, done: u64, total: u64| {
+                    if done == total || last.elapsed() >= Duration::from_millis(50) {
+                        last = std::time::Instant::now();
+                        tx.send(AppEvent::Phone(PhoneNews::TransferProgress { name: name.to_string(), done, total, sending: false }));
+                    }
+                };
+                if let Some((path, name, open)) = handle_incoming(stream, &secret_for, &dest_dir, &auto_open_cfg, &mut on_prog) {
                     tx.send(AppEvent::Phone(PhoneNews::FileReceived { path, name, auto_open: open }));
                 }
             }
@@ -122,6 +129,7 @@ fn handle_incoming(
     secret_for: &dyn Fn(&str) -> Option<[u8; 32]>,
     dest_dir: &dyn Fn() -> PathBuf,
     auto_open_cfg: &dyn Fn() -> bool,
+    on_progress: &mut dyn FnMut(&str, u64, u64),
 ) -> Option<(String, String, bool)> {
     let mut reader = BufReader::new(stream);
     let mut line = String::new();
@@ -140,19 +148,11 @@ fn handle_incoming(
     let name = dest.file_name()?.to_string_lossy().into_owned();
     let mut file = File::create(&dest).ok()?;
     let mut hasher = Sha256::new();
-    let mut remaining = hdr.size;
-    let mut buf = [0u8; CHUNK];
-    while remaining > 0 {
-        let want = (remaining as usize).min(CHUNK);
-        let n = reader.read(&mut buf[..want]).ok()?;
-        if n == 0 {
-            drop(file);
-            let _ = fs::remove_file(&dest);
-            return None;
-        }
-        file.write_all(&buf[..n]).ok()?;
-        hasher.update(&buf[..n]);
-        remaining -= n as u64;
+    let done = copy_bounded(&mut reader, &mut file, hdr.size, Some(&mut hasher), |d| on_progress(&name, d, hdr.size)).ok()?;
+    if done != hdr.size {
+        drop(file);
+        let _ = fs::remove_file(&dest);
+        return None;
     }
     file.flush().ok()?;
     let digest = hex_encode(&hasher.finish());
@@ -165,45 +165,43 @@ fn handle_incoming(
     Some((dest.to_string_lossy().into_owned(), name, hdr.auto_open || auto_open_cfg()))
 }
 
-/// Pushes one local file over LAN to the paired phone's transfer server.
 pub fn push_file_to_phone(ip: &str, file_port: u16, device_id: &str, secret: &[u8; 32], path: &Path, auto_open: bool) -> Result<String, String> {
-    let meta = fs::metadata(path).map_err(|e| format!("read file metadata: {e}"))?;
-    if meta.len() > MAX_FILE_BYTES {
+    push_file_with_progress(ip, file_port, device_id, secret, path, auto_open, |_, _, _| {})
+}
+
+pub fn push_file_with_progress(
+    ip: &str, file_port: u16, device_id: &str, secret: &[u8; 32], path: &Path, auto_open: bool, mut on_progress: impl FnMut(&str, u64, u64),
+) -> Result<String, String> {
+    let total = fs::metadata(path).map_err(|e| format!("read file metadata: {e}"))?.len();
+    if total > MAX_FILE_BYTES {
         return Err("File exceeds 512 MiB LAN limit".into());
     }
     let name = safe_filename(&path.file_name().map_or_else(|| "file".into(), |s| s.to_string_lossy().into_owned()));
-    let sha = file_sha256(path)?;
     let hdr = TransferHeader {
-        mode: "push".into(),
-        device_id: device_id.into(),
-        remote_id: String::new(),
-        name: name.clone(),
-        size: meta.len(),
-        sha256_hex: sha,
-        token: token_for(secret, "push", &name, meta.len()),
-        auto_open,
+        mode: "push".into(), device_id: device_id.into(), remote_id: String::new(), name: name.clone(), size: total,
+        sha256_hex: file_sha256(path)?, token: token_for(secret, "push", &name, total), auto_open,
     };
-    let mut stream = TcpStream::connect((ip, file_port)).map_err(|e| format!("connect phone transfer: {e}"))?;
+    let mut stream = connect_and_send(ip, file_port, &hdr)?;
     let _ = stream.set_write_timeout(Some(Duration::from_secs(30)));
-    let line = serde_json::to_string(&hdr).map_err(|e| e.to_string())?;
-    stream.write_all(line.as_bytes()).map_err(|e| e.to_string())?;
-    stream.write_all(b"\n").map_err(|e| e.to_string())?;
+    let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
     let mut file = File::open(path).map_err(|e| e.to_string())?;
-    std::io::copy(&mut file, &mut stream).map_err(|e| format!("stream file: {e}"))?;
+    copy_bounded(&mut file, &mut stream, total, None, |d| on_progress(&name, d, total))?;
     stream.flush().map_err(|e| e.to_string())?;
+    let mut ack = [0u8; 8];
+    let _ = stream.read(&mut ack);
     Ok(name)
 }
 
-/// Pulls a remote browsed file from the phone's file server into local downloads.
-pub fn pull_file_from_phone(
-    ip: &str,
-    file_port: u16,
-    device_id: &str,
-    secret: &[u8; 32],
-    remote_id: &str,
-    name: &str,
-    size: u64,
-    dest_dir: &Path,
+#[allow(clippy::too_many_arguments)]
+pub fn pull_file_from_phone(ip: &str, file_port: u16, device_id: &str, secret: &[u8; 32], remote_id: &str, name: &str, size: u64, dest_dir: &Path) -> Result<String, String> {
+    pull_file_with_progress(ip, file_port, device_id, secret, remote_id, name, size, dest_dir, |_, _, _| {})
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn pull_file_with_progress(
+    ip: &str, file_port: u16, device_id: &str, secret: &[u8; 32],
+    remote_id: &str, name: &str, size: u64, dest_dir: &Path,
+    mut on_progress: impl FnMut(&str, u64, u64),
 ) -> Result<String, String> {
     if size > MAX_FILE_BYTES {
         return Err("Remote file too large".into());
@@ -218,30 +216,51 @@ pub fn pull_file_from_phone(
         token: token_for(secret, "pull", name, size),
         auto_open: false,
     };
-    let mut stream = TcpStream::connect((ip, file_port)).map_err(|e| format!("connect phone transfer: {e}"))?;
+    let mut stream = connect_and_send(ip, file_port, &hdr)?;
     let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
-    let line = serde_json::to_string(&hdr).map_err(|e| e.to_string())?;
-    stream.write_all(line.as_bytes()).map_err(|e| e.to_string())?;
-    stream.write_all(b"\n").map_err(|e| e.to_string())?;
     let dest = unique_dest(dest_dir, &hdr.name);
     let mut out = File::create(&dest).map_err(|e| e.to_string())?;
-    let mut remaining = size;
-    let mut buf = [0u8; CHUNK];
-    while remaining > 0 {
-        let want = (remaining as usize).min(CHUNK);
-        let n = stream.read(&mut buf[..want]).map_err(|e| e.to_string())?;
-        if n == 0 {
-            break;
-        }
-        out.write_all(&buf[..n]).map_err(|e| e.to_string())?;
-        remaining -= n as u64;
-    }
+    let done = copy_bounded(&mut stream, &mut out, size, None, |d| on_progress(&hdr.name, d, size))?;
     out.flush().map_err(|e| e.to_string())?;
-    if size > 0 && remaining > 0 {
+    if done < size {
         let _ = fs::remove_file(&dest);
         return Err("Incomplete transfer from phone".into());
     }
     Ok(dest.to_string_lossy().into_owned())
+}
+
+fn connect_and_send(ip: &str, file_port: u16, hdr: &TransferHeader) -> Result<TcpStream, String> {
+    let mut stream = TcpStream::connect((ip, file_port)).map_err(|e| format!("connect phone transfer: {e}"))?;
+    let line = serde_json::to_string(hdr).map_err(|e| e.to_string())?;
+    stream.write_all(line.as_bytes()).map_err(|e| e.to_string())?;
+    stream.write_all(b"\n").map_err(|e| e.to_string())?;
+    Ok(stream)
+}
+
+fn copy_bounded(
+    src: &mut dyn Read,
+    dst: &mut dyn Write,
+    total: u64,
+    mut hasher: Option<&mut Sha256>,
+    mut on_bytes: impl FnMut(u64),
+) -> Result<u64, String> {
+    let mut buf = [0u8; CHUNK];
+    let mut done = 0u64;
+    on_bytes(0);
+    while done < total {
+        let want = ((total - done) as usize).min(CHUNK);
+        let n = src.read(&mut buf[..want]).map_err(|e| e.to_string())?;
+        if n == 0 {
+            break;
+        }
+        dst.write_all(&buf[..n]).map_err(|e| e.to_string())?;
+        if let Some(h) = hasher.as_deref_mut() {
+            h.update(&buf[..n]);
+        }
+        done += n as u64;
+        on_bytes(done);
+    }
+    Ok(done)
 }
 
 fn file_sha256(path: &Path) -> Result<String, String> {

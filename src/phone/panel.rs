@@ -68,6 +68,7 @@ pub struct PhonePanel {
     pub pair: Option<PairSession>,
     pub web_qr: bool,
     pub web_share: Option<(String, String, u16, Option<super::qr::QrMatrix>)>,
+    pub transfer: Option<(String, u64, u64, bool)>,
     pub status: Option<String>,
     pub scroll: f32,
     pending_popups: Vec<PopupKind>,
@@ -179,11 +180,16 @@ impl Panel for PhonePanel {
             PhoneNews::Disconnected(id) if self.device.as_ref().is_some_and(|d| d.id == *id) => {
                 self.device = None;
                 self.call = MobileCall::default();
+                self.transfer = None;
                 self.status = Some(tr("Phone disconnected").into());
             }
             PhoneNews::Disconnected(_) => {}
+            PhoneNews::TransferProgress { name, done, total, sending } => {
+                self.transfer = Some((name.clone(), *done, *total, *sending));
+            }
             PhoneNews::Wire(w) => self.on_wire(w, ctx),
             PhoneNews::FileReceived { path, name, auto_open } => {
+                self.transfer = None;
                 if ctx.cfg.popups.phone {
                     self.pending_popups.push(PopupKind::MobileFile { name: name.clone(), path: path.clone() });
                 }
@@ -193,9 +199,13 @@ impl Panel for PhonePanel {
                 self.status = Some(trf("Saved {}", &[name]));
             }
             PhoneNews::FileSent { count, trouble } => {
+                self.transfer = None;
                 self.status = Some(trouble.clone().unwrap_or_else(|| trf("Sent {} file(s) to phone", &[count])));
             }
-            PhoneNews::TransferTrouble(msg) => self.status = Some(msg.clone()),
+            PhoneNews::TransferTrouble(msg) => {
+                self.transfer = None;
+                self.status = Some(msg.clone());
+            }
         }
         true
     }

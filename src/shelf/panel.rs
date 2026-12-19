@@ -7,7 +7,7 @@ use std::time::Duration;
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use windows::Win32::System::Ole::{DROPEFFECT_COPY, DROPEFFECT_NONE};
 
-use super::render::{GAP, GLYPH_SHELF, HEAD, RADIUS, TILE_H, faint, sign, zones};
+use super::render::{GAP, GLYPH_SHELF, HEAD, PROGRESS_H, RADIUS, TILE_H, faint, sign, zones};
 use super::{Item, News, Shelf, look, same, with, without_moved};
 use crate::clipboard::dragout::{self, DragPayload};
 use crate::config::data_dir;
@@ -47,6 +47,8 @@ pub struct ShelfPanel {
     pub(super) area: RectF,
     pub(super) scroll: f32,
     pub(super) trouble: Option<&'static str>,
+    pub(super) transfer: Option<(String, u64, u64)>,
+    pub(super) phone_note: Option<String>,
 }
 
 impl ShelfPanel {
@@ -134,6 +136,7 @@ impl Panel for ShelfPanel {
     fn on_close(&mut self, _ctx: &mut Ctx) {
         self.dragged = None;
         self.trouble = None;
+        self.phone_note = None;
         self.scroll = 0.0;
     }
 
@@ -150,7 +153,14 @@ impl Panel for ShelfPanel {
             return;
         }
         self.draw_head(p, RectF { h: HEAD, ..area }, hits);
-        self.draw_tiles(p, RectF { y: area.y + HEAD + 8.0, h: area.h - HEAD - 8.0, ..area }, hits);
+        let top_extra = if self.transfer.is_some() || self.phone_note.is_some() {
+            self.draw_transfer(p, RectF { y: area.y + HEAD + 6.0, h: PROGRESS_H, ..area });
+            PROGRESS_H + 8.0
+        } else {
+            0.0
+        };
+        let tiles_y = area.y + HEAD + 8.0 + top_extra;
+        self.draw_tiles(p, RectF { y: tiles_y, h: (area.y + area.h - tiles_y).max(0.0), ..area }, hits);
     }
 
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
@@ -177,6 +187,7 @@ impl Panel for ShelfPanel {
             ShelfAction::SendPhone => {
                 let paths: Vec<PathBuf> = self.items.iter().map(|i| PathBuf::from(&i.path)).filter(|p| p.exists()).collect();
                 if !paths.is_empty() {
+                    self.phone_note = None;
                     crate::phone::send_files(paths, ctx.cfg.phone.auto_open_files, ctx.tx.clone());
                     self.trouble = Some(k!("Sending to phone…"));
                 }
@@ -190,6 +201,29 @@ impl Panel for ShelfPanel {
     }
 
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
+        if let AppEvent::Phone(pn) = e {
+            match pn {
+                crate::phone::PhoneNews::TransferProgress { name, done, total, sending: true } => {
+                    self.trouble = None;
+                    self.phone_note = None;
+                    self.transfer = Some((name.clone(), *done, *total));
+                    return true;
+                }
+                crate::phone::PhoneNews::FileSent { count, trouble } => {
+                    self.transfer = None;
+                    self.trouble = None;
+                    self.phone_note = Some(trouble.clone().unwrap_or_else(|| crate::i18n::trf("Sent {} file(s) to phone", &[count])));
+                    return true;
+                }
+                crate::phone::PhoneNews::TransferTrouble(msg) => {
+                    self.transfer = None;
+                    self.trouble = None;
+                    self.phone_note = Some(msg.clone());
+                    return true;
+                }
+                _ => return false,
+            }
+        }
         let AppEvent::Shelf(news) = e else { return false };
         match news {
             News::Over { convert, .. } => self.dragged = Some(*convert),

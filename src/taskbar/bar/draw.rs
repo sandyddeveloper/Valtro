@@ -109,10 +109,10 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     draw_capsules(p, parts, body, look);
     let snow_now = if look.snow { WinterSnow::now_ms() } else { 0 };
     let snow_spec = SnowSpec {
-        cap_h: if side.is_vertical() { 3.2 } else { 4.2 },
+        cap_h: if side.is_vertical() { 4.5 } else { 6.8 },
         corner_r: look.radius,
         frost_corners: look.radius > 0.0,
-        density: 1.0,
+        density: 1.15,
     };
     if look.snow {
         WinterSnow::paint_back(p, body, snow_spec, snow_now);
