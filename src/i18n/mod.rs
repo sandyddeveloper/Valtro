@@ -1,4 +1,4 @@
-//! Localization service and formatting macros for PixelPerch UI strings.
+//! Localization service and formatting macros for Valtro UI strings.
 
 pub mod catalog;
 #[cfg(test)]

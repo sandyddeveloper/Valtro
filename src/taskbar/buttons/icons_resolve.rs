@@ -55,7 +55,7 @@ fn own_identity() -> &'static (String, Option<String>) {
     })
 }
 
-/// Whether a dock button's pin or open window belongs to this PixelPerch copy.
+/// Whether a dock button's pin or open window belongs to this Valtro copy.
 pub(super) fn is_own_group(pin: Option<&PinKeys>, window: Option<&TaskWindow>, own_exe: &str, own_aumid: Option<&str>) -> bool {
     let own_win = TaskWindow { hwnd: 0, title: String::new(), aumid: own_aumid.map(str::to_string), exe: own_exe.to_string() };
     if pin.is_some_and(|p| matches_pin(&own_win, p)) {
@@ -151,7 +151,7 @@ impl Host {
     }
 
     /// Opens the app (a new window when it's running), or opens Settings
-    /// when the button belongs to PixelPerch itself (#223).
+    /// when the button belongs to Valtro itself (#223).
     pub(in crate::taskbar) fn launch_group(&self, g: &Group) {
         let (own_exe, own_aumid) = own_identity();
         let pin_keys = self.pin_entry(g).map(|e| pins::keys_for(&e));

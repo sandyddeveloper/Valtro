@@ -39,7 +39,7 @@ pub fn local_ipv4() -> String {
 pub fn pc_name() -> String {
     std::env::var("COMPUTERNAME")
         .or_else(|_| std::env::var("HOSTNAME"))
-        .unwrap_or_else(|_| "PixelPerch-PC".into())
+        .unwrap_or_else(|_| "Valtro-PC".into())
 }
 
 /// Serves UDP discovery probes (`PERCH_DISCOVER_V1`) on port 41820 until `stop` is raised.

@@ -7,10 +7,10 @@ use windows::core::HSTRING;
 pub struct DebugLogger;
 
 impl DebugLogger {
-    /// Emits a formatted diagnostic message prefixed with `[pixelperch]`.
+    /// Emits a formatted diagnostic message prefixed with `[valtro]`.
     pub fn write(message: &str) {
         unsafe {
-            OutputDebugStringW(&HSTRING::from(format!("[pixelperch] {message}\n")));
+            OutputDebugStringW(&HSTRING::from(format!("[valtro] {message}\n")));
         }
     }
 }

@@ -33,7 +33,7 @@ use crate::ui::painter::TextCache;
 
 pub use render::Page;
 
-const CLASS: PCWSTR = w!("PixelPerchSetup");
+const CLASS: PCWSTR = w!("ValtroSetup");
 const STYLE: WINDOW_STYLE = WINDOW_STYLE(WS_OVERLAPPED.0 | WS_CAPTION.0 | WS_SYSMENU.0 | WS_MINIMIZEBOX.0);
 /// The work in the background is done.
 pub(super) const WM_DONE: u32 = WM_APP + 1;

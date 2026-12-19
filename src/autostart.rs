@@ -9,7 +9,7 @@ use windows::Win32::System::Registry::{
 use windows::core::{PCWSTR, w};
 
 const RUN_KEY: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
-const VALUE: PCWSTR = w!("PixelPerch");
+const VALUE: PCWSTR = w!("Valtro");
 
 /// Encapsulates management of the Windows per-user Run registry key.
 pub struct AutoStartManager;
@@ -110,14 +110,14 @@ mod tests {
     #[test]
     fn run_command_quotes_the_path_and_marks_the_launch_as_sign_in() {
         assert_eq!(
-            run_command(Path::new(r"E:\My Apps\pixelperch.exe")),
-            r#""E:\My Apps\pixelperch.exe" --startup"#
+            run_command(Path::new(r"E:\My Apps\valtro.exe")),
+            r#""E:\My Apps\valtro.exe" --startup"#
         );
     }
 
     #[test]
     fn an_enabled_entry_written_by_the_older_version_is_updated() {
-        let path = Path::new(r"E:\My Apps\pixelperch.exe");
+        let path = Path::new(r"E:\My Apps\valtro.exe");
         let old = Some(format!("\"{}\"", path.display()));
         let new = Some(run_command(path));
         assert!(needs_update(&old, &new));

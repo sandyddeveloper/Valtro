@@ -27,13 +27,13 @@ use ops::{list, shortcut};
 
 pub use ops::{leave_and_uninstall, start_setup, uninstall};
 
-pub const EXE: &str = "pixelperch.exe";
-const NEW: &str = "pixelperch.new";
+pub const EXE: &str = "valtro.exe";
+const NEW: &str = "valtro.new";
 /// What an update took the place of.
-const OLD: &str = "pixelperch.old";
-const NAME: &str = "PixelPerch";
+const OLD: &str = "valtro.old";
+const NAME: &str = "Valtro";
 /// How Windows' list of apps knows it.
-const APPS_KEY: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\PixelPerch");
+const APPS_KEY: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Valtro");
 /// The app has this long to end by itself.
 const ENDING: Duration = Duration::from_secs(10);
 
@@ -56,7 +56,7 @@ fn installed() -> Option<PathBuf> {
 }
 
 pub fn default_dir() -> PathBuf {
-    let usual = || known(&FOLDERID_LocalAppData).unwrap_or_else(|| PathBuf::from(r"C:\")).join(r"Programs\PixelPerch");
+    let usual = || known(&FOLDERID_LocalAppData).unwrap_or_else(|| PathBuf::from(r"C:\")).join(r"Programs\Valtro");
     installed().filter(|d| d.is_absolute()).unwrap_or_else(usual)
 }
 

@@ -95,7 +95,7 @@ fn top_n_sorts_by_cpu_then_memory() {
 #[test]
 fn protected_is_case_insensitive() {
     assert!(is_protected("CSRSS.EXE"));
-    assert!(is_protected("PixelPerch.exe"));
+    assert!(is_protected("Valtro.exe"));
     assert!(is_protected("Memory Compression"));
     assert!(!is_protected("chrome.exe"));
 }

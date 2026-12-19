@@ -74,9 +74,9 @@ pub fn ui_thread() -> Result<DispatcherQueueController> {
 }
 
 fn run() -> Result<()> {
-    // `pixelperch.exe --settings` opens the Settings window.
+    // `valtro.exe --settings` opens the Settings window.
     let args: Vec<String> = std::env::args().collect();
-    // `pixelperch.exe --watchdog <pid>` restores Windows' taskbar if that
+    // `valtro.exe --watchdog <pid>` restores Windows' taskbar if that
     // process dies while it is hidden. Not a second instance of the app.
     if let Some(pid) = taskbar::watchdog::watchdog_pid(&args) {
         taskbar::watchdog::run(pid);
@@ -91,7 +91,7 @@ fn run() -> Result<()> {
         std::process::exit(setup::run(job));
     }
     unsafe {
-        let mutex = CreateMutexW(None, true, w!("Local\\PixelPerch.Personal.SingleInstance"))?;
+        let mutex = CreateMutexW(None, true, w!("Local\\Valtro.Personal.SingleInstance"))?;
         if GetLastError() == ERROR_ALREADY_EXISTS {
             // Sign-in should not disturb the already-running copy, even if it is paused.
             if launch::opens_settings(args, true)

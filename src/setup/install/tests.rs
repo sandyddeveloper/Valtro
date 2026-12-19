@@ -10,9 +10,9 @@ fn folder(name: &str) -> PathBuf {
 
 #[test]
 fn it_gets_a_folder_of_its_own() {
-    assert_eq!(folder_in(Path::new(r"D:\Apps")), Path::new(r"D:\Apps\PixelPerch"));
-    assert_eq!(folder_in(Path::new(r"D:\")), Path::new(r"D:\PixelPerch"));
-    assert_eq!(folder_in(Path::new(r"D:\Apps\pixelperch")), Path::new(r"D:\Apps\pixelperch"));
+    assert_eq!(folder_in(Path::new(r"D:\Apps")), Path::new(r"D:\Apps\Valtro"));
+    assert_eq!(folder_in(Path::new(r"D:\")), Path::new(r"D:\Valtro"));
+    assert_eq!(folder_in(Path::new(r"D:\Apps\valtro")), Path::new(r"D:\Apps\valtro"));
     let d = folder("own");
     std::fs::write(d.join(EXE), "x").unwrap();
     assert_eq!(folder_in(&d), d);
@@ -27,13 +27,13 @@ fn put(program: &[u8], dir: &Path) -> io::Result<()> {
 fn a_folder_it_cant_be_in_shows_before_anything_is_closed() {
     let d = folder("unfit");
     std::fs::write(d.join("file"), "x").unwrap();
-    assert!(stage(b"one", &d.join("file").join("PixelPerch")).is_err());
+    assert!(stage(b"one", &d.join("file").join("Valtro")).is_err());
     let _ = std::fs::remove_dir_all(&d);
 }
 
 #[test]
 fn a_new_version_takes_the_place_and_settings_stay() {
-    let d = folder("put").join("PixelPerch");
+    let d = folder("put").join("Valtro");
     put(b"one", &d).unwrap();
     std::fs::create_dir_all(d.join("data")).unwrap();
     std::fs::write(d.join("data").join("config.toml"), "theme").unwrap();

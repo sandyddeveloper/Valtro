@@ -34,7 +34,7 @@ use crate::layout::RectF;
 use crate::render::device::RenderDevice;
 use crate::ui::painter::TextCache;
 
-pub(super) const CLASS: PCWSTR = w!("PixelPerchSettings");
+pub(super) const CLASS: PCWSTR = w!("ValtroSettings");
 pub(super) const START_W: f32 = 940.0;
 pub(super) const START_H: f32 = 660.0;
 pub(super) const MIN_W: f32 = 780.0;

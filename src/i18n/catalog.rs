@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-/// A language supported by PixelPerch.
+/// A language supported by Valtro.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
 #[repr(u8)]
 pub enum Lang {

@@ -31,7 +31,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{GUID, HSTRING, Interface, PCWSTR, PWSTR, Result, w};
 
-const CLASS: PCWSTR = w!("PixelPerchPreviewHost");
+const CLASS: PCWSTR = w!("ValtroPreviewHost");
 const PREVIEW_HANDLER: PCWSTR = w!("{8895b1c6-b41f-4c1c-a562-0d564250836f}");
 
 pub fn handler_for(path: &str) -> Option<GUID> {

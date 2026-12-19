@@ -20,16 +20,16 @@ use crate::store::STORE;
 use crate::window::tray::TrayCommand;
 use offer::{Found, Offer};
 
-pub const PAGE: &str = "https://github.com/Rover1218/PixelPerch";
+pub const PAGE: &str = "https://github.com/sandyddeveloper/Valtro";
 /// Where people can support the project with a coffee or a monthly amount.
 pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
 /// Where the newest release keeps its files. Set while building to try
 /// updates without GitHub.
-const FEED: &str = match option_env!("PIXELPERCH_FEED") {
+const FEED: &str = match option_env!("VALTRO_FEED") {
     Some(f) => f,
-    None => "https://github.com/Rover1218/PixelPerch/releases/latest/download/",
+    None => "https://github.com/sandyddeveloper/Valtro/releases/latest/download/",
 };
-const SETUP: &str = "PixelPerch-Setup.exe";
+const SETUP: &str = "Valtro-Setup.exe";
 const EVERY: Duration = Duration::from_secs(10 * 60);
 /// After signing in, the network takes a moment.
 const FIRST: Duration = Duration::from_secs(20);

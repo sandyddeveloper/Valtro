@@ -17,7 +17,7 @@ use crate::log;
 pub const STORE: bool = cfg!(feature = "store");
 
 /// Startup task ID matching `package/store/AppxManifest.xml`.
-const TASK: &str = "PixelPerch";
+const TASK: &str = "Valtro";
 
 /// Encapsulates Store-package filesystem, startup task, and restart behaviors.
 pub struct StoreEnvironment;

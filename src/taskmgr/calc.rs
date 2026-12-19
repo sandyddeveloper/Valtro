@@ -157,7 +157,7 @@ const PROTECTED: [&str; 13] = [
     "memory compression",
     "dwm.exe",
     "fontdrvhost.exe",
-    "pixelperch.exe",
+    "valtro.exe",
 ];
 
 pub fn is_protected(image: &str) -> bool {

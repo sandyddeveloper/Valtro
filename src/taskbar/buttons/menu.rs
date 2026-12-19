@@ -120,7 +120,7 @@ impl Host {
     }
 
     /// Right click on the dock itself, at (`x`, `y`) in bar `i` (client px).
-    /// PixelPerch's own commands are here as well as on the tray icon, so the
+    /// Valtro's own commands are here as well as on the tray icon, so the
     /// icon can be hidden without losing Settings, Pause, Restart and Quit.
     pub(in crate::taskbar) fn dock_menu(&mut self, i: usize, x: i32, y: i32) {
         let hides = self.cfg.hiding() != BarHide::Off;

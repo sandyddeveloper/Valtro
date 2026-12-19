@@ -236,21 +236,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
-name = "pixelperch"
-version = "1.3.0"
-dependencies = [
- "chrono",
- "chrono-tz",
- "embed-resource",
- "rrule",
- "serde",
- "serde_json",
- "toml",
- "windows",
- "windows-core 0.101.0",
-]
-
-[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -487,6 +472,21 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "valtro"
+version = "1.3.0"
+dependencies = [
+ "chrono",
+ "chrono-tz",
+ "embed-resource",
+ "rrule",
+ "serde",
+ "serde_json",
+ "toml",
+ "windows",
+ "windows-core 0.101.0",
+]
 
 [[package]]
 name = "vswhom"

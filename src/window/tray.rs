@@ -43,7 +43,7 @@ pub fn menu_items(paused: bool, taskbar: bool, update: bool) -> Vec<(u32, &'stat
     items
 }
 
-/// Manages PixelPerch's Windows notification area icon and menu.
+/// Manages Valtro's Windows notification area icon and menu.
 pub struct Tray {
     hwnd: HWND,
     shown: bool,

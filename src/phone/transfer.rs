@@ -41,7 +41,7 @@ pub fn downloads_dir(custom: &str) -> PathBuf {
     let dir = if !custom.trim().is_empty() {
         PathBuf::from(custom)
     } else if let Ok(profile) = std::env::var("USERPROFILE") {
-        PathBuf::from(profile).join("Downloads").join("PixelPerch")
+        PathBuf::from(profile).join("Downloads").join("Valtro")
     } else {
         crate::config::data_dir().join("received")
     };

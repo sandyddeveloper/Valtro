@@ -27,16 +27,16 @@
 
 ## Installation
 
-### 1. Installer (`PixelPerch-Setup.exe`)
-Download the latest `PixelPerch-Setup.exe` from [Releases](https://github.com/sandyddeveloper/Valtro/releases).
+### 1. Installer (`Valtro-Setup.exe`)
+Download the latest `Valtro-Setup.exe` from [Releases](https://github.com/sandyddeveloper/Valtro/releases).
 
 > **Windows SmartScreen / Smart App Control note:**  
 > Because release builds are self-packaged without a commercial EV code-signing certificate, Windows SmartScreen may ask for confirmation once (*More info → Run anyway*), or Smart App Control may block unsigned executables when switched to strict mode.
 
-### 2. Portable (`PixelPerch-portable-x64.zip`)
+### 2. Portable (`Valtro-portable-x64.zip`)
 Extract and run anywhere — settings are stored alongside the executable.
 
-### 3. Microsoft Store Package (`PixelPerch-Store-1.3.0.msix`)
+### 3. Microsoft Store Package (`Valtro-Store-1.3.0.msix`)
 Available as a sideloadable `.msix` bundle built with the `store` feature flag.
 
 ---

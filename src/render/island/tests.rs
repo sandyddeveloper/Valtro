@@ -48,7 +48,7 @@ impl Stage {
         let dev = RenderDevice::new().unwrap();
         let at = RectI { left: 40, top: 200, right: 40 + W, bottom: 200 + H };
         let ex = WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT | WS_EX_NOREDIRECTIONBITMAP;
-        let hwnd = unsafe { CreateWindowExW(ex, w!("Static"), w!("PixelPerch test"), WS_POPUP, at.left, at.top, W, H, None, None, None, None).unwrap() };
+        let hwnd = unsafe { CreateWindowExW(ex, w!("Static"), w!("Valtro test"), WS_POPUP, at.left, at.top, W, H, None, None, None, None).unwrap() };
         let mut v = IslandVisual::new(&dev, hwnd).unwrap();
         v.resize_content(&dev, W as f32, H as f32).unwrap();
         unsafe { SetWindowPos(hwnd, Some(HWND_TOPMOST), at.left, at.top, W, H, SWP_SHOWWINDOW | SWP_NOACTIVATE).unwrap() };

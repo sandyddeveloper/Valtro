@@ -117,7 +117,7 @@ pub(super) fn process_aumid(pid: u32) -> Option<String> {
     }
 }
 
-/// This running PixelPerch process's app id, when packaged.
+/// This running Valtro process's app id, when packaged.
 pub fn own_aumid() -> Option<String> {
     process_aumid(std::process::id())
 }

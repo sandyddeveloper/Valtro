@@ -1,6 +1,6 @@
 //! Pure clipboard format encoders and policy predicates.
 
-pub const INTERNAL_FORMAT: &str = "PixelPerchInternal";
+pub const INTERNAL_FORMAT: &str = "ValtroInternal";
 pub const PRIVATE_FORMATS: [&str; 2] = ["ExcludeClipboardContentFromMonitorProcessing", "Clipboard Viewer Ignore"];
 const DIB_HEADER: usize = 40;
 const BMP_FILE_HEADER: usize = 14;

@@ -18,7 +18,7 @@ use windows::core::{PCWSTR, Result, w};
 use crate::app::App;
 use crate::events::{WM_APP_ANIM_DONE, WM_APP_EVENT, WM_APP_QUIT};
 
-pub const CLASS_NAME: PCWSTR = w!("PixelPerchOverlay");
+pub const CLASS_NAME: PCWSTR = w!("ValtroOverlay");
 
 thread_local! {
     static BUSY: Cell<bool> = const { Cell::new(false) };

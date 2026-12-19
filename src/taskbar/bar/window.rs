@@ -26,7 +26,7 @@ use crate::taskbar::layout::DockParts;
 use crate::taskbar::lens::Lens;
 use crate::taskbar::{appbar, drop, route};
 
-pub const CLASS: PCWSTR = w!("PixelPerchBar");
+pub const CLASS: PCWSTR = w!("ValtroBar");
 pub(super) const ZERO: Vector2 = Vector2 { x: 0.0, y: 0.0 };
 
 pub struct Bar {
@@ -107,7 +107,7 @@ fn create_window(r: RectI) -> Result<HWND> {
         let hwnd = CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_NOREDIRECTIONBITMAP,
             CLASS,
-            w!("PixelPerch taskbar"),
+            w!("Valtro taskbar"),
             WS_POPUP,
             r.left,
             r.top,

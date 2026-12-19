@@ -58,7 +58,7 @@ pub(super) fn task_lines(pinned: bool, windows: usize, end_task: bool) -> Vec<Ta
     v
 }
 
-/// A line of the dock's own right-click menu: PixelPerch's commands (also on
+/// A line of the dock's own right-click menu: Valtro's commands (also on
 /// the tray icon's menu, which can be hidden), with the dock's own between.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum DockLine {
@@ -146,7 +146,7 @@ pub(super) fn windows_offers_end_task() -> bool {
 }
 
 /// The programs to end, each once, from the app's windows' (process id,
-/// program path). Never PixelPerch (`own`), and never Explorer: that would
+/// program path). Never Valtro (`own`), and never Explorer: that would
 /// take the desktop and taskbar down; its windows are closed instead.
 pub(super) fn to_end(running: &[(u32, &str)], own: u32) -> Vec<u32> {
     let mut v: Vec<u32> = Vec::new();

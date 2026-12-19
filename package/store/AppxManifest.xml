@@ -9,10 +9,10 @@
   xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap uap3 uap10 desktop rescap">
-  <Identity Name="Rover1218.PixelPerch" Publisher="CN=7250FB68-F830-40CB-B3F9-E19EFE42CAA3" Version="0.0.0.0" ProcessorArchitecture="x64" />
+  <Identity Name="sandyddeveloper.Valtro" Publisher="CN=7250FB68-F830-40CB-B3F9-E19EFE42CAA3" Version="0.0.0.0" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>Valtro</DisplayName>
-    <PublisherDisplayName>Rover1218</PublisherDisplayName>
+    <PublisherDisplayName>sandyddeveloper</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   <Dependencies>
@@ -22,14 +22,14 @@
     <Resource Language="en-us" />
   </Resources>
   <Applications>
-    <Application Id="PixelPerch" Executable="pixelperch.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="Valtro" Executable="valtro.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="Valtro" Description="Versatile Assistant for Live Tools, Reminders &amp; Operations"
                           BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
-        <desktop:Extension Category="windows.startupTask" Executable="pixelperch.exe" EntryPoint="Windows.FullTrustApplication"
+        <desktop:Extension Category="windows.startupTask" Executable="valtro.exe" EntryPoint="Windows.FullTrustApplication"
                            uap10:Parameters="--startup">
-          <desktop:StartupTask TaskId="PixelPerch" Enabled="true" DisplayName="Valtro" />
+          <desktop:StartupTask TaskId="Valtro" Enabled="true" DisplayName="Valtro" />
         </desktop:Extension>
       </Extensions>
     </Application>
