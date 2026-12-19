@@ -16,7 +16,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -38,7 +37,7 @@ class MainActivity : ComponentActivity() {
                 var showSplash by remember { mutableStateOf(true) }
                 var scanning by remember { mutableStateOf(false) }
                 val uiState by ValtroLinkService.state.collectAsState()
-                val activities = remember { mutableStateListOf<String>() }
+                val activities by ValtroLinkService.activities.collectAsState()
                 val prefs = remember { getSharedPreferences("valtro_companion", MODE_PRIVATE) }
                 var folderLabel by remember {
                     mutableStateOf(
@@ -49,15 +48,6 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(Unit) {
                     delay(850)
                     showSplash = false
-                }
-
-                LaunchedEffect(uiState.connected, uiState.status) {
-                    if (uiState.connected && uiState.pcName != null) {
-                        val msg = "Connected to ${uiState.pcName}"
-                        if (activities.firstOrNull() != msg) activities.add(0, msg)
-                    } else if (uiState.status.startsWith("Pair rejected") && activities.firstOrNull() != uiState.status) {
-                        activities.add(0, uiState.status)
-                    }
                 }
 
                 val camPermLauncher = rememberLauncherForActivityResult(
@@ -73,9 +63,7 @@ class MainActivity : ComponentActivity() {
                 val filePicker = rememberLauncherForActivityResult(
                     ActivityResultContracts.GetMultipleContents(),
                 ) { uris ->
-                    if (uris.isNotEmpty()) {
-                        sendUris(uris, activities)
-                    }
+                    if (uris.isNotEmpty()) sendUris(uris)
                 }
 
                 val folderPicker = rememberLauncherForActivityResult(
@@ -90,7 +78,7 @@ class MainActivity : ComponentActivity() {
                         }
                         prefs.edit().putString("shared_tree_uri", treeUri.toString()).apply()
                         folderLabel = "Folder Active"
-                        activities.add(0, "Shared folder updated")
+                        ValtroLinkService.addActivity("Shared folder selected")
                     }
                 }
 
@@ -99,7 +87,7 @@ class MainActivity : ComponentActivity() {
                     scanning -> ValtroQrScanner(
                         onScanned = { raw ->
                             scanning = false
-                            handlePairUri(raw, activities)
+                            handlePairUri(raw)
                         },
                         onCancel = { scanning = false },
                     )
@@ -114,14 +102,11 @@ class MainActivity : ComponentActivity() {
                                 camPermLauncher.launch(Manifest.permission.CAMERA)
                             }
                         },
-                        onManualLink = { raw -> handlePairUri(raw, activities) },
-                        onUnpair = {
-                            ValtroLinkService.unpair(this)
-                            activities.add(0, "Unpaired from PC")
-                        },
+                        onManualLink = { raw -> handlePairUri(raw) },
+                        onUnpair = { ValtroLinkService.unpair(this) },
                         onSendFiles = { filePicker.launch("*/*") },
                         onPickFolder = { folderPicker.launch(null) },
-                        onPushClipboard = { pushClipboardToPc(activities) },
+                        onPushClipboard = { pushClipboardToPc() },
                         onBluetoothSettings = {
                             startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
                         },
@@ -137,6 +122,11 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun startServiceWithIntent(intent: Intent?) {
+        intent?.getStringExtra("copy_text")?.takeIf { it.isNotEmpty() }?.let { txt ->
+            val cm = getSystemService(CLIPBOARD_SERVICE) as? ClipboardManager
+            cm?.setPrimaryClip(android.content.ClipData.newPlainText("Valtro PC", txt))
+            Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+        }
         val svcIntent = Intent(this, ValtroLinkService::class.java)
         val dataStr = intent?.dataString
         if (dataStr != null && dataStr.startsWith("perch://")) {
@@ -155,21 +145,19 @@ class MainActivity : ComponentActivity() {
                 ).orEmpty()
             else -> emptyList()
         }
-        if (sharedUris.isNotEmpty()) {
-            sendUris(sharedUris, null)
-        }
+        if (sharedUris.isNotEmpty()) sendUris(sharedUris)
     }
 
-    private fun handlePairUri(raw: String, activities: MutableList<String>) {
+    private fun handlePairUri(raw: String) {
         if (PairInvite.parse(raw) == null) {
             Toast.makeText(this, "Invalid Valtro QR code", Toast.LENGTH_SHORT).show()
             return
         }
         startForegroundService(Intent(this, ValtroLinkService::class.java).putExtra("pair_uri", raw))
-        activities.add(0, "Pairing with PC...")
+        ValtroLinkService.addActivity("Pairing with PC...")
     }
 
-    private fun pushClipboardToPc(activities: MutableList<String>) {
+    private fun pushClipboardToPc() {
         val cm = getSystemService(CLIPBOARD_SERVICE) as? ClipboardManager
         val text = cm?.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
         if (text.isBlank()) {
@@ -179,10 +167,10 @@ class MainActivity : ComponentActivity() {
         val ok = ValtroLinkService.pushClipboard(this, text)
         val msg = if (ok) "Sent clipboard to PC" else "Connect to PC first"
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-        if (ok) activities.add(0, "Pushed clipboard (${text.take(28)})")
+        if (ok) ValtroLinkService.addActivity("Sent clipboard (${text.take(28)})")
     }
 
-    private fun sendUris(uris: List<Uri>, activities: MutableList<String>?) {
+    private fun sendUris(uris: List<Uri>) {
         val inv = ValtroLinkService.savedInvite(this)
         if (inv == null) {
             Toast.makeText(this, "Pair with your PC first", Toast.LENGTH_SHORT).show()
@@ -196,11 +184,9 @@ class MainActivity : ComponentActivity() {
                     okCount++
                 }
             }
-            runOnUiThread {
-                val msg = if (okCount > 0) "Sent $okCount file(s) to PC" else "File transfer failed"
-                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-                activities?.add(0, msg)
-            }
+            val msg = if (okCount > 0) "Sent $okCount file(s) to PC" else "File transfer failed"
+            ValtroLinkService.addActivity(msg)
+            runOnUiThread { Toast.makeText(this, msg, Toast.LENGTH_SHORT).show() }
         }.start()
     }
 }

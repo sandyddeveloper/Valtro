@@ -95,7 +95,7 @@ object ValtroProtocol {
             .toString().toByteArray(Charsets.UTF_8)
     }
 
-    fun telemetryJson(battery: Int, charging: Boolean, wifiName: String): JSONObject =
+    fun telemetryJson(battery: Int, charging: Boolean, wifiName: String, mediaPlaying: Boolean = false): JSONObject =
         JSONObject()
             .put("type", "telemetry")
             .put("battery", battery)
@@ -104,7 +104,7 @@ object ValtroProtocol {
             .put("rssi_dbm", 0)
             .put("dnd", false)
             .put("media_title", "")
-            .put("media_playing", false)
+            .put("media_playing", mediaPlaying)
 
     fun clipboardPushJson(text: String): JSONObject =
         JSONObject().put("type", "clipboard_push").put("text", text)

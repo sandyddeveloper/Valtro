@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.IBinder
@@ -39,8 +40,10 @@ class ValtroLinkService : Service() {
         super.onCreate()
         instance = this
         startForegroundNotification()
+        ValtroTransfer.startServer(this, 41822) { addActivity(it) }
         Thread { discoveryLoop() }.start()
         Thread { controlLoop() }.start()
+        Thread { telemetryLoop() }.start()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -63,6 +66,8 @@ class ValtroLinkService : Service() {
 
     override fun onDestroy() {
         running = false
+        ValtroTransfer.stopServer()
+        ValtroRemoteActions.stopRinging()
         if (instance === this) instance = null
         super.onDestroy()
     }
@@ -90,9 +95,7 @@ class ValtroLinkService : Service() {
                             filePort = j.optInt("file_port", 41822),
                             pairingOpen = j.optBoolean("pairing", false),
                         )
-                        if (pc.ip.isNotBlank()) {
-                            updateState { it.copy(discovered = pc) }
-                        }
+                        if (pc.ip.isNotBlank()) updateState { it.copy(discovered = pc) }
                     }
                 }
             }
@@ -107,6 +110,15 @@ class ValtroLinkService : Service() {
                 runSession(inv, isFirstPair = false)
             }
             Thread.sleep(3000)
+        }
+    }
+
+    private fun telemetryLoop() {
+        while (running) {
+            Thread.sleep(20_000)
+            if (_state.value.connected) {
+                push(emitTelemetry())
+            }
         }
     }
 
@@ -128,6 +140,7 @@ class ValtroLinkService : Service() {
                 activeOut = out
                 activeSecret = inv.secret
                 updateState { it.copy(connected = true, pcName = inv.pcName, pcIp = inv.ip, status = "Connected to ${inv.pcName}") }
+                addActivity("Connected to ${inv.pcName}")
                 push(emitTelemetry())
                 while (running && !sock.isClosed) {
                     val (ft, payload) = ValtroProtocol.readFrame(inp)
@@ -158,16 +171,19 @@ class ValtroLinkService : Service() {
         when (msg.optString("type")) {
             "browse_req" -> {
                 val scope = msg.optString("scope", "recent")
-                push(ValtroProtocol.browseRespJson(scope, ValtroTransfer.browseSharedFolder(this)))
+                push(ValtroProtocol.browseRespJson(scope, ValtroTransfer.browseSharedFolder(this, scope)))
             }
             "ping" -> push(JSONObject().put("type", "pong").put("ts", msg.optLong("ts")))
+            else -> ValtroRemoteActions.handle(this, msg) { addActivity(it) }
         }
     }
 
     private fun emitTelemetry(): JSONObject {
         val bm = getSystemService(BATTERY_SERVICE) as? BatteryManager
         val pct = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: 100
-        return ValtroProtocol.telemetryJson(pct.coerceIn(0, 100), bm?.isCharging ?: false, "Wi-Fi")
+        val am = getSystemService(AUDIO_SERVICE) as? AudioManager
+        val playing = am?.isMusicActive ?: false
+        return ValtroProtocol.telemetryJson(pct.coerceIn(0, 100), bm?.isCharging ?: false, "Wi-Fi", playing)
     }
 
     private fun push(msg: JSONObject) {
@@ -196,9 +212,16 @@ class ValtroLinkService : Service() {
         @Volatile private var instance: ValtroLinkService? = null
         private val _state = MutableStateFlow(LinkUiState())
         val state: StateFlow<LinkUiState> = _state
+        private val _activities = MutableStateFlow<List<String>>(emptyList())
+        val activities: StateFlow<List<String>> = _activities
 
         fun updateState(fn: (LinkUiState) -> LinkUiState) {
             _state.value = fn(_state.value)
+        }
+
+        fun addActivity(entry: String) {
+            val cur = _activities.value
+            _activities.value = (listOf(entry) + cur.filterNot { it == entry && cur.firstOrNull() == entry }).take(20)
         }
 
         fun deviceId(ctx: Context): String {
@@ -217,8 +240,7 @@ class ValtroLinkService : Service() {
         }
 
         fun markPaired(ctx: Context, paired: Boolean) {
-            ctx.getSharedPreferences("valtro_companion", MODE_PRIVATE).edit()
-                .putBoolean("paired", paired).apply()
+            ctx.getSharedPreferences("valtro_companion", MODE_PRIVATE).edit().putBoolean("paired", paired).apply()
         }
 
         fun isPaired(ctx: Context): Boolean =
@@ -245,6 +267,7 @@ class ValtroLinkService : Service() {
             instance?.activeOut = null
             instance?.activeSecret = null
             updateState { LinkUiState(discovered = it.discovered, status = "Unpaired — scan QR to connect") }
+            addActivity("Unpaired from PC")
         }
 
         fun pushClipboard(ctx: Context, text: String): Boolean {
