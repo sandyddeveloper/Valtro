@@ -85,7 +85,7 @@ impl Panel for AiPanel {
     }
 
     fn holds_open(&self) -> bool {
-        self.prompts.input.active()
+        self.prompts.input.active() || self.drag.as_ref().is_some_and(|drag| drag.active)
     }
 
     fn on_char(&mut self, c: char, _ctx: &mut Ctx) -> bool {
@@ -114,10 +114,6 @@ impl Panel for AiPanel {
 
     fn tick_ms(&self) -> Option<u32> {
         self.animating.then_some(FRAME_MS)
-    }
-
-    fn holds_open(&self) -> bool {
-        self.drag.as_ref().is_some_and(|drag| drag.active)
     }
 
     fn on_press(&mut self, x: f32, y: f32, _ctx: &mut Ctx) -> bool {

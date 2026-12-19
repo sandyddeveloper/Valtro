@@ -11,7 +11,7 @@ use super::types::{
 };
 use crate::config::{BarStyle, Rgba, Theme};
 use crate::layout::RectF;
-use crate::render::snow::{SnowSpec, WinterSnow};
+use crate::render::snow::WinterSnow;
 use crate::taskbar::geometry::Side;
 use crate::taskbar::layout::{DOCK_PAD, DockParts};
 use crate::taskbar::lens::Lens;

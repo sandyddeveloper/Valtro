@@ -32,7 +32,7 @@ use crate::config::{AppsLayout, Rgba, TaskbarCfg, Theme};
 use crate::i18n::tr;
 use crate::layout::{RectF, RectI};
 use crate::log;
-use crate::monitors::Monitor;
+use crate::monitors::MonitorInfo;
 use crate::render::device::RenderDevice;
 use crate::render::island::IslandVisual;
 use crate::ui::field::Field;
@@ -76,7 +76,7 @@ pub struct AppsModal {
     pub hwnd: HWND,
     pub bar: usize,
     anchor: RectI,
-    monitor: Monitor,
+    monitor: MonitorInfo,
     side: Side,
     visual: IslandVisual,
     pub(super) scale: f32,
@@ -101,7 +101,7 @@ impl AppsModal {
         text: &TextCache,
         cfg: &TaskbarCfg,
         anchor: RectI,
-        monitor: Monitor,
+        monitor: MonitorInfo,
         side: Side,
         bar: usize,
     ) -> Result<AppsModal> {

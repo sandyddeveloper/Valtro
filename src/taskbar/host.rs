@@ -13,7 +13,7 @@ use super::state::{mic_muted, shown_lang, speaker};
 use super::tasks::TaskList;
 use super::watchdog::Watchdog;
 use super::{
-    Mode, badges, buttons, drag, drop, explorer, flyout, geometry, handle, icons, lang, net, numkeys, peek, tip, tray, traybar, winwatch,
+    Mode, apps_modal, badges, buttons, drag, drop, explorer, flyout, geometry, handle, icons, lang, net, numkeys, peek, tip, tray, traybar, winwatch,
     workarea,
 };
 use crate::config::{Config, TaskbarCfg, Theme};

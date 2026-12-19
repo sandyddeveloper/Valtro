@@ -4,7 +4,7 @@ use super::panel::{PhoneAction, PhonePanel};
 use super::protocol::BrowseScope;
 use super::render::human_bytes;
 use crate::config::Rgba;
-use crate::i18n::{k, tr, trf};
+use crate::i18n::{tr, trf};
 use crate::layout::RectF;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};

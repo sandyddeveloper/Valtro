@@ -11,7 +11,7 @@ use windows::core::w;
 
 use super::host::Host;
 use super::state::shown_lang;
-use super::{Deferred, Mode, TIMER_CLOCK, TIMER_SNOW, flyout, mode_of, same_bars};
+use super::{Deferred, Mode, TIMER_CLOCK, TIMER_SNOW, desktop_hide, flyout, mode_of, same_bars};
 use crate::config::Config;
 use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_TASKS};
 use crate::notifications::store::NotifItem;

@@ -9,7 +9,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::VIRTUAL_KEY;
 use super::bt_bridge::{BtPhoneStatus, open_local_file, status_for};
 use super::protocol::{BrowseScope, CallActionCmd, CallPhase, DeviceCmd, MobileCall, MobileNotif, PhoneCaps, RemoteEntry, WireMsg};
 use super::store::{PairSession, PairedDevice};
-use super::{PhoneNews, TransferView, begin_pairing, connected_device, reply_notif, send_files, set_cached_entries};
+use super::{PhoneNews, TransferView, begin_pairing, connected_device, send_files, set_cached_entries};
 use crate::clipboard::watch::{self, Payload};
 use crate::config::{Rgba, data_dir};
 use crate::events::AppEvent;

@@ -6,7 +6,6 @@ use std::time::{Duration, Instant};
 
 use super::{Found, Target};
 use crate::config::Rgba;
-use crate::i18n::k;
 
 fn fx_cache() -> &'static Mutex<Option<(Instant, HashMap<String, f64>)>> {
     static FX: OnceLock<Mutex<Option<(Instant, HashMap<String, f64>)>>> = OnceLock::new();

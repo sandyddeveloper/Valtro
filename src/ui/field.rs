@@ -114,6 +114,19 @@ impl Field {
             p.round_rect(RectF { x, y: r.y + (r.h - CARET_H) / 2.0, w: 1.5, h: CARET_H }, 0.75, p.theme.text);
         }
     }
+
+    /// Draws a frosted pill input box around this field with an optional leading Fluent glyph.
+    pub fn draw_bar(&self, p: &mut Painter, bar: RectF, hint: &str, glyph: Option<char>) {
+        let t = p.theme.text;
+        let bg = crate::config::Rgba(t.0, t.1, t.2, if self.active() { 0x20 } else { 0x14 });
+        p.round_rect(bar, (bar.h / 2.0).min(10.0), bg);
+        if let Some(g) = glyph {
+            p.icon(g, RectF { x: bar.x + 6.0, w: 24.0, ..bar }, (bar.h * 0.45).clamp(11.0, 14.0), p.theme.subtext);
+        }
+        let pad_l = if glyph.is_some() { 32.0 } else { 10.0 };
+        let inner = RectF { x: bar.x + pad_l, w: (bar.w - pad_l - 8.0).max(16.0), ..bar };
+        self.draw(p, inner, hint, (bar.h * 0.45).clamp(11.5, 13.5));
+    }
 }
 
 fn edited(text: &str, c: char) -> String {

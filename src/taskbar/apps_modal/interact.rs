@@ -184,7 +184,7 @@ impl Host {
         let (x, y) = (px as f32 / m.scale, py as f32 / m.scale);
         if let Some((_, ModalHit::Entry(idx))) = m.hits.iter().find(|(r, _)| r.contains(x, y)) {
             let filtered = filter_entries(&m.entries, &m.query.text);
-            if let Some(entry) = filtered.get(*idx) {
+            if let Some(entry) = filtered.get(idx) {
                 return Action::Launch(entry.path.clone());
             }
         }
@@ -242,7 +242,7 @@ impl Host {
             }
             Some(ModalHit::Entry(idx)) => {
                 let filtered = filter_entries(&m.entries, &m.query.text);
-                if let Some(entry) = filtered.get(*idx) {
+                if let Some(entry) = filtered.get(idx) {
                     if entry.is_dir {
                         m.nav_stack.push(entry.path.clone());
                         m.query.text.clear();

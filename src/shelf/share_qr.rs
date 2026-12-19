@@ -53,7 +53,7 @@ impl ShareQr {
         }
         crate::phone::set_shelf_share(paths);
         let (url, _, _) = crate::phone::shelf_share_url()?;
-        let qr = QrMatrix::encode(url.as_bytes());
+        let qr = QrMatrix::encode(url.as_bytes())?;
         Some(Self { url, qr })
     }
 
@@ -65,19 +65,7 @@ impl ShareQr {
 
         let side = (area.h - 24.0).clamp(72.0, 132.0);
         let qr_box = RectF { x: area.x + 14.0, y: area.y + (area.h - side) / 2.0, w: side, h: side };
-        p.round_rect(qr_box, 8.0, Rgba(0xFF, 0xFF, 0xFF, 0xFF));
-        let quiet = 6.0;
-        let step = (side - 2.0 * quiet) / self.qr.size.max(1) as f32;
-        for row in 0..self.qr.size {
-            for col in 0..self.qr.size {
-                if self.qr.get(col, row) {
-                    p.fill_rect(
-                        RectF { x: qr_box.x + quiet + col as f32 * step, y: qr_box.y + quiet + row as f32 * step, w: step + 0.15, h: step + 0.15 },
-                        Rgba(0x0B, 0x10, 0x20, 0xFF),
-                    );
-                }
-            }
-        }
+        self.qr.draw(p, qr_box, Rgba(0x0B, 0x10, 0x20, 0xFF), Rgba(0xFF, 0xFF, 0xFF, 0xFF));
 
         let tx = qr_box.x + side + 16.0;
         let tw = (area.x + area.w - tx - 14.0).max(60.0);

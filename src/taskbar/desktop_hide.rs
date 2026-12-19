@@ -125,7 +125,7 @@ fn apply_explorer(want_hide: bool) {
         let currently_visible = unsafe { IsWindowVisible(list).as_bool() };
         if currently_visible == want_hide {
             unsafe {
-                let _ = SendMessageW(defview, WM_COMMAND, WPARAM(TOGGLE_ICONS_CMD), LPARAM(0));
+                let _ = SendMessageW(defview, WM_COMMAND, Some(WPARAM(TOGGLE_ICONS_CMD)), Some(LPARAM(0)));
             }
             let after_cmd_visible = unsafe { IsWindowVisible(list).as_bool() };
             if after_cmd_visible == want_hide {
