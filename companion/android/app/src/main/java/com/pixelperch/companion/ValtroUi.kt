@@ -56,11 +56,16 @@ fun GlassCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
 fun ValtroHeader(connected: Boolean, pcName: String?) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Image(
-                painter = painterResource(id = R.mipmap.ic_launcher),
-                contentDescription = "Valtro",
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp))
-            )
+            Box(
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF0B0D14)),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                    contentDescription = "Valtro",
+                    modifier = Modifier.size(36.dp)
+                )
+            }
             Column {
                 Text("Valtro Mobile", color = ValtroColors.Text, fontSize = 19.sp, fontWeight = FontWeight.Bold)
                 Text(pcName ?: "Windows 11 Companion", color = ValtroColors.Subtext, fontSize = 12.5.sp)
