@@ -32,8 +32,6 @@ jobs:
           git checkout --force FETCH_HEAD
 
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
