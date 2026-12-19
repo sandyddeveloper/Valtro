@@ -22,7 +22,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -34,9 +37,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.common.InputImage
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.DecodeHintType
+import com.google.zxing.PlanarYUVLuminanceSource
+import com.google.zxing.common.HybridBinarizer
+import com.google.zxing.qrcode.QRCodeReader
 import java.util.concurrent.Executors
 
 @Composable
@@ -44,14 +49,18 @@ fun QrScannerSheet(onScanned: (String) -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val executor = remember { Executors.newSingleThreadExecutor() }
-    val scanner = remember { BarcodeScanning.getClient() }
-    DisposableEffect(Unit) { onDispose { executor.shutdown(); scanner.close() } }
+    val reader = remember {
+        QRCodeReader().apply { }
+    }
+    var hintText by remember { mutableStateOf("Hold steady over Valtro App QR...") }
+    DisposableEffect(Unit) { onDispose { executor.shutdown() } }
 
     Box(Modifier.fillMaxSize().background(Color(0xFF070910))) {
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
                 val previewView = PreviewView(ctx)
+                val mainExec = ContextCompat.getMainExecutor(ctx)
                 val future = ProcessCameraProvider.getInstance(ctx)
                 future.addListener({
                     val provider = future.get()
@@ -61,33 +70,40 @@ fun QrScannerSheet(onScanned: (String) -> Unit, onClose: () -> Unit) {
                         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                         .build()
                     var handled = false
+                    val hints = mapOf(DecodeHintType.TRY_HARDER to true)
                     analysis.setAnalyzer(executor) { proxy ->
-                        val media = proxy.image
-                        if (media != null && !handled) {
-                            val img = InputImage.fromMediaImage(media, proxy.imageInfo.rotationDegrees)
-                            scanner.process(img)
-                                .addOnSuccessListener { list ->
-                                    val match = list.firstOrNull {
-                                        it.valueType == Barcode.TYPE_TEXT || it.valueType == Barcode.TYPE_URL || it.rawValue != null
-                                    }?.rawValue
-                                    if (!handled && !match.isNullOrBlank() && match.startsWith("perch://pair")) {
-                                        handled = true
-                                        onScanned(match)
-                                    }
+                        try {
+                            if (!handled && proxy.planes.isNotEmpty()) {
+                                val plane = proxy.planes[0]
+                                val buf = plane.buffer
+                                val bytes = ByteArray(buf.remaining())
+                                buf.get(bytes)
+                                val src = PlanarYUVLuminanceSource(
+                                    bytes, plane.rowStride, proxy.height,
+                                    0, 0, proxy.width, proxy.height, false
+                                )
+                                val bitmap = BinaryBitmap(HybridBinarizer(src))
+                                val text = reader.decode(bitmap, hints).text
+                                if (text.startsWith("perch://pair")) {
+                                    handled = true
+                                    mainExec.execute { onScanned(text) }
+                                } else {
+                                    mainExec.execute { hintText = "Not an App QR — switch PC to App QR" }
                                 }
-                                .addOnCompleteListener { proxy.close() }
-                        } else {
+                            }
+                        } catch (_: Exception) {
+                            reader.reset()
+                        } finally {
                             proxy.close()
                         }
                     }
                     provider.unbindAll()
                     provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
-                }, ContextCompat.getMainExecutor(ctx))
+                }, mainExec)
                 previewView
             }
         )
 
-        // Glowing cyan corner reticle
         Canvas(Modifier.size(240.dp).align(Alignment.Center)) {
             val len = 36.dp.toPx()
             val sw = 4.dp.toPx()
@@ -107,7 +123,7 @@ fun QrScannerSheet(onScanned: (String) -> Unit, onClose: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Point at Valtro App QR on your PC", color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            Text(hintText, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.5.sp)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 Button(
                     onClick = onClose,
