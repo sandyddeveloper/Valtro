@@ -147,8 +147,6 @@ class PerchLanService : Service() {
 
     private fun handleCommand(msg: JSONObject) {
         when (msg.optString("type")) {
-            "notif_reply" -> PerchNotifService.sendInlineReply(msg.optString("id"), msg.optString("text"))
-            "notif_dismiss" -> PerchNotifService.dismissNotif(msg.optString("id"))
             "call_cmd" -> PerchCallBridge.handleCommand(this, msg.optString("action"))
             "dial" -> PerchCallBridge.dial(this, msg.optString("number"))
             "remote_cmd" -> PerchRemoteControl.execute(this, msg.optString("cmd"))
