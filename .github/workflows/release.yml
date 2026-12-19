@@ -52,3 +52,33 @@ jobs:
             dist\Valtro-portable-x64.zip
             dist\Valtro-Store-*.msix
           generate_release_notes: true
+
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout --force FETCH_HEAD
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Build Android Companion APK
+        working-directory: companion/android
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk Valtro-Companion.apk
+
+      - name: Attach APK to GitHub Release
+        uses: softprops/action-github-release@v2
+        with:
+          files: companion/android/Valtro-Companion.apk

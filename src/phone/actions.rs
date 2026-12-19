@@ -2,7 +2,8 @@
 
 use super::bt_bridge::connect_or_open_settings;
 use super::panel::{PhoneAction, PhonePanel, PhoneView};
-use super::{begin_pairing, call_cmd, dial, dismiss_notif, open_url, pull_file, push_clipboard, reply_notif, request_browse, send_cmd, unpair};
+use super::qr::QrMatrix;
+use super::{begin_pairing, call_cmd, dial, dismiss_notif, open_url, pull_file, push_clipboard, reply_notif, request_browse, send_cmd, unpair, web_share_url};
 use crate::clipboard::watch::{self, Payload};
 use crate::i18n::{tr, trf};
 use crate::panels::Ctx;
@@ -77,9 +78,32 @@ pub(super) fn dispatch(panel: &mut PhonePanel, act: &PhoneAction, ctx: &mut Ctx)
             pull_file(id.clone(), name.clone(), *size, true, ctx.cfg.phone.download_dir.clone(), ctx.tx.clone());
             panel.status = Some(trf("Opening {}…", &[name]));
         }
-        PhoneAction::RefreshPair => panel.pair = begin_pairing(),
+        PhoneAction::RefreshPair => {
+            if panel.web_qr {
+                panel.web_share = web_share_url().map(|(u, ip, p)| {
+                    let qr = QrMatrix::encode(u.as_bytes());
+                    (u, ip, p, qr)
+                });
+            } else {
+                panel.pair = begin_pairing();
+            }
+        }
+        PhoneAction::ToggleQrMode => {
+            panel.web_qr = !panel.web_qr;
+            if panel.web_qr && panel.web_share.is_none() {
+                panel.web_share = web_share_url().map(|(u, ip, p)| {
+                    let qr = QrMatrix::encode(u.as_bytes());
+                    (u, ip, p, qr)
+                });
+            }
+        }
         PhoneAction::CopyPairUri => {
-            if let Some(ps) = &panel.pair {
+            if panel.web_qr {
+                if let Some((u, _, _, _)) = &panel.web_share {
+                    let _ = watch::write(ctx.hwnd, Payload::Text(u));
+                    panel.status = Some(tr("Browser share link copied").into());
+                }
+            } else if let Some(ps) = &panel.pair {
                 let _ = watch::write(ctx.hwnd, Payload::Text(&ps.uri()));
                 panel.status = Some(tr("Pairing link copied").into());
             }

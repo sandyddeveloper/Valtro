@@ -76,3 +76,9 @@ Vol-	Vol-
 When any app is open	Lorsqu'une application est ouverte
 Right-side taskbar icon	Icône de barre des tâches à droite
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Lorsqu'une application est ouverte, afficher une icône centrée sur le bord droit pour ouvrir la barre verticalement
+Browser share link copied	Lien de partage navigateur copié
+Scan with Google Lens / Camera	Scanner avec Google Lens / Caméra
+Browser Share: {}:{} · No app needed	Partage navigateur : {}:{} · Sans application
+Turn on Phone Companion in Settings first	Activez d'abord Compagnon téléphone dans Paramètres
+App QR	QR App
+Browser QR	QR Web

@@ -50,7 +50,7 @@ fn owner_app() -> Option<String> {
     let w = unsafe { GetClipboardOwner() }.ok()?;
     let mut pid = 0u32;
     unsafe { GetWindowThreadProcessId(w, Some(&mut pid)) };
-    let path = crate::taskmgr::sys::exe_path(pid)?;
+    let path = crate::task_manager::sys::exe_path(pid)?;
     path.rsplit(['\\', '/']).next().map(str::to_lowercase)
 }
 

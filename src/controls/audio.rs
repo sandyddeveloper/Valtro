@@ -179,8 +179,8 @@ fn session(c: IAudioSessionControl2) -> Option<(Session, ISimpleAudioVolume)> {
         if c.IsSystemSoundsSession() == S_OK || c.GetState().ok()? == AudioSessionStateExpired {
             return None;
         }
-        let key = crate::taskmgr::sys::exe_path(c.GetProcessId().ok()?)?;
-        let name = crate::taskmgr::sys::file_description(&key)
+        let key = crate::task_manager::sys::exe_path(c.GetProcessId().ok()?)?;
+        let name = crate::task_manager::sys::file_description(&key)
             .filter(|d| !d.trim().is_empty())
             .unwrap_or_else(|| std::path::Path::new(&key).file_stem().map_or_else(|| key.clone(), |s| s.to_string_lossy().into_owned()));
         let vol: ISimpleAudioVolume = c.cast().ok()?;

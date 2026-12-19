@@ -76,3 +76,9 @@ Vol-	音量-
 When any app is open	打开任意应用时
 Right-side taskbar icon	右侧任务栏图标
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	有应用打开时，在右边缘居中显示图标，点击可在右侧竖向打开任务栏
+Browser share link copied	已复制浏览器分享链接
+Scan with Google Lens / Camera	使用 Google Lens / 相机扫描
+Browser Share: {}:{} · No app needed	浏览器分享: {}:{} · 无需安装应用
+Turn on Phone Companion in Settings first	请先在设置中开启手机伴侣
+App QR	应用码
+Browser QR	网页码

@@ -76,3 +76,9 @@ Vol-	Vol-
 When any app is open	जब कोई ऐप खुला हो
 Right-side taskbar icon	दाईं ओर टास्कबार आइकन
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	जब कोई ऐप खुला हो, तो टास्कबार को दाईं ओर लंबवत खोलने के लिए दाएँ किनारे के केंद्र में आइकन दिखाएँ
+Browser share link copied	ब्राउज़र शेयर लिंक कॉपी हुआ
+Scan with Google Lens / Camera	Google Lens / कैमरा से स्कैन करें
+Browser Share: {}:{} · No app needed	ब्राउज़र शेयर: {}:{} · ऐप की ज़रूरत नहीं
+Turn on Phone Companion in Settings first	पहले सेटिंग्स में फ़ोन साथी चालू करें
+App QR	ऐप QR
+Browser QR	ब्राउज़र QR

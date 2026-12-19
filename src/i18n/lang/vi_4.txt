@@ -76,3 +76,9 @@ Vol-	Âm-
 When any app is open	Khi có ứng dụng đang mở
 Right-side taskbar icon	Biểu tượng thanh tác vụ bên phải
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Khi có ứng dụng đang mở, hiện biểu tượng ở giữa cạnh phải để mở thanh tác vụ dọc bên phải
+Browser share link copied	Đã sao chép liên kết chia sẻ web
+Scan with Google Lens / Camera	Quét bằng Google Lens / Máy ảnh
+Browser Share: {}:{} · No app needed	Chia sẻ trình duyệt: {}:{} · Không cần app
+Turn on Phone Companion in Settings first	Bật Kết nối điện thoại trong Cài đặt trước
+App QR	QR App
+Browser QR	QR Web

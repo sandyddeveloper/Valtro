@@ -76,3 +76,9 @@ Vol-	음량-
 When any app is open	앱이 열려 있을 때
 Right-side taskbar icon	오른쪽 작업 표시줄 아이콘
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	앱이 열려 있을 때 오른쪽 가장자리 중앙에 아이콘을 표시하여 작업 표시줄을 오른쪽 세로로 엽니다
+Browser share link copied	브라우저 공유 링크 복사됨
+Scan with Google Lens / Camera	Google 렌즈 / 카메라로 스캔
+Browser Share: {}:{} · No app needed	브라우저 공유: {}:{} · 앱 필요 없음
+Turn on Phone Companion in Settings first	먼저 설정에서 휴대폰 연동을 켜세요
+App QR	앱 QR
+Browser QR	브라우저 QR

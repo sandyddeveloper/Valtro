@@ -14,6 +14,7 @@ pub mod store;
 mod tests;
 pub mod transfer;
 pub mod transport;
+pub mod web;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -43,6 +44,8 @@ struct Daemon {
     stop: Arc<AtomicBool>,
     ctrl_port: u16,
     file_port: u16,
+    web_port: u16,
+    web_token: String,
     store: Arc<Mutex<PhoneStore>>,
     store_path: PathBuf,
     pairing: Arc<Mutex<Option<PairSession>>>,
@@ -91,6 +94,8 @@ fn start_daemon(cfg: &PhoneCfg, tx: EventSender) -> Result<Daemon, String> {
 
     let (ctrl_listener, ctrl_port) = transport::bind_control(cfg.port)?;
     let (file_listener, file_port) = transfer::bind_server(cfg.transfer_port)?;
+    let (web_listener, web_port) = web::bind_server(cfg.transfer_port.saturating_add(1))?;
+    let web_token = web::new_session_token();
 
     // Discovery UDP responder
     let (s_disc, st_disc, pr_disc) = (stop.clone(), store.clone(), pairing.clone());
@@ -127,11 +132,28 @@ fn start_daemon(cfg: &PhoneCfg, tx: EventSender) -> Result<Daemon, String> {
 
     // Control TCP accept loop
     let (s_ctrl, st_ctrl, sp_ctrl, pr_ctrl, act_ctrl) = (stop.clone(), store.clone(), store_path.clone(), pairing.clone(), active.clone());
+    let tx_ctrl = tx.clone();
     crate::net::spawn("phone-ctrl", move || {
-        transport::run_accept_loop(ctrl_listener, s_ctrl, file_port, st_ctrl, sp_ctrl, pr_ctrl, act_ctrl, tx);
+        transport::run_accept_loop(ctrl_listener, s_ctrl, file_port, st_ctrl, sp_ctrl, pr_ctrl, act_ctrl, tx_ctrl);
     });
 
-    Ok(Daemon { cfg: cfg.clone(), stop, ctrl_port, file_port, store, store_path, pairing, active })
+    // Browser HTTP share server (for Google Lens / phone camera QR scanning)
+    let (s_web, tok_web, dir_web) = (stop.clone(), web_token.clone(), cfg.download_dir.clone());
+    let auto_web = cfg.auto_open_files;
+    crate::net::spawn("phone-web", move || {
+        web::run_server(web_listener, s_web, tok_web, move || transfer::downloads_dir(&dir_web), move || auto_web, tx);
+    });
+
+    Ok(Daemon { cfg: cfg.clone(), stop, ctrl_port, file_port, web_port, web_token, store, store_path, pairing, active })
+}
+
+/// Returns `(url, ip, port)` for zero-install browser file sharing on the same Wi-Fi.
+pub fn web_share_url() -> Option<(String, String, u16)> {
+    let guard = slot().lock().ok()?;
+    let d = guard.as_ref()?;
+    let ip = discovery::local_ipv4();
+    let url = format!("http://{ip}:{}/?t={}", d.web_port, d.web_token);
+    Some((url, ip, d.web_port))
 }
 
 /// Starts or refreshes an active QR pairing session and broadcasts a LAN announcement.
@@ -198,49 +220,28 @@ pub fn send_wire(msg: WireMsg) -> bool {
     transport::write_encrypted(&mut ws, &session.secret, &msg).is_ok()
 }
 
-pub fn send_cmd(cmd: DeviceCmd) -> bool {
-    send_wire(WireMsg::RemoteCmd { cmd })
-}
+pub fn send_cmd(cmd: DeviceCmd) -> bool { send_wire(WireMsg::RemoteCmd { cmd }) }
+pub fn call_cmd(action: CallActionCmd, number: Option<String>) -> bool { send_wire(WireMsg::CallCmd { action, number }) }
+pub fn dial(number: &str) -> bool { send_wire(WireMsg::Dial { number: number.trim().to_string() }) }
+pub fn reply_notif(id: &str, text: &str) -> bool { send_wire(WireMsg::NotifReply { id: id.to_string(), text: text.to_string() }) }
+pub fn dismiss_notif(id: &str) -> bool { send_wire(WireMsg::NotifDismiss { id: id.to_string() }) }
+pub fn request_browse(scope: BrowseScope) -> bool { send_wire(WireMsg::BrowseReq { scope }) }
+pub fn push_clipboard(text: &str) -> bool { send_wire(WireMsg::ClipboardPush { text: text.to_string() }) }
+pub fn open_url(url: &str) -> bool { send_wire(WireMsg::OpenUrl { url: url.trim().to_string() }) }
 
-pub fn call_cmd(action: CallActionCmd, number: Option<String>) -> bool {
-    send_wire(WireMsg::CallCmd { action, number })
-}
-
-pub fn dial(number: &str) -> bool {
-    send_wire(WireMsg::Dial { number: number.trim().to_string() })
-}
-
-pub fn reply_notif(id: &str, text: &str) -> bool {
-    send_wire(WireMsg::NotifReply { id: id.to_string(), text: text.to_string() })
-}
-
-pub fn dismiss_notif(id: &str) -> bool {
-    send_wire(WireMsg::NotifDismiss { id: id.to_string() })
-}
-
-pub fn request_browse(scope: BrowseScope) -> bool {
-    send_wire(WireMsg::BrowseReq { scope })
-}
-
-pub fn push_clipboard(text: &str) -> bool {
-    send_wire(WireMsg::ClipboardPush { text: text.to_string() })
-}
-
-pub fn open_url(url: &str) -> bool {
-    send_wire(WireMsg::OpenUrl { url: url.trim().to_string() })
+fn active_session(tx: &EventSender) -> Option<(ActiveSession, [u8; 32])> {
+    let snap = slot().lock().ok().and_then(|g| g.as_ref().and_then(|d| d.active.lock().ok()?.clone()));
+    let Some(session) = snap else {
+        tx.send(AppEvent::Phone(PhoneNews::TransferTrouble("No phone connected on Wi-Fi".into())));
+        return None;
+    };
+    let secret = session.device.secret()?;
+    Some((session, secret))
 }
 
 /// Streams local files from PC (e.g., Shelf) to the currently connected phone.
 pub fn send_files(paths: Vec<PathBuf>, auto_open: bool, tx: EventSender) {
-    let snap = slot()
-        .lock()
-        .ok()
-        .and_then(|g| g.as_ref().and_then(|d| d.active.lock().ok()?.clone()));
-    let Some(session) = snap else {
-        tx.send(AppEvent::Phone(PhoneNews::TransferTrouble("No phone connected on Wi-Fi".into())));
-        return;
-    };
-    let Some(secret) = session.device.secret() else { return };
+    let Some((session, secret)) = active_session(&tx) else { return };
     crate::net::spawn("phone-push-files", move || {
         let mut ok_count = 0usize;
         let mut first_err = None;
@@ -273,15 +274,7 @@ pub fn send_files(paths: Vec<PathBuf>, auto_open: bool, tx: EventSender) {
 
 /// Pulls a remote file from the connected phone and emits `FileReceived` when ready.
 pub fn pull_file(remote_id: String, name: String, size: u64, open_after: bool, download_dir: String, tx: EventSender) {
-    let snap = slot()
-        .lock()
-        .ok()
-        .and_then(|g| g.as_ref().and_then(|d| d.active.lock().ok()?.clone()));
-    let Some(session) = snap else {
-        tx.send(AppEvent::Phone(PhoneNews::TransferTrouble("No phone connected on Wi-Fi".into())));
-        return;
-    };
-    let Some(secret) = session.device.secret() else { return };
+    let Some((session, secret)) = active_session(&tx) else { return };
     crate::net::spawn("phone-pull-file", move || {
         let dest_root = transfer::downloads_dir(&download_dir);
         match transfer::pull_file_from_phone(&session.ip, session.file_port, &session.device.id, &secret, &remote_id, &name, size, &dest_root) {

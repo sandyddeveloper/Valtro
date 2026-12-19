@@ -76,3 +76,9 @@ Vol-	Laut-
 When any app is open	Wenn eine App geöffnet ist
 Right-side taskbar icon	Taskleistensymbol rechts
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Wenn eine App geöffnet ist, ein zentriertes Symbol am rechten Rand anzeigen, um die Taskleiste vertikal rechts zu öffnen
+Browser share link copied	Browser-Freigabelink kopiert
+Scan with Google Lens / Camera	Mit Google Lens / Kamera scannen
+Browser Share: {}:{} · No app needed	Browser-Freigabe: {}:{} · Keine App nötig
+Turn on Phone Companion in Settings first	Zuerst Telefon-Begleiter in den Einstellungen aktivieren
+App QR	App-QR
+Browser QR	Browser-QR

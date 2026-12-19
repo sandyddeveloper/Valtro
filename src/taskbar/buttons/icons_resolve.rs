@@ -145,7 +145,7 @@ impl Host {
             .filter(|e| !e.is_empty())
             .or_else(|| self.pin_entry(g).and_then(|e| pins::keys_for(&e).exe));
         shell
-            .or_else(|| exe.as_deref().and_then(crate::taskmgr::sys::file_description))
+            .or_else(|| exe.as_deref().and_then(crate::task_manager::sys::file_description))
             .or_else(|| exe.as_deref().and_then(|p| std::path::Path::new(p).file_stem().map(|s| s.to_string_lossy().into_owned())))
             .unwrap_or_else(|| self.group_name(g))
     }

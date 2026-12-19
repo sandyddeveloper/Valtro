@@ -174,3 +174,11 @@ fn encrypted_control_frames_round_trip_over_loopback_tcp() {
     write_encrypted(&mut cli, &secret, &notif).unwrap();
     assert_eq!(h.join().unwrap(), notif);
 }
+
+#[test]
+fn web_share_token_and_browser_qr_render() {
+    let tok = super::web::new_session_token();
+    assert_eq!(tok.len(), 32);
+    let url = format!("http://192.168.1.10:41823/?t={tok}");
+    assert!(QrMatrix::encode(url.as_bytes()).is_some());
+}

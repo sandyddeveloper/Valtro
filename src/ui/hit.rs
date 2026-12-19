@@ -10,7 +10,7 @@ pub enum Action {
     Update,
     Music(crate::music::MusicAction),
     SeekPreview(f32),
-    Task(crate::taskmgr::panel::TaskAction),
+    Task(crate::task_manager::panel::TaskAction),
     Clip(crate::clipboard::panel::ClipAction),
     Notif(crate::notifications::panel::NotifAction),
     Phone(crate::phone::panel::PhoneAction),

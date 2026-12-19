@@ -76,3 +76,9 @@ Vol-
 When any app is open
 Right-side taskbar icon
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right
+Browser share link copied
+Scan with Google Lens / Camera
+Browser Share: {}:{} · No app needed
+Turn on Phone Companion in Settings first
+App QR
+Browser QR

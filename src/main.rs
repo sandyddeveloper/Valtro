@@ -34,7 +34,7 @@ mod preview;
 mod screentime;
 mod search;
 mod render;
-mod taskmgr;
+mod task_manager;
 mod todo;
 mod tools;
 mod ui;

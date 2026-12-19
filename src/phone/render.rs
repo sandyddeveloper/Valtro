@@ -211,21 +211,37 @@ fn draw_pair(p: &mut Painter, r: RectF, state: &PhonePanel, hits: &mut Vec<HitRe
     let theme = p.theme.clone();
     let qr_side = r.h.min(156.0);
     let qr_r = RectF { x: r.x + 4.0, y: r.y + (r.h - qr_side) / 2.0, w: qr_side, h: qr_side };
-    if let Some(ps) = &state.pair
-        && let Some(qr) = &ps.qr
-    {
+    let qr_opt = if state.web_qr {
+        state.web_share.as_ref().and_then(|(_, _, _, q)| q.as_ref())
+    } else {
+        state.pair.as_ref().and_then(|ps| ps.qr.as_ref())
+    };
+    if let Some(qr) = qr_opt {
         qr.draw(p, qr_r, Rgba(0x11, 0x11, 0x11, 0xFF), Rgba(0xFF, 0xFF, 0xFF, 0xFA));
     }
     let rx = qr_r.x + qr_side + 14.0;
     let rw = (r.x + r.w - rx).max(80.0);
-    p.text(tr("Scan with Valtro Mobile"), RectF { x: rx, y: r.y + 4.0, w: rw, h: 20.0 }, &TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() });
-    let info = match &state.pair {
-        Some(ps) => trf("Same Wi-Fi: {}:{} · Open Settings if needed", &[&ps.ip, &ps.port]),
-        None => tr("Already linked — generate a fresh QR to pair another phone").into(),
+    let heading = if state.web_qr { tr("Scan with Google Lens / Camera") } else { tr("Scan with Valtro Mobile") };
+    p.text(heading, RectF { x: rx, y: r.y + 4.0, w: rw, h: 20.0 }, &TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() });
+    let info = if state.web_qr {
+        match &state.web_share {
+            Some((_, ip, port, _)) => trf("Browser Share: {}:{} · No app needed", &[ip, port]),
+            None => tr("Turn on Phone Companion in Settings first").into(),
+        }
+    } else {
+        match &state.pair {
+            Some(ps) => trf("Same Wi-Fi: {}:{} · Open Settings if needed", &[&ps.ip, &ps.port]),
+            None => tr("Already linked — generate a fresh QR to pair another phone").into(),
+        }
     };
     p.text(&info, RectF { x: rx, y: r.y + 26.0, w: rw, h: 24.0 }, &TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() });
-    let row = [(tr("New QR"), Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x45), PhoneAction::RefreshPair), (tr("Copy Link"), Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16), PhoneAction::CopyPairUri)];
-    draw_mini_row(p, RectF { x: rx, y: r.y + 58.0, w: rw.min(220.0), h: 24.0 }, &row, hits);
+    let mode_label = if state.web_qr { tr("App QR") } else { tr("Browser QR") };
+    let row = [
+        (tr("New QR"), Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x45), PhoneAction::RefreshPair),
+        (tr("Copy Link"), Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16), PhoneAction::CopyPairUri),
+        (mode_label, Rgba(0x06, 0xB6, 0xD4, 0x40), PhoneAction::ToggleQrMode),
+    ];
+    draw_mini_row(p, RectF { x: rx, y: r.y + 58.0, w: rw.min(280.0), h: 24.0 }, &row, hits);
     let mut y = r.y + 92.0;
     for d in paired_devices().into_iter().take(2) {
         let chip = RectF { x: rx, y, w: rw.min(280.0), h: 22.0 };

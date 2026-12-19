@@ -29,7 +29,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{BOOL, PWSTR, w};
 
 use super::tasks::{TaskWindow, WinFacts, counts_as_task};
-use crate::taskmgr::sys::exe_path;
+use crate::task_manager::sys::exe_path;
 
 /// `PKEY_AppUserModel_ID` (propkey.h), the app a window belongs to.
 pub(super) const PKEY_APP_USER_MODEL_ID: PROPERTYKEY =

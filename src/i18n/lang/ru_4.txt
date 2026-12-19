@@ -76,3 +76,9 @@ Vol-	Гром-
 When any app is open	Когда открыто любое приложение
 Right-side taskbar icon	Значок панели задач справа
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Когда открыто приложение, показывать значок по центру правого края для открытия вертикальной панели справа
+Browser share link copied	Ссылка браузера скопирована
+Scan with Google Lens / Camera	Сканируйте через Google Объектив / Камеру
+Browser Share: {}:{} · No app needed	Браузер: {}:{} · Без приложения
+Turn on Phone Companion in Settings first	Сначала включите Связь с телефоном в Настройках
+App QR	QR Прилож.
+Browser QR	QR Браузер

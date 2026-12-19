@@ -76,3 +76,9 @@ Vol-	עוצמה-
 When any app is open	כאשר אפליקציה פתוחה
 Right-side taskbar icon	סמל שורת המשימות בצד ימין
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	כאשר אפליקציה פתוחה, הצג סמל ממורכז בקצה הימני לפתיחת שורת המשימות אנכית בצד ימין
+Browser share link copied	קישור שיתוף הדפדפן הועתק
+Scan with Google Lens / Camera	סרוק עם Google Lens / מצלמה
+Browser Share: {}:{} · No app needed	שיתוף דפדפן: {}:{} · ללא אפליקציה
+Turn on Phone Companion in Settings first	הפעל תחילה את מלווה הטלפון בהגדרות
+App QR	QR אפליקציה
+Browser QR	QR דפדפן

@@ -15,7 +15,7 @@ use super::{Host, NET_MS, TIMER_NET, TIMER_NET_LIVE};
 use crate::events::WM_APP_NET;
 use crate::i18n::tr;
 use crate::log;
-use crate::taskmgr::sys::net_octets_each_way;
+use crate::task_manager::sys::net_octets_each_way;
 
 /// The speed popup of a dock's network button: bytes each way at the last
 /// reading, and when.

@@ -27,7 +27,7 @@ use super::parse::{TrayId, icon_query};
 use super::settings::{IconSetting, read_look};
 use super::wide_handle;
 use crate::events::WM_APP_TRAY;
-use crate::taskmgr::sys;
+use crate::task_manager::sys;
 
 /// How long Explorer gets to answer each question.
 const ASK_MS: u32 = 500;

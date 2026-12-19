@@ -14,7 +14,7 @@ use crate::controls::radios::{self, Radios};
 use crate::controls::wifi::{LOCATION_OFF, Wifi, WifiNet};
 use crate::controls::{network, nightlight, system};
 use crate::log;
-use crate::taskmgr::sys::ProcReader;
+use crate::task_manager::sys::ProcReader;
 
 /// How often a connected device's battery is asked again.
 const BT_BATTERY_SECS: u64 = 60;

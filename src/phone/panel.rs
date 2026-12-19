@@ -46,6 +46,7 @@ pub enum PhoneAction {
     PullOpen { id: String, name: String, size: u64 },
     RefreshPair,
     CopyPairUri,
+    ToggleQrMode,
     Unpair(String),
     BluetoothAudio,
 }
@@ -65,6 +66,8 @@ pub struct PhonePanel {
     pub reply_to: Option<String>,
     pub input: Field,
     pub pair: Option<PairSession>,
+    pub web_qr: bool,
+    pub web_share: Option<(String, String, u16, Option<super::qr::QrMatrix>)>,
     pub status: Option<String>,
     pub scroll: f32,
     pending_popups: Vec<PopupKind>,

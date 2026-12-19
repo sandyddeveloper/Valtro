@@ -19,7 +19,7 @@ use windows::core::w;
 use super::is_parked;
 use crate::events::WM_APP_TASKS;
 use crate::layout::RectI;
-use crate::taskmgr::sys::exe_path;
+use crate::task_manager::sys::exe_path;
 
 thread_local! {
     /// The cloak hook and the window it reports to.

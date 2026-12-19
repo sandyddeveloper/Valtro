@@ -30,7 +30,9 @@ pub fn bind_server(port: u16) -> Result<(TcpListener, u16), String> {
 
 /// Generates a random 16-byte hex session token for browser QR links.
 pub fn new_session_token() -> String {
-    hex_encode(&random_bytes::<16>())
+    let mut buf = [0u8; 16];
+    let _ = random_bytes(&mut buf);
+    hex_encode(&buf)
 }
 
 /// Runs the local HTTP server until `stop` becomes true.

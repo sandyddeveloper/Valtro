@@ -76,3 +76,9 @@ Vol-	Ses-
 When any app is open	Herhangi bir uygulama açıkken
 Right-side taskbar icon	Sağda görev çubuğu simgesi
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	Bir uygulama açıkken görev çubuğunu sağda dikey açmak için sağ kenarın ortasında bir simge göster
+Browser share link copied	Tarayıcı paylaşım bağlantısı kopyalandı
+Scan with Google Lens / Camera	Google Lens / Kamera ile tarayın
+Browser Share: {}:{} · No app needed	Tarayıcı Paylaşımı: {}:{} · Uygulama gerekmez
+Turn on Phone Companion in Settings first	Önce Ayarlar'dan Telefon Eşlikçisi'ni açın
+App QR	Uygulama QR
+Browser QR	Tarayıcı QR

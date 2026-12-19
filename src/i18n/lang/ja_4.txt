@@ -76,3 +76,9 @@ Vol-	音量-
 When any app is open	アプリが開いているとき
 Right-side taskbar icon	右側のタスクバーアイコン
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right	アプリが開いているとき、右端中央にアイコンを表示し、クリックで右側に縦向きタスクバーを開きます
+Browser share link copied	ブラウザ共有リンクをコピーしました
+Scan with Google Lens / Camera	Google レンズ / カメラでスキャン
+Browser Share: {}:{} · No app needed	ブラウザ共有: {}:{} · アプリ不要
+Turn on Phone Companion in Settings first	先に設定でスマートフォン連携を有効にしてください
+App QR	アプリQR
+Browser QR	ブラウザQR

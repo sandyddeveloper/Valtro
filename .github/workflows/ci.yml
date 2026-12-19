@@ -45,3 +45,32 @@ jobs:
 
       - name: Run unit tests (skip host-privileged registry/media tests)
         run: cargo test --locked --features store -- --skip both_ways_write_the_same --skip a_sound_becomes_every_format_offered_for_sounds
+
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout --force FETCH_HEAD
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Build Android Companion APK
+        working-directory: companion/android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Valtro-Companion.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: Valtro-Companion
+          path: companion/android/app/build/outputs/apk/debug/app-debug.apk
