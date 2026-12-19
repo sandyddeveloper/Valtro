@@ -181,4 +181,8 @@ fn web_share_token_and_browser_qr_render() {
     assert_eq!(tok.len(), 32);
     let url = format!("http://192.168.1.10:41823/?t={tok}");
     assert!(QrMatrix::encode(url.as_bytes()).is_some());
+    let apk = QrMatrix::encode(b"https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Companion.apk").unwrap();
+    let svg = apk.to_svg();
+    assert!(svg.starts_with("<svg ") && svg.ends_with("</svg>"));
+    println!("APK_QR_SVG={svg}");
 }

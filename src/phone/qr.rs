@@ -88,6 +88,24 @@ impl QrMatrix {
             }
         }
     }
+
+    /// Exports this QR matrix as a crisp self-contained SVG with a 2-module quiet zone.
+    pub fn to_svg(&self) -> String {
+        let total = self.size + 4;
+        let mut d = String::new();
+        for y in 0..self.size {
+            for x in 0..self.size {
+                if self.is_dark(x, y) {
+                    use std::fmt::Write;
+                    let _ = write!(d, "M{},{}h1v1h-1z", x + 2, y + 2);
+                }
+            }
+        }
+        format!(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {total} {total}\" shape-rendering=\"crispEdges\">\
+             <rect width=\"{total}\" height=\"{total}\" fill=\"#ffffff\"/><path d=\"{d}\" fill=\"#0f172a\"/></svg>"
+        )
+    }
 }
 
 fn push_bits(out: &mut Vec<bool>, val: u32, count: usize) {

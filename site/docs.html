@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="styles/studio.css" />
   <link rel="stylesheet" href="styles/docs.css" />
 </head>
-<body>
+<body class="docs-page">
   <header class="nav">
-    <div class="container nav-inner">
+    <div class="docs-container nav-inner">
       <a class="brand" href="index.html">
         <img src="assets/valtro.svg" alt="Valtro" />
         <span>Valtro Docs</span>
@@ -39,11 +39,14 @@
         <div class="ai-actions">
           <button id="btnCopyMd" class="ai-btn" type="button">Copy .md</button>
           <button id="btnChatGpt" class="ai-btn" type="button">Ask ChatGPT</button>
+          <button id="btnClaude" class="ai-btn" type="button">Ask Claude</button>
           <button id="btnGemini" class="ai-btn" type="button">Ask Gemini</button>
         </div>
       </div>
       <div id="docBody" class="doc-body"></div>
+      <div id="docPager" class="pager"></div>
     </article>
+    <aside id="docToc" class="toc" aria-label="On this page"></aside>
   </main>
 
   <div id="toast" class="toast"></div>

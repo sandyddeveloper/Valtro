@@ -5,6 +5,8 @@
   const docTitle = document.getElementById("docTitle");
   const docLead = document.getElementById("docLead");
   const docBody = document.getElementById("docBody");
+  const docPager = document.getElementById("docPager");
+  const docToc = document.getElementById("docToc");
   const searchInput = document.getElementById("docSearch");
   const searchResults = document.getElementById("searchResults");
   const toastEl = document.getElementById("toast");
@@ -29,7 +31,10 @@
     if (sec.blocks) {
       for (const b of sec.blocks) {
         md += `## ${b.heading}\n\n`;
-        for (const item of b.items) md += `- ${stripHtml(item)}\n`;
+        if (b.callout) md += `> ${stripHtml(b.callout)}\n\n`;
+        if (b.steps) b.steps.forEach((s, i) => { md += `${i + 1}. ${stripHtml(s)}\n`; });
+        if (b.items) for (const item of b.items) md += `- ${stripHtml(item)}\n`;
+        if (b.code) md += `\n\`\`\`text\n${b.code}\n\`\`\`\n`;
         md += "\n";
       }
     }
@@ -44,9 +49,7 @@
 
   function renderSidebar() {
     const groups = {};
-    for (const s of allSections) {
-      (groups[s.category] = groups[s.category] || []).push(s);
-    }
+    for (const s of allSections) (groups[s.category] = groups[s.category] || []).push(s);
     sidebar.innerHTML = "";
     for (const [cat, list] of Object.entries(groups)) {
       const box = document.createElement("div");
@@ -73,19 +76,45 @@
     docTitle.textContent = sec.title;
     docLead.textContent = sec.lead;
     let html = "";
+    const tocItems = [];
     if (sec.blocks) {
-      for (const b of sec.blocks) {
-        html += `<h2>${b.heading}</h2><ul>${b.items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
-      }
+      sec.blocks.forEach((b, idx) => {
+        const hid = `h-${idx}`;
+        tocItems.push({ id: hid, label: b.heading });
+        html += `<h2 id="${hid}">${b.heading}</h2>`;
+        if (b.callout) html += `<div class="doc-callout">${b.callout}</div>`;
+        if (b.steps) {
+          html += `<div class="doc-steps">${b.steps.map((s, i) => `<div class="doc-step"><span class="step-num">${i + 1}</span><div>${s}</div></div>`).join("")}</div>`;
+        }
+        if (b.items) html += `<ul>${b.items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+        if (b.code) html += `<pre class="doc-code">${b.code}</pre>`;
+      });
     }
     if (sec.rows) {
-      html += `<table class="set-table"><thead><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead><tbody>`;
+      tocItems.push({ id: "h-table", label: "All Settings" });
+      html += `<h2 id="h-table">Settings Reference</h2><table class="set-table"><thead><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead><tbody>`;
       for (const [k, t, d, desc] of sec.rows) {
         html += `<tr><td><code>${k}</code></td><td>${t}</td><td><code>${d}</code></td><td>${desc}</td></tr>`;
       }
       html += `</tbody></table>`;
     }
     docBody.innerHTML = html;
+    docToc.innerHTML = `<h4>On This Page</h4>` + tocItems.map((t) => `<a href="#${t.id}" data-toc="${t.id}">${t.label}</a>`).join("");
+    docToc.querySelectorAll("[data-toc]").forEach((a) => {
+      a.onclick = (e) => {
+        e.preventDefault();
+        document.getElementById(a.getAttribute("data-toc"))?.scrollIntoView({ behavior: "smooth" });
+      };
+    });
+    const idx = allSections.findIndex((s) => s.id === sec.id);
+    const prev = idx > 0 ? allSections[idx - 1] : null;
+    const next = idx < allSections.length - 1 ? allSections[idx + 1] : null;
+    docPager.innerHTML =
+      (prev ? `<button class="pager-btn" data-go="${prev.id}" type="button">← ${prev.title}</button>` : `<span></span>`) +
+      (next ? `<button class="pager-btn" data-go="${next.id}" type="button">${next.title} →</button>` : `<span></span>`);
+    docPager.querySelectorAll("[data-go]").forEach((b) => {
+      b.onclick = () => selectSection(b.getAttribute("data-go"), true);
+    });
     renderSidebar();
   }
 
@@ -93,6 +122,7 @@
     const found = allSections.find((s) => s.id === id) || allSections[0];
     if (pushHash) history.replaceState(null, "", `#${found.id}`);
     renderSection(found);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function runSearch(q) {
@@ -101,13 +131,9 @@
       searchResults.classList.remove("open");
       return;
     }
-    const matches = [];
-    for (const s of allSections) {
-      const text = (s.title + " " + s.lead + " " + toMarkdown(s)).toLowerCase();
-      if (text.includes(needle)) {
-        matches.push({ id: s.id, title: s.title, sub: s.category });
-      }
-    }
+    const matches = allSections
+      .filter((s) => (s.title + " " + s.lead + " " + toMarkdown(s)).toLowerCase().includes(needle))
+      .map((s) => ({ id: s.id, title: s.title, sub: s.category }));
     searchResults.innerHTML = matches.length
       ? matches.map((m) => `<a class="search-item" data-id="${m.id}"><strong>${m.title}</strong><span>${m.sub}</span></a>`).join("")
       : `<div class="search-item"><strong>No matching docs found</strong><span>Try taskbar, phone, autohide, right_handle...</span></div>`;
@@ -121,21 +147,28 @@
     });
   }
 
+  function buildAiPrompt(sec) {
+    return `You are helping a user with Valtro (Windows 11 Dynamic Island, Smart Glass Dock & Phone Companion).\nSource: ${location.href}\n\nRead this documentation section and answer questions or help configure it:\n\n${toMarkdown(sec)}`;
+  }
+
   document.getElementById("btnCopyMd").onclick = async () => {
     await navigator.clipboard.writeText(toMarkdown(active));
     showToast("Copied section as Markdown (.md)");
   };
 
   document.getElementById("btnChatGpt").onclick = () => {
-    const prompt = `Explain and help me configure this Valtro documentation section:\n\n${toMarkdown(active)}`;
-    window.open(`https://chatgpt.com/?q=${encodeURIComponent(prompt)}`, "_blank", "noopener");
+    window.open(`https://chatgpt.com/?q=${encodeURIComponent(buildAiPrompt(active))}`, "_blank", "noopener");
+  };
+
+  document.getElementById("btnClaude").onclick = () => {
+    window.open(`https://claude.ai/new?q=${encodeURIComponent(buildAiPrompt(active))}`, "_blank", "noopener");
   };
 
   document.getElementById("btnGemini").onclick = async () => {
-    const prompt = `Explain and help me configure this Valtro documentation section:\n\n${toMarkdown(active)}`;
+    const prompt = buildAiPrompt(active);
     await navigator.clipboard.writeText(prompt);
-    showToast("Markdown prompt copied — paste into Gemini!");
-    window.open("https://gemini.google.com/app", "_blank", "noopener");
+    showToast("Prompt copied! Press Ctrl+V in Gemini");
+    window.open(`https://gemini.google.com/app?q=${encodeURIComponent(prompt)}`, "_blank", "noopener");
   };
 
   searchInput.addEventListener("input", (e) => runSearch(e.target.value));

@@ -78,14 +78,16 @@ window.VALTRO_GUIDES = [
     blocks: [
       {
         heading: "Option A: Browser QR (Google Lens / Camera — No App Needed)",
-        items: [
+        callout: "<strong>Google Lens &amp; Camera ready:</strong> No app install needed for Browser QR file transfers.",
+        steps: [
           "Open the <strong>Phone</strong> tab in Valtro's notch → <strong>Pair</strong> → click <strong>Browser QR</strong>.",
           "Scan the QR code with <strong>Google Lens</strong> or your phone's built-in camera.",
-          "Opens a local token-protected web page (<code>http://&lt;pc-ip&gt;:&lt;port&gt;/?t=...</code>) in your phone browser to upload files straight to <code>Downloads\\Valtro</code> or download files from your PC."
+          "Upload files straight to <code>Downloads\\Valtro</code> or download files from your PC in your phone browser."
         ]
       },
       {
         heading: "Option B: Valtro Mobile App (Full Sync)",
+        code: "App QR -> perch://pair?v=1&ip=<pc-ip>&p=41821&fp=41822&s=<secret>",
         items: [
           "Install <strong>Valtro-Companion.apk</strong> on Android (or build <code>companion/ios</code> for iOS).",
           "Switch to <strong>App QR</strong>, scan with Valtro Mobile, and confirm the 6-digit PIN.",
