@@ -1,14 +1,14 @@
 # Build & Cargo artifacts
-target/
-debug/
+/target/
+/debug/
 **/*.rs.bk
 *.pdb
 **/mutants.out*/
 rustc-ice-*.txt
 
 # Local install & packaging outputs
-.tmp/
-app/
+/.tmp/
+/app/
 dist/*.exe
 dist/*.zip
 dist/*.msix

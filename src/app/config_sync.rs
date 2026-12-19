@@ -1,0 +1,276 @@
+//! Panel construction, config reload/apply loops, system theme hooks, and source setup.
+
+use windows::Win32::UI::Shell::ShellExecuteW;
+use windows::Win32::UI::WindowsAndMessaging::{KillTimer, SW_SHOWNORMAL, SetTimer};
+use windows::core::{HSTRING, w};
+
+use crate::config::{self, BatteryOpens, Config};
+use crate::events::{AppEvent, EventSender};
+use crate::layout::SizeClass;
+use crate::log;
+use crate::music::panel::MusicPanel;
+use crate::panels::{Ctx, Panel, PanelId, panel_order};
+use crate::popups::PopupKind;
+use crate::popups::sources::{self, BluetoothWatch, WifiWatch};
+use crate::popups::volume_keys::{self, VolumeKeys};
+use crate::preview::Preview;
+use crate::taskbar;
+use crate::tools::panel::ToolsPanel;
+use crate::ui::tabs::TabSlide;
+use crate::update;
+use crate::window::hotkeys::{JOBS, Job};
+
+use super::constants::{DAILY_MS, TIMER_DAILY, TIMER_KEYS, TIMER_PREVIEW};
+use super::presence_loop::allows_island_action;
+use super::{App, read_config_text};
+
+impl App {
+    /// Starts/stops popup sources to match `popups.*` flags.
+    pub(super) fn update_sources(&mut self) {
+        let p = self.cfg.current.popups.clone();
+        let hwnd = self.hwnd();
+        let t = &self.cfg.current.taskbar;
+        self.sources.ensure_audio(p.volume || p.mic || (t.enabled && t.mic), &self.tx);
+        if p.caps_lock != self.sources.caps_registered {
+            if p.caps_lock {
+                self.sources.caps_registered = sources::register_caps_lock(hwnd).is_ok();
+            } else {
+                self.sources.stop_caps_lock();
+            }
+        }
+        if p.brightness && self.sources.brightness.is_none() {
+            self.sources.brightness_primed = false;
+            self.sources.brightness = sources::register_brightness(hwnd);
+        } else if !p.brightness {
+            self.sources.unregister_brightness_on_drop();
+        }
+        if p.bluetooth || p.bluetooth_gone {
+            if self.sources.bluetooth.is_none() {
+                self.sources.bluetooth = BluetoothWatch::new(self.tx.clone())
+                    .inspect_err(|e| log::debug(&format!("bluetooth watch failed: {e}")))
+                    .ok();
+            }
+        } else {
+            self.sources.bluetooth = None;
+        }
+        if p.wifi {
+            if self.sources.wifi.is_none() {
+                self.sources.wifi = WifiWatch::new(self.tx.clone()).inspect_err(|e| log::debug(&format!("wifi watch failed: {e}"))).ok();
+            }
+        } else {
+            self.sources.wifi = None;
+        }
+        if p.volume {
+            if self.sources.volume_keys.is_none() {
+                self.sources.volume_keys = VolumeKeys::start().inspect_err(|e| log::debug(e)).ok();
+            }
+        } else {
+            self.sources.volume_keys = None;
+        }
+        self.update_volume_keys();
+        self.update_daily();
+        update::sync(self.cfg.current.general.updates, &self.tx);
+        self.update_hotkeys();
+        if !self.cfg.current.preview.enabled {
+            self.preview = None;
+        } else if self.preview.is_none() {
+            self.preview = Some(Preview::start(self.tx.clone(), TIMER_PREVIEW));
+        }
+    }
+
+    /// Asks Windows for the keys in the settings.
+    pub(super) fn update_hotkeys(&mut self) {
+        let hwnd = self.hwnd();
+        let mut refused = Vec::new();
+        for job in JOBS {
+            let has = |id| self.panels.iter().any(|p| p.id() == id);
+            let key = match job {
+                Job::Search if has(PanelId::Search) => self.cfg.current.search.key,
+                Job::Screenshot if has(PanelId::Tools) => self.cfg.current.screenshots.key,
+                Job::ToggleIsland => self.cfg.current.island.key,
+                _ => Default::default(),
+            };
+            if !self.sources.hotkeys.set(hwnd, job, key) {
+                refused.push(key);
+            }
+        }
+        for key in self.sources.refused.note(&refused) {
+            self.push_popup(PopupKind::Error(crate::i18n::trf("{} is taken by another app. Pick other keys in Settings.", &[&key])));
+        }
+        unsafe {
+            match self.sources.refused.wait() {
+                Some(ms) => {
+                    SetTimer(Some(hwnd), TIMER_KEYS, ms, None);
+                }
+                None => {
+                    let _ = KillTimer(Some(hwnd), TIMER_KEYS);
+                }
+            }
+        }
+    }
+
+    /// Looks for the picture of the day now and then while that is on.
+    fn update_daily(&mut self) {
+        let from = self.cfg.current.wallpapers.section();
+        if from == self.sources.daily_from {
+            return;
+        }
+        self.sources.daily_from = from;
+        unsafe {
+            if from.is_some() {
+                SetTimer(Some(self.hwnd()), TIMER_DAILY, DAILY_MS, None);
+                self.tx.send(AppEvent::DailyWallpaper);
+            } else {
+                let _ = KillTimer(Some(self.hwnd()), TIMER_DAILY);
+            }
+        }
+    }
+
+    /// The volume keys are ours exactly while the notch would show their popup.
+    pub(super) fn update_volume_keys(&self) {
+        let shows = self.cfg.current.popups.volume
+            && allows_island_action(self.paused, self.presence)
+            && self.size != SizeClass::Expanded;
+        volume_keys::set_taking(shows && self.sources.volume_keys.is_some());
+    }
+
+    /// Re-reads config.toml; on a parse error the last good config stays.
+    pub(super) fn reload_config(&mut self) {
+        let text = read_config_text();
+        if text == self.config_text {
+            return;
+        }
+        self.config_text = text;
+        if let Err(e) = self.cfg.reload(&self.config_text) {
+            self.on_event(AppEvent::ConfigError(e));
+            return;
+        }
+        self.apply_config();
+        self.apply_autostart();
+        self.look_at_wallpaper(false);
+    }
+
+    pub(super) fn on_wallpaper_colours(&mut self) {
+        if self.cfg.reload(&self.config_text).is_ok() && self.cfg.current.theme == config::WALLPAPER_THEME {
+            self.apply_config();
+        }
+        crate::settings::window::reread();
+    }
+
+    pub(super) fn follow_windows_accent(&mut self) {
+        if !self.cfg.current.general.windows_accent || !config::accent::set(config::accent::read()) {
+            return;
+        }
+        if self.cfg.reload(&self.config_text).is_ok() {
+            self.apply_config();
+            self.redraw();
+        }
+        crate::settings::window::reread();
+    }
+
+    pub(super) fn look_at_wallpaper(&self, changed: bool) {
+        if self.cfg.current.theme == config::WALLPAPER_THEME {
+            crate::wallpaper::colours::look(changed, self.tx.clone());
+        }
+    }
+
+    pub(super) fn apply_autostart(&self) {
+        if let Err(e) = crate::autostart::apply(self.cfg.current.general.start_with_windows) {
+            log::debug(&format!("start with windows failed: {e}"));
+        }
+    }
+
+    pub(super) fn apply_config(&mut self) {
+        if crate::i18n::apply(&self.cfg.current.general.language) {
+            crate::settings::window::reread();
+        }
+        self.set_island_theme();
+        crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
+        crate::music::session::set_player(&self.cfg.current.music.player);
+        crate::phone::sync(&self.cfg.current, &self.tx);
+        self.tray.set_visible(tray_visible(&self.cfg.current));
+        let cfg = &self.cfg.current;
+        taskbar::sync(cfg, &self.dev, &self.tx);
+        let new_order = panel_ids(cfg);
+        let old_order: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
+        if new_order != old_order {
+            self.ptr.tab_slide = TabSlide::default();
+            let active_id = old_order.get(self.active).copied();
+            let old = std::mem::take(&mut self.panels);
+            self.panels = arrange_panels(&new_order, old, &self.tx);
+            self.active = active_id.and_then(|id| self.panels.iter().position(|p| p.id() == id)).unwrap_or(0);
+        }
+        self.update_foreground_watch();
+        self.tell_tabs();
+        let hwnd = self.tx.hwnd();
+        for p in self.panels.iter_mut() {
+            let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
+            p.on_event(&AppEvent::ConfigChanged, &mut ctx);
+        }
+        self.presence = self.compute_presence();
+        if self.size != SizeClass::Expanded && !self.size.is_popup() {
+            self.size = self.rest_size();
+        }
+        self.refresh_monitor();
+        self.apply_visibility();
+        self.update_sources();
+        self.redraw();
+    }
+
+    /// Dragged files go to the tabs there are.
+    pub(super) fn tell_tabs(&self) {
+        let has = |id| self.panels.iter().any(|p| p.id() == id);
+        crate::shelf::drop::set_tabs(has(PanelId::Shelf), has(PanelId::Tools));
+    }
+}
+
+pub(super) fn panel_ids(cfg: &Config) -> Vec<PanelId> {
+    let windows_quick = cfg.taskbar.enabled && cfg.taskbar.battery == BatteryOpens::Windows;
+    let order: Vec<PanelId> = panel_order(&cfg.panels).into_iter().filter(|id| !(windows_quick && *id == PanelId::Controls)).collect();
+    if order.is_empty() { vec![PanelId::Music] } else { order }
+}
+
+pub(super) fn tray_visible(cfg: &Config) -> bool {
+    cfg.general.show_tray_icon
+}
+
+pub(super) fn arrange_panels(ids: &[PanelId], mut old: Vec<Box<dyn Panel>>, tx: &EventSender) -> Vec<Box<dyn Panel>> {
+    ids.iter()
+        .map(|id| match old.iter().position(|p| p.id() == *id) {
+            Some(i) => old.swap_remove(i),
+            None => make_panel(*id, tx),
+        })
+        .collect()
+}
+
+fn make_panel(id: PanelId, tx: &EventSender) -> Box<dyn Panel> {
+    match id {
+        PanelId::Music => Box::new(MusicPanel::new(tx.clone())),
+        PanelId::Ai => Box::new(crate::ai::panel::AiPanel::default()),
+        PanelId::Phone => Box::new(crate::phone::panel::PhonePanel::new()),
+        PanelId::Calendar => Box::new(crate::calendar::panel::CalendarPanel::new(tx)),
+        PanelId::Todo => Box::new(crate::todo::panel::TodoPanel::new()),
+        PanelId::Notes => Box::new(crate::notes::panel::NotesPanel::new()),
+        PanelId::Shelf => Box::new(crate::shelf::panel::ShelfPanel::new()),
+        PanelId::ScreenTime => Box::new(crate::screentime::panel::TimePanel::new()),
+        PanelId::Widgets => Box::new(crate::widgets::panel::WidgetsPanel::new()),
+        PanelId::Wallpapers => Box::new(crate::wallpaper::panel::WallPanel::new()),
+        PanelId::Search => Box::new(crate::search::panel::SearchPanel::new()),
+        PanelId::Tools => Box::new(ToolsPanel::new()),
+        PanelId::TaskMgr => Box::new(crate::taskmgr::panel::TaskPanel::new()),
+        PanelId::Clipboard => Box::new(crate::clipboard::panel::ClipPanel::new()),
+        PanelId::Notifications => Box::new(crate::notifications::panel::NotifPanel::new(tx)),
+        PanelId::Controls => Box::new(crate::controls::panel::ControlsPanel::new()),
+    }
+}
+
+/// Opens config.toml in the default editor, creating an empty one if missing.
+pub(super) fn open_settings_file() {
+    let path = config::config_path();
+    if !path.exists() {
+        let _ = std::fs::write(&path, "# PixelPerch settings. Empty = all defaults. See README for every option.\n");
+    }
+    unsafe {
+        ShellExecuteW(None, w!("open"), &HSTRING::from(path.as_os_str()), None, None, SW_SHOWNORMAL);
+    }
+}

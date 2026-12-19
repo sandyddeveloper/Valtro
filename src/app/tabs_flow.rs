@@ -1,0 +1,252 @@
+//! Island expansion, collapse, tab switching/reordering, and panel event routing.
+
+use windows::Win32::System::SystemInformation::GetTickCount64;
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetCapture, ReleaseCapture, VK_LWIN};
+use windows::Win32::UI::WindowsAndMessaging::KillTimer;
+
+use crate::config;
+use crate::events::AppEvent;
+use crate::layout::SizeClass;
+use crate::log;
+use crate::panels::{self, Ctx, Panel, PanelId};
+use crate::popups::PopupKind;
+use crate::presence::{rest_size, unseen};
+use crate::ui::hit::Action;
+use crate::ui::tabs::{TabSlide, step_tab};
+
+use super::App;
+use super::constants::{DOCK_HOLD_MS, FADE_IN_DELAY_MS, FADE_IN_MS, FADE_OUT_MS, TIMER_POPUP, TIMER_TICK};
+use super::popups_flow::tab_on_open;
+use super::presence_loop::allows_island_action;
+use super::render_sync::needs_redraw;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum ControlsAction {
+    Notch,
+    WindowsQuickSettings,
+}
+
+impl App {
+    pub(super) fn is_live(&self) -> bool {
+        self.panels.iter().any(|p| p.live().is_some())
+    }
+
+    pub(super) fn rest_size(&self) -> SizeClass {
+        let island = &self.cfg.current.island;
+        let wide_music = island.music_title || (self.cfg.current.music.lyrics && self.cfg.current.music.closed_lyrics);
+        rest_size(self.presence, self.is_live(), island.idle, island.music_line, wide_music)
+    }
+
+    fn rest_changed(&self) -> bool {
+        let closed = self.size != SizeClass::Expanded && !self.size.is_popup();
+        let rest = self.rest_size();
+        let seen = !unseen(rest, self.is_live(), self.cfg.current.island.idle);
+        closed && !self.paused && self.presence != crate::presence::Presence::Hidden && (self.size != rest || self.visual.is_seen() != seen)
+    }
+
+    pub(super) fn refresh_rest(&mut self) {
+        if !self.rest_changed() {
+            return;
+        }
+        let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        let _ = self.visual.set_bars(None);
+        if let Err(e) = self.place(self.rest_size(), true) {
+            log::debug(&format!("rest size failed: {e}"));
+        }
+    }
+
+    /// Gives an event to every panel; redraws if any of them changed.
+    pub(super) fn route_to_panels(&mut self, e: &AppEvent) {
+        let hwnd = self.tx.hwnd();
+        let before = self.panels.iter().find_map(|p| p.live()).map(|l| l.color);
+        let mut changed = false;
+        for p in self.panels.iter_mut() {
+            let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
+            changed |= p.on_event(e, &mut ctx);
+        }
+        let after = self.panels.iter().find_map(|p| p.live()).map(|l| l.color);
+        if !self.rest_changed() {
+            if needs_redraw(self.size, changed, before, after) {
+                self.redraw();
+            }
+            self.update_bars();
+        }
+        self.refresh_rest();
+        let popups: Vec<PopupKind> = self.panels.iter_mut().flat_map(|p| p.take_popups()).collect();
+        for k in popups {
+            self.push_popup(k);
+        }
+    }
+
+    pub(super) fn open_from_closed(&mut self) {
+        self.pick_first_tab();
+        let ids: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
+        self.active = tab_on_open(self.popups.current(Self::now_ms()), &ids, self.active);
+        self.expand();
+    }
+
+    pub(super) fn expand(&mut self) {
+        if !allows_island_action(self.paused, self.presence) || self.size == SizeClass::Expanded {
+            return;
+        }
+        self.ptr.tab_slide = TabSlide::default();
+        self.waiting.extend(self.popups.clear());
+        unsafe {
+            let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
+        }
+        let _ = self.visual.set_content_opacity(0.0);
+        let _ = self.visual.set_bars(None);
+        if let Err(e) = self.place(SizeClass::Expanded, true) {
+            log::debug(&format!("expand failed: {e}"));
+            return;
+        }
+        self.with_active(|p, ctx| p.on_open(ctx));
+        self.redraw();
+        self.look_at_wallpaper(false);
+        let _ = self.visual.fade_content(1.0, FADE_IN_MS, FADE_IN_DELAY_MS);
+    }
+
+    pub(super) fn collapse(&mut self) {
+        self.collapse_pending = false;
+        self.held_until = None;
+        if self.size != SizeClass::Expanded {
+            return;
+        }
+        self.dwell.block_until_leave();
+        self.end_tab_drag();
+        self.ptr.reset_on_collapse();
+        self.scroll_ctl.reset_on_collapse();
+        unsafe {
+            if GetCapture() == self.hwnd() {
+                let _ = ReleaseCapture();
+            }
+            let _ = KillTimer(Some(self.hwnd()), TIMER_TICK);
+        }
+        let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        self.with_active(|p, ctx| p.on_close(ctx));
+        if let Err(e) = self.place(self.rest_size(), true) {
+            log::debug(&format!("collapse failed: {e}"));
+        }
+    }
+
+    pub(super) fn with_active<R>(&mut self, f: impl FnOnce(&mut dyn Panel, &mut Ctx) -> R) -> R {
+        let hwnd = self.tx.hwnd();
+        let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
+        f(self.panels[self.active].as_mut(), &mut ctx)
+    }
+
+    pub(super) fn open_controls(&mut self) {
+        let tab = self.panels.iter().position(|p| p.id() == PanelId::Controls);
+        let can = tab.is_some() && allows_island_action(self.paused, self.presence);
+        let open = self.size == SizeClass::Expanded;
+        match (controls_action(can), tab) {
+            (ControlsAction::Notch, Some(idx)) if open && self.active == idx => self.collapse(),
+            (ControlsAction::Notch, Some(_)) if open => self.select_tab(PanelId::Controls),
+            (ControlsAction::Notch, Some(idx)) => {
+                self.active = idx;
+                self.expand();
+                if self.size == SizeClass::Expanded {
+                    self.held_until = Some(unsafe { GetTickCount64() } + DOCK_HOLD_MS);
+                }
+            }
+            _ => crate::controls::system::send_keys(&[VK_LWIN.0, u16::from(b'A')]),
+        }
+    }
+
+    fn pick_first_tab(&mut self) {
+        let at = |id| self.panels.iter().position(|p| p.id() == id);
+        let playing = self.panels.iter().any(|p| p.live().is_some());
+        (self.active, self.stood_in) = first_tab(self.active, at(PanelId::Music), at(PanelId::Calendar), playing, self.stood_in);
+    }
+
+    pub(super) fn turn_tabs(&mut self, delta: i32) {
+        let step = self.ptr.tab_wheel.turn(delta);
+        let to = step_tab(self.active, self.panels.len(), step);
+        if to != self.active {
+            self.select_tab(self.panels[to].id());
+        }
+    }
+
+    pub(super) fn select_tab(&mut self, id: PanelId) {
+        self.stood_in = false;
+        let Some(idx) = self.panels.iter().position(|p| p.id() == id) else { return };
+        if idx == self.active {
+            return;
+        }
+        self.with_active(|p, ctx| p.on_close(ctx));
+        self.scroll_ctl.reset_on_tab_change();
+        if !matches!(self.ptr.tab_drag, Some((_, _, true))) {
+            self.ptr.tab_slide.start(self.active, idx, Self::now_ms());
+        }
+        self.active = idx;
+        self.with_active(|p, ctx| p.on_open(ctx));
+        self.redraw();
+    }
+
+    pub(super) fn drag_tab(&mut self, x: f32) {
+        let Some((id, start, moved)) = self.ptr.tab_drag else { return };
+        if !moved && (x - start).abs() < 6.0 {
+            return;
+        }
+        self.ptr.tab_drag = Some((id, start, true));
+        self.ptr.tab_slide = TabSlide::default();
+        if !moved {
+            self.select_tab(id);
+        }
+        let under = self.hits.iter().find_map(|h| match h.action {
+            Action::SelectTab(t) if x >= h.rect.x && x < h.rect.x + h.rect.w => Some(t),
+            _ => None,
+        });
+        let at = |t| self.panels.iter().position(|p| p.id() == t);
+        let (Some(from), Some(to)) = (at(id), under.and_then(at)) else { return };
+        if from == to {
+            return;
+        }
+        let active = self.panels[self.active].id();
+        let panel = self.panels.remove(from);
+        self.panels.insert(to, panel);
+        self.active = self.panels.iter().position(|p| p.id() == active).unwrap_or(0);
+        self.redraw();
+    }
+
+    pub(super) fn end_tab_drag(&mut self) -> bool {
+        let Some((_, _, moved)) = self.ptr.tab_drag.take() else { return false };
+        if moved {
+            let shown: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
+            let list = panels::reordered(&self.cfg.current.panels, &shown);
+            let toml = crate::settings::edit::toml_array(&list);
+            let version = config::PANELS_VERSION.to_string();
+            match crate::settings::edit::save_keys("", &[("panels", &toml), ("panels_version", &version)]) {
+                Ok(_) => {
+                    self.cfg.current.panels = list;
+                    crate::settings::window::reread();
+                }
+                Err(e) => log::debug(&e),
+            }
+        }
+        moved
+    }
+
+    pub(super) fn show_tab(&mut self, id: PanelId) -> bool {
+        if self.size == SizeClass::Expanded {
+            self.select_tab(id);
+        } else if let Some(idx) = self.panels.iter().position(|p| p.id() == id) {
+            self.active = idx;
+            self.stood_in = false;
+            self.expand();
+        }
+        self.size == SizeClass::Expanded && self.panels[self.active].id() == id
+    }
+}
+
+pub(super) fn first_tab(active: usize, music: Option<usize>, calendar: Option<usize>, playing: bool, stood_in: bool) -> (usize, bool) {
+    match (music, calendar) {
+        (Some(m), Some(c)) if active == m && !playing => (c, true),
+        (Some(m), Some(c)) if active == c && playing && stood_in => (m, false),
+        _ => (active, stood_in),
+    }
+}
+
+pub(super) fn controls_action(notch_can: bool) -> ControlsAction {
+    if notch_can { ControlsAction::Notch } else { ControlsAction::WindowsQuickSettings }
+}

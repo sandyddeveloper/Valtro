@@ -1,0 +1,197 @@
+//! AppEvent dispatch and system/display/hotkey Win32 messages.
+
+use windows::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
+use windows::Win32::UI::WindowsAndMessaging::{
+    SPI_SETDESKWALLPAPER, SPI_SETWORKAREA, SetTimer, WM_CLIPBOARDUPDATE, WM_CLOSE, WM_DISPLAYCHANGE, WM_DPICHANGED, WM_HOTKEY, WM_LBUTTONUP,
+    WM_RBUTTONUP, WM_SETTINGCHANGE,
+};
+
+use crate::config;
+use crate::events::{AppEvent, WM_APP_ANIM_DONE, WM_APP_FRAME, WM_APP_PICKER, WM_APP_PREVIEW, WM_APP_TRAY};
+use crate::log;
+use crate::popups::{self as popup, PopupKind, sources};
+use crate::preview::Signal;
+use crate::taskbar;
+use crate::tools::picker;
+use crate::window::hotkeys::Job;
+
+use super::App;
+use super::constants::{ACCENT_WAIT_MS, AREA_AGAIN_MS, CLIP_SETTLE_MS, SHOT_WAIT_MS, TIMER_ACCENT, TIMER_AREA, TIMER_CLIP, TIMER_SHOT, WM_INPUT, WM_POWERBROADCAST};
+
+impl App {
+    pub fn on_event(&mut self, e: AppEvent) {
+        taskbar::on_event(&e);
+        if matches!(e, AppEvent::Volume { .. } | AppEvent::MicMuted(_) | AppEvent::Brightness(_)) {
+            self.route_to_panels(&e);
+        }
+        match e {
+            AppEvent::ConfigChanged => self.reload_config(),
+            AppEvent::WorkArea => {
+                self.follow_work_area();
+                unsafe { SetTimer(Some(self.hwnd()), TIMER_AREA, AREA_AGAIN_MS, None); }
+            }
+            AppEvent::Run(cmd) => self.run_tray(cmd),
+            AppEvent::OpenControls => self.open_controls(),
+            AppEvent::CloseIsland => self.collapse(),
+            AppEvent::Tool(n) => {
+                self.on_tool(&n);
+                self.route_to_panels(&AppEvent::Tool(n));
+            }
+            AppEvent::Shelf(n) => {
+                self.on_shelf(&n);
+                self.route_to_panels(&AppEvent::Shelf(n));
+            }
+            AppEvent::Screenshot { whole } => {
+                self.collapse();
+                self.shot_whole = whole;
+                unsafe { SetTimer(Some(self.hwnd()), TIMER_SHOT, SHOT_WAIT_MS, None); }
+            }
+            AppEvent::Preview(n) => {
+                if let Some(p) = &mut self.preview {
+                    p.on_news(n, &self.dev, self.cfg.current.active_theme());
+                }
+            }
+            AppEvent::WallpaperColours => self.on_wallpaper_colours(),
+            AppEvent::AppIcon { aumid, size, pixels } => {
+                crate::ui::app_icons::add(&self.dev, aumid, size, &pixels);
+                self.redraw();
+            }
+            AppEvent::Update(s) => self.on_update(s),
+            AppEvent::Identity(ref how) => {
+                self.on_identity(how);
+                self.route_to_panels(&e);
+            }
+            AppEvent::ShowRequested => self.set_paused(false),
+            AppEvent::ConfigError(e) => {
+                log::debug(&format!("config.toml: {e}"));
+                self.push_popup(PopupKind::Error(e.to_string()));
+            }
+            AppEvent::AudioDeviceChanged => self.sources.rebind_audio(),
+            AppEvent::Volume { level, muted, popup: true } if self.cfg.current.popups.volume => self.push_popup(PopupKind::Volume { level, muted }),
+            AppEvent::MicMuted(m) if self.cfg.current.popups.mic => self.push_popup(PopupKind::Mic(m)),
+            AppEvent::CapsLock(on) if self.cfg.current.popups.caps_lock => self.push_popup(PopupKind::Caps(on)),
+            AppEvent::Brightness(b) if self.cfg.current.popups.brightness => self.push_popup(PopupKind::Brightness(b)),
+            AppEvent::BluetoothConnected { name, battery } if self.cfg.current.popups.bluetooth => self.push_popup(PopupKind::Bluetooth { name, battery }),
+            AppEvent::BluetoothDisconnected { name } if self.cfg.current.popups.bluetooth_gone => self.push_popup(PopupKind::BluetoothGone { name }),
+            AppEvent::WifiChanged { name, connected } if self.cfg.current.popups.wifi => self.push_popup(PopupKind::Wifi { name, connected }),
+            AppEvent::Media(_) | AppEvent::Lyrics { .. } | AppEvent::Weather { .. } | AppEvent::TimerEnded(_) | AppEvent::ReminderDue
+            | AppEvent::CalendarsChanged | AppEvent::EventSoon { .. } | AppEvent::Wallpaper(_) | AppEvent::DailyWallpaper | AppEvent::Search(_)
+            | AppEvent::TaskSample(_) | AppEvent::ClipboardChanged | AppEvent::Notifications(_) | AppEvent::NotificationAccess(_) | AppEvent::Controls(_) => {
+                self.route_to_panels(&e);
+            }
+            AppEvent::Phone(ref news) => {
+                if let crate::phone::PhoneNews::FileReceived { path, .. } = news {
+                    let shelf_path = config::data_dir().join("shelf.json");
+                    let cur: crate::shelf::Shelf = crate::kept::load(&shelf_path);
+                    let (next_items, _) = crate::shelf::with(&cur.items, &[path.clone()]);
+                    let _ = crate::kept::save(&shelf_path, &crate::shelf::Shelf { items: next_items, moves: cur.moves });
+                }
+                self.route_to_panels(&e);
+                self.redraw();
+            }
+            AppEvent::Volume { .. } | AppEvent::MicMuted(_) | AppEvent::CapsLock(_) | AppEvent::Brightness(_)
+            | AppEvent::BluetoothConnected { .. } | AppEvent::BluetoothDisconnected { .. } | AppEvent::WifiChanged { .. } | AppEvent::TrayChanged => {}
+        }
+    }
+
+    pub(super) fn handle_system_message(&mut self, msg: u32, wparam: WPARAM, lparam: LPARAM) -> Option<LRESULT> {
+        match msg {
+            WM_SETTINGCHANGE => {
+                self.set_island_theme();
+                if colours_changed(lparam) {
+                    if self.cfg.current.general.windows_accent {
+                        unsafe { SetTimer(Some(self.hwnd()), TIMER_ACCENT, ACCENT_WAIT_MS, None); }
+                    } else {
+                        config::accent::set(None);
+                    }
+                }
+                if wparam.0 == SPI_SETDESKWALLPAPER.0 as usize {
+                    self.look_at_wallpaper(true);
+                }
+                if wparam.0 == SPI_SETWORKAREA.0 as usize {
+                    self.follow_work_area();
+                }
+                None
+            }
+            WM_APP_ANIM_DONE => {
+                self.finish_shrink();
+                Some(LRESULT(0))
+            }
+            WM_CLIPBOARDUPDATE => {
+                unsafe { SetTimer(Some(self.hwnd()), TIMER_CLIP, CLIP_SETTLE_MS, None); }
+                Some(LRESULT(0))
+            }
+            WM_APP_FRAME => {
+                self.glide_frame();
+                Some(LRESULT(0))
+            }
+            WM_APP_PREVIEW => {
+                if let (Some(p), Some(s)) = (&mut self.preview, Signal::from_id(wparam.0)) {
+                    p.on_signal(s, lparam, &self.dev, self.cfg.current.active_theme());
+                }
+                Some(LRESULT(0))
+            }
+            WM_APP_PICKER => {
+                if let Some(s) = picker::Signal::from_id(wparam.0) {
+                    self.on_picker(s, lparam);
+                }
+                Some(LRESULT(0))
+            }
+            WM_CLOSE => {
+                self.collapse();
+                Some(LRESULT(0))
+            }
+            WM_HOTKEY => {
+                match Job::from_id(wparam.0) {
+                    Some(Job::Search) if self.picker.is_none() => self.toggle_search(),
+                    Some(Job::Screenshot) => self.take_shot(false),
+                    Some(Job::ToggleIsland) if self.picker.is_none() => self.toggle_island(),
+                    _ => {}
+                }
+                Some(LRESULT(0))
+            }
+            WM_INPUT => {
+                if let Some(on) = sources::caps_lock_from_raw_input(lparam) {
+                    self.on_event(AppEvent::CapsLock(on));
+                }
+                None
+            }
+            WM_POWERBROADCAST => {
+                if let Some(b) = sources::brightness_from_broadcast(wparam, lparam) {
+                    if self.sources.brightness_primed {
+                        self.on_event(AppEvent::Brightness(b));
+                    }
+                    self.sources.brightness_primed = true;
+                }
+                Some(LRESULT(1))
+            }
+            WM_APP_TRAY => {
+                let mouse = (lparam.0 as u32) & 0xFFFF;
+                if mouse == WM_RBUTTONUP || mouse == WM_LBUTTONUP {
+                    self.show_app_menu();
+                }
+                Some(LRESULT(0))
+            }
+            WM_DISPLAYCHANGE | WM_DPICHANGED => {
+                self.picker = None;
+                self.refresh_monitor();
+                self.on_foreground();
+                taskbar::on_displays_changed();
+                Some(LRESULT(0))
+            }
+            m if m == self.taskbar_created && m != 0 => {
+                self.tray.readd();
+                popup::osd::watch();
+                Some(LRESULT(0))
+            }
+            _ => None,
+        }
+    }
+}
+
+fn colours_changed(lparam: LPARAM) -> bool {
+    if lparam.0 == 0 {
+        return false;
+    }
+    unsafe { windows::core::PCWSTR(lparam.0 as *const u16).to_string().is_ok_and(|s| s == "ImmersiveColorSet") }
+}
