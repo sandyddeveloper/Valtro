@@ -2,14 +2,13 @@ package com.valtro.companion
 
 import android.util.Log
 import android.view.MotionEvent
+import androidx.annotation.OptIn
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
-import androidx.camera.core.resolutionselector.ResolutionSelector
-import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Canvas
@@ -37,50 +36,44 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.BinaryBitmap
-import com.google.zxing.DecodeHintType
-import com.google.zxing.MultiFormatReader
-import com.google.zxing.PlanarYUVLuminanceSource
-import com.google.zxing.common.GlobalHistogramBinarizer
-import com.google.zxing.common.HybridBinarizer
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.common.Barcode
+import com.google.mlkit.vision.common.InputImage
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
+@OptIn(ExperimentalGetImage::class)
 @Composable
 fun ValtroQrScanner(
     onScanned: (String) -> Unit,
     onCancel: () -> Unit,
 ) {
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentOnScanned by rememberUpdatedState(onScanned)
     val scanned = remember { AtomicBoolean(false) }
     val executor = remember { Executors.newSingleThreadExecutor() }
     var hintText by remember { mutableStateOf("Tap screen to focus on QR") }
-    var loggedFrame by remember { mutableStateOf(false) }
-    val reader = remember {
-        MultiFormatReader().apply {
-            setHints(
-                mapOf(
-                    DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE),
-                    DecodeHintType.TRY_HARDER to true,
-                    DecodeHintType.ALSO_INVERTED to true,
-                ),
-            )
-        }
+    val scanner = remember {
+        BarcodeScanning.getClient(
+            BarcodeScannerOptions.Builder()
+                .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
+                .build(),
+        )
     }
 
     DisposableEffect(Unit) {
-        onDispose { executor.shutdown() }
+        onDispose {
+            scanner.close()
+            executor.shutdown()
+        }
     }
 
     Box(
@@ -112,34 +105,32 @@ fun ValtroQrScanner(
                     val preview = Preview.Builder().build().also {
                         it.surfaceProvider = previewView.surfaceProvider
                     }
-                    val resSelector = ResolutionSelector.Builder()
-                        .setResolutionStrategy(
-                            ResolutionStrategy(
-                                android.util.Size(1280, 720),
-                                ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
-                            ),
-                        )
-                        .build()
                     val analysis = ImageAnalysis.Builder()
-                        .setResolutionSelector(resSelector)
                         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                         .build()
-                    analysis.setAnalyzer(executor) { image ->
-                        if (!loggedFrame) {
-                            loggedFrame = true
-                            Log.d("ValtroQR", "Analyzer frame ${image.width}x${image.height} rot=${image.imageInfo.rotationDegrees}")
+                    analysis.setAnalyzer(executor) { imageProxy ->
+                        val mediaImage = imageProxy.image
+                        if (mediaImage == null || scanned.get()) {
+                            imageProxy.close()
+                            return@setAnalyzer
                         }
-                        decodeFrame(image, reader)?.let { text ->
-                            Log.d("ValtroQR", "Decoded QR: ${text.take(32)}")
-                            if (text.startsWith("perch://") && scanned.compareAndSet(false, true)) {
-                                ContextCompat.getMainExecutor(ctx).execute { currentOnScanned(text) }
-                            } else if (!text.startsWith("perch://")) {
-                                ContextCompat.getMainExecutor(ctx).execute {
+                        val input = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
+                        scanner.process(input)
+                            .addOnSuccessListener { barcodes ->
+                                val raw = barcodes.firstOrNull { !it.rawValue.isNullOrBlank() }?.rawValue ?: return@addOnSuccessListener
+                                Log.i("ValtroQR", "Scanned: ${raw.take(32)}")
+                                if (raw.startsWith("perch://") && scanned.compareAndSet(false, true)) {
+                                    ContextCompat.getMainExecutor(ctx).execute { currentOnScanned(raw) }
+                                } else if (!raw.startsWith("perch://")) {
                                     hintText = "Not a Valtro App QR — use Settings -> Phone -> Pair"
                                 }
                             }
-                        }
-                        image.close()
+                            .addOnFailureListener { e ->
+                                Log.w("ValtroQR", "MLKit frame failed", e)
+                            }
+                            .addOnCompleteListener {
+                                imageProxy.close()
+                            }
                     }
                     runCatching {
                         provider.unbindAll()
@@ -221,41 +212,4 @@ private fun ScannerReticle(modifier: Modifier = Modifier) {
         drawLine(accent, Offset(w, h), Offset(w - len, h), stroke, StrokeCap.Round)
         drawLine(accent, Offset(w, h), Offset(w, h - len), stroke, StrokeCap.Round)
     }
-}
-
-private fun decodeFrame(image: ImageProxy, reader: MultiFormatReader): String? {
-    val plane = image.planes.firstOrNull() ?: return null
-    val buf = plane.buffer
-    val rem = buf.remaining()
-    val w = image.width
-    val h = image.height
-    val rowStride = plane.rowStride
-    if (w <= 0 || h <= 0 || rowStride < w) return null
-    val data = ByteArray(maxOf(rem, rowStride * h))
-    buf.get(data, 0, rem)
-
-    val cropW = (w * 65) / 100
-    val cropH = (h * 65) / 100
-    val left = (w - cropW) / 2
-    val top = (h - cropH) / 2
-
-    val cropSrc = PlanarYUVLuminanceSource(data, rowStride, h, left, top, cropW, cropH, false)
-    tryDecode(reader, cropSrc)?.let { return it }
-
-    val fullSrc = PlanarYUVLuminanceSource(data, rowStride, h, 0, 0, w, h, false)
-    return tryDecode(reader, fullSrc)
-}
-
-private fun tryDecode(reader: MultiFormatReader, src: PlanarYUVLuminanceSource): String? {
-    val hybrid = runCatching {
-        reader.decodeWithState(BinaryBitmap(HybridBinarizer(src))).text
-    }.getOrNull()
-    reader.reset()
-    if (hybrid != null) return hybrid
-
-    val global = runCatching {
-        reader.decodeWithState(BinaryBitmap(GlobalHistogramBinarizer(src))).text
-    }.getOrNull()
-    reader.reset()
-    return global
 }
