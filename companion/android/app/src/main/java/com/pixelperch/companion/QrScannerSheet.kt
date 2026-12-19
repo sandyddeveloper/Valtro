@@ -76,8 +76,9 @@ fun QrScannerSheet(onScanned: (String) -> Unit, onClose: () -> Unit) {
                             if (!handled && proxy.planes.isNotEmpty()) {
                                 val plane = proxy.planes[0]
                                 val buf = plane.buffer
-                                val bytes = ByteArray(buf.remaining())
-                                buf.get(bytes)
+                                val rem = buf.remaining()
+                                val bytes = ByteArray(maxOf(rem, plane.rowStride * proxy.height))
+                                buf.get(bytes, 0, rem)
                                 val src = PlanarYUVLuminanceSource(
                                     bytes, plane.rowStride, proxy.height,
                                     0, 0, proxy.width, proxy.height, false
