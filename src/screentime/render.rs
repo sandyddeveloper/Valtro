@@ -73,6 +73,15 @@ impl TimePanel {
             Shown::Day(d) => format!("{}, {}", Day::from_number(d).text("dddd"), distance(Day::from_number(d), Day::from_number(today)).to_lowercase()),
         };
         p.text(&about, RectF { y: r.y + 33.0, h: 18.0, ..r }, &TextStyle { size: 12.0, color: theme.subtext, ..TextStyle::default() });
+        let focus_ms = self.log.focus_total(self.days(today));
+        if focus_ms > 0 {
+            let lbl = trf("Focus: {}", &[&time_text(focus_ms)]);
+            let st = TextStyle { size: 11.0, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() };
+            let pw = (p.text_width(&lbl, &st).ceil() + 16.0).min(r.w);
+            let pill = RectF { y: r.y + 53.0, w: pw, h: 19.0, ..r };
+            p.round_rect(pill, 9.5, faint(theme.accent, 0x26));
+            p.text(&lbl, pill, &st);
+        }
     }
 
     pub(super) fn draw_days(&self, p: &mut Painter, r: RectF, today: i64, hits: &mut Vec<HitRegion>) {

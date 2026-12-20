@@ -15,7 +15,6 @@ This is the newest	Das ist die neueste Version
 This needs Microsoft Office or LibreOffice	Dafür ist Microsoft Office oder LibreOffice nötig
 Thunderstorm	Gewitter
 Time's up	Zeit abgelaufen
-Timer	Timer
 To drag out again anywhere	Zum späteren Herausziehen an beliebiger Stelle
 To {}  ·  {}%	In {}  ·  {} %
 Today	Heute

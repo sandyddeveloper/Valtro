@@ -46,6 +46,9 @@ pub(super) fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::Updates => 112.0,
         Control::Calendars => calendars::height(feeds::feeds().len()),
         Control::Language => language_height(w),
+        Control::Choice { options, .. } if options.len() > 4 => {
+            if w < 540.0 { 132.0 } else { 98.0 }
+        }
         _ if r.desc.is_empty() => ROW_H,
         _ => ROW_DESC_H,
     }
@@ -103,12 +106,18 @@ fn draw_buttons<const N: usize>(p: &mut Painter, ptr: &Pointer, mut x: f32, y: f
 /// Where things stand (if there is anything to say), and what the button is for.
 fn update_words(s: &Status) -> (Option<String>, &'static str, Hit) {
     let check = |words: &str| ((!words.is_empty()).then(|| words.to_string()), tr("Check for updates"), Hit::CheckUpdate);
+    let latest = || match crate::update::last_checked() {
+        Some(hm) => format!("{} · {}", tr("This is the newest"), trf("Checked at {}", &[&hm])),
+        None => tr("This is the newest").to_string(),
+    };
     match s {
         Status::Unknown if crate::store::STORE => check(tr("Updates come from the Microsoft Store")),
         Status::Unknown => check(""),
         Status::Looking => check(tr("Looking…")),
-        Status::Latest => check(tr("This is the newest")),
-        Status::Trouble => check(tr("GitHub couldn't be asked")),
+        Status::Downloading { version, pct: Some(pct) } => check(&trf("Downloading {} ({}%)", &[version, pct])),
+        Status::Downloading { version, pct: None } => check(&trf("Downloading {}", &[version])),
+        Status::Latest => check(&latest()),
+        Status::Trouble => check(tr("GitHub couldn't be reached")),
         Status::Ready(o) => (Some(trf("{} is ready", &[&o.version])), tr("Install and restart"), Hit::InstallUpdate),
     }
 }
@@ -121,7 +130,14 @@ pub(super) fn draw_updates(p: &mut Painter, ptr: &Pointer, r: RectF, status: &St
         Some(w) => format!("{version} · {w}"),
         None => version,
     };
-    p.text(&line, RectF { x: r.x + INSET, y: r.y + 40.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
+    p.text(&line, RectF { x: r.x + INSET, y: r.y + 38.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
+    if let Status::Downloading { pct, .. } = status {
+        let bw = (r.w - 2.0 * INSET).max(80.0);
+        let bar = RectF { x: r.x + INSET, y: r.y + 59.0, w: bw, h: 4.0 };
+        p.round_rect(bar, 2.0, faint(0x28));
+        let fill = (bw * pct.unwrap_or(20) as f32 / 100.0).max(8.0).min(bw);
+        p.round_rect(RectF { w: fill, ..bar }, 2.0, crate::config::Rgba(0x38, 0xBD, 0xF8, 0xFF));
+    }
     draw_buttons(p, ptr, r.x + INSET, r.y + 68.0, [(label, hit), (tr("Project page"), Hit::Project), (tr("Support Valtro"), Hit::Support)], hits);
 }
 

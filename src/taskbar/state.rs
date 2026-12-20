@@ -33,6 +33,7 @@ impl Host {
             hover: self.hover.filter(|(h, _)| *h == hwnd.0 as isize).map(|(_, p)| p),
             search: self.cfg.search,
             apps: self.cfg.apps_button,
+            workspaces: self.cfg.workspaces.then(|| { let ws = super::desktops::read(); (ws.current + 1, ws.count) }),
             mic: self.mic_button(),
             lang: self.lang.clone(),
             start_logo: self.cfg.start_logo,

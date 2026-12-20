@@ -32,6 +32,7 @@ enum Action {
 impl Host {
     pub(in crate::taskbar) fn toggle_apps_modal(&mut self, i: usize) {
         self.close_flyout();
+        self.close_snap_modal();
         if self.apps_modal.is_some() {
             self.close_apps_modal();
             return;

@@ -4,10 +4,10 @@ use std::f32::consts::FRAC_PI_2;
 
 use windows::Foundation::Numerics::Vector2;
 
-use super::draw_items::{apps_icon, battery, clock, language, logo_colours, mic_look, net_look, net_speed, task, windows_logo};
+use super::draw_items::{apps_icon, battery, clock, language, logo_colours, mic_look, net_look, net_speed, task, windows_logo, workspaces_icon};
 use super::snow::DockSnow;
 use super::types::{
-    BarHit, BarScene, CHEVRON, GLYPH_MORE, GLYPH_QUICK, GLYPH_SEARCH, ICON, MIC_ICON, RIM, SEARCH_ICON, TRAY_ICON, centred, chevron_glyph,
+    BarHit, BarScene, CHEVRON, DockDropHint, GLYPH_MORE, GLYPH_QUICK, GLYPH_SEARCH, ICON, MIC_ICON, RIM, SEARCH_ICON, TRAY_ICON, centred, chevron_glyph,
 };
 use crate::config::{BarStyle, Rgba, Theme};
 use crate::layout::RectF;
@@ -28,6 +28,7 @@ pub(in crate::taskbar) fn hits_of(p: &DockParts) -> Vec<(RectF, BarHit)> {
     let mut v: Vec<(RectF, BarHit)> = has_room(p.start).then_some((p.start, BarHit::Start)).into_iter().collect();
     v.extend(p.search.map(|r| (r, BarHit::Search)));
     v.extend(p.apps.map(|r| (r, BarHit::Apps)));
+    v.extend(p.workspaces.map(|r| (r, BarHit::Workspaces)));
     v.extend(p.tasks.iter().enumerate().map(|(i, r)| (*r, BarHit::Task(i))));
     v.extend(p.more.map(|r| (r, BarHit::More)));
     v.extend(p.chevron.map(|r| (r, BarHit::Chevron)));
@@ -90,6 +91,7 @@ pub(super) struct Look<'a> {
     pub radius: f32,
     pub snow: DockSnow,
     pub outer_cap: bool,
+    pub drop_hint: Option<DockDropHint>,
 }
 
 impl Look<'_> {
@@ -124,6 +126,9 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     }
     if let Some(cell) = parts.apps {
         apps_icon(p, cell, theme.text, look.zoom(cell) * icon_k);
+    }
+    if let (Some(cell), Some(ws)) = (parts.workspaces, scene.workspaces) {
+        workspaces_icon(p, cell, scene.accent, theme.text, look.zoom(cell) * icon_k, ws);
     }
     for (cell, t) in parts.tasks.iter().zip(&scene.tasks) {
         task(p, *cell, t, scene.accent, look);
@@ -181,6 +186,36 @@ pub(super) fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &Bar
     }
     if look.snow.enabled {
         WinterSnow::paint_cap(p, body, snow_spec, snow_now);
+    }
+    if let Some(hint) = look.drop_hint {
+        draw_drop_hint(p, body, hint, look.theme, side.is_vertical());
+    }
+}
+
+fn draw_drop_hint(p: &mut Painter, body: RectF, hint: DockDropHint, theme: &Theme, vertical: bool) {
+    use crate::i18n::tr;
+    use crate::ui::painter::{Align, TextStyle};
+    let (glyph, label) = match hint {
+        DockDropHint::Shelf => ('\u{E7B8}', tr("Drop to File Shelf")),
+        DockDropHint::Phone => ('\u{E8EA}', tr("Send to Phone")),
+    };
+    let st = TextStyle { size: 11.5, weight: 700, color: theme.text, align: Align::Left, ..TextStyle::default() };
+    let tw = p.text_width(label, &st).ceil();
+    let pad_x = 12.0;
+    let w = if vertical { (body.w - 8.0).max(24.0) } else { (tw + 38.0).min((body.w - 16.0).max(40.0)) };
+    let h = (body.h - 10.0).clamp(24.0, 34.0);
+    let r = if vertical {
+        RectF { x: body.x + (body.w - w) / 2.0, y: body.y + (body.h - h) / 2.0, w, h }
+    } else {
+        RectF { x: body.x + body.w - w - 8.0, y: body.y + (body.h - h) / 2.0, w, h }
+    };
+    p.round_rect(r, h / 2.0, Rgba(theme.tint.0, theme.tint.1, theme.tint.2, 0xEC));
+    p.round_rect_stroke(r, h / 2.0, 1.25, theme.accent);
+    if vertical {
+        p.icon(glyph, r, 15.0, theme.accent);
+    } else {
+        p.icon(glyph, RectF { x: r.x + pad_x, y: r.y, w: 16.0, h }, 14.0, theme.accent);
+        p.text(label, RectF { x: r.x + pad_x + 20.0, y: r.y + (h - 16.0) / 2.0, w: r.w - pad_x - 26.0, h: 16.0 }, &st);
     }
 }
 

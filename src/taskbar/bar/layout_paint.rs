@@ -10,6 +10,7 @@ use crate::config::{Rgba, StatusItem, Theme, resolved_status_order};
 use crate::layout::{RectF, RectI};
 use crate::log;
 use crate::render::device::RenderDevice;
+use crate::taskbar::geometry::Side;
 use crate::taskbar::layout::{Contents, LayoutMetrics, layout_dock_with, stretch};
 use crate::taskbar::lens::{GROWTH, Lens};
 use crate::ui::painter::{TextCache, draw_on};
@@ -83,6 +84,7 @@ impl Bar {
             chevron: scene.chevron.is_some(),
             search: scene.search,
             apps: scene.apps,
+            workspaces: scene.workspaces.is_some(),
             mic: scene.mic.is_some(),
             lang: scene.lang.is_some(),
             net: scene.net.is_some(),
@@ -157,6 +159,7 @@ impl Bar {
             radius: self.radius_dip(),
             snow: self.snow,
             outer_cap,
+            drop_hint: self.drop_hint,
         };
         let res = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| paint(p, &self.parts, body, scene, &look));
         if let Err(e) = res {
@@ -168,37 +171,88 @@ impl Bar {
             log::debug(&format!("taskbar frost cap failed: {e}"));
         }
     }
+}
 
+fn swollen_cell(r: RectF, side: Side, t: f32) -> RectF {
+    match side {
+        Side::Left => RectF { w: t, ..r },
+        Side::Right => RectF { x: r.x + r.w - t, w: t, ..r },
+        Side::Top => RectF { h: t, ..r },
+        Side::Bottom => RectF { y: r.y + r.h - t, h: t, ..r },
+    }
+}
+
+pub(super) fn hover_box(
+    r: RectF,
+    hit: BarHit,
+    side: Side,
+    full: Option<f32>,
+    icons: f32,
+    spec: crate::config::BarStyleSpec,
+    thick: f32,
+) -> (RectF, f32) {
+    let vertical = side.is_vertical();
+    let cell = match full {
+        Some(t) => swollen_cell(r, side, t),
+        None => r,
+    };
+    let app = matches!(hit, BarHit::Start | BarHit::Search | BarHit::Apps | BarHit::Workspaces | BarHit::Task(_));
+    let status = matches!(
+        hit,
+        BarHit::Tray(_) | BarHit::Chevron | BarHit::Mic | BarHit::Sound | BarHit::Quick | BarHit::Battery | BarHit::Clock | BarHit::Lang | BarHit::Net
+    );
+    let grows = app && full.is_some();
+    let base = if app { spec.icon / 20.0 } else { 1.0 };
+    let rect = match hit {
+        _ if status => {
+            let mut hr = tray_highlight(cell, side);
+            if spec.capsule_fill > 0 || spec.capsule_stroke > 0 {
+                let (cell_along, cell_across) = if vertical { (cell.h, cell.w) } else { (cell.w, cell.h) };
+                let cap_inset = if vertical { 5.0 } else { 6.0 };
+                let max_across = (cell_across - 2.0 * (cap_inset + 2.0)).max(20.0);
+                let target_across = if cell_along <= crate::taskbar::layout::TRAY_W + 4.0 {
+                    max_across.min(cell_along.max(28.0))
+                } else {
+                    max_across
+                };
+                if vertical && hr.w > target_across {
+                    hr.x += (hr.w - target_across) / 2.0;
+                    hr.w = target_across;
+                } else if !vertical && hr.h > target_across {
+                    hr.y += (hr.h - target_across) / 2.0;
+                    hr.h = target_across;
+                }
+            }
+            hr
+        }
+        BarHit::Desktop => wide_highlight(cell, side, thick - 2.0 * WIDE_INSET),
+        _ => highlight_rect(cell, side, if grows { 1.0 + GROWTH } else { 1.0 } * icons * base),
+    };
+    let radius = if (spec.dot_only && app) || (spec.capsule_round && status) {
+        rect.w.min(rect.h) / 2.0
+    } else {
+        spec.highlight_r
+    };
+    (rect, radius)
+}
+
+pub(super) fn hover_target_thick(lens: &Lens, thick: f32) -> Option<f32> {
+    (lens.on && lens.strength > 0.0).then(|| thick + rest_swell() + BUMP)
+}
+
+impl Bar {
     /// Glides the glass highlight to the part under the pointer (or fades it).
     pub fn show_hover(&mut self, part: Option<BarHit>, theme: &Theme) {
         self.hovered = part;
         let s = self.monitor.scale;
-        let vertical = self.side.is_vertical();
-        // It glides straight to the size its icon is growing to.
-        let full = self.lens.on.then(|| self.thick + rest_swell() + BUMP);
+        let full = hover_target_thick(&self.lens, self.thick);
         let spec = self.style.spec();
+        let mut radius = spec.highlight_r;
         let cell = part.and_then(|hv| self.hits.iter().find(|(_, h)| *h == hv)).map(|(r, hit)| {
-            let cell = match full {
-                Some(t) if vertical => RectF { x: 0.0, w: t, ..*r },
-                Some(t) => RectF { y: 0.0, h: t, ..*r },
-                None => *r,
-            };
-            let app = matches!(hit, BarHit::Start | BarHit::Search | BarHit::Apps | BarHit::Task(_));
-            let grows = app && full.is_some();
-            let base = if app { spec.icon / 20.0 } else { 1.0 };
-            let r = match hit {
-                BarHit::Tray(_) | BarHit::Chevron | BarHit::Mic | BarHit::Sound | BarHit::Quick
-                | BarHit::Battery | BarHit::Clock | BarHit::Lang | BarHit::Net => tray_highlight(cell, self.side),
-                BarHit::Desktop => wide_highlight(cell, self.side, self.thick - 2.0 * WIDE_INSET),
-                _ => highlight_rect(cell, self.side, if grows { 1.0 + GROWTH } else { 1.0 } * self.icons * base),
-            };
-            RectF { x: r.x * s, y: r.y * s, w: r.w * s, h: r.h * s }
+            let (hr, rad) = hover_box(*r, *hit, self.side, full, self.icons, spec, self.thick);
+            radius = rad;
+            RectF { x: hr.x * s, y: hr.y * s, w: hr.w * s, h: hr.h * s }
         });
-        let radius = if spec.dot_only && matches!(part, Some(BarHit::Start | BarHit::Search | BarHit::Apps | BarHit::Task(_))) {
-            cell.map_or(spec.highlight_r, |c| (c.w.min(c.h) / 2.0) / s)
-        } else {
-            spec.highlight_r
-        };
         let c = Rgba(theme.text.0, theme.text.1, theme.text.2, HOVER_ALPHA);
         if let Err(e) = self.visual.set_highlight(cell, radius * s, c) {
             log::debug(&format!("taskbar hover failed: {e}"));

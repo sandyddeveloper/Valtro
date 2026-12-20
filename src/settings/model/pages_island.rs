@@ -26,7 +26,8 @@ fn general_page() -> Page {
         colour: Rgba(0x8A, 0x8F, 0x98, 0xFF),
         rows: vec![
             row(k!("Start with Windows"), k!("Open Valtro when you sign in"), toggle("general", "start_with_windows", |c| c.general.start_with_windows)),
-            row(k!("Look for updates"), k!("On GitHub, every 10 minutes; they are installed when you say so"), toggle("general", "updates", |c| c.general.updates)),
+            row(k!("Look for updates"), k!("Checks GitHub automatically in real time"), toggle("general", "updates", |c| c.general.updates)),
+            row(k!("Auto-update"), k!("Download and install new releases automatically"), toggle("general", "auto_update", |c| c.general.auto_update)),
             row(
                 k!("Show tray icon"),
                 k!("Without it, right-click the island for Settings and Quit"),
@@ -96,6 +97,11 @@ fn appearance_page() -> Page {
             k!("Windows accent colour"),
             k!("Themes without an accent of their own use it, and follow when it changes"),
             toggle("general", "windows_accent", |c| c.general.windows_accent),
+        ),
+        row(
+            k!("Chameleon wallpaper accent"),
+            k!("Adapts accent and glass highlights to match your desktop wallpaper"),
+            toggle("general", "chameleon", |c| c.general.chameleon),
         ),
         row(
             k!("Opacity"),
@@ -193,6 +199,11 @@ fn popups_page() -> Page {
             row(k!("Bluetooth devices disconnecting"), "", toggle("popups", "bluetooth_gone", |c| c.popups.bluetooth_gone)),
             row(k!("Wi-Fi"), k!("When a network connects or disconnects"), toggle("popups", "wifi", |c| c.popups.wifi)),
             row(k!("Notifications"), k!("New notifications drop down from the island"), toggle("popups", "notifications", |c| c.popups.notifications)),
+            row(
+                k!("Privacy dot & meeting mute"),
+                k!("Glowing camera/mic indicators and quick mute chip on the closed pill"),
+                toggle("island", "privacy_bar", |c| c.island.privacy_bar),
+            ),
         ],
     }
 }

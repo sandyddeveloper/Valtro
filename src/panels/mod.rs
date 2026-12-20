@@ -156,6 +156,17 @@ pub struct StripIndicator {
     pub badge: Option<String>,
 }
 
+/// Rich countdown snapshot rendered as a live progress ring on the collapsed pill.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CountdownView {
+    pub label: String,
+    pub fraction: f32,
+    pub focus: bool,
+    pub is_break: bool,
+    pub paused: bool,
+    pub shielded: bool,
+}
+
 /// Live activity snapshot rendered on the collapsed island.
 pub struct Live {
     pub art: Option<windows::Win32::Graphics::Direct2D::ID2D1Bitmap1>,
@@ -191,6 +202,8 @@ pub trait Panel {
     fn on_visibility(&mut self, _visible: bool) {}
     fn take_popups(&mut self) -> Vec<crate::popups::PopupKind> { Vec::new() }
     fn countdown(&self) -> Option<String> { None }
+    fn countdown_view(&self) -> Option<CountdownView> { None }
+    fn blocks_distractions(&self) -> bool { false }
     fn live(&self) -> Option<Live> { None }
 }
 

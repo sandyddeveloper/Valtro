@@ -122,16 +122,18 @@ pub(super) fn ambient_rows(
         row(k!("Snowfall"), desc, toggle(table, "snow", get_snow)),
         row(
             k!("Weather effect"),
-            k!("Snow, blizzard, frost only, warm embers, or cherry blossoms"),
+            k!("Snow, blizzard, rain, frost, embers, blossoms, or live weather sync"),
             Control::Choice {
                 table,
                 key: "effect",
                 options: &[
                     ("snowfall", k!("Snowfall")),
                     ("blizzard", k!("Blizzard")),
-                    ("frost_only", k!("Frost only")),
-                    ("embers", k!("Warm embers")),
-                    ("blossoms", k!("Cherry blossoms")),
+                    ("rain", k!("Rain")),
+                    ("frost_only", k!("Frost")),
+                    ("embers", k!("Embers")),
+                    ("blossoms", k!("Blossoms")),
+                    ("auto", k!("Weather")),
                 ],
                 get: get_eff,
             },

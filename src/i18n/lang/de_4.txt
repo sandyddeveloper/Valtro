@@ -86,14 +86,12 @@ Snowfall	Schneefall
 Animated falling snow and frosted ice cap on the island	Animierter Schneefall und Eiskappe auf dem Island
 Animated falling snow and frosted ice cap on the dock	Animierter Schneefall und Eiskappe auf dem Dock
 Blizzard	Schneesturm
-Cherry blossoms	Kirschblüten
 Copy link	Link kopieren
 Downloading {} file(s)…	{} Datei(en) werden geladen…
 Effect density	Effektdichte
 Effect wind	Effektwind
 Filter files…	Dateien filtern…
 Filter {}…	{} filtern…
-Frost only	Nur Frost
 Horizontal drift velocity for falling particles	Horizontale Driftgeschwindigkeit der Partikel
 Mixer	Mixer
 Particle amount and outer snow ridge thickness	Partikelmenge und Dicke der Schneekante
@@ -102,11 +100,9 @@ Save	Speichern
 Scan with phone camera	Mit Handykamera scannen
 Select all	Alle wählen
 Share QR	QR teilen
-Snow, blizzard, frost only, warm embers, or cherry blossoms	Schnee, Blizzard, nur Frost, Glut oder Kirschblüten
 Transfer cancelled	Übertragung abgebrochen
 Type a prompt, then pick an AI…	Prompt eingeben und KI wählen…
 Up	Hoch
-Warm embers	Warme Glut
 Weather effect	Wettereffekt
 Works in Safari or Chrome on same Wi-Fi	Funktioniert in Safari oder Chrome im selben WLAN
 Apps & Folders layout	Apps- & Ordner-Layout
@@ -127,3 +123,45 @@ No matching Desktop items	Keine passenden Desktop-Einträge
 Search Desktop apps & folders	Desktop-Apps & Ordner durchsuchen
 Show Desktop items in a grid modal or a vertical list	Desktop-Elemente als Raster-Modal oder vertikale Liste anzeigen
 Vertical	Vertikal
+Adapts accent and glass highlights to match your desktop wallpaper	Passt Akzent- und Glas-Highlights an dein Desktop-Hintergrundbild an
+Blossoms	Blüten
+Chameleon wallpaper accent	Chamäleon-Hintergrundakzent
+Drop to File Shelf	In Dateiablage ablegen
+Embers	Glut
+Frost	Frost
+Saved to File Shelf	In Dateiablage gespeichert
+Send to Phone	An Telefon senden
+Sending to Phone	Wird an Telefon gesendet
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	Schnee, Blizzard, Regen, Frost, Glut, Blüten oder Live-Wetter-Sync
+{} file(s)	{} Datei(en)
+Bot L	Unten L
+Bot R	Unten R
+Break	Pause
+Cam	Kamera
+Cam & Mic	Kamera & Mikro
+Center	Mitte
+Desktop {}	Desktop {}
+Focus	Fokus
+Focus 25/5	Fokus 25/5
+Focus: {}	Fokus: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	Leuchtende Kamera-/Mikro-Punkte und Stumm-Button auf der geschlossenen Pill
+Left 1/3	Links 1/3
+Left 2/3	Links 2/3
+Left-side button to switch desktops and snap windows	Linke Schaltfläche für Desktops und Fenster-Einrasten
+Max	Max
+Mic	Mikro
+Mid 1/3	Mitte 1/3
+No active window	Kein aktives Fenster
+Privacy dot & meeting mute	Datenschutz-Punkt & Mikro-Stummschaltung
+Right 1/3	Rechts 1/3
+Snap window	Fenster andocken
+Top L	Oben L
+Top R	Oben R
+Workspaces	Arbeitsbereiche
+Workspaces & Window Snap	Arbeitsbereiche & Fenster-Snap
+{} · {}	{} · {}
+Auto-update	Auto-Update
+Checked at {}	Geprüft um {}
+Download and install new releases automatically	Neue Versionen automatisch herunterladen und installieren
+Downloading {}	Lade {} herunter
+Downloading {} ({}%)	Lade {} herunter ({}%)

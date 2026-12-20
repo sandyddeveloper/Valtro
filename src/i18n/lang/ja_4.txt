@@ -86,14 +86,12 @@ Snowfall	降雪
 Animated falling snow and frosted ice cap on the island	アイランドに降る雪と氷のキャップを表示
 Animated falling snow and frosted ice cap on the dock	ドックに降る雪と氷のキャップを表示
 Blizzard	吹雪
-Cherry blossoms	桜吹雪
 Copy link	リンクをコピー
 Downloading {} file(s)…	{} 個のファイルをダウンロード中…
 Effect density	エフェクト密度
 Effect wind	風の強さ
 Filter files…	ファイルを絞り込む…
 Filter {}…	{} を絞り込む…
-Frost only	霜のみ
 Horizontal drift velocity for falling particles	粒子の水平方向の風速
 Mixer	ミキサー
 Particle amount and outer snow ridge thickness	粒子の数と外側の積雪の厚み
@@ -102,11 +100,9 @@ Save	保存
 Scan with phone camera	スマホのカメラでスキャン
 Select all	すべて選択
 Share QR	QR共有
-Snow, blizzard, frost only, warm embers, or cherry blossoms	雪・吹雪・霜・火の粉・桜から選択
 Transfer cancelled	転送をキャンセルしました
 Type a prompt, then pick an AI…	プロンプトを入力してAIを選択…
 Up	上へ
-Warm embers	焚き火の火の粉
 Weather effect	季節エフェクト
 Works in Safari or Chrome on same Wi-Fi	同じWi-FiのSafariまたはChromeで動作します
 Apps & Folders layout	アプリとフォルダーのレイアウト
@@ -127,3 +123,45 @@ No matching Desktop items	一致するデスクトップ項目はありません
 Search Desktop apps & folders	デスクトップのアプリとフォルダーを検索
 Show Desktop items in a grid modal or a vertical list	デスクトップ項目をグリッドまたは縦並びリストで表示
 Vertical	垂直
+Adapts accent and glass highlights to match your desktop wallpaper	デスクトップ壁紙に合わせてアクセントとガラスの光沢を調整します
+Blossoms	桜
+Chameleon wallpaper accent	壁紙カメレオンアクセント
+Drop to File Shelf	ファイル シェルフにドロップ
+Embers	火の粉
+Frost	霜
+Saved to File Shelf	ファイル シェルフに保存しました
+Send to Phone	電話に送信
+Sending to Phone	電話に送信中
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	雪・吹雪・雨・霜・火の粉・桜・天気連動から選択
+{} file(s)	{} 件のファイル
+Bot L	左下
+Bot R	右下
+Break	休憩
+Cam	カメラ
+Cam & Mic	カメラ・マイク
+Center	中央
+Desktop {}	デスクトップ {}
+Focus	集中
+Focus 25/5	集中 25/5
+Focus: {}	集中: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	閉じたピルにカメラ/マイク表示灯とワンタップミュートを表示
+Left 1/3	左 1/3
+Left 2/3	左 2/3
+Left-side button to switch desktops and snap windows	デスクトップ切替とウィンドウ整列の左側ボタン
+Max	最大化
+Mic	マイク
+Mid 1/3	中 1/3
+No active window	アクティブなウィンドウなし
+Privacy dot & meeting mute	プライバシードットと通話ミュート
+Right 1/3	右 1/3
+Snap window	ウィンドウ整列
+Top L	左上
+Top R	右上
+Workspaces	ワークスペース
+Workspaces & Window Snap	ワークスペースとウィンドウ整列
+{} · {}	{} · {}
+Auto-update	自動アップデート
+Checked at {}	{} に確認
+Download and install new releases automatically	新しいリリースを自動でダウンロードしてインストール
+Downloading {}	{} をダウンロード中
+Downloading {} ({}%)	{} をダウンロード中 ({}%)

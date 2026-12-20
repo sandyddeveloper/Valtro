@@ -30,23 +30,22 @@ static SEEN: Mutex<Option<(String, Option<SystemTime>)>> = Mutex::new(None);
 pub struct ThemeSampler;
 
 impl ThemeSampler {
-    /// The hue (degrees) there is most of, and how saturated it is there.
-    fn main_hue(bgra: &[u8]) -> Option<(f32, f32)> {
+    /// Bins pixels across circular hue buckets, pooling neighbours so hues near 0° aren't split.
+    fn sample_hue(bgra: &[u8], weight: impl Fn(f32, f32) -> Option<f32>, min_avg: f32, min_peak: f32) -> Option<(f32, f32)> {
         let mut boxes = [(0f32, 0f32, 0f32, 0f32); BOXES];
         let mut n = 0f32;
         for px in bgra.chunks_exact(4) {
             let (h, s, v) = rgb_to_hsv(f32::from(px[2]) / 255.0, f32::from(px[1]) / 255.0, f32::from(px[0]) / 255.0);
-            let w = s * v;
+            n += 1.0;
+            let Some(w) = weight(s, v) else { continue };
             let b = &mut boxes[(h / 360.0 * BOXES as f32) as usize % BOXES];
             let a = h.to_radians();
             *b = (b.0 + w, b.1 + a.sin() * w, b.2 + a.cos() * w, b.3 + s * w);
-            n += 1.0;
         }
         let total: f32 = boxes.iter().map(|b| b.0).sum();
-        if n == 0.0 || total / n < GREY {
+        if n == 0.0 || (min_avg > 0.0 && total / n < min_avg) {
             return None;
         }
-        // With its neighbours, so a colour on the edge of two boxes isn't halved.
         let around = |i: usize| {
             [BOXES - 1, 0, 1]
                 .iter()
@@ -54,7 +53,17 @@ impl ThemeSampler {
                 .fold((0.0, 0.0, 0.0, 0.0), |a, b| (a.0 + b.0, a.1 + b.1, a.2 + b.2, a.3 + b.3))
         };
         let best = (0..BOXES).map(around).max_by(|a, b| a.0.total_cmp(&b.0))?;
-        Some((best.1.atan2(best.2).to_degrees().rem_euclid(360.0), best.3 / best.0))
+        (best.0 > min_peak).then(|| (best.1.atan2(best.2).to_degrees().rem_euclid(360.0), best.3 / best.0))
+    }
+
+    /// The hue (degrees) there is most of, and how saturated it is there.
+    fn main_hue(bgra: &[u8]) -> Option<(f32, f32)> {
+        Self::sample_hue(bgra, |s, v| Some(s * v), GREY, 0.0)
+    }
+
+    /// Highest-density saturated chromatic bucket for vivid adaptive accents.
+    fn vivid_hue(bgra: &[u8]) -> Option<(f32, f32)> {
+        Self::sample_hue(bgra, |s, v| (s >= 0.25 && v >= 0.22).then_some(s * s * v), 0.0, 0.5)
     }
 
     fn rgb(h: f32, s: f32, v: f32, a: u8) -> Rgba {
@@ -67,16 +76,17 @@ impl ThemeSampler {
         0.299 * f32::from(c.0) + 0.587 * f32::from(c.1) + 0.114 * f32::from(c.2)
     }
 
-    /// A dark island in the picture's own colour.
-    fn theme_of(bgra: &[u8]) -> Theme {
+    /// A dark island in the picture's own colour, with a vivid sampled accent.
+    pub fn theme_of(bgra: &[u8]) -> Theme {
         let glass = |tint, accent| Theme { backdrop: Backdrop::Glass, tint, accent, ..Theme::default() };
         let Some((hue, s)) = Self::main_hue(bgra) else {
             return glass(Rgba(0x1E, 0x1E, 0x21, TINT_ALPHA), Rgba(0xE4, 0xE4, 0xEA, 0xFF));
         };
+        let (acc_hue, acc_s) = Self::vivid_hue(bgra).unwrap_or((hue, s));
         // Paler until it is light enough (pure blue is dark at its brightest).
-        let pale = |i: i32| Self::rgb(hue, (s.clamp(0.45, 0.75) - 0.05 * i as f32).max(0.0), 1.0, 0xFF);
+        let pale = |i: i32| Self::rgb(acc_hue, (acc_s.clamp(0.50, 0.85) - 0.05 * i as f32).max(0.0), 1.0, 0xFF);
         let accent = (0..).map(pale).find(|c| Self::lightness(*c) >= ACCENT_LIGHT).unwrap_or(Rgba(0xFF, 0xFF, 0xFF, 0xFF));
-        glass(Self::rgb(hue, s.clamp(0.3, 0.6), 0.17, TINT_ALPHA), accent)
+        glass(Self::rgb(hue, s.clamp(0.30, 0.62), 0.18, TINT_ALPHA), accent)
     }
 }
 

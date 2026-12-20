@@ -15,7 +15,6 @@ This is the newest	Это последняя версия
 This needs Microsoft Office or LibreOffice	Для этого нужен Microsoft Office или LibreOffice
 Thunderstorm	Гроза
 Time's up	Время вышло
-Timer	Таймер
 To drag out again anywhere	Чтобы потом перетащить куда угодно
 To {}  ·  {}%	В {}  ·  {}%
 Today	Сегодня

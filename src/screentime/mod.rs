@@ -37,6 +37,7 @@ pub struct Log {
     days: Days,
     behind: Days,
     exes: BTreeMap<String, String>,
+    focus: BTreeMap<i64, u64>,
 }
 
 impl Log {
@@ -46,6 +47,15 @@ impl Log {
             self.exes.insert(app.name.clone(), app.exe.clone());
         }
         self.forget(day);
+    }
+
+    pub fn add_focus(&mut self, day: i64, ms: u64) {
+        *self.focus.entry(day).or_default() += ms;
+        self.forget(day);
+    }
+
+    pub fn focus_total(&self, days: RangeInclusive<i64>) -> u64 {
+        self.focus.range(days).map(|(_, ms)| *ms).sum()
     }
 
     pub fn add_behind(&mut self, day: i64, name: &str, ms: u64) {
@@ -67,6 +77,11 @@ impl Log {
             {
                 days.remove(&far);
             }
+        }
+        while self.focus.len() > KEPT
+            && let Some(far) = self.focus.keys().copied().max_by_key(|d| (d - today).abs())
+        {
+            self.focus.remove(&far);
         }
         let days = &self.days;
         self.exes.retain(|name, _| days.values().any(|apps| apps.contains_key(name)));
@@ -190,5 +205,16 @@ mod tests {
     fn times_are_short() {
         let t = |m: u64| time_text(m * MINUTE);
         assert_eq!([t(0), time_text(5), t(12), t(60), t(125)], ["0 min", "under 1 min", "12 min", "1 h", "2 h 5 min"]);
+    }
+
+    #[test]
+    fn focus_sessions_accumulate_and_round_trip() {
+        let mut l = Log::default();
+        l.add_focus(100, 25 * MINUTE);
+        l.add_focus(101, 50 * MINUTE);
+        assert_eq!(l.focus_total(100..=100), 25 * MINUTE);
+        assert_eq!(l.focus_total(week(101)), 75 * MINUTE);
+        let text = serde_json::to_string(&l).unwrap();
+        assert_eq!(serde_json::from_str::<Log>(&text).unwrap().focus_total(100..=101), 75 * MINUTE);
     }
 }

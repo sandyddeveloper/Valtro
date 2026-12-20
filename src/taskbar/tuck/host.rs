@@ -4,7 +4,9 @@ use std::collections::HashSet;
 
 use windows::Win32::Foundation::{HWND, LRESULT};
 use windows::Win32::UI::Input::KeyboardAndMouse::TME_LEAVE;
-use windows::Win32::UI::WindowsAndMessaging::{KillTimer, SetTimer, WM_LBUTTONUP, WM_MOUSEMOVE};
+use windows::Win32::UI::WindowsAndMessaging::{
+    HWND_TOPMOST, KillTimer, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetTimer, SetWindowPos, WM_LBUTTONUP, WM_MOUSEMOVE,
+};
 
 const WM_MOUSELEAVE: u32 = 0x02A3;
 
@@ -66,9 +68,66 @@ impl Host {
                 self.redraw(i);
             }
         }
+        self.raise_open_bars();
         self.sync_handles(want_handles);
+        self.sync_topmost_watch();
         if reshaped {
             self.keep_space();
+        }
+    }
+
+    fn raise_open_bars(&self) -> bool {
+        let mut raised = false;
+        for b in &self.bars {
+            raised |= b.raise_above_cover();
+        }
+        if raised {
+            for hwnd in [
+                self.flyout.as_ref().map(|f| f.flyout.hwnd),
+                self.apps_modal.as_ref().map(|m| m.hwnd),
+                self.snap_modal.as_ref().map(|m| m.hwnd),
+            ]
+            .into_iter()
+            .flatten()
+            {
+                unsafe {
+                    let _ = SetWindowPos(hwnd, Some(HWND_TOPMOST), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+                }
+            }
+        }
+        raised
+    }
+
+    fn sync_topmost_watch(&mut self) {
+        let active_bar = self.bars.iter().any(|b| b.hiding.place() != Place::Gone);
+        let want = (!self.bars.is_empty() && active_bar && !monitors::game_holds_screen() && super::external_topmost_active())
+            .then(|| self.bars[0].hwnd.0 as isize);
+        if want == self.topmost_watch {
+            return;
+        }
+        if let Some(old) = self.topmost_watch.take() {
+            unsafe {
+                let _ = KillTimer(Some(HWND(old as *mut _)), super::TIMER_TOPMOST);
+            }
+        }
+        if let Some(new) = want
+            && unsafe { SetTimer(Some(HWND(new as *mut _)), super::TIMER_TOPMOST, super::TOPMOST_MS, None) } != 0
+        {
+            self.topmost_watch = Some(new);
+        }
+    }
+
+    pub(crate) fn on_topmost_timer(&mut self, _hwnd: HWND) {
+        if !super::external_topmost_active() || monitors::game_holds_screen() || !self.bars.iter().any(|b| b.hiding.place() != Place::Gone) {
+            self.sync_topmost_watch();
+            return;
+        }
+        let raised_bar = self.raise_open_bars();
+        for h in &self.handles {
+            let screen = self.bars.iter().find(|b| b.monitor.id == h.monitor_id).map_or(h.rect, |b| b.monitor.rect);
+            if raised_bar || super::highest_covering_window(h.hwnd, h.rect, screen).is_some() {
+                h.raise();
+            }
         }
     }
 

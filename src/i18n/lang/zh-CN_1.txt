@@ -172,7 +172,7 @@ General	常规
 Get LibreOffice	获取 LibreOffice
 Getting today's pictures…	正在获取今日图片…
 Ghibli	吉卜力
-GitHub couldn't be asked	无法连接 GitHub
+GitHub couldn't be reached	无法连接 GitHub
 Glass	玻璃
 Google Calendar, Outlook or Todoist, by their secret link	通过私密链接添加 Google 日历、Outlook 或 Todoist
 Graphite	石墨

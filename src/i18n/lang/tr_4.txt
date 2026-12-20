@@ -86,14 +86,12 @@ Snowfall	Kar yağışı
 Animated falling snow and frosted ice cap on the island	Adada animasyonlu kar yağışı ve buz katmanı
 Animated falling snow and frosted ice cap on the dock	Dock üzerinde animasyonlu kar yağışı ve buz katmanı
 Blizzard	Tipi
-Cherry blossoms	Kiraz çiçeği
 Copy link	Bağlantıyı kopyala
 Downloading {} file(s)…	{} dosya indiriliyor…
 Effect density	Efekt yoğunluğu
 Effect wind	Efekt rüzgarı
 Filter files…	Dosyaları filtrele…
 Filter {}…	{} filtrele…
-Frost only	Yalnızca kırağı
 Horizontal drift velocity for falling particles	Düşen parçacıkların yatay rüzgar hızı
 Mixer	Karıştırıcı
 Particle amount and outer snow ridge thickness	Parçacık miktarı ve dış kar kalınlığı
@@ -102,11 +100,9 @@ Save	Kaydet
 Scan with phone camera	Telefon kamerasıyla tarayın
 Select all	Tümünü seç
 Share QR	QR paylaş
-Snow, blizzard, frost only, warm embers, or cherry blossoms	Kar, tipi, kırağı, kor veya kiraz çiçeği
 Transfer cancelled	Aktarım iptal edildi
 Type a prompt, then pick an AI…	İstemi yazın ve bir YZ seçin…
 Up	Yukarı
-Warm embers	Sıcak korlar
 Weather effect	Hava efekti
 Works in Safari or Chrome on same Wi-Fi	Aynı Wi-Fi'de Safari veya Chrome'da çalışır
 Apps & Folders layout	Uygulamalar ve Klasörler düzeni
@@ -127,3 +123,45 @@ No matching Desktop items	Eşleşen masaüstü öğesi yok
 Search Desktop apps & folders	Masaüstü uygulamaları ve klasörlerde ara
 Show Desktop items in a grid modal or a vertical list	Masaüstü öğelerini ızgara pencerede veya dikey listede göster
 Vertical	Dikey
+Adapts accent and glass highlights to match your desktop wallpaper	Vurgu rengini ve cam yansımalarını masaüstü duvar kağıdına uyarlar
+Blossoms	Kiraz çiçeği
+Chameleon wallpaper accent	Bukalemun duvar kağıdı vurgusu
+Drop to File Shelf	Dosya rafına bırak
+Embers	Kor
+Frost	Kırağı
+Saved to File Shelf	Dosya rafına kaydedildi
+Send to Phone	Telefona gönder
+Sending to Phone	Telefona gönderiliyor
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	Kar, tipi, yağmur, kırağı, kor, kiraz çiçeği veya canlı hava durumu
+{} file(s)	{} dosya
+Bot L	Alt Sol
+Bot R	Alt Sağ
+Break	Mola
+Cam	Kam
+Cam & Mic	Kam & Mik
+Center	Orta
+Desktop {}	Masaüstü {}
+Focus	Odak
+Focus 25/5	Odak 25/5
+Focus: {}	Odak: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	Kapalı hap üzerinde parlayan kamera/mik göstergesi ve hızlı sessiz düğmesi
+Left 1/3	Sol 1/3
+Left 2/3	Sol 2/3
+Left-side button to switch desktops and snap windows	Masaüstü değiştirme ve pencere yaslama için sol düğme
+Max	Tam
+Mic	Mik
+Mid 1/3	Orta 1/3
+No active window	Etkin pencere yok
+Privacy dot & meeting mute	Gizlilik noktası ve mikrofon sessizi
+Right 1/3	Sağ 1/3
+Snap window	Pencere yasla
+Top L	Üst Sol
+Top R	Üst Sağ
+Workspaces	Alanlar
+Workspaces & Window Snap	Alanlar ve Pencere Yaslama
+{} · {}	{} · {}
+Auto-update	Otomatik güncelleme
+Checked at {}	{} saatinde denetlendi
+Download and install new releases automatically	Yeni sürümleri otomatik indirip yükle
+Downloading {}	{} indiriliyor
+Downloading {} ({}%)	{} indiriliyor ({}%)

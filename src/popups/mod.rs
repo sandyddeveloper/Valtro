@@ -62,17 +62,7 @@ impl PopupKind {
     pub fn size(&self) -> SizeClass {
         match self {
             PopupKind::Volume { .. } | PopupKind::Brightness(_) | PopupKind::Mic(_) | PopupKind::Caps(_) => SizeClass::Level,
-            PopupKind::Bluetooth { .. }
-            | PopupKind::BluetoothGone { .. }
-            | PopupKind::Wifi { .. }
-            | PopupKind::Error(_)
-            | PopupKind::Timer { .. }
-            | PopupKind::Reminder { .. }
-            | PopupKind::Notification { .. }
-            | PopupKind::MobileCall { .. }
-            | PopupKind::MobileNotif { .. }
-            | PopupKind::MobileFile { .. }
-            | PopupKind::Note { .. } => SizeClass::Popup,
+            _ => SizeClass::Popup,
         }
     }
 
@@ -82,6 +72,14 @@ impl PopupKind {
 
     pub fn can_wait(&self) -> bool {
         matches!(self, PopupKind::Reminder { .. })
+    }
+
+    pub fn is_distraction(&self) -> bool {
+        matches!(
+            self,
+            PopupKind::Notification { .. } | PopupKind::MobileNotif { .. } | PopupKind::MobileFile { .. }
+                | PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. }
+        )
     }
 
     fn same_variant(&self, other: &PopupKind) -> bool {

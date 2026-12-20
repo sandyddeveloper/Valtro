@@ -62,7 +62,7 @@ pub fn facts(hwnd: HWND) -> WinFacts {
     }
 }
 
-fn title_of(hwnd: HWND) -> String {
+pub(in crate::taskbar) fn title_of(hwnd: HWND) -> String {
     unsafe {
         let n = GetWindowTextLengthW(hwnd);
         if n <= 0 {

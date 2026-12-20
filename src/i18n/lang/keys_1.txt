@@ -11,6 +11,7 @@ About this PC
 Accent colour
 Accessibility
 Activation
+Adapts accent and glass highlights to match your desktop wallpaper
 Add a reminder, e.g. Meeting 15:30
 Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
@@ -19,54 +20,86 @@ Airplane mode
 All
 All apps
 All day
+Allow Android and iPhone companions to link on local Wi-Fi
 Allow it in Windows Settings › Privacy & security › Notifications
+Allow paired phones to update your Windows clipboard over LAN
+Already linked — generate a fresh QR to pair another phone
 Alt+Space
 Alt+`
 Always
 Always show clock in fullscreen
+Android & iOS over same Wi-Fi and Bluetooth
+Animated falling snow and frosted ice cap on the dock
+Animated falling snow and frosted ice cap on the island
 Animation speed
 Anime
+Answer
 App
+App QR
 Appearance
+Apps & Folders layout
 Apps listed in the Task Manager tab
 Apps not kept
 Apps on each screen
+Apps on the dock
 Apps show up here once they play something.
 Apps, Windows settings and your files, by name
 Area
 Assistants
+Audio
 Auto
 Auto-hide
+Auto-open received files
 Automatic
+BT
 Background
 Battery opens
 Behaviour
 Black
+Blizzard
+Blossoms
 Bluetooth
 Bluetooth and devices
 Bluetooth devices
 Bluetooth devices disconnecting
 Bluetooth is off
+Bluetooth settings
+Bluetooth voice ready
+Bot L
+Bot R
 Bottom
+Break
 Brightness
 Brightness can't be changed on this screen
+Browser QR
+Browser Share: {}:{} · No app needed
+Browser share link copied
 Built-in screen
 Busy
 CPU
 Calendar
+Call active on phone
+Call alerts in island
 Calm
+Cam
+Cam & Mic
 Camera
 Can't be read
 Cancel
 Caps Lock
 Cast
+Center
 Centred
+Chameleon wallpaper accent
 Change
 Changing…
 Check for updates
 Checking the link…
 Choose files
+Choose how the bottom glass dock looks
 City
+Clean
+Clean desktop
 Clear
 Clear all
 Clear all?
@@ -77,10 +110,14 @@ Click
 Click one to show or hide it in the AI tab
 Click to add
 Clicking an item also pastes it where you were typing
+Clip
 Clipboard
 Clipboard history
 Clipboard history, screenshots and wallpapers
+Clipboard is empty
 Clipboard settings
+Clipboard sync
+Clipboard updated from phone
 Clock
 Clock on the dock
 Clock size
@@ -98,13 +135,18 @@ Color filters
 Colors
 Colours of the island
 Connect
+Connect on same Wi-Fi
 Connected
+Connected to {}
 Connected, secured
+Connected: {} ({})
 Convert
 Convert files
 Converted
 Copied, and kept in the Tools tab
 Copy
+Copy Link
+Copy link
 Copy screenshots
 Copy text, links, pictures or files and they show up here
 Copy the ICS link, then press Paste link.
@@ -120,19 +162,32 @@ Ctrl+Shift+S
 Ctrl+Shift+Space
 Ctrl+Space
 DISK
+DND
 Daily
 Data & about
 Data folder
 Data usage
 Date and time
+Decline
 Default apps
 Delete it?
 Delete settings and history too
+Desktop
+Desktop Apps & Folders
 Desktop PCs only
+Desktop apps & files
+Desktop is empty
+Desktop {}
+Dial
+Dialing {} on phone
 Disconnect
 Disconnected
 Display
+Dock style
+Docs
 Down and up beside the icon, every second
+Downloading {} file(s)…
+Downloads
 Drag all
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
 Drive {}
@@ -140,8 +195,12 @@ Drives
 Drizzle
 Drop files here
 Drop pictures, videos or documents here
+Drop to File Shelf
 Duplicate
 Dynamic Island and dock
+Effect density
+Effect wind
+Embers
 Empty pill
 End
 End task
@@ -153,17 +212,23 @@ Extend
 Fetched from LRCLIB using only the song title and artist
 File shelf
 Files
+Filter files…
+Filter {}…
 Find an app
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
 Fit
 Fitted to its apps, or along the whole edge like Windows' taskbar
 Floating
 Floating shape only
+Focus
+Focus 25/5
+Focus: {}
 Fog
 Folder
 Folder with 1 item
 Folder with 10,000 items or more
 Folder with {} items
+Folders
 Follow mouse
 Fonts
 For the weather in the Widgets tab
@@ -174,6 +239,8 @@ Found {} events in {} ✓
 Frequent
 From the section you switch "Daily" on for in the Wallpapers tab
 From the top
+Frost
+Frosted Capsules
 Full over maximised windows
 Full width
 GPU
@@ -181,70 +248,3 @@ Game Mode
 Games and videos get the whole screen
 Gap from edge
 Gap from top
-General
-Get LibreOffice
-Getting today's pictures…
-Ghibli
-GitHub couldn't be asked
-Glass
-Google Calendar, Outlook or Todoist, by their secret link
-Graphite
-Hang from the edge like the notch, or float above it
-Hanging
-Hanging joins the top edge like a laptop notch
-Heavy rain
-Hidden
-Hidden (password). Click to copy it again.
-Hidden on screen and encrypted for your Windows account
-Hide in fullscreen
-Hide the dock
-Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
-Hold it down and drag
-Hover
-How fast the dock moves
-How large the app icons are
-How long the pointer rests before it opens
-How long volume, caps lock… popups stay
-How quickly the island opens and closes
-How thick the dock is
-How thick the line is over maximised windows
-Icon size
-Icon zoom
-Icons grow under the pointer
-Icons on a side dock
-Images
-In Explorer and on the desktop; arrow keys go on, Space or Esc closes
-In {} days
-Install
-Install and restart
-Install update
-Installed apps
-Installing. Windows asks for your permission for notifications…
-Installing…
-Into Word it needs Office or LibreOffice
-Into another format
-Island
-Island in the music's colour
-It couldn't be put in that folder: {}
-It couldn't be saved
-It couldn't be started: {}
-It is in the AI tab already.
-It is in {}
-It starts with Windows, for this account only.
-It stays on your PC. Off in Settings, Tabs.
-Items to keep
-Its level; a click opens the volume, the wheel over it turns it
-Its settings and history are gone too.
-Its settings are kept for the next time.
-Keep on the shelf
-Keep password copies
-Keep pill
-Keep room for the island
-Keep what you copy
-Keeps the clock pill visible even when a fullscreen app is open
-Kept in the Tools tab
-Keyboard language
-Language
-Language and region
-Last: {}
-Last: {} · {}

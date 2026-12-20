@@ -51,6 +51,9 @@ impl App {
                 Some(LRESULT(0))
             }
             WM_LBUTTONUP if self.size != SizeClass::Expanded => {
+                if !self.idle_hidden() && !self.shrinking && self.handle_closed_click(lparam) {
+                    return Some(LRESULT(0));
+                }
                 let (x, y) = self.island_px(lparam);
                 if !opens_on_hover(self.cfg.current.island.open_on)
                     && !self.idle_hidden()

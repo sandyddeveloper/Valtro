@@ -98,7 +98,7 @@ impl Panel for TimePanel {
         let left = RectF { w: LEFT_W, ..area };
         self.draw_head(p, left, today, hits);
         self.draw_total(p, RectF { x: left.x + 2.0, y: left.y + PILL_H + 8.0, w: left.w - 2.0, ..left }, today);
-        let top = PILL_H + 8.0 + 58.0;
+        let top = PILL_H + 8.0 + if self.log.focus_total(self.days(today)) > 0 { 76.0 } else { 58.0 };
         self.draw_days(p, RectF { y: left.y + top, h: left.h - top, ..left }, today, hits);
         let x = area.x + LEFT_W + GAP;
         self.draw_apps(p, RectF { x, w: area.x + area.w - x, ..area }, today);
@@ -122,7 +122,14 @@ impl Panel for TimePanel {
         true
     }
 
-    fn on_event(&mut self, _e: &AppEvent, _ctx: &mut Ctx) -> bool {
+    fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
+        if let AppEvent::FocusLogged { day, ms } = e
+            && let Some(c) = &self.counter
+        {
+            c.add_focus(*day, *ms);
+            self.log = c.log();
+            return true;
+        }
         false
     }
 

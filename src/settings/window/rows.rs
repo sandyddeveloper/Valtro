@@ -44,7 +44,8 @@ impl View {
                 let words = p.text_width(tr("On"), &st).max(p.text_width(tr("Off"), &st)).ceil();
                 widgets::SWITCH_W + widgets::SWITCH_WORDS_GAP + words
             }
-            Control::Choice { options, .. } => widgets::segments_width(p, &labels(options)),
+            Control::Choice { options, .. } if options.len() <= 4 => widgets::segments_width(p, &labels(options)),
+            Control::Choice { .. } => 0.0,
             Control::Slider { .. } => SLIDER_W + VALUE_W,
             _ => 0.0,
         }
@@ -69,12 +70,25 @@ impl View {
                 hits.push((r, Hit::Panel(name, !on)));
             }
             Control::Choice { table, key, options, get } => {
-                let names = labels(options);
                 let cur = get(&self.cfg);
-                let chosen = options.iter().position(|(v, _)| *v == cur);
-                let x = right - widgets::segments_width(p, &names);
-                let segs = widgets::segments(p, &self.ptr, x, cy, &names, chosen);
-                hits.extend(segs.into_iter().zip(options.iter()).map(|(s, (v, _))| (s, Hit::Choice(table, key, v))));
+                if options.len() > 4 && r.w < 540.0 {
+                    let mid = options.len().div_ceil(2);
+                    for (ri, slice) in [options[..mid].iter(), options[mid..].iter()].into_iter().enumerate() {
+                        let sub: Vec<_> = slice.copied().collect();
+                        let names = labels(&sub);
+                        let chosen = sub.iter().position(|(v, _)| *v == cur);
+                        let segs = widgets::segments(p, &self.ptr, r.x + INSET, r.y + 68.0 + ri as f32 * 38.0, &names, chosen);
+                        hits.extend(segs.into_iter().zip(sub).map(|(s, (v, _))| (s, Hit::Choice(table, key, v))));
+                    }
+                } else {
+                    let names = labels(options);
+                    let chosen = options.iter().position(|(v, _)| *v == cur);
+                    let y = if options.len() > 4 { r.y + 72.0 } else { cy };
+                    let w = widgets::segments_width(p, &names);
+                    let x = if options.len() > 4 { (right - w).max(r.x + INSET) } else { right - w };
+                    let segs = widgets::segments(p, &self.ptr, x, y, &names, chosen);
+                    hits.extend(segs.into_iter().zip(options.iter()).map(|(s, (v, _))| (s, Hit::Choice(table, key, v))));
+                }
             }
             Control::Slider { .. } => self.draw_slider(p, right, cy, i, row, hits),
             Control::DockStyles => super::dock_styles::draw_dock_styles(p, &self.ptr, r, &self.cfg, hits),

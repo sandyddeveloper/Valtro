@@ -50,13 +50,25 @@ impl AccentAdapter {
         (all, with_accent)
     }
 
-    /// Applies Windows' accent color to themes that do not specify their own accent.
+    /// Applies Chameleon wallpaper palette or Windows' accent color across themes.
     pub fn apply(cfg: &mut Config, text: &str) {
+        let (own, own_accent) = Self::named_in(text);
+        if cfg.general.chameleon {
+            let wall = super::ThemeRegistry::wallpaper_theme();
+            for (name, theme) in cfg.themes.iter_mut() {
+                if !own_accent.contains(name) && name != WALLPAPER_THEME {
+                    if name == "glass" && !own.contains(name) {
+                        theme.tint = mix_tint(theme.tint, wall.tint, 0.45);
+                    }
+                    theme.accent = Self::readable_on(wall.accent, theme.tint);
+                }
+            }
+            return;
+        }
         if !cfg.general.windows_accent {
             return;
         }
         let Some(windows) = Self::kept() else { return };
-        let (own, own_accent) = Self::named_in(text);
         for (name, theme) in cfg.themes.iter_mut() {
             let chooses = own_accent.contains(name)
                 || name == WALLPAPER_THEME
@@ -106,6 +118,11 @@ fn luminance(c: Rgba) -> f32 {
 fn mix(a: Rgba, b: Rgba, t: f32) -> Rgba {
     let lerp = |x: u8, y: u8| (f32::from(x) + (f32::from(y) - f32::from(x)) * t).round() as u8;
     Rgba(lerp(a.0, b.0), lerp(a.1, b.1), lerp(a.2, b.2), 0xFF)
+}
+
+fn mix_tint(a: Rgba, b: Rgba, t: f32) -> Rgba {
+    let lerp = |x: u8, y: u8| (f32::from(x) + (f32::from(y) - f32::from(x)) * t).round() as u8;
+    Rgba(lerp(a.0, b.0), lerp(a.1, b.1), lerp(a.2, b.2), a.3)
 }
 
 pub fn set(now: Option<Rgba>) -> bool { AccentAdapter::set(now) }
@@ -193,5 +210,28 @@ mod tests {
         set(Some(Rgba(0xD8, 0x3B, 0x01, 0xFF)));
         let cfg = parse("[general]\nwindows_accent = true\n").unwrap();
         assert_ne!(cfg.themes[WALLPAPER_THEME].accent, readable_on(Rgba(0xD8, 0x3B, 0x01, 0xFF), cfg.themes[WALLPAPER_THEME].tint));
+    }
+
+    #[test]
+    fn chameleon_adapts_accents_and_mixes_glass_tint() {
+        let _held = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let prev = super::super::ThemeRegistry::wallpaper_theme();
+        let wall = super::super::Theme {
+            backdrop: super::super::Backdrop::Glass,
+            tint: Rgba(0x20, 0x70, 0x90, 0x80),
+            text: Rgba(0xFF, 0xFF, 0xFF, 0xFF),
+            subtext: Rgba(0xFF, 0xFF, 0xFF, 0x99),
+            accent: Rgba(0xFF, 0x44, 0x88, 0xFF),
+            chosen: false,
+        };
+        super::super::ThemeRegistry::set_wallpaper_theme(wall.clone());
+        let text = "[general]\nchameleon = true\n[themes.ocean]\naccent = \"#112233\"\n";
+        let cfg = parse(text).unwrap();
+        let plain = parse("").unwrap();
+        assert_eq!(cfg.themes["glass"].accent, readable_on(wall.accent, cfg.themes["glass"].tint));
+        assert_ne!(cfg.themes["glass"].tint, plain.themes["glass"].tint);
+        assert_eq!(cfg.themes["sunset"].accent, readable_on(wall.accent, cfg.themes["sunset"].tint));
+        assert_eq!(cfg.themes["ocean"].accent, Rgba(0x11, 0x22, 0x33, 0xFF));
+        super::super::ThemeRegistry::set_wallpaper_theme(prev);
     }
 }

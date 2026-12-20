@@ -86,14 +86,12 @@ Snowfall	Tuyết rơi
 Animated falling snow and frosted ice cap on the island	Tuyết rơi động và lớp băng trên đảo
 Animated falling snow and frosted ice cap on the dock	Tuyết rơi động và lớp băng trên thanh dock
 Blizzard	Bão tuyết
-Cherry blossoms	Hoa anh đào
 Copy link	Sao chép liên kết
 Downloading {} file(s)…	Đang tải {} tệp…
 Effect density	Mật độ hiệu ứng
 Effect wind	Gió hiệu ứng
 Filter files…	Lọc tệp…
 Filter {}…	Lọc {}…
-Frost only	Chỉ sương giá
 Horizontal drift velocity for falling particles	Tốc độ gió ngang cho hạt rơi
 Mixer	Bộ trộn
 Particle amount and outer snow ridge thickness	Lượng hạt và độ dày tuyết viền
@@ -102,11 +100,9 @@ Save	Lưu
 Scan with phone camera	Quét bằng camera điện thoại
 Select all	Chọn hết
 Share QR	Chia sẻ QR
-Snow, blizzard, frost only, warm embers, or cherry blossoms	Tuyết, bão tuyết, sương giá, than hồng hoặc hoa đào
 Transfer cancelled	Đã hủy truyền tệp
 Type a prompt, then pick an AI…	Nhập lời nhắc rồi chọn AI…
 Up	Lên
-Warm embers	Than hồng ấm
 Weather effect	Hiệu ứng thời tiết
 Works in Safari or Chrome on same Wi-Fi	Mở bằng Safari hoặc Chrome trên cùng Wi-Fi
 Apps & Folders layout	Bố cục Ứng dụng & Thư mục
@@ -127,3 +123,45 @@ No matching Desktop items	Không có mục màn hình nào khớp
 Search Desktop apps & folders	Tìm ứng dụng & thư mục màn hình
 Show Desktop items in a grid modal or a vertical list	Hiển thị mục màn hình theo dạng lưới hoặc danh sách dọc
 Vertical	Dọc
+Adapts accent and glass highlights to match your desktop wallpaper	Điều chỉnh màu nhấn và ánh kính theo hình nền máy tính
+Blossoms	Hoa đào
+Chameleon wallpaper accent	Màu nhấn tắc kè theo hình nền
+Drop to File Shelf	Thả vào Ngăn tệp
+Embers	Than hồng
+Frost	Sương giá
+Saved to File Shelf	Đã lưu vào Ngăn tệp
+Send to Phone	Gửi sang điện thoại
+Sending to Phone	Đang gửi sang điện thoại
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	Tuyết, bão tuyết, mưa, sương giá, than hồng, hoa đào hoặc đồng bộ thời tiết
+{} file(s)	{} tệp
+Bot L	Dưới T
+Bot R	Dưới P
+Break	Nghỉ
+Cam	Cam
+Cam & Mic	Cam & Mic
+Center	Giữa
+Desktop {}	Màn hình {}
+Focus	Tập trung
+Focus 25/5	Tập trung 25/5
+Focus: {}	Tập trung: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	Đèn báo camera/mic phát sáng và nút tắt tiếng nhanh trên thanh thu gọn
+Left 1/3	Trái 1/3
+Left 2/3	Trái 2/3
+Left-side button to switch desktops and snap windows	Nút bên trái để chuyển desktop và chia bố cục cửa sổ
+Max	Đầy
+Mic	Mic
+Mid 1/3	Giữa 1/3
+No active window	Không có cửa sổ mở
+Privacy dot & meeting mute	Đèn riêng tư & tắt mic nhanh
+Right 1/3	Phải 1/3
+Snap window	Chia cửa sổ
+Top L	Trên T
+Top R	Trên P
+Workspaces	Không gian
+Workspaces & Window Snap	Không gian & Chia cửa sổ
+{} · {}	{} · {}
+Auto-update	Tự động cập nhật
+Checked at {}	Đã kiểm tra lúc {}
+Download and install new releases automatically	Tự động tải xuống và cài đặt bản phát hành mới
+Downloading {}	Đang tải {}
+Downloading {} ({}%)	Đang tải {} ({}%)

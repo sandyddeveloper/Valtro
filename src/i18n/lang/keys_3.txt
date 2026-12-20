@@ -1,3 +1,136 @@
+Over maximised windows
+PC screen only
+Pair
+Paired
+Pairing & Bluetooth voice
+Pairing link copied
+Particle amount and outer snow ridge thickness
+Partly cloudy
+Paste link
+Paste on click
+Pause notch
+Paused
+Permission wasn't given
+Phone
+Phone disconnected
+Phone notifications appear here in real time
+Photos
+Pick an area or a window, from any app
+Pin to taskbar
+Pinned
+Pinned items are always kept
+Player doesn't report progress
+Player to follow
+Point at the closed island, or click it
+Pop the closed island open for mobile notifications and received files
+Pop up when Windows' banners are off
+Popup banners
+Popup time
+Popups
+Power and battery
+Press Enter to save
+Preview files with Space
+Printers and scanners
+Privacy and security
+Privacy dot & meeting mute
+Project
+Project page
+Pull ({})
+Push Shelf
+Push the pointer against the edge to bring the dock back
+Quick
+Quick Controls
+Quick settings
+Quick settings button
+Quit
+RAM
+Rain
+Ready to paste; each one is saved in your Screenshots folder too
+Received folder
+Received from phone
+Recent
+Recovery
+Reminder
+Remote Desktop
+Remove
+Remove Valtro
+Remove Valtro from this PC?
+Removing. Windows may ask for your permission…
+Reply sent
+Reply, number, or URL…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
+Restart
+Right
+Right 1/3
+Right-side taskbar icon
+Ring
+Rose
+Same Wi-Fi: {}:{} · Open Settings if needed
+Same as Windows
+Save
+Saved as {}
+Saved just now
+Saved to File Shelf
+Saved {}
+Saved {} ago
+Say Yes when Windows asks
+Scan with Google Lens / Camera
+Scan with Valtro Mobile
+Scan with phone camera
+Screen
+Screen time
+Screen {}
+Screens
+Screenshot
+Screenshot key
+Screenshot taken
+Scroll over the dock to turn the volume
+Search
+Search Desktop apps & folders
+Search key
+Search on the dock
+Search the web for “{}”
+Second screen only
+Secured
+Select all
+Send
+Send to Phone
+Sending to Phone
+Sending to phone…
+Sending {} file(s) to phone…
+Sent clipboard to phone
+Sent {} file(s) to phone
+Set up
+Setting up
+Settings
+Settings and clipboard history live here
+Settings error
+Shape
+Share QR
+Shelf
+Show Desktop items in a grid modal or a vertical list
+Show Windows taskbar
+Show Windows' taskbar
+Show desktop
+Show hidden icons
+Show incoming call pill with Answer, Decline, and BT audio status
+Show it
+Show notch
+Show notifications
+Show phone alerts in the Phone tab and reply inline
+Show the current line on the closed island while playing
+Show tray icon
+Showers
+Shown when you have more than one; a click switches
+Shows when it's muted or in use; a click opens its settings
+Shrink to a thin line so it never covers tabs
+Side
+Sign-in options
+Size
+Snap window
+Snow
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync
+Snowfall
 Solid when closed
 Some files are still in use: {}
 Song title on the closed island
@@ -23,6 +156,7 @@ Sunset
 Support Valtro
 Synced lyrics
 Tabs
+Tap BT for call audio
 Task Manager
 Task Manager order
 Task Manager rows
@@ -83,7 +217,6 @@ This is the newest
 This needs Microsoft Office or LibreOffice
 Thunderstorm
 Time's up
-Timer
 To drag out again anywhere
 To {}  ·  {}%
 Today
@@ -93,8 +226,11 @@ Todo
 Tomorrow
 Tools
 Top
+Top L
+Top R
 Touchpad
 Town or city
+Transfer cancelled
 Tray icons
 Troubleshoot
 Try again
@@ -102,135 +238,13 @@ Try another word, or another tab
 Turn auto-hide off
 Turn auto-hide on
 Turn off an app's banners in Windows to see it only here
+Turn on Phone Companion in Settings first
 Turn on location for desktop apps to see networks
 Turn on the color filter shortcut in Settings once
+Type a prompt, then pick an AI…
+Type reply…
 Type your town to see it here
 Typing
+URL
 Under the record: the apps' icons, without their names
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
-Unknown title
-Unpin from taskbar
-Unread badges
-Until {}
-Untitled window
-Up to 8 calendars can be followed.
-Update
-Update ready
-Updated
-Updates
-Updates come from the Microsoft Store
-Use Valtro's taskbar
-VPN
-Version {}
-Violet
-Voice access
-Volume
-Volume mixer
-Volume per app
-Volume with the wheel
-Volume, Wi-Fi and more in one click
-Wait for this one first
-Wallpaper
-Wallpapers
-Weather
-Website
-What drops down from the island
-What the closed island shows
-What you copy, kept for later
-Whatever you start shows up here
-When a network connects or disconnects
-When nothing is playing
-When several apps have music, the island shows this one
-Where Valtro goes
-Where things are kept, and the version
-Which assistants the AI tab shows
-Which monitor shows the island
-Which tabs the open island has, and their keys
-While something plays
-Wi-Fi
-Wi-Fi is off
-Wi-Fi or cable; a click shows how fast it is
-Wider while music plays, with the title and artist beside the cover
-Widgets
-Windows
-Windows Security
-Windows Update
-Windows accent colour
-Windows asks for your permission once
-Windows asks once; Valtro then restarts
-Windows behind don't show through; music colours still do
-Windows blue
-Windows can't read that picture
-Windows couldn't join {}
-Windows couldn't list Wi-Fi networks
-Windows couldn't switch the display mode
-Windows didn't allow it just now
-Windows didn't change the mobile hotspot
-Windows didn't take the certificate
-Windows didn't take the picture
-Windows didn't turn {} on
-Windows go under the dock
-Windows has no support for this file's format
-Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.
-Windows kept {} on
-Windows notifications in the island
-Windows refused the change
-Windows refused the change ({})
-Windows' folder wasn't found
-Windows' picture support is missing
-Windows' search isn't running, so files are left out
-Wired
-With Auto-hide off: maximised windows fill the screen
-With Auto-hide on
-With more than one screen
-Without it, right-click the island for Settings and Quit
-Without it, the strip lights up only under the pointer
-Working on it…
-Write something down…
-W{}
-Yesterday
-You're all caught up
-Your calendars
-Your info
-Your {} minute timer
-Yours
-admin
-min
-not on this PC yet
-now
-permission wasn't given
-there is no app to update
-under 1 min
-{} PDFs
-{} a day
-{} bytes
-{} days ago
-{} documents
-{} done
-{} events
-{} files saved
-{} free
-{} h
-{} h {} min
-{} is out of range
-{} is ready
-{} is taken by another app. Pick other keys in Settings.
-{} min
-{} more, scroll here
-{} on the shelf
-{} pictures
-{} presentations
-{} sound files
-{} spreadsheets
-{} videos
-{} — {} windows
-{}, feels like {}
-{}: open the island and click Update
-{}d
-{}h
-{}m
-Dock style
-Choose how the bottom glass dock looks
-Frosted Capsules
-macOS Dock
-Win11 Strip

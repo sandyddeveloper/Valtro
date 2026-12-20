@@ -172,7 +172,7 @@ General	Allgemein
 Get LibreOffice	LibreOffice herunterladen
 Getting today's pictures…	Bilder von heute werden geladen…
 Ghibli	Ghibli
-GitHub couldn't be asked	GitHub ist nicht erreichbar
+GitHub couldn't be reached	GitHub ist nicht erreichbar
 Glass	Glas
 Google Calendar, Outlook or Todoist, by their secret link	Google Kalender, Outlook oder Todoist über ihren geheimen Link
 Graphite	Graphit

@@ -15,7 +15,6 @@ This is the newest	최신 버전입니다
 This needs Microsoft Office or LibreOffice	Microsoft Office 또는 LibreOffice가 필요합니다
 Thunderstorm	뇌우
 Time's up	시간 종료
-Timer	타이머
 To drag out again anywhere	어디로든 다시 끌어 놓을 수 있습니다
 To {}  ·  {}%	{}(으)로  ·  {}%
 Today	오늘

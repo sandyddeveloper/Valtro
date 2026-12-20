@@ -5,13 +5,15 @@ use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
 
 use super::drives::{self, Drive};
 use super::drives_card::DrivesCard;
+use super::focus::FocusState;
 use super::timer::{self, Timer, left_text, now_ms};
 use super::timer_card::{TIMER_MIN_W, TimerCard};
 use super::weather_card::WeatherCard;
+use crate::calendar::dates::Day;
 use crate::config::Rgba;
 use crate::events::AppEvent;
 use crate::layout::RectF;
-use crate::panels::{Ctx, Panel, PanelId};
+use crate::panels::{CountdownView, Ctx, Panel, PanelId};
 use crate::popups::PopupKind;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
@@ -34,6 +36,8 @@ pub enum WidgetAction {
     EditPlace,
     SwitchUnit,
     Start(u32),
+    StartFocus(u32, u32),
+    ToggleShield,
     PauseOrGoOn,
     Stop,
     /// Show this drive in File Explorer.
@@ -46,6 +50,7 @@ pub struct WidgetsPanel {
     pub(super) weather: WeatherCard,
     pub(super) drives: Vec<Drive>,
     pub(super) timer: Timer,
+    pub(super) focus: FocusState,
     popups: Vec<PopupKind>,
 }
 
@@ -103,7 +108,7 @@ impl Panel for WidgetsPanel {
         let (weather, drives, timer) = columns(area);
         self.weather.draw(p, weather, hits);
         DrivesCard::draw(p, drives, &self.drives, hits);
-        TimerCard::draw(p, timer, self.timer, hits);
+        TimerCard::draw(p, timer, self.timer, self.focus, hits);
     }
 
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
@@ -112,14 +117,25 @@ impl Panel for WidgetsPanel {
             WidgetAction::EditPlace => self.weather.edit(ctx.hwnd),
             WidgetAction::SwitchUnit => self.weather.switch_unit(),
             WidgetAction::Start(m) => {
+                self.focus = self.focus.stop();
                 self.timer = self.timer.start(*m, now_ms());
                 timer::wait(self.timer, ctx.tx.clone());
             }
-            WidgetAction::PauseOrGoOn => {
-                self.timer = self.timer.pause_or_go_on(now_ms());
+            WidgetAction::StartFocus(work, brk) => {
+                self.focus = self.focus.start(*work, *brk);
+                self.timer = self.timer.start(*work, now_ms());
                 timer::wait(self.timer, ctx.tx.clone());
             }
-            WidgetAction::Stop => self.timer = self.timer.stop(),
+            WidgetAction::ToggleShield => self.focus = self.focus.toggle_shield(),
+            WidgetAction::PauseOrGoOn => {
+                self.timer = self.timer.pause_or_go_on(now_ms());
+                self.focus = self.focus.toggle_pause();
+                timer::wait(self.timer, ctx.tx.clone());
+            }
+            WidgetAction::Stop => {
+                self.timer = self.timer.stop();
+                self.focus = self.focus.stop();
+            }
             WidgetAction::OpenDrive(letter) => {
                 crate::controls::system::open(&drives::root(*letter));
                 ctx.tx.send(AppEvent::CloseIsland);
@@ -128,12 +144,26 @@ impl Panel for WidgetsPanel {
         true
     }
 
-    fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
+    fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         match e {
             AppEvent::Weather { place, answer } => self.weather.on_weather(place, answer),
             AppEvent::TimerEnded(run) => {
                 let Some(t) = self.timer.ended(*run) else { return false };
-                self.timer = t;
+                if self.focus.is_active() {
+                    let (next_focus, worked_ms, next_break) = self.focus.advance_on_end();
+                    self.focus = next_focus;
+                    if let Some(ms) = worked_ms {
+                        ctx.tx.send(AppEvent::FocusLogged { day: Day::today().number(), ms });
+                    }
+                    if let Some(brk) = next_break {
+                        self.timer = t.start(brk, now_ms());
+                        timer::wait(self.timer, ctx.tx.clone());
+                    } else {
+                        self.timer = t;
+                    }
+                } else {
+                    self.timer = t;
+                }
                 self.popups.push(PopupKind::Timer { minutes: t.minutes });
                 unsafe {
                     let _ = MessageBeep(MB_ICONINFORMATION);
@@ -157,6 +187,27 @@ impl Panel for WidgetsPanel {
     }
 
     fn countdown(&self) -> Option<String> {
-        self.timer.is_running().then(|| left_text(self.timer.left(now_ms()).unwrap_or(0)))
+        let show = self.timer.is_running() || (self.focus.is_active() && self.timer.left(now_ms()).is_some());
+        show.then(|| left_text(self.timer.left(now_ms()).unwrap_or(0)))
+    }
+
+    fn countdown_view(&self) -> Option<CountdownView> {
+        let now = now_ms();
+        let left = self.timer.left(now)?;
+        if !self.timer.is_running() && !self.focus.is_active() {
+            return None;
+        }
+        Some(CountdownView {
+            label: left_text(left),
+            fraction: self.timer.fraction(now),
+            focus: self.focus.is_active(),
+            is_break: self.focus.is_break(),
+            paused: self.focus.is_paused(),
+            shielded: self.focus.is_shielded(),
+        })
+    }
+
+    fn blocks_distractions(&self) -> bool {
+        self.focus.is_shielded()
     }
 }

@@ -75,7 +75,7 @@ fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: boo
             BatteryOpens::Island => tx.send(AppEvent::OpenControls),
             BatteryOpens::Windows => quick::toggle(quick_was_open),
         },
-        BarHit::Task(_) | BarHit::Apps | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::Net => {}
+        BarHit::Task(_) | BarHit::Apps | BarHit::Workspaces | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::Net => {}
     }
 }
 
@@ -89,6 +89,9 @@ impl Host {
         }
         if self.apps_modal.as_ref().is_some_and(|m| m.hwnd == hwnd) {
             return self.on_apps_modal(msg, wp, lp);
+        }
+        if self.snap_modal.as_ref().is_some_and(|m| m.hwnd == hwnd) {
+            return self.on_snap_modal(msg, lp);
         }
         if let Some(res) = self.on_handle_message(hwnd, msg) {
             return Some(res);
@@ -133,6 +136,7 @@ impl Host {
             }
             WM_TIMER if wp.0 == tuck::TIMER_EDGE => self.on_edge_timer(i),
             WM_TIMER if wp.0 == tuck::TIMER_AWAY => self.on_away_timer(i),
+            WM_TIMER if wp.0 == tuck::TIMER_TOPMOST => self.on_topmost_timer(hwnd),
             WM_MOUSEMOVE if self.bars[i].hiding.place() != Place::Out => self.on_edge_touch(i),
             WM_LBUTTONUP | WM_LBUTTONDBLCLK | WM_MBUTTONUP | WM_RBUTTONUP if self.bars[i].hiding.place() != Place::Out => {}
             WM_LBUTTONDOWN => {
@@ -211,6 +215,7 @@ impl Host {
                 self.click_task(i, g, anchor);
             }
             Some(BarHit::Apps) => self.toggle_apps_modal(i),
+            Some(BarHit::Workspaces) => self.toggle_snap_modal(i),
             Some(BarHit::More) => self.more_menu(i),
             Some(BarHit::Lang) => self.lang_menu(i),
             Some(BarHit::Net) => self.toggle_speed(i),

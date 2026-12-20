@@ -6,6 +6,7 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Power::HPOWERNOTIFY;
 
 use crate::events::EventSender;
+use crate::controls::privacy::PrivacyWatch;
 use crate::layout::RectF;
 use crate::panels::PanelId;
 use crate::popups::sources::{AudioWatch, BluetoothWatch, WifiWatch};
@@ -87,6 +88,7 @@ impl PointerController {
 #[derive(Default)]
 pub(super) struct SourceWatchers {
     pub audio: Option<AudioWatch>,
+    pub privacy: Option<PrivacyWatch>,
     pub bluetooth: Option<BluetoothWatch>,
     pub wifi: Option<WifiWatch>,
     pub volume_keys: Option<VolumeKeys>,
@@ -127,6 +129,16 @@ impl SourceWatchers {
             }
         } else {
             self.audio = None;
+        }
+    }
+
+    pub fn ensure_privacy(&mut self, want: bool, tx: &EventSender) {
+        if want {
+            if self.privacy.is_none() {
+                self.privacy = Some(PrivacyWatch::start(tx.clone()));
+            }
+        } else {
+            self.privacy = None;
         }
     }
 }

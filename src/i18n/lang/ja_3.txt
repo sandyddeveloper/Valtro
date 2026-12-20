@@ -15,7 +15,6 @@ This is the newest	最新バージョンです
 This needs Microsoft Office or LibreOffice	Microsoft Office または LibreOffice が必要です
 Thunderstorm	雷雨
 Time's up	時間です
-Timer	タイマー
 To drag out again anywhere	どこにでもドラッグして取り出せます
 To {}  ·  {}%	{} に変換  ·  {}%
 Today	今日

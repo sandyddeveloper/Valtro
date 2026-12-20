@@ -14,7 +14,7 @@ use crate::render::device::RenderDevice;
 use crate::render::snow::{SnowSpec, WinterSnow};
 use crate::ui::painter::{TextCache, draw_on};
 
-const OVERLAP_DIP: f32 = 3.0;
+const OVERLAP_DIP: f32 = 9.5;
 
 /// Manages an unclipped sibling `SpriteVisual` anchored above `island.Offset.Y`.
 pub struct FrostCap {

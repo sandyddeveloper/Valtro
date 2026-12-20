@@ -192,6 +192,7 @@ fn data_about_page() -> Page {
         colour: Rgba(0xA0, 0x71, 0x4F, 0xFF),
         rows: vec![
             row(k!("Data folder"), k!("Settings and clipboard history live here"), Control::DataFolder),
+            row(k!("Auto-update"), k!("Download and install new releases automatically"), toggle("general", "auto_update", |c| c.general.auto_update)).apart(),
             row(k!("Updates"), "", Control::Updates),
         ],
     }

@@ -14,7 +14,7 @@ use windows::core::{BOOL, PCWSTR, Result, w};
 
 use super::draw_items::icon_scale_for;
 use super::snow::DockSnow;
-use super::types::{BarHit, BarScene, SHOULDER, flat_style, whole_px_dip};
+use super::types::{BarHit, BarScene, DockDropHint, SHOULDER, flat_style, whole_px_dip};
 use crate::config::{BarShape, BarStyle, StatusItem, TaskbarCfg, VerticalAlign, resolved_status_order};
 use crate::layout::RectI;
 use crate::monitors::MonitorInfo;
@@ -83,6 +83,7 @@ pub struct Bar {
     pub(super) style: BarStyle,
     pub(super) status_order: [StatusItem; 8],
     pub(in crate::taskbar) snow: DockSnow,
+    pub(in crate::taskbar) drop_hint: Option<DockDropHint>,
 }
 
 fn register_class() {
@@ -227,6 +228,7 @@ impl Bar {
             style,
             status_order: resolved_status_order(&cfg.status_order),
             snow: DockSnow::from_cfg(cfg),
+            drop_hint: None,
         };
         bar.place(dev)?;
         drop::accept(hwnd);

@@ -5,7 +5,7 @@ use crate::layout::RectI;
 use crate::render::snow::{SnowSpec, WinterSnow};
 use crate::taskbar::geometry::Side;
 
-const PAD_CAP_DIP: f32 = 10.0;
+const PAD_CAP_DIP: f32 = 12.0;
 
 #[derive(Clone, Copy, Debug)]
 pub struct DockSnow {
@@ -66,7 +66,7 @@ impl DockSnow {
 
     pub fn spec(self, side: Side, radius: f32, outer_cap: bool) -> SnowSpec {
         SnowSpec {
-            cap_h: if side.is_vertical() { 4.8 } else { 6.8 },
+            cap_h: if side.is_vertical() { 4.8 } else { 6.6 },
             corner_r: radius,
             frost_corners: radius > 0.0,
             density: 1.15 * self.density,
@@ -75,6 +75,7 @@ impl DockSnow {
             hover_x: self.hover_x,
             accumulation: self.acc,
             outer_cap,
+            flat_top: side == Side::Top,
         }
     }
 }

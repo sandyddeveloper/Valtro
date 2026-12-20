@@ -9,27 +9,24 @@ mod tests;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use windows::Win32::Foundation::{HWND, POINTL};
-use windows::Win32::System::Com::{CLSCTX_LOCAL_SERVER, CoCreateInstance, DVASPECT_CONTENT, FORMATETC, IDataObject, TYMED_HGLOBAL};
+use windows::Win32::System::Com::{DVASPECT_CONTENT, FORMATETC, IDataObject, TYMED_HGLOBAL};
 use windows::Win32::System::Ole::{
     CF_HDROP, DROPEFFECT, DROPEFFECT_COPY, DROPEFFECT_LINK, DROPEFFECT_NONE, IDropTarget, IDropTarget_Impl, RegisterDragDrop, ReleaseStgMedium,
     RevokeDragDrop,
 };
 use windows::Win32::System::SystemServices::MODIFIERKEYS_FLAGS;
-use windows::Win32::UI::Shell::Common::ITEMIDLIST;
-use windows::Win32::UI::Shell::{
-    ApplicationActivationManager, HDROP, IApplicationActivationManager, ILCreateFromPathW, ILFree, SEE_MASK_FLAG_NO_UI, SHCreateShellItemArrayFromIDLists,
-    SHELLEXECUTEINFOW, ShellExecuteExW,
-};
-use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
-use windows::core::{HSTRING, PCWSTR, Ref, Result, implement, w};
+use windows::Win32::UI::Shell::HDROP;
+use windows::core::{Ref, Result, implement};
 
-use super::bar::BarHit;
+use super::bar::DockDropHint;
 use super::buttons::now_ms;
+use super::drop_launch::*;
 use super::hide::Place;
 use super::pins::{self, PinTarget};
 use super::tasks::Group;
 use super::{Host, enter, winwatch};
 use crate::clipboard::watch::files_in;
+use crate::events::AppEvent;
 use crate::log;
 
 /// How long a drag rests on a running app before its window comes (ms).
@@ -140,56 +137,6 @@ pub(super) fn refuse(hwnd: HWND) {
     }
 }
 
-/// One command-line argument, quoted the way Windows programs read it.
-pub(super) fn quoted(path: &str) -> String {
-    let slashes = path.len() - path.trim_end_matches('\\').len();
-    format!("\"{path}{}\"", "\\".repeat(slashes))
-}
-
-/// Only whole paths go on a command line: never a switch, a quote or a
-/// control character.
-pub(super) fn sound(path: &str) -> bool {
-    let whole = path.starts_with(r"\\") || path.as_bytes().get(1..3) == Some(&b":\\"[..]);
-    whole && !path.chars().any(|c| c.is_control() || c == '"')
-}
-
-/// The programs and shortcuts among `files`, which can be pinned.
-pub(super) fn pinnable(files: &[String]) -> impl Iterator<Item = &String> {
-    files.iter().filter(|f| {
-        let f = f.to_lowercase();
-        f.ends_with(".exe") || f.ends_with(".lnk")
-    })
-}
-
-/// Opens `files` with a program (or a shortcut to one).
-fn open_with_program(program: &str, files: &[String]) -> bool {
-    let args: Vec<String> = files.iter().map(|f| quoted(f)).collect();
-    let (file, args) = (HSTRING::from(program), HSTRING::from(args.join(" ")));
-    let mut info = SHELLEXECUTEINFOW {
-        cbSize: size_of::<SHELLEXECUTEINFOW>() as u32,
-        fMask: SEE_MASK_FLAG_NO_UI,
-        lpFile: PCWSTR(file.as_ptr()),
-        lpParameters: PCWSTR(args.as_ptr()),
-        nShow: SW_SHOWNORMAL.0,
-        ..Default::default()
-    };
-    unsafe { ShellExecuteExW(&mut info) }.is_ok()
-}
-
-/// Opens `files` with a packaged (Store) app.
-fn open_with_app(id: &str, files: &[String]) -> Result<()> {
-    unsafe {
-        let lists: Vec<_> = files.iter().map(|f| ILCreateFromPathW(&HSTRING::from(f.as_str()))).collect();
-        let real: Vec<*const ITEMIDLIST> = lists.iter().map(|p| *p as *const ITEMIDLIST).filter(|p| !p.is_null()).collect();
-        let opened = SHCreateShellItemArrayFromIDLists(&real).and_then(|items| {
-            let m: IApplicationActivationManager = CoCreateInstance(&ApplicationActivationManager, None, CLSCTX_LOCAL_SERVER)?;
-            m.ActivateForFile(&HSTRING::from(id), &items, w!("open")).map(|_| ())
-        });
-        lists.into_iter().for_each(|p| ILFree(Some(p as *const _)));
-        opened
-    }
-}
-
 impl Host {
     fn drag_over(&mut self, hwnd: HWND, x: i32, y: i32, carried: Carried) -> DROPEFFECT {
         let Some(i) = self.bar_index(hwnd) else { return DROPEFFECT_NONE };
@@ -200,13 +147,36 @@ impl Host {
         let (x, y) = (x - self.bars[i].rect.left, y - self.bars[i].rect.top);
         let part = self.bars[i].hit(x, y);
         self.set_hover(i, part);
-        let Some(BarHit::Task(g)) = part else {
-            self.over = DragOver::default();
-            return if carried.can_pin { DROPEFFECT_LINK } else { DROPEFFECT_NONE };
+        let phone = crate::phone::connected_device().is_some();
+        let kind = classify_drop(part, carried.files, carried.can_pin, phone);
+        let next_hint = match kind {
+            DropTargetKind::Shelf => Some(DockDropHint::Shelf),
+            DropTargetKind::Phone => Some(DockDropHint::Phone),
+            _ => None,
         };
-        let Some(group) = self.bar_groups(i).get(g).cloned() else { return DROPEFFECT_NONE };
-        self.spring(&group);
-        if carried.files { DROPEFFECT_COPY } else { DROPEFFECT_NONE }
+        if self.bars[i].drop_hint != next_hint {
+            self.bars[i].drop_hint = next_hint;
+            self.bars[i].repaint(&self.dev, &self.text, &self.theme);
+        }
+        match kind {
+            DropTargetKind::App(g) => {
+                let Some(group) = self.bar_groups(i).get(g).cloned() else { return DROPEFFECT_NONE };
+                self.spring(&group);
+                DROPEFFECT_COPY
+            }
+            DropTargetKind::Pin => {
+                self.over = DragOver::default();
+                DROPEFFECT_LINK
+            }
+            DropTargetKind::Shelf | DropTargetKind::Phone => {
+                self.over = DragOver::default();
+                DROPEFFECT_COPY
+            }
+            DropTargetKind::None => {
+                self.over = DragOver::default();
+                DROPEFFECT_NONE
+            }
+        }
     }
 
     /// A drag resting on a running app brings its window forward.
@@ -225,6 +195,9 @@ impl Host {
     fn drag_left(&mut self, hwnd: HWND) {
         self.over = DragOver::default();
         if let Some(i) = self.bar_index(hwnd) {
+            if self.bars[i].drop_hint.take().is_some() {
+                self.bars[i].repaint(&self.dev, &self.text, &self.theme);
+            }
             self.set_hover(i, None);
         }
     }
@@ -232,24 +205,37 @@ impl Host {
     fn dropped(&mut self, hwnd: HWND, x: i32, y: i32, files: &[String]) {
         let files: Vec<String> = files.iter().filter(|f| sound(f)).cloned().collect();
         let Some(i) = self.bar_index(hwnd) else { return };
+        if self.bars[i].drop_hint.take().is_some() {
+            self.bars[i].repaint(&self.dev, &self.text, &self.theme);
+        }
         if files.is_empty() {
             return;
         }
-        match self.bars[i].hit(x - self.bars[i].rect.left, y - self.bars[i].rect.top) {
-            Some(BarHit::Task(g)) => {
+        let part = self.bars[i].hit(x - self.bars[i].rect.left, y - self.bars[i].rect.top);
+        let can_pin = pinnable(&files).next().is_some();
+        let phone = crate::phone::connected_device().is_some();
+        match classify_drop(part, true, can_pin, phone) {
+            DropTargetKind::App(g) => {
                 if let Some(group) = self.bar_groups(i).get(g).cloned()
                     && !self.open_files(&group, &files)
                 {
                     log::debug("taskbar: dropped files failed to open");
                 }
             }
-            _ => {
+            DropTargetKind::Pin => {
                 let list = self.cfg.pinned.clone().unwrap_or_default();
                 let new = pinnable(&files).fold(list.clone(), |l, f| pins::pinned_with(&l, f));
                 if new != list {
                     self.set_pinned(new);
                 }
             }
+            DropTargetKind::Phone => {
+                self.tx.send(AppEvent::DockDrop { files, phone: true });
+            }
+            DropTargetKind::Shelf => {
+                self.tx.send(AppEvent::DockDrop { files, phone: false });
+            }
+            DropTargetKind::None => {}
         }
     }
 

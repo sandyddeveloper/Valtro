@@ -30,7 +30,9 @@ impl App {
         let p = self.cfg.current.popups.clone();
         let hwnd = self.hwnd();
         let t = &self.cfg.current.taskbar;
-        self.sources.ensure_audio(p.volume || p.mic || (t.enabled && t.mic), &self.tx);
+        self.sources.ensure_audio(p.volume || p.mic || (t.enabled && t.mic) || self.cfg.current.island.privacy_bar, &self.tx);
+        self.sources.ensure_privacy(self.cfg.current.island.privacy_bar, &self.tx);
+        if !self.cfg.current.island.privacy_bar { self.privacy = Default::default(); }
         if p.caps_lock != self.sources.caps_registered {
             if p.caps_lock {
                 self.sources.caps_registered = sources::register_caps_lock(hwnd).is_ok();
@@ -70,6 +72,7 @@ impl App {
         self.update_volume_keys();
         self.update_daily();
         update::sync(self.cfg.current.general.updates, &self.tx);
+        self.try_auto_install();
         self.update_hotkeys();
         if !self.cfg.current.preview.enabled {
             self.preview = None;
@@ -151,7 +154,9 @@ impl App {
     }
 
     pub(super) fn on_wallpaper_colours(&mut self) {
-        if self.cfg.reload(&self.config_text).is_ok() && self.cfg.current.theme == config::WALLPAPER_THEME {
+        if self.cfg.reload(&self.config_text).is_ok()
+            && (self.cfg.current.theme == config::WALLPAPER_THEME || self.cfg.current.general.chameleon)
+        {
             self.apply_config();
         }
         crate::settings::window::reread();
@@ -169,9 +174,25 @@ impl App {
     }
 
     pub(super) fn look_at_wallpaper(&self, changed: bool) {
-        if self.cfg.current.theme == config::WALLPAPER_THEME {
+        if self.cfg.current.theme == config::WALLPAPER_THEME || self.cfg.current.general.chameleon {
             crate::wallpaper::colours::look(changed, self.tx.clone());
         }
+    }
+
+    pub(super) fn sync_ambient_weather(&self) {
+        let want = self.cfg.current.island.effect == crate::config::AmbientEffect::Auto
+            || self.cfg.current.taskbar.effect == crate::config::AmbientEffect::Auto;
+        let place = self.cfg.current.widgets.place.trim();
+        if !want || place.is_empty() || !crate::render::snow::WinterSnow::weather_needs_refresh() {
+            return;
+        }
+        static ASKED: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
+        let mut guard = ASKED.lock().unwrap_or_else(|e| e.into_inner());
+        if guard.is_some_and(|t| t.elapsed() < std::time::Duration::from_secs(60)) {
+            return;
+        }
+        *guard = Some(std::time::Instant::now());
+        crate::widgets::weather::fetch(place.to_string(), self.tx.clone());
     }
 
     pub(super) fn apply_autostart(&self) {
@@ -214,6 +235,8 @@ impl App {
         self.refresh_monitor();
         self.apply_visibility();
         self.update_sources();
+        self.look_at_wallpaper(false);
+        self.sync_ambient_weather();
         self.redraw();
     }
 

@@ -15,7 +15,6 @@ This is the newest	Es la versión más reciente
 This needs Microsoft Office or LibreOffice	Esto requiere Microsoft Office o LibreOffice
 Thunderstorm	Tormenta
 Time's up	Se acabó el tiempo
-Timer	Temporizador
 To drag out again anywhere	Para arrastrar de nuevo a cualquier sitio
 To {}  ·  {}%	A {}  ·  {}%
 Today	Hoy

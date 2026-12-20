@@ -94,6 +94,7 @@ impl App {
     pub(super) fn on_foreground(&mut self) {
         let new = self.compute_presence();
         if new == self.presence {
+            self.raise_above_cover();
             return;
         }
         let was_hidden = self.presence == Presence::Hidden;
@@ -123,9 +124,14 @@ impl App {
         }
         let _ = self.visual.set_bars(None);
         self.apply_visibility();
+        self.raise_above_cover();
     }
 
     pub(super) fn on_poll(&mut self) {
+        self.try_auto_install();
+        if taskbar::tuck::external_topmost_active() {
+            self.raise_above_cover();
+        }
         let mut pt = POINT::default();
         if unsafe { GetCursorPos(&mut pt) }.is_err() {
             return;
@@ -212,15 +218,31 @@ impl App {
     }
 
     pub(super) fn on_update(&mut self, s: Status) {
-        let version = match &s {
-            Status::Ready(o) => o.version.clone(),
-            _ => String::new(),
+        let ready = match &s {
+            Status::Ready(o) => Some(o.version.clone()),
+            _ => None,
         };
-        if update::note(s) {
+        if update::note(s) && !self.try_auto_install()
+            && let Some(version) = ready
+        {
             self.note(GLYPH_UPDATE, tr("Update ready"), &trf("{}: open the island and click Update", &[&version]));
         }
         crate::settings::window::refresh();
         self.redraw();
+    }
+
+    /// Automatically starts `--update` when `[general].auto_update` is enabled and the user isn't mid-call or typing.
+    pub(super) fn try_auto_install(&mut self) -> bool {
+        if !self.cfg.current.general.auto_update || self.paused || self.size == SizeClass::Expanded || self.privacy_active() {
+            return false;
+        }
+        let Status::Ready(offer) = update::status() else { return false };
+        if !update::should_auto_install(&offer.version) {
+            return false;
+        }
+        update::mark_auto_attempted(&offer.version);
+        self.install_update();
+        true
     }
 
     pub(super) fn on_identity(&mut self, how: &Outcome) {

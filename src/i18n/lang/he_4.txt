@@ -86,14 +86,12 @@ Snowfall	שלג
 Animated falling snow and frosted ice cap on the island	שלג מונפש וציפוי כפור באי
 Animated falling snow and frosted ice cap on the dock	שלג מונפש וציפוי כפור במעגן
 Blizzard	סופת שלגים
-Cherry blossoms	פריחת הדובדבן
 Copy link	העתק קישור
 Downloading {} file(s)…	מוריד {} קבצים…
 Effect density	צפיפות אפקט
 Effect wind	רוח אפקט
 Filter files…	סנן קבצים…
 Filter {}…	סנן {}…
-Frost only	כפור בלבד
 Horizontal drift velocity for falling particles	מהירות סחיפה אופקית לחלקיקים
 Mixer	מיקסר
 Particle amount and outer snow ridge thickness	כמות חלקיקים ועובי שכבת השלג
@@ -102,11 +100,9 @@ Save	שמור
 Scan with phone camera	סרוק עם מצלמת הטלפון
 Select all	בחר הכל
 Share QR	שתף QR
-Snow, blizzard, frost only, warm embers, or cherry blossoms	שלג, סופה, כפור, גחלים או פריחת דובדבן
 Transfer cancelled	ההעברה בוטלה
 Type a prompt, then pick an AI…	הקלד הנחיה ובחר בינה מלאכותית…
 Up	למעלה
-Warm embers	גחלים חמות
 Weather effect	אפקט מזג אוויר
 Works in Safari or Chrome on same Wi-Fi	עובד ב-Safari או Chrome באותו Wi-Fi
 Apps & Folders layout	פריסת אפליקציות ותיקיות
@@ -127,3 +123,45 @@ No matching Desktop items	לא נמצאו פריטים תואמים בשולחן
 Search Desktop apps & folders	חפש אפליקציות ותיקיות
 Show Desktop items in a grid modal or a vertical list	הצג פריטי שולחן עבודה בחלון רשת או ברשימה אנכית
 Vertical	אנכי
+Adapts accent and glass highlights to match your desktop wallpaper	מתאים את צבע ההדגשה והזכוכית לטפט שולחן העבודה
+Blossoms	פריחה
+Chameleon wallpaper accent	צבע הדגשה תואם טפט (זיקית)
+Drop to File Shelf	שחרר למדף הקבצים
+Embers	גחלים
+Frost	כפור
+Saved to File Shelf	נשמר במדף הקבצים
+Send to Phone	שלח לטלפון
+Sending to Phone	שולח לטלפון
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	שלג, סופה, גשם, כפור, גחלים, פריחה או סנכרון מזג אוויר חי
+{} file(s)	{} קבצים
+Bot L	תחתון שמ׳
+Bot R	תחתון ימ׳
+Break	הפסקה
+Cam	מצלמה
+Cam & Mic	מצלמה ומיקרופון
+Center	מרכז
+Desktop {}	שולחן {}
+Focus	מיקוד
+Focus 25/5	מיקוד 25/5
+Focus: {}	מיקוד: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	נוריות מצלמה/מיקרופון וכפתור השתקה מהיר בגלולה הסגורה
+Left 1/3	שמאל 1/3
+Left 2/3	שמאל 2/3
+Left-side button to switch desktops and snap windows	כפתור צד שמאלי למעבר שולחנות עבודה והצמדת חלונות
+Max	מלא
+Mic	מיקרופון
+Mid 1/3	אמצע 1/3
+No active window	אין חלון פעיל
+Privacy dot & meeting mute	נקודת פרטיות והשתקה מהירה
+Right 1/3	ימין 1/3
+Snap window	הצמד חלון
+Top L	עליון שמ׳
+Top R	עליון ימ׳
+Workspaces	סביבות עבודה
+Workspaces & Window Snap	סביבות עבודה והצמדה
+{} · {}	{} · {}
+Auto-update	עדכון אוטומטי
+Checked at {}	נבדק ב-{}
+Download and install new releases automatically	הורד והתקן גרסאות חדשות אוטומטית
+Downloading {}	מוריד את {}
+Downloading {} ({}%)	מוריד את {} ({}%)

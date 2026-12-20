@@ -42,7 +42,6 @@ This is the newest	En yeni sürümü kullanıyorsunuz
 This needs Microsoft Office or LibreOffice	Bunun için Microsoft Office veya LibreOffice gerekir
 Thunderstorm	Gök gürültülü fırtına
 Time's up	Süre doldu
-Timer	Zamanlayıcı
 To drag out again anywhere	İstediğiniz yere yeniden sürüklemek için
 To {}  ·  {}%	{} biçimine  ·  %{}
 Today	Bugün

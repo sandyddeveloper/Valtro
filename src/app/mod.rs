@@ -11,6 +11,7 @@ mod events;
 mod glide_input;
 mod keyboard;
 mod live_draw;
+mod pill_live;
 mod pointer;
 mod popups_flow;
 mod presence_loop;
@@ -95,6 +96,7 @@ pub struct App {
     /// Popups that wait until the island can show them.
     waiting: Vec<PopupKind>,
     sources: SourceWatchers,
+    privacy: crate::controls::privacy::PrivacySnapshot,
     /// Opened from elsewhere: give the pointer until this tick (ms) to arrive.
     held_until: Option<u64>,
     preview: Option<Preview>,
@@ -164,6 +166,7 @@ impl App {
             popups: PopupQueue::default(),
             waiting: Vec::new(),
             sources: SourceWatchers::default(),
+            privacy: crate::controls::privacy::PrivacySnapshot::default(),
             held_until: None,
             preview: None,
             picker: None,
@@ -190,6 +193,7 @@ impl App {
         }
         app.apply_autostart();
         app.look_at_wallpaper(false);
+        app.sync_ambient_weather();
         match update::finish() {
             Some(Finished::New) => app.note(GLYPH_UPDATE, crate::i18n::tr("Updated"), &crate::i18n::trf("This is Valtro {}", &[&env!("CARGO_PKG_VERSION")])),
             Some(Finished::Not) => app.push_popup(PopupKind::Error(crate::i18n::tr("The update couldn't be put in place. Nothing has changed.").into())),

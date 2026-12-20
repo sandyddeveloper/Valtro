@@ -192,3 +192,13 @@ fn clean_desktop_and_apps_modal_defaults_and_parse() {
     assert_eq!(AppsLayout::Modal.as_str(), "modal");
     assert_eq!(AppsLayout::Vertical.as_str(), "vertical");
 }
+
+#[test]
+fn privacy_bar_and_workspaces_default_on_and_parse() {
+    let def = parse("").unwrap();
+    assert!(def.island.privacy_bar);
+    assert!(def.taskbar.workspaces);
+    let custom = parse("[island]\nprivacy_bar = false\n[taskbar]\nworkspaces = false\n").unwrap();
+    assert!(!custom.island.privacy_bar);
+    assert!(!custom.taskbar.workspaces);
+}

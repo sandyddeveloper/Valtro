@@ -105,11 +105,13 @@ pub enum SortBy {
 pub struct General {
     pub start_with_windows: bool,
     pub updates: bool,
+    pub auto_update: bool,
     pub show_tray_icon: bool,
     pub follow: FollowMode,
     pub fixed_monitor: Option<String>,
     pub language: String,
     pub windows_accent: bool,
+    pub chameleon: bool,
 }
 
 impl Default for General {
@@ -117,11 +119,13 @@ impl Default for General {
         Self {
             start_with_windows: true,
             updates: true,
+            auto_update: true,
             show_tray_icon: true,
             follow: FollowMode::Follow,
             fixed_monitor: None,
             language: crate::i18n::SYSTEM.to_string(),
             windows_accent: false,
+            chameleon: false,
         }
     }
 }
@@ -135,9 +139,11 @@ pub enum AmbientEffect {
     #[default]
     Snowfall,
     Blizzard,
+    Rain,
     FrostOnly,
     Embers,
     Blossoms,
+    Auto,
 }
 
 impl AmbientEffect {
@@ -145,9 +151,11 @@ impl AmbientEffect {
         match self {
             AmbientEffect::Snowfall => "snowfall",
             AmbientEffect::Blizzard => "blizzard",
+            AmbientEffect::Rain => "rain",
             AmbientEffect::FrostOnly => "frost_only",
             AmbientEffect::Embers => "embers",
             AmbientEffect::Blossoms => "blossoms",
+            AmbientEffect::Auto => "auto",
         }
     }
 }
@@ -185,6 +193,7 @@ pub struct IslandCfg {
     pub effect: AmbientEffect,
     pub snow_wind: f32,
     pub snow_density: f32,
+    pub privacy_bar: bool,
 }
 
 impl IslandCfg {
@@ -225,6 +234,7 @@ impl Default for IslandCfg {
             effect: AmbientEffect::Snowfall,
             snow_wind: 0.0,
             snow_density: 1.0,
+            privacy_bar: true,
         }
     }
 }

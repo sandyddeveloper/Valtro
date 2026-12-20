@@ -15,7 +15,6 @@ This is the newest	Esta é a versão mais recente
 This needs Microsoft Office or LibreOffice	Isso requer o Microsoft Office ou o LibreOffice
 Thunderstorm	Tempestade
 Time's up	Tempo esgotado
-Timer	Temporizador
 To drag out again anywhere	Para arrastar de novo para qualquer lugar
 To {}  ·  {}%	Para {}  ·  {}%
 Today	Hoje

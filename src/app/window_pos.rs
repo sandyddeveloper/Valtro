@@ -9,7 +9,7 @@ use crate::config::{Config, FollowMode, IslandCfg, Shape};
 use crate::layout::{RectI, SizeClass, corner_radius, frame_rect, island_rect, island_size_dip, shoulder_dip};
 use crate::log;
 use crate::monitors::{self, MonitorInfo};
-use crate::presence::{Presence, catch_zone, closed_click_through, hover_zone, unseen};
+use crate::presence::{Presence, catch_zone, closed_click_through, hover_zone};
 use crate::render::shoulder::Edge;
 use crate::taskbar;
 use crate::window::overlay;
@@ -29,12 +29,12 @@ impl App {
 
     /// Moves/resizes the island to `size` on the current monitor.
     pub fn place(&mut self, size: SizeClass, animate: bool) -> Result<()> {
+        let seen = self.rest_is_seen(size);
         let island = &self.cfg.current.island;
         let scale = self.monitor.scale;
         let area = self.island_area();
         let target = island_rect(area, scale, island, size);
         let (radius, hang, shoulder) = shape_of(island, size, scale);
-        let seen = !unseen(size, self.is_live(), island.idle);
         let tsize = Vector2 { x: target.width() as f32, y: target.height() as f32 };
         let frame = frame_rect(area, scale, island);
         let moved = self.window_rect != frame;
@@ -58,6 +58,7 @@ impl App {
         self.target_rect = target;
         self.area = area;
         self.sync_closed_input(!self.shrinking);
+        self.raise_above_cover();
         self.keep_room();
         self.update_volume_keys();
         Ok(())
@@ -96,6 +97,13 @@ impl App {
         }
     }
 
+    /// Re-raises a visible island above external covering windows without activating it.
+    pub(super) fn raise_above_cover(&self) {
+        if should_raise_island(self.paused, self.presence, self.idle_hidden(), monitors::game_holds_screen()) {
+            let _ = taskbar::tuck::raise_hwnd_above_cover(self.hwnd(), self.target_rect, self.monitor.rect);
+        }
+    }
+
     fn move_window(&mut self, r: RectI) -> Result<()> {
         unsafe {
             SetWindowPos(self.hwnd(), Some(HWND_TOPMOST), r.left, r.top, r.width(), r.height(), SWP_NOACTIVATE)?;
@@ -105,7 +113,7 @@ impl App {
     }
 
     pub(super) fn idle_hidden(&self) -> bool {
-        !allows_island_action(self.paused, self.presence) || unseen(self.size, self.is_live(), self.cfg.current.island.idle)
+        !allows_island_action(self.paused, self.presence) || !self.rest_is_seen(self.size)
     }
 
     /// The window has room for the open island. Only the pill should catch clicks when closed.
@@ -118,9 +126,19 @@ impl App {
         } else if self.size.is_popup() {
             app_of_popup(self.popups.current(Self::now_ms())).is_none()
         } else {
-            closed_click_through(self.cfg.current.island.open_on, false, self.idle_hidden())
+            closed_click_through(self.cfg.current.island.open_on, self.has_closed_controls(), self.idle_hidden())
         };
-        let region = (!through && self.size != SizeClass::Expanded).then(|| island_region(self.target_rect, self.window_rect));
+        let mut region = (!through && self.size != SizeClass::Expanded).then(|| island_region(self.target_rect, self.window_rect));
+        let island = &self.cfg.current.island;
+        if let Some(r) = region.as_mut()
+            && island.snow
+            && island.shape == Shape::Floating
+            && island.top_offset >= 4.0
+            && island.effect != crate::config::AmbientEffect::Embers
+        {
+            let pad = (island.top_offset * self.monitor.scale).ceil() as i32;
+            r.top = (r.top - pad).max(0);
+        }
         overlay::set_click_through(hwnd, through);
         overlay::set_region(hwnd, region);
     }
@@ -191,6 +209,10 @@ pub(super) fn shape_of(island: &IslandCfg, size: SizeClass, scale: f32) -> (f32,
 
 pub(super) fn comes_to_front(size: SizeClass, game_holds_screen: bool) -> bool {
     !game_holds_screen && (size == SizeClass::Expanded || size.is_popup())
+}
+
+pub(super) fn should_raise_island(paused: bool, presence: Presence, idle_hidden: bool, game_holds: bool) -> bool {
+    !paused && presence != Presence::Hidden && (!idle_hidden || presence == Presence::FullscreenClock) && !game_holds
 }
 
 pub(super) fn choose_monitor(cfg: &Config) -> Option<MonitorInfo> {

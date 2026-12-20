@@ -34,13 +34,18 @@ impl App {
     pub(super) fn rest_size(&self) -> SizeClass {
         let island = &self.cfg.current.island;
         let wide_music = island.music_title || (self.cfg.current.music.lyrics && self.cfg.current.music.closed_lyrics);
-        rest_size(self.presence, self.is_live(), island.idle, island.music_line, wide_music)
+        app_rest_size(self.presence, self.is_live(), island.idle, island.music_line, wide_music, self.privacy_active() || self.focus_active())
     }
 
-    fn rest_changed(&self) -> bool {
+    pub(super) fn rest_is_seen(&self, size: SizeClass) -> bool {
+        let active = self.privacy_active() || self.focus_active();
+        app_rest_seen(self.presence, size, self.is_live(), self.cfg.current.island.idle, active)
+    }
+
+    pub(super) fn rest_changed(&self) -> bool {
         let closed = self.size != SizeClass::Expanded && !self.size.is_popup();
         let rest = self.rest_size();
-        let seen = !unseen(rest, self.is_live(), self.cfg.current.island.idle);
+        let seen = self.rest_is_seen(rest);
         closed && !self.paused && self.presence != crate::presence::Presence::Hidden && (self.size != rest || self.visual.is_seen() != seen)
     }
 
@@ -48,10 +53,19 @@ impl App {
         if !self.rest_changed() {
             return;
         }
-        let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        let was_seen = self.visual.is_seen();
+        let before_anims = self.shape_animations;
+        if was_seen {
+            let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        }
         let _ = self.visual.set_bars(None);
         if let Err(e) = self.place(self.rest_size(), true) {
             log::debug(&format!("rest size failed: {e}"));
+            return;
+        }
+        if !was_seen || self.shape_animations == before_anims {
+            self.redraw();
+            let _ = self.visual.fade_content(1.0, FADE_IN_MS, 0);
         }
     }
 
@@ -249,4 +263,38 @@ pub(super) fn first_tab(active: usize, music: Option<usize>, calendar: Option<us
 
 pub(super) fn controls_action(notch_can: bool) -> ControlsAction {
     if notch_can { ControlsAction::Notch } else { ControlsAction::WindowsQuickSettings }
+}
+
+/// Resolves the closed pill size, waking slim/line/hidden pills while a sensor or focus timer is active.
+pub(super) fn app_rest_size(presence: crate::presence::Presence, live: bool, idle: config::Idle, music_line: bool, wide_music: bool, active: bool) -> SizeClass {
+    let base = rest_size(presence, live, idle, music_line, wide_music);
+    if active && presence != crate::presence::Presence::Hidden {
+        return if !live { SizeClass::Idle } else if base == SizeClass::Slim { SizeClass::Collapsed } else { base };
+    }
+    base
+}
+
+/// Resolves closed-pill visibility so active privacy/focus indicators override `Idle::Hidden`.
+pub(super) fn app_rest_seen(presence: crate::presence::Presence, rest: SizeClass, live: bool, idle: config::Idle, active: bool) -> bool {
+    (active && presence != crate::presence::Presence::Hidden && rest != SizeClass::Slim) || !unseen(rest, live, idle)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::presence::Presence;
+
+    #[test]
+    fn privacy_or_focus_wakes_slim_line_and_hidden_idle_pills() {
+        for idle in [config::Idle::Clock, config::Idle::Line, config::Idle::Hidden] {
+            assert_eq!(app_rest_size(Presence::Slim, false, idle, true, false, true), SizeClass::Idle);
+            assert_eq!(app_rest_size(Presence::Slim, true, idle, true, false, true), SizeClass::Collapsed);
+            assert!(app_rest_seen(Presence::Slim, SizeClass::Idle, false, idle, true));
+        }
+        assert_eq!(app_rest_size(Presence::Slim, false, config::Idle::Clock, false, false, false), SizeClass::Slim);
+        let h = rest_size(Presence::Hidden, false, config::Idle::Clock, false, false);
+        assert_eq!(app_rest_size(Presence::Hidden, false, config::Idle::Clock, false, false, true), h);
+        assert!(!app_rest_seen(Presence::Slim, SizeClass::Slim, false, config::Idle::Hidden, false));
+        assert_eq!(app_rest_seen(Presence::Hidden, h, false, config::Idle::Hidden, true), !unseen(h, false, config::Idle::Hidden));
+    }
 }

@@ -15,7 +15,6 @@ This is the newest	C'est la version la plus récente
 This needs Microsoft Office or LibreOffice	Microsoft Office ou LibreOffice est nécessaire
 Thunderstorm	Orage
 Time's up	Temps écoulé
-Timer	Minuteur
 To drag out again anywhere	Pour les faire glisser à nouveau n'importe où
 To {}  ·  {}%	Vers {}  ·  {} %
 Today	Aujourd'hui

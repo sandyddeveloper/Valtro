@@ -172,7 +172,7 @@ General	Général
 Get LibreOffice	Obtenir LibreOffice
 Getting today's pictures…	Récupération des images du jour…
 Ghibli	Ghibli
-GitHub couldn't be asked	Impossible de contacter GitHub
+GitHub couldn't be reached	Impossible de contacter GitHub
 Glass	Verre
 Google Calendar, Outlook or Todoist, by their secret link	Google Agenda, Outlook ou Todoist, via leur lien secret
 Graphite	Graphite

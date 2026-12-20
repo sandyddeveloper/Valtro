@@ -291,9 +291,8 @@ impl ControlsPanel {
         }
         if let Some(e) = &st.error {
             p.text(tr(e), RectF { x, w: r.x + r.w - x - 30.0, ..r }, &TextStyle { size: 11.0, color: DANGER, ..TextStyle::default() });
-        }
-        let gear = RectF { x: r.x + r.w - 26.0, w: 26.0, ..r };
-        p.icon(GLYPH_GEAR, gear, 13.0, theme.subtext);
+        } else if let Some(s) = self.privacy.summary() { super::tiles::draw_privacy_chip(p, RectF { x, w: (r.x + r.w - x - 30.0).max(0.0), ..r }, &s, &self.privacy, hits); }
+        let gear = RectF { x: r.x + r.w - 26.0, w: 26.0, ..r }; p.icon(GLYPH_GEAR, gear, 13.0, theme.subtext);
         hits.push(HitRegion { rect: gear, action: Action::Ctl(CtlAction::Settings), drag: false });
     }
 }

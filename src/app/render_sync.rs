@@ -15,7 +15,7 @@ use crate::ui::tabs::{draw_tabs, draw_update};
 use crate::update::{self, Status};
 
 use super::App;
-use super::constants::{BAR_WAKE_MS, COUNTDOWN_MS, HOVER_ALPHA, LIVE_ART, LIVE_BARS_H, LIVE_BARS_W, LIVE_PAD, SNOW_MS, TIMER_IDLE, TIMER_LYRIC, TIMER_SNOW, TIMER_TICK};
+use super::constants::{BAR_WAKE_MS, COUNTDOWN_MS, HOVER_ALPHA, LIVE_BARS_H, LIVE_BARS_W, LIVE_PAD, SNOW_MS, TIMER_IDLE, TIMER_LYRIC, TIMER_SNOW, TIMER_TICK};
 pub(super) use super::live_draw::*;
 
 impl App {
@@ -42,11 +42,11 @@ impl App {
         let snow_now = if snow_on { WinterSnow::now_ms() } else { 0 };
         let outer_cap = snow_on
             && island_cfg.shape == crate::config::Shape::Floating
-            && island_cfg.top_offset >= 5.5
+            && island_cfg.top_offset >= 4.0
             && island_cfg.effect != crate::config::AmbientEffect::Embers;
         let snow_spec = SnowSpec {
-            cap_h: if size == SizeClass::Expanded { 7.6 } else { 5.2 },
-            corner_r: if size == SizeClass::Expanded { island_cfg.radius_expanded } else { island_cfg.radius_collapsed },
+            cap_h: if size == SizeClass::Expanded { 6.6 } else { 4.8 },
+            corner_r: crate::layout::corner_radius(island_cfg, size, 1.0),
             frost_corners: true,
             density: if size == SizeClass::Expanded { 1.15 } else { 1.0 } * island_cfg.snow_density,
             effect: island_cfg.effect,
@@ -54,6 +54,7 @@ impl App {
             hover_x: self.hover_x,
             accumulation: self.snow_acc,
             outer_cap,
+            flat_top: island_cfg.shape == crate::config::Shape::Hanging,
         };
         let active = self.active;
         let marker = self.ptr.tab_slide.frame(Self::now_ms());
@@ -64,7 +65,10 @@ impl App {
         self.follow_music_colour(live.as_ref().filter(|l| l.art.is_some()).map(|l| l.color));
         let clock_on = self.cfg.current.music.clock;
         let clock_scale = self.cfg.current.island.clock_scale();
+        let was_closed_hits = self.has_closed_controls();
+        let privacy_opt = self.cfg.current.island.privacy_bar.then_some(&self.privacy);
         let panels = &mut self.panels;
+        let cv = panels.iter().find_map(|p| p.countdown_view());
         let mut hits = Vec::new();
         let mut shapes = Vec::new();
         let res = draw_on(self.visual.content_surface(), &self.dev.dwrite, &self.text, &theme, self.monitor.scale, |p| {
@@ -88,7 +92,7 @@ impl App {
                 }
                 SizeClass::Idle => {
                     let dot = panels.iter().find_map(|p| p.strip_indicator());
-                    draw_idle(p, full, &theme, dot, panels.iter().find_map(|p| p.countdown()), clock_scale);
+                    super::pill_live::draw_idle_pill(p, full, &theme, dot, cv.as_ref(), privacy_opt, clock_scale, &mut hits);
                 }
                 SizeClass::Level | SizeClass::Popup if popup_kind.is_some() => {
                     if let Some(k) = &popup_kind {
@@ -97,30 +101,14 @@ impl App {
                 }
                 SizeClass::Collapsed | SizeClass::Music if live.is_some() => {
                     if let Some(l) = &live {
-                        let r = RectF { x: full.x + LIVE_PAD, y: (full.h - LIVE_ART) / 2.0, w: LIVE_ART, h: LIVE_ART };
-                        match &l.art {
-                            Some(bmp) => p.image(bmp, r, 7.0),
-                            None => p.icon('\u{E8D6}', r, 13.0, l.color),
-                        }
-                        match live_middle(size, clock_on) {
-                            LiveMiddle::Title => draw_live_title(p, live_title_area(full), l, &theme),
-                            LiveMiddle::Clock => {
-                                let dot = panels.iter().find_map(|p| p.strip_indicator());
-                                draw_idle(p, live_title_area(full), &theme, dot, panels.iter().find_map(|p| p.countdown()), 1.0);
-                            }
-                            LiveMiddle::Empty => {}
-                        }
+                        let dot = panels.iter().find_map(|p| p.strip_indicator());
+                        super::pill_live::draw_music_pill(p, full, &theme, l, size, clock_on, dot, cv.as_ref(), privacy_opt, &mut hits);
                     }
                 }
                 SizeClass::Level | SizeClass::Popup => {}
                 SizeClass::Collapsed | SizeClass::Music => {
                     let indicators: Vec<_> = panels.iter().filter_map(|p| p.strip_indicator()).collect();
-                    let widths: Vec<f32> = indicators.iter().map(|i| indicator_width(p, i, 16.0).max(16.0)).collect();
-                    let mut x = full.x + full.w - 14.0 - widths.iter().sum::<f32>();
-                    for (ind, w) in indicators.iter().zip(widths) {
-                        draw_indicator(p, ind, RectF { x, y: 0.0, w, h: full.h }, 11.0, theme.accent);
-                        x += w;
-                    }
+                    super::pill_live::draw_collapsed_pill(p, full, &theme, &indicators, cv.as_ref(), privacy_opt, &mut hits);
                 }
             }
             if snow_on {
@@ -144,6 +132,9 @@ impl App {
         }
         let seen = crate::ui::scroll::take();
         self.hits = hits;
+        if self.size != SizeClass::Expanded && (reset_timers || was_closed_hits != self.has_closed_controls()) {
+            self.sync_closed_input(!self.shrinking);
+        }
         self.ptr.hover.set_shapes(shapes);
         self.apply_hover();
         self.sync_scrollbar(seen, false);
@@ -243,7 +234,9 @@ impl App {
 
     fn shows_clock(&self) -> bool {
         let live = self.panels.iter().any(|p| p.live().is_some());
+        let counting = self.panels.iter().any(|p| p.countdown_view().is_some() || p.countdown().is_some());
         self.size == SizeClass::Idle
+            || (self.size == SizeClass::Collapsed && counting)
             || (matches!(self.size, SizeClass::Collapsed | SizeClass::Music) && live && live_middle(self.size, self.cfg.current.music.clock) == LiveMiddle::Clock)
     }
 

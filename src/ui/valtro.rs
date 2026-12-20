@@ -3,12 +3,6 @@
 use std::f32::consts::PI;
 
 use windows::Foundation::Numerics::Vector2;
-use windows::Win32::Graphics::Direct2D::Common::{
-    D2D1_COLOR_F, D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_END_CLOSED, D2D1_GRADIENT_STOP,
-};
-use windows::Win32::Graphics::Direct2D::{
-    D2D1_EXTEND_MODE_CLAMP, D2D1_GAMMA_2_2, D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES, ID2D1RenderTarget,
-};
 
 use crate::config::Rgba;
 use crate::layout::RectF;
@@ -30,7 +24,7 @@ pub fn draw_badge(p: &mut Painter, r: RectF) {
 
     // 1. Subtle back orbital arc behind the arms
     let orb_b = orbit_arc(256.0, 286.0, -18.5, 212.0, 58.0, 206.0, 53.0, -4.0, PI, 1.93 * PI, 16, &xf);
-    fill_grad(p, &orb_b, xf(70.0, 300.0), xf(440.0, 195.0), &[(0.0, (0x46, 0x2A, 0xD7, 0x00)), (0.45, (0x54, 0x3A, 0xEC, 0x88)), (1.0, (0x54, 0x3A, 0xEC, 0x00))]);
+    fill_grad(p, &orb_b, xf(70.0, 300.0), xf(440.0, 195.0), &[(0.0, Rgba(0x46, 0x2A, 0xD7, 0x00)), (0.45, Rgba(0x54, 0x3A, 0xEC, 0x88)), (1.0, Rgba(0x54, 0x3A, 0xEC, 0x00))]);
 
     // 2. Left & stem silver-indigo V arm
     let left_arm = round_poly(
@@ -39,7 +33,7 @@ pub fn draw_badge(p: &mut Painter, r: RectF) {
         8,
         &xf,
     );
-    fill_grad(p, &left_arm, xf(88.0, 142.0), xf(262.0, 375.0), &[(0.0, (0xFF, 0xFF, 0xFF, 0xFF)), (0.48, (0xEE, 0xF0, 0xFC, 0xFF)), (1.0, (0xC2, 0xC8, 0xEE, 0xFF))]);
+    fill_grad(p, &left_arm, xf(88.0, 142.0), xf(262.0, 375.0), &[(0.0, Rgba(0xFF, 0xFF, 0xFF, 0xFF)), (0.48, Rgba(0xEE, 0xF0, 0xFC, 0xFF)), (1.0, Rgba(0xC2, 0xC8, 0xEE, 0xFF))]);
 
     // 3. Detached electric-violet right wing
     let right_wing = round_poly(
@@ -48,7 +42,7 @@ pub fn draw_badge(p: &mut Painter, r: RectF) {
         8,
         &xf,
     );
-    fill_grad(p, &right_wing, xf(250.0, 256.0), xf(398.0, 142.0), &[(0.0, (0x34, 0x20, 0xD0, 0xFF)), (0.55, (0x54, 0x3E, 0xF6, 0xFF)), (1.0, (0x7C, 0x6E, 0xFF, 0xFF))]);
+    fill_grad(p, &right_wing, xf(250.0, 256.0), xf(398.0, 142.0), &[(0.0, Rgba(0x34, 0x20, 0xD0, 0xFF)), (0.55, Rgba(0x54, 0x3E, 0xF6, 0xFF)), (1.0, Rgba(0x7C, 0x6E, 0xFF, 0xFF))]);
 
     // 4. Front orbit swoosh crossing the lower stem
     let orb_f = orbit_arc(256.0, 286.0, -18.5, 212.0, 58.0, 200.0, 48.0, -11.0, -0.14, 0.97 * PI, 24, &xf);
@@ -57,7 +51,7 @@ pub fn draw_badge(p: &mut Painter, r: RectF) {
         &orb_f,
         xf(66.0, 336.0),
         xf(446.0, 212.0),
-        &[(0.0, (0x4A, 0x2B, 0xE0, 0x20)), (0.20, (0x70, 0x59, 0xFF, 0xFF)), (0.50, (0xF8, 0xF8, 0xFF, 0xFF)), (0.76, (0x8C, 0x7C, 0xFF, 0xFF)), (1.0, (0x58, 0x42, 0xEC, 0xE6))],
+        &[(0.0, Rgba(0x4A, 0x2B, 0xE0, 0x20)), (0.20, Rgba(0x70, 0x59, 0xFF, 0xFF)), (0.50, Rgba(0xF8, 0xF8, 0xFF, 0xFF)), (0.76, Rgba(0x8C, 0x7C, 0xFF, 0xFF)), (1.0, Rgba(0x58, 0x42, 0xEC, 0xE6))],
     );
 
     // 5. Upper-right 4-point star
@@ -129,34 +123,8 @@ fn star4(cx: f32, cy: f32, rx: f32, ry: f32, inner: f32, xf: &dyn Fn(f32, f32) -
     out
 }
 
-fn fill_grad(p: &mut Painter, pts: &[Vector2], from: Vector2, to: Vector2, stops: &[(f32, (u8, u8, u8, u8))]) {
-    if pts.len() < 3 {
-        return;
-    }
-    let rt: &ID2D1RenderTarget = &p.ctx;
-    let gstops: Vec<D2D1_GRADIENT_STOP> = stops
-        .iter()
-        .map(|&(position, (r, g, b, a))| D2D1_GRADIENT_STOP {
-            position,
-            color: D2D1_COLOR_F { r: r as f32 / 255.0, g: g as f32 / 255.0, b: b as f32 / 255.0, a: a as f32 / 255.0 },
-        })
-        .collect();
-    unsafe {
-        let Ok(factory) = p.ctx.GetFactory() else { return };
-        let Ok(geo) = factory.CreatePathGeometry() else { return };
-        let Ok(sink) = geo.Open() else { return };
-        sink.BeginFigure(pts[0], D2D1_FIGURE_BEGIN_FILLED);
-        sink.AddLines(&pts[1..]);
-        sink.EndFigure(D2D1_FIGURE_END_CLOSED);
-        if sink.Close().is_err() {
-            return;
-        }
-        let Ok(coll) = rt.CreateGradientStopCollection(&gstops, D2D1_GAMMA_2_2, D2D1_EXTEND_MODE_CLAMP) else { return };
-        let props = D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES { startPoint: from, endPoint: to };
-        if let Ok(brush) = p.ctx.CreateLinearGradientBrush(&props, None, &coll) {
-            p.ctx.FillGeometry(&geo, &brush, None);
-        }
-    }
+fn fill_grad(p: &mut Painter, pts: &[Vector2], from: Vector2, to: Vector2, stops: &[(f32, Rgba)]) {
+    p.fill_gradient_polygon(pts, from, to, stops);
 }
 
 #[cfg(test)]

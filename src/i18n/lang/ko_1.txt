@@ -172,7 +172,7 @@ General	일반
 Get LibreOffice	LibreOffice 받기
 Getting today's pictures…	오늘의 사진 가져오는 중…
 Ghibli	Ghibli
-GitHub couldn't be asked	GitHub에 확인할 수 없습니다
+GitHub couldn't be reached	GitHub에 확인할 수 없습니다
 Glass	유리
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook, Todoist의 비공개 링크로
 Graphite	그래파이트

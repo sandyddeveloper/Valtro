@@ -86,14 +86,12 @@ Snowfall	눈 내림
 Animated falling snow and frosted ice cap on the island	아일랜드에 내리는 눈과 서리 캡 애니메이션
 Animated falling snow and frosted ice cap on the dock	독에 내리는 눈과 서리 캡 애니메이션
 Blizzard	눈보라
-Cherry blossoms	벚꽃
 Copy link	링크 복사
 Downloading {} file(s)…	{}개 파일 다운로드 중…
 Effect density	효과 밀도
 Effect wind	바람 속도
 Filter files…	파일 필터…
 Filter {}…	{} 필터…
-Frost only	서리만
 Horizontal drift velocity for falling particles	입자 수평 이동 속도
 Mixer	믹서
 Particle amount and outer snow ridge thickness	입자 수 및 바깥쪽 눈 두께
@@ -102,11 +100,9 @@ Save	저장
 Scan with phone camera	휴대폰 카메라로 스캔
 Select all	전체 선택
 Share QR	QR 공유
-Snow, blizzard, frost only, warm embers, or cherry blossoms	눈, 눈보라, 서리, 불씨 또는 벚꽃
 Transfer cancelled	전송 취소됨
 Type a prompt, then pick an AI…	프롬프트 입력 후 AI 선택…
 Up	위로
-Warm embers	따뜻한 불씨
 Weather effect	날씨 효과
 Works in Safari or Chrome on same Wi-Fi	같은 Wi-Fi의 Safari 또는 Chrome에서 작동
 Apps & Folders layout	앱 및 폴더 레이아웃
@@ -127,3 +123,45 @@ No matching Desktop items	일치하는 바탕 화면 항목 없음
 Search Desktop apps & folders	바탕 화면 앱 및 폴더 검색
 Show Desktop items in a grid modal or a vertical list	바탕 화면 항목을 그리드 모달 또는 세로 목록으로 표시
 Vertical	세로 목록
+Adapts accent and glass highlights to match your desktop wallpaper	바탕화면 배경에 맞춰 강조 색상과 유리 광택을 조절합니다
+Blossoms	벚꽃
+Chameleon wallpaper accent	배경화면 카멜레온 강조
+Drop to File Shelf	파일 선반에 놓기
+Embers	불씨
+Frost	서리
+Saved to File Shelf	파일 선반에 저장됨
+Send to Phone	휴대폰으로 보내기
+Sending to Phone	휴대폰으로 보내는 중
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	눈, 눈보라, 비, 서리, 불씨, 벚꽃 또는 실시간 날씨 연동
+{} file(s)	파일 {}개
+Bot L	좌하단
+Bot R	우하단
+Break	휴식
+Cam	카메라
+Cam & Mic	카메라/마이크
+Center	가운데
+Desktop {}	바탕 화면 {}
+Focus	집중
+Focus 25/5	집중 25/5
+Focus: {}	집중: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	닫힌 알약에 카메라/마이크 표시등 및 빠른 음소거 칩 표시
+Left 1/3	왼쪽 1/3
+Left 2/3	왼쪽 2/3
+Left-side button to switch desktops and snap windows	데스크톱 전환 및 창 분할용 왼쪽 버튼
+Max	최대
+Mic	마이크
+Mid 1/3	중앙 1/3
+No active window	활성 창 없음
+Privacy dot & meeting mute	개인정보 표시등 및 회의 음소거
+Right 1/3	오른쪽 1/3
+Snap window	창 스냅
+Top L	좌상단
+Top R	우상단
+Workspaces	작업 공간
+Workspaces & Window Snap	작업 공간 및 창 스냅
+{} · {}	{} · {}
+Auto-update	자동 업데이트
+Checked at {}	{}에 확인됨
+Download and install new releases automatically	새 릴리스를 자동으로 다운로드하여 설치
+Downloading {}	{} 다운로드 중
+Downloading {} ({}%)	{} 다운로드 중 ({}%)

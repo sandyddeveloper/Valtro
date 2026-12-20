@@ -185,6 +185,27 @@ pub(super) fn apps_icon(p: &mut Painter, cell: RectF, color: Rgba, zoom: f32) {
     }
 }
 
+/// Crisp dual-pane split icon for Workspaces & Window Snap Presets, with an optional active desktop pill.
+pub(super) fn workspaces_icon(p: &mut Painter, cell: RectF, accent: Rgba, color: Rgba, zoom: f32, (cur, total): (usize, usize)) {
+    let w = (LOGO + 2.0) * zoom;
+    let h = LOGO * 0.85 * zoom;
+    let x0 = cell.x + (cell.w - w) / 2.0;
+    let y0 = cell.y + (cell.h - h) / 2.0;
+    let gap = 2.0 * zoom;
+    let lw = (w - gap) * 0.54;
+    let rw = w - gap - lw;
+    let hh = (h - gap) / 2.0;
+    p.round_rect(RectF { x: x0, y: y0, w: lw, h }, 2.0 * zoom, color);
+    p.round_rect(RectF { x: x0 + lw + gap, y: y0, w: rw, h: hh }, 1.6 * zoom, accent);
+    p.round_rect(RectF { x: x0 + lw + gap, y: y0 + hh + gap, w: rw, h: hh }, 1.6 * zoom, Rgba(color.0, color.1, color.2, 0xB0));
+    if total > 1 {
+        let br = RectF { x: x0 + w - 8.5, y: y0 + h - 8.5, w: 11.0, h: 11.0 };
+        p.round_rect(br, 5.5, accent);
+        let st = TextStyle { size: 7.5, weight: 700, color: Rgba(0x10, 0x10, 0x12, 0xFF), align: Align::Center, ..TextStyle::default() };
+        p.text(&cur.min(9).to_string(), br, &st);
+    }
+}
+
 /// Wi-Fi by its bars, a cable when wired, a faint Wi-Fi when offline.
 pub(super) fn net_look(n: Net, theme: &Theme) -> (char, Rgba) {
     match n {

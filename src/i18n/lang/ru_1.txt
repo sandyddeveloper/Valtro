@@ -172,7 +172,7 @@ General	Общие
 Get LibreOffice	Скачать LibreOffice
 Getting today's pictures…	Загрузка изображений дня…
 Ghibli	Ghibli
-GitHub couldn't be asked	Не удалось связаться с GitHub
+GitHub couldn't be reached	Не удалось связаться с GitHub
 Glass	Стекло
 Google Calendar, Outlook or Todoist, by their secret link	Google Календарь, Outlook или Todoist по секретной ссылке
 Graphite	Графит

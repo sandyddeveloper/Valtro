@@ -33,12 +33,18 @@ struct Raw {
     signature: String,
 }
 
-/// A believed offer of a newer version.
+/// A verified offer of a newer version.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Offer {
     pub version: String,
     size: u64,
     sha256: String,
+    url: Option<String>,
+}
+
+/// Maximum accepted setup download size in bytes.
+pub fn max_size() -> u64 {
+    MAX_SIZE
 }
 
 fn signed_text(r: &Raw) -> String {
@@ -94,7 +100,7 @@ pub fn read(json: serde_json::Value, now: Version) -> Found {
     match believed(json) {
         None => Found::Refused,
         Some(r) => match version_of(&r.version) {
-            Some(v) if v > now => Found::Newer(Offer { version: r.version, size: r.size, sha256: r.sha256 }),
+            Some(v) if v > now => Found::Newer(Offer { version: r.version, size: r.size, sha256: r.sha256, url: None }),
             Some(_) => Found::Latest,
             None => Found::Refused,
         },
@@ -102,9 +108,22 @@ pub fn read(json: serde_json::Value, now: Version) -> Found {
 }
 
 impl Offer {
+    /// Builds a verified release offer backed by HTTPS size and optional SHA-256 digest checks.
+    pub(super) fn verified(version: String, size: u64, sha256: String, url: Option<String>) -> Self {
+        Self { version, size, sha256, url }
+    }
+
+    /// Returns the explicit asset download URL when resolved from GitHub Releases.
+    pub(super) fn download_url(&self) -> Option<&str> {
+        self.url.as_deref()
+    }
+
     /// `file` is the very setup file the offer is about.
     pub fn matches(&self, file: &[u8]) -> bool {
-        file.len() as u64 == self.size && sha256(file).is_some_and(|h| unhex(&self.sha256).as_deref() == Some(&h[..]))
+        if file.len() as u64 != self.size {
+            return false;
+        }
+        self.sha256.is_empty() || sha256(file).is_some_and(|h| unhex(&self.sha256).as_deref() == Some(&h[..]))
     }
 }
 

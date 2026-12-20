@@ -1,7 +1,6 @@
 //! Foreground tracking, monitor changes, Windows pin synchronization, and
 //! moving Search clear of the dock.
 
-use super::bar::Bar;
 use super::{Host, Mode, SEARCH_GAP_DIP, explorer, geometry, pins, winwatch};
 use crate::log;
 use crate::monitors;
@@ -21,7 +20,6 @@ impl Host {
         let front = winwatch::foreground();
         if front != self.front {
             self.front = front;
-            self.bars.iter().for_each(Bar::raise_strip);
             self.recheck_tray_settings();
             self.refresh_lang();
         }

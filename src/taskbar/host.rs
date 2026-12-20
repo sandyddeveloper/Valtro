@@ -13,8 +13,8 @@ use super::state::{mic_muted, shown_lang, speaker};
 use super::tasks::TaskList;
 use super::watchdog::Watchdog;
 use super::{
-    Mode, apps_modal, badges, buttons, drag, drop, explorer, flyout, geometry, handle, icons, lang, net, numkeys, peek, tip, tray, traybar, winwatch,
-    workarea,
+    Mode, apps_modal, badges, buttons, drag, drop, explorer, flyout, geometry, handle, icons, lang, net, numkeys, peek, snap_flyout, tip, tray, traybar,
+    winwatch, workarea,
 };
 use crate::config::{Config, TaskbarCfg, Theme};
 use crate::events::{AppEvent, EventSender};
@@ -91,6 +91,8 @@ pub(super) struct Host {
     pub(super) last_close: Option<(flyout::FlyoutKind, usize, u64)>,
     pub(super) apps_modal: Option<apps_modal::AppsModal>,
     pub(super) last_apps_close: Option<(usize, u64)>,
+    pub(super) snap_modal: Option<snap_flyout::SnapModal>,
+    pub(super) last_snap_close: Option<(usize, u64)>,
     /// When a right click went to an icon in the "^" flyout (ms since boot):
     /// its menu is coming.
     pub(super) tray_menu: Option<u64>,
@@ -121,6 +123,8 @@ pub(super) struct Host {
     pub(super) number_keys: Option<numkeys::NumberKeys>,
     /// Whether the 30fps dock snowfall timer is currently armed.
     pub(super) snow_timer_on: bool,
+    /// Bar HWND currently arming `TIMER_TOPMOST` while an external topmost app is focused.
+    pub(super) topmost_watch: Option<isize>,
 }
 
 impl Host {
@@ -168,6 +172,8 @@ impl Host {
             last_close: None,
             apps_modal: None,
             last_apps_close: None,
+            snap_modal: None,
+            last_snap_close: None,
             tray_menu: None,
             fading: Vec::new(),
             tray: None,
@@ -183,6 +189,7 @@ impl Host {
             over: drop::DragOver::default(),
             number_keys: None,
             snow_timer_on: false,
+            topmost_watch: None,
         };
         if mode == Mode::Real {
             h.watchdog = super::watchdog::spawn().map_err(|e| log::debug(&format!("taskbar: {e}"))).ok();
@@ -230,6 +237,7 @@ impl Drop for Host {
         self.peek = None;
         self.flyout = None;
         self.apps_modal = None;
+        self.snap_modal = None;
         self.fading.clear();
         self.handles.clear();
         self.unwatch_power();

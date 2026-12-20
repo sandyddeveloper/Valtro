@@ -5,7 +5,7 @@ use windows::Storage::Streams::{DataReader, InputStreamOptions};
 use windows::Web::Http::Filters::{
     HttpBaseProtocolFilter, HttpCacheReadBehavior, HttpCacheWriteBehavior, HttpCookieUsageBehavior,
 };
-use windows::Web::Http::{HttpClient, HttpCompletionOption, HttpResponseMessage};
+use windows::Web::Http::{HttpClient, HttpCompletionOption, HttpMethod, HttpRequestMessage, HttpResponseMessage};
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
 use windows::core::{HSTRING, Result};
 
@@ -36,14 +36,42 @@ impl Net {
         Ok(Self { client })
     }
 
-    fn get(&self, url: &str) -> Result<Option<HttpResponseMessage>> {
-        let resp = self.client.GetAsync(&Uri::CreateUri(&HSTRING::from(url))?)?.join()?;
+    fn get(&self, url: &str, accept: Option<&str>) -> Result<Option<HttpResponseMessage>> {
+        let uri = Uri::CreateUri(&HSTRING::from(url))?;
+        let resp = if let Some(a) = accept {
+            let req = HttpRequestMessage::Create(&HttpMethod::Get()?, &uri)?;
+            let _ = req.Headers()?.Accept()?.TryParseAdd(&HSTRING::from(a));
+            self.client.SendRequestAsync(&req)?.join()?
+        } else {
+            self.client.GetAsync(&uri)?.join()?
+        };
         Ok(resp.IsSuccessStatusCode()?.then_some(resp))
+    }
+
+    /// Resolves redirects via HEAD (falling back to header-only GET) and returns the final URI.
+    pub fn final_url(&self, url: &str) -> Result<Option<String>> {
+        let uri = Uri::CreateUri(&HSTRING::from(url))?;
+        let req = HttpRequestMessage::Create(&HttpMethod::Head()?, &uri)?;
+        let resp = self.client.SendRequestWithOptionAsync(&req, HttpCompletionOption::ResponseHeadersRead)?.join()?;
+        let resp = if resp.StatusCode()?.0 == 405 {
+            self.client.GetWithOptionAsync(&uri, HttpCompletionOption::ResponseHeadersRead)?.join()?
+        } else {
+            resp
+        };
+        if !resp.IsSuccessStatusCode()? {
+            return Ok(None);
+        }
+        Ok(Some(resp.RequestMessage()?.RequestUri()?.AbsoluteUri()?.to_string_lossy()))
     }
 
     /// Fetches and parses a JSON payload from `url`.
     pub fn json(&self, url: &str) -> Result<Option<serde_json::Value>> {
-        let Some(resp) = self.get(url)? else { return Ok(None) };
+        self.json_with_accept(url, None)
+    }
+
+    /// Fetches and parses a JSON payload with an optional `Accept` media type.
+    pub fn json_with_accept(&self, url: &str, accept: Option<&str>) -> Result<Option<serde_json::Value>> {
+        let Some(resp) = self.get(url, accept)? else { return Ok(None) };
         let body = resp.Content()?.ReadAsStringAsync()?.join()?;
         Ok(serde_json::from_str(&body.to_string_lossy()).ok())
     }
@@ -55,6 +83,11 @@ impl Net {
 
     /// Downloads bytes from `url`, aborting early if content exceeds `limit` bytes.
     pub fn bytes_up_to(&self, url: &str, limit: u32) -> Result<Option<Vec<u8>>> {
+        self.bytes_with_progress(url, limit, |_, _| {})
+    }
+
+    /// Downloads bytes from `url` up to `limit`, reporting `(received, total)` after each chunk.
+    pub fn bytes_with_progress(&self, url: &str, limit: u32, mut on_progress: impl FnMut(u64, Option<u64>)) -> Result<Option<Vec<u8>>> {
         let uri = Uri::CreateUri(&HSTRING::from(url))?;
         let resp = self.client.GetWithOptionAsync(&uri, HttpCompletionOption::ResponseHeadersRead)?.join()?;
         if !resp.IsSuccessStatusCode()? {
@@ -75,11 +108,12 @@ impl Net {
                 Ok(piece)
             },
             limit,
+            |done| on_progress(done, declared),
         )
     }
 }
 
-fn read_capped(mut next: impl FnMut() -> Result<Vec<u8>>, limit: u32) -> Result<Option<Vec<u8>>> {
+fn read_capped(mut next: impl FnMut() -> Result<Vec<u8>>, limit: u32, mut on_chunk: impl FnMut(u64)) -> Result<Option<Vec<u8>>> {
     let mut out = Vec::new();
     loop {
         let piece = next()?;
@@ -90,6 +124,7 @@ fn read_capped(mut next: impl FnMut() -> Result<Vec<u8>>, limit: u32) -> Result<
         if out.len() > limit as usize {
             return Ok(None);
         }
+        on_chunk(out.len() as u64);
     }
 }
 
@@ -131,11 +166,12 @@ mod tests {
                 Ok(vec![7u8; 4])
             },
             10,
+            |_| {},
         );
         assert_eq!(got.unwrap(), None);
         assert_eq!(asked, 3);
         let mut parts = vec![vec![1u8, 2], vec![3], vec![]].into_iter();
-        assert_eq!(read_capped(|| Ok(parts.next().unwrap_or_default()), 3).unwrap(), Some(vec![1, 2, 3]));
+        assert_eq!(read_capped(|| Ok(parts.next().unwrap_or_default()), 3, |_| {}).unwrap(), Some(vec![1, 2, 3]));
     }
 
     #[test]

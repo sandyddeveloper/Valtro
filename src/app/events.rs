@@ -11,6 +11,7 @@ use crate::events::{AppEvent, WM_APP_ANIM_DONE, WM_APP_FRAME, WM_APP_PICKER, WM_
 use crate::log;
 use crate::popups::{self as popup, PopupKind, sources};
 use crate::preview::Signal;
+use crate::render::snow::WinterSnow;
 use crate::taskbar;
 use crate::tools::picker;
 use crate::window::hotkeys::Job;
@@ -21,7 +22,12 @@ use super::constants::{ACCENT_WAIT_MS, AREA_AGAIN_MS, CLIP_SETTLE_MS, SHOT_WAIT_
 impl App {
     pub fn on_event(&mut self, e: AppEvent) {
         taskbar::on_event(&e);
-        if matches!(e, AppEvent::Volume { .. } | AppEvent::MicMuted(_) | AppEvent::Brightness(_)) {
+        match &e {
+            AppEvent::Privacy(snap) => self.privacy = snap.clone(),
+            AppEvent::MicMuted(m) => self.privacy.mic_muted = *m,
+            _ => {}
+        }
+        if matches!(e, AppEvent::Volume { .. } | AppEvent::MicMuted(_) | AppEvent::Privacy(_) | AppEvent::Brightness(_)) {
             self.route_to_panels(&e);
         }
         match e {
@@ -41,6 +47,7 @@ impl App {
                 self.on_shelf(&n);
                 self.route_to_panels(&AppEvent::Shelf(n));
             }
+            AppEvent::DockDrop { files, phone } => self.on_dock_drop(files, phone),
             AppEvent::Screenshot { whole } => {
                 self.collapse();
                 self.shot_whole = whole;
@@ -68,14 +75,45 @@ impl App {
             }
             AppEvent::AudioDeviceChanged => self.sources.rebind_audio(),
             AppEvent::Volume { level, muted, popup: true } if self.cfg.current.popups.volume => self.push_popup(PopupKind::Volume { level, muted }),
-            AppEvent::MicMuted(m) if self.cfg.current.popups.mic => self.push_popup(PopupKind::Mic(m)),
+            AppEvent::MicMuted(m) => {
+                self.privacy.mic_muted = m;
+                if self.cfg.current.popups.mic {
+                    self.push_popup(PopupKind::Mic(m));
+                }
+                if self.size != crate::layout::SizeClass::Expanded && self.privacy_active() {
+                    self.redraw();
+                }
+            }
+            AppEvent::Privacy(snap) => {
+                self.privacy = snap;
+                if !self.rest_changed() && self.size != crate::layout::SizeClass::Expanded {
+                    self.redraw();
+                }
+                self.refresh_rest();
+            }
+            AppEvent::FocusLogged { day, ms } => {
+                self.route_to_panels(&AppEvent::FocusLogged { day, ms });
+            }
             AppEvent::CapsLock(on) if self.cfg.current.popups.caps_lock => self.push_popup(PopupKind::Caps(on)),
             AppEvent::Brightness(b) if self.cfg.current.popups.brightness => self.push_popup(PopupKind::Brightness(b)),
             AppEvent::BluetoothConnected { name, battery } if self.cfg.current.popups.bluetooth => self.push_popup(PopupKind::Bluetooth { name, battery }),
             AppEvent::BluetoothDisconnected { name } if self.cfg.current.popups.bluetooth_gone => self.push_popup(PopupKind::BluetoothGone { name }),
             AppEvent::WifiChanged { name, connected } if self.cfg.current.popups.wifi => self.push_popup(PopupKind::Wifi { name, connected }),
-            AppEvent::Media(_) | AppEvent::Lyrics { .. } | AppEvent::Weather { .. } | AppEvent::TimerEnded(_) | AppEvent::ReminderDue
-            | AppEvent::CalendarsChanged | AppEvent::EventSoon { .. } | AppEvent::Wallpaper(_) | AppEvent::DailyWallpaper | AppEvent::Search(_)
+            AppEvent::Weather { ref answer, .. } => {
+                if let Ok(report) = answer {
+                    WinterSnow::sync_weather(report.sky, report.is_day, report.now);
+                    self.redraw();
+                }
+                self.route_to_panels(&e);
+            }
+            AppEvent::Wallpaper(ref n) => {
+                if matches!(n, crate::wallpaper::News::Changed(Ok(()))) {
+                    self.look_at_wallpaper(true);
+                }
+                self.route_to_panels(&e);
+            }
+            AppEvent::Media(_) | AppEvent::Lyrics { .. } | AppEvent::TimerEnded(_) | AppEvent::ReminderDue
+            | AppEvent::CalendarsChanged | AppEvent::EventSoon { .. } | AppEvent::DailyWallpaper | AppEvent::Search(_)
             | AppEvent::TaskSample(_) | AppEvent::ClipboardChanged | AppEvent::Notifications(_) | AppEvent::NotificationAccess(_) | AppEvent::Controls(_) => {
                 self.route_to_panels(&e);
             }
@@ -89,7 +127,7 @@ impl App {
                 self.route_to_panels(&e);
                 self.redraw();
             }
-            AppEvent::Volume { .. } | AppEvent::MicMuted(_) | AppEvent::CapsLock(_) | AppEvent::Brightness(_)
+            AppEvent::Volume { .. } | AppEvent::CapsLock(_) | AppEvent::Brightness(_)
             | AppEvent::BluetoothConnected { .. } | AppEvent::BluetoothDisconnected { .. } | AppEvent::WifiChanged { .. } | AppEvent::TrayChanged => {}
         }
     }

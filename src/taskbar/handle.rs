@@ -37,7 +37,7 @@ pub struct EdgeHandle {
     scale: f32,
     hovered: bool,
     open: bool,
-    rect: RectI,
+    pub rect: RectI,
 }
 
 fn register_class() {

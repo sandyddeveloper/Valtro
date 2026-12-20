@@ -86,14 +86,12 @@ Snowfall	Nevada
 Animated falling snow and frosted ice cap on the island	Nieve animada y borde helado en la isla
 Animated falling snow and frosted ice cap on the dock	Nieve animada y borde helado en la barra
 Blizzard	Ventisca
-Cherry blossoms	Flores de cerezo
 Copy link	Copiar enlace
 Downloading {} file(s)…	Descargando {} archivo(s)…
 Effect density	Densidad del efecto
 Effect wind	Viento del efecto
 Filter files…	Filtrar archivos…
 Filter {}…	Filtrar {}…
-Frost only	Solo escarcha
 Horizontal drift velocity for falling particles	Velocidad horizontal de las partículas
 Mixer	Mezclador
 Particle amount and outer snow ridge thickness	Cantidad de partículas y grosor del borde
@@ -102,11 +100,9 @@ Save	Guardar
 Scan with phone camera	Escanear con la cámara del móvil
 Select all	Todo
 Share QR	QR web
-Snow, blizzard, frost only, warm embers, or cherry blossoms	Nieve, ventisca, escarcha, brasas o cerezos
 Transfer cancelled	Transferencia cancelada
 Type a prompt, then pick an AI…	Escribe un prompt y elige una IA…
 Up	Subir
-Warm embers	Brasas cálidas
 Weather effect	Efecto climático
 Works in Safari or Chrome on same Wi-Fi	Funciona en Safari o Chrome en el mismo Wi-Fi
 Apps & Folders layout	Diseño de Apps y carpetas
@@ -127,3 +123,45 @@ No matching Desktop items	No hay elementos coincidentes
 Search Desktop apps & folders	Buscar apps y carpetas del escritorio
 Show Desktop items in a grid modal or a vertical list	Mostrar elementos del escritorio en cuadrícula o lista vertical
 Vertical	Vertical
+Adapts accent and glass highlights to match your desktop wallpaper	Adapta el acento y los reflejos de cristal al fondo de escritorio
+Blossoms	Cerezos
+Chameleon wallpaper accent	Acento camaleón del fondo
+Drop to File Shelf	Soltar en estante de archivos
+Embers	Brasas
+Frost	Escarcha
+Saved to File Shelf	Guardado en estante de archivos
+Send to Phone	Enviar al teléfono
+Sending to Phone	Enviando al teléfono
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	Nieve, ventisca, lluvia, escarcha, brasas, cerezos o clima en vivo
+{} file(s)	{} archivo(s)
+Bot L	Inf I
+Bot R	Inf D
+Break	Descanso
+Cam	Cám
+Cam & Mic	Cám y Mic
+Center	Centro
+Desktop {}	Escritorio {}
+Focus	Enfoque
+Focus 25/5	Enfoque 25/5
+Focus: {}	Enfoque: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	Indicadores de cámara/micrófono y botón de silencio en la píldora cerrada
+Left 1/3	Izq 1/3
+Left 2/3	Izq 2/3
+Left-side button to switch desktops and snap windows	Botón izquierdo para cambiar escritorios y acoplar ventanas
+Max	Máx
+Mic	Mic
+Mid 1/3	Centro 1/3
+No active window	Sin ventana activa
+Privacy dot & meeting mute	Punto de privacidad y silencio rápido
+Right 1/3	Der 1/3
+Snap window	Acoplar ventana
+Top L	Sup I
+Top R	Sup D
+Workspaces	Escritorios
+Workspaces & Window Snap	Escritorios y Acople
+{} · {}	{} · {}
+Auto-update	Actualización automática
+Checked at {}	Comprobado a las {}
+Download and install new releases automatically	Descargar e instalar nuevas versiones automáticamente
+Downloading {}	Descargando {}
+Downloading {} ({}%)	Descargando {} ({}%)

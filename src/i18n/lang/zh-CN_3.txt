@@ -15,7 +15,6 @@ This is the newest	已是最新版本
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 Thunderstorm	雷暴
 Time's up	时间到
-Timer	计时器
 To drag out again anywhere	可随时拖出到任意位置
 To {}  ·  {}%	转换为 {}  ·  {}%
 Today	今天

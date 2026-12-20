@@ -73,6 +73,9 @@ impl Win {
             WM_ACTIVATE => {
                 // Pick up edits made in the file or the island meanwhile.
                 self.view.cfg = read_config();
+                if self.view.pages[self.view.page].rows.iter().any(|r| matches!(r.control, super::super::model::Control::Updates)) {
+                    crate::update::check_now_if_stale();
+                }
                 self.redraw();
                 return None;
             }

@@ -190,7 +190,7 @@ General	כללי
 Get LibreOffice	הורד את LibreOffice
 Getting today's pictures…	מוריד את התמונות של היום…
 Ghibli	ג'יבלי
-GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
+GitHub couldn't be reached	לא ניתן היה לפנות ל-GitHub
 Glass	זכוכית
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
 Graphite	גרפיט

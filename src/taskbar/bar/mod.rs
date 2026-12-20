@@ -24,5 +24,5 @@ mod window;
 
 #[cfg(test)]
 pub(in crate::taskbar) use draw::{hit_at, hits_of};
-pub use types::{BarHit, BarScene, ICON, Mic, Net, Sound, TRAY_ICON, TaskCell, centred};
+pub use types::{BarHit, BarScene, DockDropHint, ICON, Mic, Net, Sound, TRAY_ICON, TaskCell, centred};
 pub use window::Bar;

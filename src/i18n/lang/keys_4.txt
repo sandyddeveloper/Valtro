@@ -1,129 +1,152 @@
-Allow Android and iPhone companions to link on local Wi-Fi
-Allow paired phones to update your Windows clipboard over LAN
-Already linked — generate a fresh QR to pair another phone
-Android & iOS over same Wi-Fi and Bluetooth
-Answer
-Audio
-Auto-open received files
-BT
-Bluetooth settings
-Bluetooth voice ready
-Call active on phone
-Call alerts in island
-Clip
-Clipboard is empty
-Clipboard sync
-Clipboard updated from phone
-Connect on same Wi-Fi
-Connected to {}
-Connected: {} ({})
-Copy Link
-DND
-Decline
-Dial
-Dialing {} on phone
-Docs
-Downloads
-Incoming call on phone
-Incoming · BT voice ready
-Live
-Media
-Mobile notifications
-New QR
-Next
-No files on Shelf to send
-No phone connected
-No phone connected on Wi-Fi
-No phone files listed yet
-No phones paired yet — open the Phone tab in the island to scan QR
-On call · BT voice
-Open Pair to link your Android or iPhone on same Wi-Fi
-Open files pushed from your phone automatically after saving
-Opened link on phone
-Opening {}…
-Pair
-Pairing & Bluetooth voice
-Pairing link copied
-Phone
-Phone disconnected
-Phone notifications appear here in real time
-Pop the closed island open for mobile notifications and received files
-Popup banners
-Push Shelf
-Received folder
-Received from phone
-Reply sent
-Reply, number, or URL…
-Ring
-Same Wi-Fi: {}:{} · Open Settings if needed
-Saved {}
-Scan with Valtro Mobile
-Send
-Sending to phone…
-Sending {} file(s) to phone…
-Sent clipboard to phone
-Sent {} file(s) to phone
-Shelf
-Show incoming call pill with Answer, Decline, and BT audio status
-Show phone alerts in the Phone tab and reply inline
-Tap BT for call audio
-Type reply…
-URL
+Unknown title
+Unpin from taskbar
+Unread badges
+Until {}
+Untitled window
+Up
+Up to 8 calendars can be followed.
+Update
+Update ready
+Updated
+Updates
+Updates come from the Microsoft Store
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice
+Use Valtro's taskbar
+VPN
+Valtro Settings
+Valtro Setup
+Valtro is removed
+Valtro is running
+Valtro is still in use: {}
+Valtro is still running and couldn't be closed: {}
+Valtro isn't in that folder any more
+Valtro needs Windows 11.
+Valtro's controls on the island, or Windows' quick settings
+Valtro's own dock
+Version {}
+Vertical
+Violet
+Voice access
 Vol+
 Vol-
-{} paired device(s) saved
-When any app is open
-Right-side taskbar icon
-When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right
-Browser share link copied
-Scan with Google Lens / Camera
-Browser Share: {}:{} · No app needed
-Turn on Phone Companion in Settings first
-App QR
-Browser QR
-Snowfall
-Animated falling snow and frosted ice cap on the island
-Animated falling snow and frosted ice cap on the dock
-Blizzard
-Cherry blossoms
-Copy link
-Downloading {} file(s)…
-Effect density
-Effect wind
-Filter files…
-Filter {}…
-Frost only
-Horizontal drift velocity for falling particles
-Mixer
-Particle amount and outer snow ridge thickness
-Pull ({})
-Save
-Scan with phone camera
-Select all
-Share QR
-Snow, blizzard, frost only, warm embers, or cherry blossoms
-Transfer cancelled
-Type a prompt, then pick an AI…
-Up
-Warm embers
+Volume
+Volume mixer
+Volume per app
+Volume with the wheel
+Volume, Wi-Fi and more in one click
+Wait for this one first
+Wallpaper
+Wallpapers
+Weather
 Weather effect
+Website
+What drops down from the island
+What the closed island shows
+What you copy, kept for later
+Whatever you start shows up here
+When a network connects or disconnects
+When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right
+When any app is open
+When nothing is playing
+When several apps have music, the island shows this one
+Where Valtro goes
+Where things are kept, and the version
+Which assistants the AI tab shows
+Which monitor shows the island
+Which tabs the open island has, and their keys
+While something plays
+Wi-Fi
+Wi-Fi is off
+Wi-Fi or cable; a click shows how fast it is
+Wider while music plays, with the title and artist beside the cover
+Widgets
+Win11 Strip
+Windows
+Windows Security
+Windows Update
+Windows accent colour
+Windows asks for your permission once
+Windows asks once; Valtro then restarts
+Windows behind don't show through; music colours still do
+Windows blue
+Windows can't read that picture
+Windows couldn't join {}
+Windows couldn't list Wi-Fi networks
+Windows couldn't switch the display mode
+Windows didn't allow it just now
+Windows didn't change the mobile hotspot
+Windows didn't take the certificate
+Windows didn't take the picture
+Windows didn't turn {} on
+Windows go under the dock
+Windows has no support for this file's format
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.
+Windows kept {} on
+Windows notifications in the island
+Windows refused the change
+Windows refused the change ({})
+Windows' folder wasn't found
+Windows' picture support is missing
+Windows' search isn't running, so files are left out
+Wired
+With Auto-hide off: maximised windows fill the screen
+With Auto-hide on
+With more than one screen
+Without it, right-click the island for Settings and Quit
+Without it, the strip lights up only under the pointer
+Working on it…
 Works in Safari or Chrome on same Wi-Fi
-Apps & Folders layout
-Apps on the dock
-Clean
-Clean desktop
-Desktop
-Desktop Apps & Folders
-Desktop apps & files
-Desktop is empty
-Folders
-Grid
-Grid modal
-Hide Windows desktop icons while Valtro runs
-Left-side button for Desktop apps and folders
-List
-No matching Desktop items
-Search Desktop apps & folders
-Show Desktop items in a grid modal or a vertical list
-Vertical
+Workspaces
+Workspaces & Window Snap
+Write something down…
+W{}
+Yesterday
+You're all caught up
+Your calendars
+Your info
+Your {} minute timer
+Yours
+admin
+macOS Dock
+min
+not on this PC yet
+now
+permission wasn't given
+there is no app to update
+under 1 min
+{} PDFs
+{} a day
+{} bytes
+{} days ago
+{} documents
+{} done
+{} events
+{} file(s)
+{} files saved
+{} free
+{} h
+{} h {} min
+{} is out of range
+{} is ready
+{} is taken by another app. Pick other keys in Settings.
+{} min
+{} more, scroll here
+{} on the shelf
+{} paired device(s) saved
+{} pictures
+{} presentations
+{} sound files
+{} spreadsheets
+{} videos
+{} · {}
+{} — {} windows
+{}, feels like {}
+{}: open the island and click Update
+{}d
+{}h
+{}m
+Auto-update
+Checked at {}
+Download and install new releases automatically
+Downloading {}
+Downloading {} ({}%)

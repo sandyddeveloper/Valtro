@@ -151,6 +151,7 @@ pub(super) fn taskbar_page() -> Page {
             row(k!("Start on the dock"), k!("Off: the Windows key still opens Start"), toggle("taskbar", "start", |c| c.taskbar.start)),
             row(k!("Search on the dock"), k!("Opens Windows' search"), toggle("taskbar", "search", |c| c.taskbar.search)),
             row(k!("Apps on the dock"), k!("Left-side button for Desktop apps and folders"), toggle("taskbar", "apps_button", |c| c.taskbar.apps_button)),
+            row(k!("Workspaces & Window Snap"), k!("Left-side button to switch desktops and snap windows"), toggle("taskbar", "workspaces", |c| c.taskbar.workspaces)),
             row(k!("Clean desktop"), k!("Hide Windows desktop icons while Valtro runs"), toggle("taskbar", "clean_desktop", |c| c.taskbar.clean_desktop)),
             row(
                 k!("Apps & Folders layout"),

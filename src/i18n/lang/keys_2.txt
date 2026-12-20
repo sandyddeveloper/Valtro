@@ -1,4 +1,82 @@
+General
+Get LibreOffice
+Getting today's pictures…
+Ghibli
+GitHub couldn't be reached
+Glass
+Glowing camera/mic indicators and quick mute chip on the closed pill
+Google Calendar, Outlook or Todoist, by their secret link
+Graphite
+Grid
+Grid modal
+Hang from the edge like the notch, or float above it
+Hanging
+Hanging joins the top edge like a laptop notch
+Heavy rain
+Hidden
+Hidden (password). Click to copy it again.
+Hidden on screen and encrypted for your Windows account
+Hide Windows desktop icons while Valtro runs
+Hide in fullscreen
+Hide the dock
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
+Hold it down and drag
+Horizontal drift velocity for falling particles
+Hover
+How fast the dock moves
+How large the app icons are
+How long the pointer rests before it opens
+How long volume, caps lock… popups stay
+How quickly the island opens and closes
+How thick the dock is
+How thick the line is over maximised windows
+Icon size
+Icon zoom
+Icons grow under the pointer
+Icons on a side dock
+Images
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes
+In {} days
+Incoming call on phone
+Incoming · BT voice ready
+Install
+Install and restart
+Install update
+Installed apps
+Installing. Windows asks for your permission for notifications…
+Installing…
+Into Word it needs Office or LibreOffice
+Into another format
+Island
+Island in the music's colour
+It couldn't be put in that folder: {}
+It couldn't be saved
+It couldn't be started: {}
+It is in the AI tab already.
+It is in {}
+It starts with Windows, for this account only.
+It stays on your PC. Off in Settings, Tabs.
+Items to keep
+Its level; a click opens the volume, the wheel over it turns it
+Its settings and history are gone too.
+Its settings are kept for the next time.
+Keep on the shelf
+Keep password copies
+Keep pill
+Keep room for the island
+Keep what you copy
+Keeps the clock pill visible even when a fullscreen app is open
+Kept in the Tools tab
+Keyboard language
+Language
+Language and region
+Last: {}
+Last: {} · {}
 Left
+Left 1/3
+Left 2/3
+Left-side button for Desktop apps and folders
+Left-side button to switch desktops and snap windows
 Length
 LibreOffice couldn't convert that file
 LibreOffice isn't there any more
@@ -6,6 +84,8 @@ LibreOffice took too long
 Light
 Line on Show desktop
 Links
+List
+Live
 Live captions
 Loading controls…
 Location
@@ -22,18 +102,24 @@ Magnifier
 Main screen
 Make it…
 Make them… (one PDF for all)
+Max
 Maximised and snapped windows stop below it
 Measuring…
+Media
 Memory
+Mic
 Microphone
 Microphone in use
 Microphone is muted
 Microphone mute
 Microphone on the dock
+Mid 1/3
 Minimal
 Mirror Windows notifications in the island
+Mixer
 Mobile hotspot
 Mobile hotspot isn't available on this connection
+Mobile notifications
 Mono
 Mono audio
 More Bluetooth settings
@@ -59,24 +145,33 @@ Network and internet
 Network on the dock
 Network speed always shown
 Never
+New QR
 New note
 New notifications drop down from the island
 New notifications from your apps show up here
 New wallpaper every day
+Next
 Next to the original, which is unchanged
 Next: {}
 Night light
 Night light can't be changed on this Windows build
 No AI apps found on this PC.
 No Wi-Fi adapter
+No active window
 No app is playing sound
 No app matches
+No files on Shelf to send
 No lyrics for this track
 No matches
+No matching Desktop items
 No more fit
 No networks found
 No output device
 No paired devices
+No phone connected
+No phone connected on Wi-Fi
+No phone files listed yet
+No phones paired yet — open the Phone tab in the island to scan QR
 No place by that name
 No screenshot
 No sound device
@@ -120,7 +215,8 @@ Office couldn't be started
 Office couldn't convert that file
 Office took too long
 On
-On GitHub, every 10 minutes; they are installed when you say so
+Checks GitHub automatically in real time
+On call · BT voice
 On the closed island, between the cover and the bars
 On the island, 10 minutes before each one starts
 On the left, under “Settings for my calendars”, pick a calendar.
@@ -132,119 +228,23 @@ Opacity
 Open
 Open Google Calendar's settings with the button below.
 Open Outlook's shared calendar settings with the button below.
-Open Valtro when you sign in
+Open Pair to link your Android or iPhone on same Wi-Fi
 Open Todoist's integration settings with the button below.
+Open Valtro when you sign in
 Open after hovering
 Open config file
 Open corners
 Open data folder
+Open files pushed from your phone automatically after saving
 Open height
 Open island
 Open island key
 Open network
 Open width
 Open {}
+Opened link on phone
+Opening {}…
 Opens Windows' search
 Opens or closes the island from any app
 Opens the Search tab from any app
 Or copy a website's link or a program's path, then press Paste link.
-Over maximised windows
-PC screen only
-Paired
-Partly cloudy
-Paste link
-Paste on click
-Pause notch
-Paused
-Permission wasn't given
-Photos
-Pick an area or a window, from any app
-Pin to taskbar
-Pinned
-Pinned items are always kept
-Valtro Settings
-Valtro Setup
-Valtro is removed
-Valtro is running
-Valtro is still in use: {}
-Valtro is still running and couldn't be closed: {}
-Valtro isn't in that folder any more
-Valtro needs Windows 11.
-Valtro's controls on the island, or Windows' quick settings
-Valtro's own dock
-Player doesn't report progress
-Player to follow
-Point at the closed island, or click it
-Pop up when Windows' banners are off
-Popup time
-Popups
-Power and battery
-Press Enter to save
-Preview files with Space
-Printers and scanners
-Privacy and security
-Project
-Project page
-Push the pointer against the edge to bring the dock back
-Quick
-Quick Controls
-Quick settings
-Quick settings button
-Quit
-RAM
-Rain
-Ready to paste; each one is saved in your Screenshots folder too
-Recent
-Recovery
-Reminder
-Remote Desktop
-Remove
-Remove Valtro
-Remove Valtro from this PC?
-Removing. Windows may ask for your permission…
-Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
-Restart
-Right
-Rose
-Same as Windows
-Saved as {}
-Saved just now
-Saved {} ago
-Say Yes when Windows asks
-Screen
-Screen time
-Screen {}
-Screens
-Screenshot
-Screenshot key
-Screenshot taken
-Scroll over the dock to turn the volume
-Search
-Search key
-Search on the dock
-Search the web for “{}”
-Second screen only
-Secured
-Set up
-Setting up
-Settings
-Settings and clipboard history live here
-Settings error
-Shape
-Show Windows taskbar
-Show Windows' taskbar
-Show desktop
-Show hidden icons
-Show it
-Show notch
-Show notifications
-Show the current line on the closed island while playing
-Show tray icon
-Showers
-Shown when you have more than one; a click switches
-Shows when it's muted or in use; a click opens its settings
-Shrink to a thin line so it never covers tabs
-Side
-Sign-in options
-Size
-Snow

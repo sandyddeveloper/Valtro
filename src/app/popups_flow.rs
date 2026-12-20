@@ -115,7 +115,37 @@ impl App {
         self.with_active(|p, _| p.on_hover(x, y));
     }
 
+    pub(super) fn on_dock_drop(&mut self, files: Vec<String>, phone: bool) {
+        if files.is_empty() {
+            return;
+        }
+        let shelf_path = crate::config::data_dir().join("shelf.json");
+        let cur: crate::shelf::Shelf = crate::kept::load(&shelf_path);
+        let (next_items, _) = crate::shelf::with(&cur.items, &files);
+        let _ = crate::kept::save(&shelf_path, &crate::shelf::Shelf { items: next_items, moves: cur.moves });
+        self.route_to_panels(&crate::events::AppEvent::Shelf(crate::shelf::News::Dropped {
+            files: files.clone(),
+            x: 0,
+            y: 0,
+            convert: false,
+        }));
+        if phone {
+            let paths: Vec<std::path::PathBuf> = files.iter().map(std::path::PathBuf::from).filter(|p| p.exists()).collect();
+            if !paths.is_empty() {
+                let n = paths.len();
+                crate::phone::send_files(paths, self.cfg.current.phone.auto_open_files, self.tx.clone());
+                self.note('\u{E8EA}', tr("Sending to Phone"), &crate::i18n::trf("{} file(s)", &[&n]));
+                return;
+            }
+        }
+        let n = files.len();
+        self.note('\u{E7B8}', tr("Saved to File Shelf"), &crate::i18n::trf("{} file(s)", &[&n]));
+    }
+
     pub(super) fn push_popup(&mut self, k: PopupKind) {
+        if self.panels.iter().any(|p| p.blocks_distractions()) && k.is_distraction() {
+            return;
+        }
         if !allows_island_action(self.paused, self.presence) || self.size == SizeClass::Expanded {
             if k.can_wait() {
                 self.waiting.push(k);

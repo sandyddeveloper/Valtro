@@ -86,14 +86,12 @@ Snowfall	Neve
 Animated falling snow and frosted ice cap on the island	Neve animada e camada de gelo na ilha
 Animated falling snow and frosted ice cap on the dock	Neve animada e camada de gelo no dock
 Blizzard	Nevasca
-Cherry blossoms	Flores de cerejeira
 Copy link	Copiar link
 Downloading {} file(s)…	Baixando {} arquivo(s)…
 Effect density	Densidade do efeito
 Effect wind	Vento do efeito
 Filter files…	Filtrar arquivos…
 Filter {}…	Filtrar {}…
-Frost only	Somente geada
 Horizontal drift velocity for falling particles	Velocidade horizontal das partículas
 Mixer	Mixer
 Particle amount and outer snow ridge thickness	Quantidade de partículas e espessura
@@ -102,11 +100,9 @@ Save	Salvar
 Scan with phone camera	Escanear com a câmera do celular
 Select all	Tudo
 Share QR	QR web
-Snow, blizzard, frost only, warm embers, or cherry blossoms	Neve, nevasca, geada, brasas ou cerejeiras
 Transfer cancelled	Transferência cancelada
 Type a prompt, then pick an AI…	Digite um prompt e escolha a IA…
 Up	Acima
-Warm embers	Brasas quentes
 Weather effect	Efeito climático
 Works in Safari or Chrome on same Wi-Fi	Funciona no Safari ou Chrome no mesmo Wi-Fi
 Apps & Folders layout	Layout de Apps e pastas
@@ -127,3 +123,45 @@ No matching Desktop items	Nenhum item correspondente na Área de Trabalho
 Search Desktop apps & folders	Buscar apps e pastas
 Show Desktop items in a grid modal or a vertical list	Mostrar itens da Área de Trabalho em grade ou lista vertical
 Vertical	Vertical
+Adapts accent and glass highlights to match your desktop wallpaper	Adapta o destaque e os reflexos de vidro ao papel de parede
+Blossoms	Cerejeiras
+Chameleon wallpaper accent	Destaque camaleão do papel de parede
+Drop to File Shelf	Soltar na prateleira de arquivos
+Embers	Brasas
+Frost	Geada
+Saved to File Shelf	Salvo na prateleira de arquivos
+Send to Phone	Enviar para o telefone
+Sending to Phone	Enviando para o telefone
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	Neve, nevasca, chuva, geada, brasas, cerejeiras ou clima ao vivo
+{} file(s)	{} arquivo(s)
+Bot L	Inf E
+Bot R	Inf D
+Break	Pausa
+Cam	Câm
+Cam & Mic	Câm e Mic
+Center	Centro
+Desktop {}	Área {}
+Focus	Foco
+Focus 25/5	Foco 25/5
+Focus: {}	Foco: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	Indicadores de câmera/mic e botão mudo rápido na pílula fechada
+Left 1/3	Esq 1/3
+Left 2/3	Esq 2/3
+Left-side button to switch desktops and snap windows	Botão esquerdo para alternar áreas de trabalho e ajustar janelas
+Max	Máx
+Mic	Mic
+Mid 1/3	Meio 1/3
+No active window	Nenhuma janela ativa
+Privacy dot & meeting mute	Ponto de privacidade e mudo rápido
+Right 1/3	Dir 1/3
+Snap window	Ajustar janela
+Top L	Sup E
+Top R	Sup D
+Workspaces	Espaços
+Workspaces & Window Snap	Espaços e Ajuste de Janelas
+{} · {}	{} · {}
+Auto-update	Atualização automática
+Checked at {}	Verificado às {}
+Download and install new releases automatically	Baixar e instalar novas versões automaticamente
+Downloading {}	Baixando {}
+Downloading {} ({}%)	Baixando {} ({}%)

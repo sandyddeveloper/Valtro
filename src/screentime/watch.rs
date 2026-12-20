@@ -82,6 +82,13 @@ impl Counter {
         locked(&self.state).log.clone()
     }
 
+    pub fn add_focus(&self, day: i64, ms: u64) {
+        let mut s = locked(&self.state);
+        s.log.add_focus(day, ms);
+        s.dirty = true;
+        save(&mut s, &self.file);
+    }
+
     pub fn clear(&self) {
         let mut s = locked(&self.state);
         s.log = Log::default();

@@ -274,6 +274,17 @@ fn slim_line_redraws_when_the_music_colour_changes() {
 }
 
 #[test]
+fn fullscreen_clock_and_active_pills_raise_above_cover_unless_game_or_paused() {
+    use super::window_pos::should_raise_island;
+    assert!(should_raise_island(false, Presence::FullscreenClock, true, false));
+    assert!(should_raise_island(false, Presence::Normal, false, false));
+    assert!(!should_raise_island(false, Presence::Normal, true, false));
+    assert!(!should_raise_island(false, Presence::Hidden, false, false));
+    assert!(!should_raise_island(true, Presence::FullscreenClock, false, false));
+    assert!(!should_raise_island(false, Presence::FullscreenClock, true, true));
+}
+
+#[test]
 #[ignore = "a picture for the README"]
 fn picture_closed() {
     let theme = Theme::default();

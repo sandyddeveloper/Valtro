@@ -60,7 +60,7 @@ impl PromptBar {
 
     fn persist(&self) {
         if let Some(p) = &self.file {
-            kept::save(p, &self.snippets);
+            let _ = kept::save(p, &self.snippets);
         }
     }
 

@@ -143,6 +143,7 @@ fn picture(name: &str, h: f32, lens: impl Fn(f32) -> Lens) {
             hover: None,
             search: true,
             apps: true,
+            workspaces: Some((1, 2)),
             mic: Some(Mic { muted: false, in_use: false }),
             lang: Some(crate::taskbar::lang::LangLabel { lang: "ENG".into(), region: "IN".into() }),
             start_logo: StartLogo::Accent,
@@ -168,6 +169,7 @@ fn picture(name: &str, h: f32, lens: impl Fn(f32) -> Lens) {
             radius: DOCK_RADIUS,
             snow: DockSnow::from_cfg(&crate::config::TaskbarCfg { snow: false, ..Default::default() }),
             outer_cap: false,
+            drop_hint: None,
         };
         paint(p, &parts, RectF { x: 0.0, y: h - thick, w, h: thick }, &scene, &look);
     });
@@ -188,4 +190,32 @@ fn film_dock() {
         let strength = (i.min(FRAMES - 1 - i) as f32 / 4.0).min(1.0);
         picture(&format!("film-dock-{i:03}"), THICK + 10.0, |w| Lens { at: w * (0.08 + 0.6 * i as f32 / (FRAMES - 1) as f32), strength, on: true });
     }
+}
+
+#[test]
+fn swollen_hover_box_preserves_snow_cap_offset_and_fits_inside_capsule() {
+    use super::layout_paint::hover_box;
+    use super::types::BarHit;
+    use crate::config::BarStyle;
+    let spec = BarStyle::MacOs.spec();
+    let pad = 12.0;
+    let cell = RectF { x: 200.0, y: pad + 4.0, w: spec.button_w, h: 66.0 };
+    let (hl, rad) = hover_box(cell, BarHit::Task(0), Side::Bottom, Some(70.0), 1.0, spec, 56.0);
+    assert!(hl.y >= pad + 10.0, "app hover must stay clear below top snow padding: {hl:?}");
+    let cell_center_y = pad + 70.0 / 2.0;
+    assert!(((hl.y + hl.h / 2.0) - cell_center_y).abs() < 0.01, "app hover must stay vertically centered: {hl:?}");
+    assert!((rad - hl.w.min(hl.h) / 2.0).abs() < 0.01);
+
+    let chevron = RectF { x: 500.0, y: pad + 4.0, w: TRAY_W, h: 66.0 };
+    let (chl, crad) = hover_box(chevron, BarHit::Chevron, Side::Bottom, Some(70.0), 1.0, spec, 56.0);
+    assert!(chl.y >= pad + 6.0 + 2.0 && chl.y + chl.h <= pad + 70.0 - 6.0 - 2.0, "chevron hover must fit inside capsule: {chl:?}");
+    assert!(chl.h <= 32.0, "compact tray glyph hover should stay compact: {chl:?}");
+    assert!((crad - chl.w.min(chl.h) / 2.0).abs() < 0.01);
+
+    let capsules = BarStyle::Capsules.spec();
+    let cap_cell = RectF { x: 180.0, y: pad, w: capsules.button_w, h: 62.0 };
+    assert_eq!(super::layout_paint::hover_target_thick(&Lens { on: true, strength: 0.0, at: 190.0 }, 52.0), None);
+    assert!(super::layout_paint::hover_target_thick(&Lens { on: true, strength: 0.125, at: 190.0 }, 52.0).is_some());
+    let (pre_hl, _) = hover_box(cap_cell, BarHit::Task(0), Side::Bottom, None, 1.0, capsules, 52.0);
+    assert!((pre_hl.y + pre_hl.h / 2.0 - (pad + 31.0)).abs() < 0.01 && pre_hl.y >= pad + 4.0);
 }

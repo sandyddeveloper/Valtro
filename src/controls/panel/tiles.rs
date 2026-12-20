@@ -4,6 +4,7 @@ use super::super::service::ControlsState;
 use super::cards::{GAP, GLYPH_CHEVRON, ON_ICON, fade};
 use super::model::{TILES_PER_PAGE, TileKind, TileSpec, TileState, pages, present_first, tiles};
 use super::{ControlsPanel, CtlAction};
+use crate::config::Rgba;
 use crate::layout::RectF;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
@@ -120,4 +121,33 @@ fn draw_tile(p: &mut Painter, cell: RectF, t: &TileSpec, hits: &mut Vec<HitRegio
         ..TextStyle::default()
     };
     p.text(&t.label, RectF { y: btn.y + btn.h + 2.0, h: LABEL_H - 2.0, ..cell }, &label);
+}
+
+/// Renders a live camera/microphone badge with quick mute hit inside the footer bar.
+pub(super) fn draw_privacy_chip(
+    p: &mut Painter,
+    r: RectF,
+    summary: &str,
+    snap: &super::super::privacy::PrivacySnapshot,
+    hits: &mut Vec<HitRegion>,
+) {
+    if r.w < 44.0 {
+        return;
+    }
+    let theme = p.theme.clone();
+    p.round_rect(r, r.h / 2.0, fade(theme.text, 0x16));
+    let (mut cx, cy) = (r.x + 9.0, r.y + r.h / 2.0);
+    if snap.cam_active() {
+        p.circle(cx, cy, 3.2, Rgba(0x30, 0xD1, 0x58, 0xFF));
+        cx += 9.0;
+    }
+    if snap.mic_active() {
+        let col = if snap.mic_muted { Rgba(0xFF, 0x45, 0x3A, 0xFF) } else { Rgba(0xFF, 0x9F, 0x0A, 0xFF) };
+        p.circle(cx, cy, 3.2, col);
+        cx += 9.0;
+    }
+    let tx = cx - 2.0;
+    let tw = (r.x + r.w - tx - 6.0).max(0.0);
+    p.text(summary, RectF { x: tx, y: r.y, w: tw, h: r.h }, &TextStyle { size: 10.5, weight: 600, color: theme.text, ..TextStyle::default() });
+    hits.push(HitRegion { rect: r, action: Action::Ctl(CtlAction::Toggle(super::TileId::Mic)), drag: false });
 }

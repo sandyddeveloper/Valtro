@@ -159,3 +159,19 @@ fn closed_lyrics_defaults_off_and_parses() {
     assert!(!parse("").unwrap().music.closed_lyrics);
     assert!(parse("[music]\nclosed_lyrics = true\n").unwrap().music.closed_lyrics);
 }
+
+#[test]
+fn chameleon_and_rain_auto_ambient_presets_parse_cleanly() {
+    let def = parse("").unwrap();
+    assert!(!def.general.chameleon);
+    assert!(def.general.auto_update);
+
+    let cfg = parse(
+        "[general]\nchameleon = true\nauto_update = false\n[island]\neffect = \"rain\"\n[taskbar]\neffect = \"auto\"\n",
+    )
+    .unwrap();
+    assert!(cfg.general.chameleon);
+    assert!(!cfg.general.auto_update);
+    assert_eq!(cfg.island.effect, AmbientEffect::Rain);
+    assert_eq!(cfg.taskbar.effect, AmbientEffect::Auto);
+}

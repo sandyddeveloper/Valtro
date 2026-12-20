@@ -4,8 +4,10 @@ use std::f32::consts::TAU;
 
 use windows::Foundation::Numerics::Vector2;
 
+use super::focus::FocusState;
 use super::panel::{BUTTON_ALPHA, GAP, WidgetAction, centered_style, draw_tile_surface, faint};
 use super::timer::{State, Timer, left_text, now_ms};
+use crate::config::Rgba;
 use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::ui::hit::{Action, HitRegion};
@@ -31,9 +33,12 @@ const GLYPH_PAUSE: char = '\u{E769}';
 const GLYPH_PLAY: char = '\u{E768}';
 const GLYPH_STOP: char = '\u{E711}';
 const GLYPH_DONE: char = '\u{E73E}';
+const GLYPH_SHIELD_ON: char = '\u{EA18}';
+const GLYPH_SHIELD_OFF: char = '\u{E83D}';
+const BREAK_COLOR: Rgba = Rgba(0x34, 0xC7, 0x59, 0xFF);
 
 /// Points round a circle from the top, clockwise, for `part` (0..=1) of it.
-pub(super) fn arc(cx: f32, cy: f32, r: f32, part: f32) -> Vec<Vector2> {
+pub(crate) fn arc(cx: f32, cy: f32, r: f32, part: f32) -> Vec<Vector2> {
     const STEPS: f32 = 96.0;
     let n = (STEPS * part.clamp(0.0, 1.0)).ceil().max(1.0) as usize;
     (0..=n)
@@ -79,25 +84,26 @@ fn action_button(p: &mut Painter, r: RectF, glyph: char, icon_size: f32, a: Widg
 pub(super) struct TimerCard;
 
 impl TimerCard {
-    pub(super) fn draw(p: &mut Painter, r: RectF, timer: Timer, hits: &mut Vec<HitRegion>) {
+    pub(super) fn draw(p: &mut Painter, r: RectF, timer: Timer, focus: FocusState, hits: &mut Vec<HitRegion>) {
         let inner = draw_tile_surface(p, r);
         if timer.state == State::Idle {
-            Self::draw_minutes(p, inner, hits);
+            Self::draw_minutes(p, inner, focus, hits);
         } else {
-            Self::draw_countdown(p, inner, timer, hits);
+            Self::draw_countdown(p, inner, timer, focus, hits);
         }
     }
 
-    fn draw_countdown(p: &mut Painter, inner: RectF, timer: Timer, hits: &mut Vec<HitRegion>) {
+    fn draw_countdown(p: &mut Painter, inner: RectF, timer: Timer, focus: FocusState, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
         let now = now_ms();
         let done = timer.state == State::Done;
         let ring = ring_size(inner);
         let (cx, cy) = (inner.x + inner.w / 2.0, inner.y + ring / 2.0 + 2.0);
         let radius = (ring - RING_W) / 2.0;
-        p.stroke(&arc(cx, cy, radius, 1.0), RING_W, faint(theme.accent, if done { 0xFF } else { 0x30 }));
+        let ring_color = if focus.is_break() { BREAK_COLOR } else { theme.accent };
+        p.stroke(&arc(cx, cy, radius, 1.0), RING_W, faint(ring_color, if done { 0xFF } else { 0x30 }));
         if !done && timer.fraction(now) > 0.0 {
-            p.stroke(&arc(cx, cy, radius, timer.fraction(now)), RING_W, theme.accent);
+            p.stroke(&arc(cx, cy, radius, timer.fraction(now)), RING_W, ring_color);
         }
         let face = RectF { x: cx - ring / 2.0, y: cy - 16.0, w: ring, h: 32.0 };
         // A smaller ring takes smaller numbers.
@@ -107,6 +113,10 @@ impl TimerCard {
         } else {
             let left = timer.left(now).unwrap_or(0);
             let size = if left > 3_600_000 { 16.0 } else { 20.0 } * k.max(0.75);
+            if focus.is_active() && ring >= 72.0 {
+                let tag = RectF { x: cx - ring / 2.0, y: cy - 26.0, w: ring, h: 12.0 };
+                p.text(focus.label(), tag, &centered_style(9.5, 700, ring_color));
+            }
             p.text(&left_text(left), face, &TextStyle { mono: true, ..centered_style(size, 600, theme.text) });
         }
         let y = inner.y + inner.h - TIMER_BUTTON;
@@ -120,10 +130,22 @@ impl TimerCard {
         }
     }
 
-    /// No timer running: its name, and the minutes to start one, in a list.
-    fn draw_minutes(p: &mut Painter, inner: RectF, hits: &mut Vec<HitRegion>) {
+    /// No timer running: Focus launcher + Shield toggle, and quick minute buttons.
+    fn draw_minutes(p: &mut Painter, inner: RectF, focus: FocusState, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
-        p.text(tr("Timer"), RectF { h: 18.0, ..inner }, &centered_style(13.0, 600, theme.text));
+        let focus_w = (inner.w - 24.0).max(40.0);
+        let focus_btn = RectF { x: inner.x, y: inner.y, w: focus_w, h: 20.0 };
+        p.round_rect(focus_btn, 10.0, faint(theme.accent, 0x32));
+        let focus_lbl = if focus_w >= 76.0 { tr("Focus 25/5") } else { tr("Focus") };
+        p.text(focus_lbl, focus_btn, &centered_style(11.0, 700, theme.accent));
+        hits.push(HitRegion { rect: focus_btn, action: Action::Widget(WidgetAction::StartFocus(25, 5)), drag: false });
+
+        let sh_r = RectF { x: inner.x + inner.w - 20.0, y: inner.y, w: 20.0, h: 20.0 };
+        let sh_col = if focus.shield { theme.accent } else { faint(theme.subtext, 0x80) };
+        p.round_rect(sh_r, 10.0, faint(if focus.shield { theme.accent } else { theme.text }, 0x1E));
+        p.icon(if focus.shield { GLYPH_SHIELD_ON } else { GLYPH_SHIELD_OFF }, sh_r, 11.0, sh_col);
+        hits.push(HitRegion { rect: sh_r, action: Action::Widget(WidgetAction::ToggleShield), drag: false });
+
         let list = minute_columns(inner) == 1;
         for (m, b) in MINUTES.into_iter().zip(minute_rows(inner)) {
             p.round_rect(b, (b.h / 2.0).min(14.0), faint(theme.text, BUTTON_ALPHA));

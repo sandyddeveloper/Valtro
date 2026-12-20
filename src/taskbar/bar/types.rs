@@ -89,12 +89,20 @@ pub(super) const GLYPH_MORE: char = '\u{E712}';
 pub(super) const GLYPH_SEARCH: char = '\u{E721}';
 pub(super) const GLYPH_APP: char = '\u{ECAA}';
 
+/// Destination overlay shown while dragging files onto a non-app region of the dock.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DockDropHint {
+    Shelf,
+    Phone,
+}
+
 /// What a point on the dock is.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum BarHit {
     Start,
     Search,
     Apps,
+    Workspaces,
     Task(usize),
     More,
     Tray(usize),
@@ -166,6 +174,8 @@ pub struct BarScene {
     pub search: bool,
     /// Left-side Desktop Apps & Folders button.
     pub apps: bool,
+    /// Left-side Workspaces & Snap Presets button: `(current_1based, total)`.
+    pub workspaces: Option<(usize, usize)>,
     /// `None` on a PC without one, or when its button is off.
     pub mic: Option<Mic>,
     /// The keyboard language, with more than one to switch between.

@@ -47,7 +47,7 @@ fn live_the_dock_changes_edges() {
 fn the_dock_timers_never_share_an_id() {
     let ids = [
         TIMER_CLOCK, TIMER_FADE, TIMER_EXPLORER, TIMER_LENS, TIMER_LOOK, TIMER_SPACE, TIMER_DEAD, TIMER_LANG, TIMER_NET, TIMER_LANG_WATCH,
-        TIMER_NET_LIVE, TIMER_TRAY_MENU, TIMER_SNOW,
+        TIMER_NET_LIVE, TIMER_TRAY_MENU, TIMER_SNOW, super::tuck::TIMER_EDGE, super::tuck::TIMER_AWAY, super::tuck::TIMER_TOPMOST,
     ];
     let mut seen = std::collections::HashSet::new();
     assert!(ids.iter().all(|i| seen.insert(*i)), "{ids:?}");

@@ -180,7 +180,7 @@ General	Genel
 Get LibreOffice	LibreOffice'i edinin
 Getting today's pictures…	Bugünün resimleri alınıyor…
 Ghibli	Ghibli
-GitHub couldn't be asked	GitHub'a ulaşılamadı
+GitHub couldn't be reached	GitHub'a ulaşılamadı
 Glass	Cam
 Google Calendar, Outlook or Todoist, by their secret link	Gizli bağlantılarıyla Google Takvim, Outlook veya Todoist
 Graphite	Grafit

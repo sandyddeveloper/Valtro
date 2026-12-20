@@ -3,10 +3,12 @@
 pub mod access;
 pub mod audio;
 pub mod bluetooth;
+mod camera_sensor;
 pub mod display;
 pub mod network;
 pub mod nightlight;
 pub mod panel;
+pub mod privacy;
 pub mod project;
 pub mod radios;
 pub(crate) mod registry;

@@ -8,8 +8,8 @@ use windows::Win32::Devices::FunctionDiscovery::PKEY_Device_FriendlyName;
 use windows::Win32::Foundation::S_OK;
 use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
 use windows::Win32::Media::Audio::{
-    AudioSessionStateExpired, DEVICE_STATE_ACTIVE, EDataFlow, IAudioSessionControl2, IAudioSessionManager2, IMMDevice, IMMDeviceEnumerator,
-    ISimpleAudioVolume, MMDeviceEnumerator, eCapture, eCommunications, eConsole, eRender,
+    AudioSessionStateActive, AudioSessionStateExpired, DEVICE_STATE_ACTIVE, EDataFlow, IAudioSessionControl2, IAudioSessionManager2, IMMDevice,
+    IMMDeviceEnumerator, ISimpleAudioVolume, MMDeviceEnumerator, eCapture, eCommunications, eConsole, eRender,
 };
 use windows::Win32::System::Com::{CLSCTX_ALL, CoCreateInstance, CoTaskMemFree, STGM_READ};
 use windows::core::{Interface, PCWSTR, Result};
@@ -96,6 +96,31 @@ impl Audio {
     pub fn mic_muted(&self) -> Option<bool> {
         let e = self.endpoint(eCapture).ok()?;
         unsafe { e.GetMute().ok().map(|b| b.as_bool()) }
+    }
+
+    /// Executable paths holding an active microphone capture session (`AudioSessionStateActive`).
+    pub fn active_capture_exes(&self) -> Vec<String> {
+        let me = std::process::id();
+        let read = || -> Result<Vec<String>> {
+            let device = unsafe { self.enumerator.GetDefaultAudioEndpoint(eCapture, eConsole)? };
+            let manager: IAudioSessionManager2 = unsafe { device.Activate(CLSCTX_ALL, None)? };
+            let list = unsafe { manager.GetSessionEnumerator()? };
+            let n = unsafe { list.GetCount()? };
+            let mut out = Vec::new();
+            for i in 0..n {
+                let Ok(ctrl) = (unsafe { list.GetSession(i) }) else { continue };
+                let Ok(c2) = ctrl.cast::<IAudioSessionControl2>() else { continue };
+                if unsafe { c2.GetState() }.ok() != Some(AudioSessionStateActive) || unsafe { c2.IsSystemSoundsSession() } == S_OK {
+                    continue;
+                }
+                let Ok(pid) = (unsafe { c2.GetProcessId() }) else { continue };
+                if pid != 0 && pid != me && let Some(path) = crate::task_manager::sys::exe_path(pid) {
+                    out.push(path);
+                }
+            }
+            Ok(out)
+        };
+        read().unwrap_or_default()
     }
 
     /// Mutes the default microphone and, when it is another device, the one

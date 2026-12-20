@@ -122,7 +122,7 @@ fn the_chevron_points_into_the_screen_and_back_when_open() {
 fn a_secondary_dock_without_a_tray_keeps_only_the_clock_after_apps() {
     let make = || BarScene {
         clock: Some(("16:00".into(), "17/12/2026".into())),
-        accent: Theme::default().accent, hover: None, search: true, apps: true, start: true, start_logo: StartLogo::Accent,
+        accent: Theme::default().accent, hover: None, search: true, apps: true, workspaces: Some((1, 2)), start: true, start_logo: StartLogo::Accent,
         mic: Some(Mic { muted: false, in_use: false }),
         lang: Some(crate::taskbar::lang::LangLabel { lang: "ZHO".into(), region: "CN".into() }),
         battery: Some((80, true)), net: Some(Net::Wired), net_rates: Some((1.0, 2.0)),
@@ -134,7 +134,7 @@ fn a_secondary_dock_without_a_tray_keeps_only_the_clock_after_apps() {
     let second = make().with_tray(false);
     assert!(main.mic.is_some() && main.quick && main.desktop && main.tray.len() == 1);
     assert_eq!(second.clock, main.clock);
-    assert!(second.start && second.search && second.apps && second.tasks.len() == 1);
+    assert!(second.start && second.search && second.apps && second.workspaces == Some((1, 2)) && second.tasks.len() == 1);
     assert!(second.tray.is_empty() && second.chevron.is_none());
     assert!(second.mic.is_none() && second.lang.is_none() && second.battery.is_none());
     assert!(second.net.is_none() && second.net_rates.is_none() && second.sound.is_none());
@@ -155,8 +155,9 @@ fn hits_find_the_part_under_the_pointer() {
     assert_eq!(hit_at(&hits, parts.clock.unwrap().x + 1.0, 24.0), Some(BarHit::Clock));
     assert_eq!(hit_at(&hits, parts.divider.x + 1.0, 24.0), None);
     assert_eq!(hit_at(&hits, 1.0, 24.0), None);
-    let parts = layout_dock(48.0, 1536.0, false, Contents { apps: true, desktop: true, ..Contents::default() }, BUTTON_W);
+    let parts = layout_dock(48.0, 1536.0, false, Contents { apps: true, workspaces: true, desktop: true, ..Contents::default() }, BUTTON_W);
     assert_eq!(hit_at(&hits_of(&parts), parts.apps.unwrap().x + 1.0, 24.0), Some(BarHit::Apps));
+    assert_eq!(hit_at(&hits_of(&parts), parts.workspaces.unwrap().x + 1.0, 24.0), Some(BarHit::Workspaces));
     assert_eq!(hit_at(&hits_of(&parts), parts.desktop.unwrap().x + 1.0, 24.0), Some(BarHit::Desktop));
     assert_eq!(hit_at(&hits_of(&parts), parts.len - 0.5, 24.0), Some(BarHit::Desktop), "to the very end");
 }

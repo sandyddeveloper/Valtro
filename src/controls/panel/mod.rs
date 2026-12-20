@@ -14,6 +14,7 @@ mod tests;
 #[cfg(test)]
 mod tests_ui;
 
+use super::privacy::{self, PrivacySnapshot};
 use super::service::{ControlAction, ControlsState, DetailKind, Service};
 use crate::events::AppEvent;
 use crate::i18n::tr;
@@ -51,6 +52,7 @@ pub struct ControlsPanel {
     pub(super) detail_scroll: f32,
     /// A network or device being connected (cleared by the next state).
     pub(super) pending: Option<String>,
+    pub(super) privacy: PrivacySnapshot,
 }
 
 impl ControlsPanel {
@@ -71,6 +73,7 @@ impl ControlsPanel {
             detail: None,
             detail_scroll: 0.0,
             pending: None,
+            privacy: PrivacySnapshot::default(),
         }
     }
 }
@@ -84,6 +87,8 @@ impl Panel for ControlsPanel {
         if self.service.is_none() {
             self.service = Some(Service::start(ctx.tx.clone()));
         }
+        let muted = self.state.as_ref().and_then(|s| s.mic_muted).unwrap_or(false);
+        self.privacy = privacy::poll(muted);
     }
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
@@ -261,8 +266,13 @@ impl Panel for ControlsPanel {
                 true
             }
             AppEvent::MicMuted(m) => {
-                let Some(st) = &mut self.state else { return false };
+                self.privacy.mic_muted = *m;
+                let Some(st) = &mut self.state else { return true };
                 st.mic_muted = Some(*m);
+                true
+            }
+            AppEvent::Privacy(snap) => {
+                self.privacy = snap.clone();
                 true
             }
             AppEvent::Brightness(b) => {

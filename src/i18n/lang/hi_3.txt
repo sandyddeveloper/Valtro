@@ -15,7 +15,6 @@ This is the newest	यह नवीनतम है
 This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Office या LibreOffice चाहिए
 Thunderstorm	आँधी-तूफ़ान
 Time's up	समय समाप्त
-Timer	टाइमर
 To drag out again anywhere	कहीं भी फिर से बाहर खींचने के लिए
 To {}  ·  {}%	{} में  ·  {}%
 Today	आज

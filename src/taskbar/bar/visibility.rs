@@ -4,7 +4,7 @@
 use windows::Foundation::Numerics::Vector2;
 use windows::Win32::Graphics::Gdi::{CreateRectRgn, SetWindowRgn};
 use windows::Win32::UI::WindowsAndMessaging::{
-    HWND_TOPMOST, SWP_HIDEWINDOW, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SetWindowPos,
+    HWND_TOPMOST, SWP_HIDEWINDOW, SWP_NOACTIVATE, SWP_SHOWWINDOW, SetWindowPos,
 };
 use windows::core::Result;
 
@@ -62,14 +62,13 @@ impl Bar {
         Ok(())
     }
 
-    /// A tucked dock's strip goes above other topmost windows again: one of
-    /// them over it would take the pointer that calls the dock.
-    pub fn raise_strip(&self) {
-        if self.hiding.place() == Place::Tucked && !crate::monitors::game_holds_screen() {
-            unsafe {
-                let _ = SetWindowPos(self.hwnd, Some(HWND_TOPMOST), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
-            }
+    /// Raises a non-hidden dock back above external covering windows while keeping
+    /// it underneath Valtro's own overlay/modals and system menus.
+    pub fn raise_above_cover(&self) -> bool {
+        if self.hiding.place() == Place::Gone || crate::monitors::game_holds_screen() {
+            return false;
         }
+        crate::taskbar::tuck::raise_hwnd_above_cover(self.hwnd, self.rect, self.monitor.rect)
     }
 
     /// Where the dock is when out and the pointer elsewhere (physical px);

@@ -29,6 +29,7 @@ impl App {
                 None
             }
             TIMER_IDLE => {
+                self.sync_ambient_weather();
                 self.redraw();
                 Some(LRESULT(0))
             }

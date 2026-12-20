@@ -122,3 +122,14 @@ fn same_kind_waiting_in_queue_is_updated_in_place() {
     q.push(PopupKind::Volume { level: 0.9, muted: false }, 10, 1000);
     assert_eq!(q.current(1001), Some(&PopupKind::Volume { level: 0.9, muted: false }));
 }
+
+#[test]
+fn distraction_shield_only_filters_interrupting_toast_popups() {
+    assert!(PopupKind::Notification { app: "Mail".into(), title: "Hi".into(), aumid: "".into() }.is_distraction());
+    assert!(PopupKind::MobileNotif { app: "Chat".into(), title: "Ping".into(), body: "".into() }.is_distraction());
+    assert!(PopupKind::Wifi { name: "Home".into(), connected: true }.is_distraction());
+    assert!(!PopupKind::Timer { minutes: 25 }.is_distraction());
+    assert!(!PopupKind::Volume { level: 0.5, muted: false }.is_distraction());
+    assert!(!PopupKind::Mic(true).is_distraction());
+    assert!(!PopupKind::MobileCall { caller: "Alex".into(), number: "123".into(), active: false, hfp_ready: true }.is_distraction());
+}

@@ -38,6 +38,9 @@ impl Win {
                         SetTimer(Some(self.hwnd), TIMER_APPS, CHECK_MS, None);
                     }
                 }
+                if self.view.pages[i].rows.iter().any(|r| matches!(r.control, Control::Updates)) {
+                    crate::update::check_now_if_stale();
+                }
             }
             Hit::Toggle(t, k, on) => {
                 self.start_slide(t, k, on);

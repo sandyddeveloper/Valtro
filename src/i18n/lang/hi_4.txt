@@ -86,14 +86,12 @@ Snowfall	बर्फ़बारी
 Animated falling snow and frosted ice cap on the island	आइलैंड पर एनिमेटेड बर्फ़बारी और बर्फ़ की परत
 Animated falling snow and frosted ice cap on the dock	डॉक पर एनिमेटेड बर्फ़बारी और बर्फ़ की परत
 Blizzard	बर्फीला तूफ़ान
-Cherry blossoms	चेरी ब्लॉसम
 Copy link	लिंक कॉपी करें
 Downloading {} file(s)…	{} फ़ाइल(ें) डाउनलोड हो रही हैं…
 Effect density	प्रभाव घनत्व
 Effect wind	प्रभाव हवा
 Filter files…	फ़ाइलें फ़िल्टर करें…
 Filter {}…	{} फ़िल्टर करें…
-Frost only	केवल पाला
 Horizontal drift velocity for falling particles	कणों का क्षैतिज बहाव वेग
 Mixer	मिक्सर
 Particle amount and outer snow ridge thickness	कणों की मात्रा और बाहरी बर्फ की परत
@@ -102,11 +100,9 @@ Save	सहेजें
 Scan with phone camera	फ़ोन कैमरे से स्कैन करें
 Select all	सभी चुनें
 Share QR	QR साझा करें
-Snow, blizzard, frost only, warm embers, or cherry blossoms	बर्फ, बर्फीला तूफ़ान, पाला, अंगारे या चेरी ब्लॉसम
 Transfer cancelled	ट्रांसफ़र रद्द किया गया
 Type a prompt, then pick an AI…	प्रॉम्प्ट लिखें और AI चुनें…
 Up	ऊपर
-Warm embers	गर्म अंगारे
 Weather effect	मौसम प्रभाव
 Works in Safari or Chrome on same Wi-Fi	एक ही Wi-Fi पर Safari या Chrome में काम करता है
 Apps & Folders layout	ऐप्स और फ़ोल्डर लेआउट
@@ -127,3 +123,45 @@ No matching Desktop items	कोई मेल खाने वाला डे�
 Search Desktop apps & folders	डेस्कटॉप ऐप्स और फ़ोल्डर खोजें
 Show Desktop items in a grid modal or a vertical list	डेस्कटॉप आइटम ग्रिड मोडल या वर्टिकल सूची में दिखाएँ
 Vertical	वर्टिकल
+Adapts accent and glass highlights to match your desktop wallpaper	आपके डेस्कटॉप वॉलपेपर से मेल खाने के लिए एक्सेंट और ग्लास हाइलाइट्स ढालता है
+Blossoms	पंखुड़ियाँ
+Chameleon wallpaper accent	गिरगिट वॉलपेपर एक्सेंट
+Drop to File Shelf	फ़ाइल शेल्फ़ में छोड़ें
+Embers	अंगारे
+Frost	पाला
+Saved to File Shelf	फ़ाइल शेल्फ़ में सहेजा गया
+Send to Phone	फ़ोन पर भेजें
+Sending to Phone	फ़ोन पर भेजा जा रहा है
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync	बर्फ़, बर्फीला तूफ़ान, बारिश, पाला, अंगारे, पंखुड़ियाँ या लाइव मौसम सिंक
+{} file(s)	{} फ़ाइल(ें)
+Bot L	नीचे बायाँ
+Bot R	नीचे दायाँ
+Break	ब्रेक
+Cam	कैम
+Cam & Mic	कैम और माइक
+Center	मध्य
+Desktop {}	डेस्कटॉप {}
+Focus	फ़ोकस
+Focus 25/5	फ़ोकस 25/5
+Focus: {}	फ़ोकस: {}
+Glowing camera/mic indicators and quick mute chip on the closed pill	बंद पिल पर चमकता कैमरा/माइक संकेतक और त्वरित म्यूट चिप
+Left 1/3	बायाँ 1/3
+Left 2/3	बायाँ 2/3
+Left-side button to switch desktops and snap windows	डेस्कटॉप बदलने और विंडो स्नैप करने के लिए बायां बटन
+Max	पूर्ण
+Mic	माइक
+Mid 1/3	मध्य 1/3
+No active window	कोई सक्रिय विंडो नहीं
+Privacy dot & meeting mute	गोपनीयता डॉट और त्वरित म्यूट
+Right 1/3	दायाँ 1/3
+Snap window	विंडो स्नैप
+Top L	ऊपर बायाँ
+Top R	ऊपर दायाँ
+Workspaces	वर्कस्पेस
+Workspaces & Window Snap	वर्कस्पेस और विंडो स्नैप
+{} · {}	{} · {}
+Auto-update	ऑटो-अपडेट
+Checked at {}	{} पर जांचा गया
+Download and install new releases automatically	नए रिलीज़ अपने आप डाउनलोड और इंस्टॉल करें
+Downloading {}	{} डाउनलोड हो रहा है
+Downloading {} ({}%)	{} डाउनलोड हो रहा है ({}%)

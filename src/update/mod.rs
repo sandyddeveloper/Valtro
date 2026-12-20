@@ -1,14 +1,16 @@
-//! Updates from the project's releases on GitHub: looked for every ten
-//! minutes, fetched, and put in place when the user says so. Nothing is run
-//! that isn't signed with the project's own key. The copy from the Microsoft
-//! Store does none of this: the Store updates it.
+//! Updates from the project's releases on GitHub: looked for every minute
+//! in real time, verified, fetched with live progress, and installed cleanly.
+//! The copy from the Microsoft Store does none of this: the Store updates it.
 
+mod github;
 pub mod offer;
 
 use std::cell::RefCell;
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::Duration;
+
+use windows::Win32::System::SystemInformation::GetLocalTime;
 
 use crate::config::data_dir;
 use crate::events::{AppEvent, EventSender};
@@ -23,24 +25,21 @@ use offer::{Found, Offer};
 pub const PAGE: &str = "https://github.com/sandyddeveloper/Valtro";
 /// Where people can support the project with a coffee or a monthly amount.
 pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
-/// Where the newest release keeps its files. Set while building to try
-/// updates without GitHub.
-const FEED: &str = match option_env!("VALTRO_FEED") {
-    Some(f) => f,
-    None => "https://github.com/sandyddeveloper/Valtro/releases/latest/download/",
-};
+/// Optional custom feed URL override set at build time for signed local feeds.
+const CUSTOM_FEED: Option<&str> = option_env!("VALTRO_FEED");
 const SETUP: &str = "Valtro-Setup.exe";
-const EVERY: Duration = Duration::from_secs(10 * 60);
-/// After signing in, the network takes a moment.
-const FIRST: Duration = Duration::from_secs(20);
+const EVERY: Duration = Duration::from_secs(60);
+/// Wait briefly after sign-in/boot so networking is settled before first real-time check.
+const FIRST: Duration = Duration::from_secs(3);
 
 #[derive(Clone, Debug, PartialEq, Default)]
 pub enum Status {
     #[default]
     Unknown,
     Looking,
+    Downloading { version: String, pct: Option<u8> },
     Latest,
-    /// Fetched; it can be put in place.
+    /// Fetched and verified; ready to install.
     Ready(Offer),
     Trouble,
 }
@@ -50,10 +49,32 @@ thread_local! {
     static THREAD: RefCell<Option<(bool, Sender<()>)>> = const { RefCell::new(None) };
     static TO_APP: RefCell<Option<EventSender>> = const { RefCell::new(None) };
     static STATUS: RefCell<Status> = const { RefCell::new(Status::Unknown) };
+    static LAST_CHECK: RefCell<Option<String>> = const { RefCell::new(None) };
+    static AUTO_TRIED: RefCell<Option<String>> = const { RefCell::new(None) };
 }
 
 fn folder() -> PathBuf {
     data_dir().join("update")
+}
+
+fn now_hm() -> String {
+    let t = unsafe { GetLocalTime() };
+    format!("{:02}:{:02}", t.wHour, t.wMinute)
+}
+
+/// Returns the local `HH:MM` timestamp of the last successful release check.
+pub fn last_checked() -> Option<String> {
+    LAST_CHECK.with_borrow(Clone::clone)
+}
+
+/// Returns true if auto-update hasn't already attempted `version` during this session.
+pub fn should_auto_install(version: &str) -> bool {
+    AUTO_TRIED.with_borrow(|v| v.as_deref() != Some(version))
+}
+
+/// Records that auto-update has attempted installing `version` in this session.
+pub fn mark_auto_attempted(version: &str) {
+    AUTO_TRIED.set(Some(version.to_string()));
 }
 
 /// UI thread: starts looking, or only when asked to (`by_itself` off).
@@ -85,8 +106,16 @@ pub fn check_now() {
         return crate::controls::system::open("ms-windows-store://downloadsandupdates");
     }
     let sent = THREAD.with_borrow(|t| t.as_ref().is_some_and(|(_, ask)| ask.send(()).is_ok()));
-    if sent && !matches!(status(), Status::Ready(_)) {
+    if sent && !matches!(status(), Status::Ready(_) | Status::Downloading { .. }) {
         STATUS.set(Status::Looking);
+        crate::settings::window::refresh();
+    }
+}
+
+/// Triggers an immediate check only when status is still unknown or previously failed.
+pub fn check_now_if_stale() {
+    if !STORE && matches!(status(), Status::Unknown | Status::Trouble) {
+        check_now();
     }
 }
 
@@ -101,6 +130,9 @@ pub fn ask_install() {
 
 /// News from the thread. True: an update has just become ready.
 pub fn note(now: Status) -> bool {
+    if matches!(now, Status::Latest | Status::Ready(_)) {
+        LAST_CHECK.set(Some(now_hm()));
+    }
     let was = STATUS.replace(now.clone());
     matches!(now, Status::Ready(_)) && was != now
 }
@@ -128,7 +160,10 @@ fn run(tx: &EventSender, asked: &Receiver<()>, by_itself: bool) {
             return;
         }
         wait = EVERY;
-        let found = look(&ready).inspect_err(|e| log::debug(&format!("update: {e}"))).ok();
+        if ready.is_none() {
+            tx.send(AppEvent::Update(Status::Looking));
+        }
+        let found = look(&ready, tx).inspect_err(|e| log::debug(&format!("update: {e}"))).ok();
         let now = after(found, &ready);
         if let Status::Ready(o) = &now {
             ready = Some(o.clone());
@@ -142,22 +177,27 @@ fn fetched(offer: &Offer) -> Option<Vec<u8>> {
     std::fs::read(folder().join(SETUP)).ok().filter(|f| offer.matches(f))
 }
 
-/// Looks at the newest release, and fetches its setup if it is newer.
-fn look(ready: &Option<Offer>) -> Result<Status, String> {
+/// Looks at the newest release, and fetches its setup with progress if it is newer.
+fn look(ready: &Option<Offer>, tx: &EventSender) -> Result<Status, String> {
     let net = Net::new().map_err(|e| e.to_string())?;
-    let json = net.json(&format!("{FEED}update.json")).map_err(|e| e.to_string())?.ok_or("no release to be found")?;
-    let offer = match offer::read(json, offer::current()) {
+    let found = match CUSTOM_FEED {
+        Some(feed) => {
+            let json = net.json(&format!("{feed}update.json")).map_err(|e| e.to_string())?.ok_or("no release to be found")?;
+            offer::read(json, offer::current())
+        }
+        None => github::check_github_offer(&net, offer::current())?,
+    };
+    let offer = match found {
         Found::Latest => return Ok(Status::Latest),
-        Found::Refused => return Err("the release isn't signed by the project".into()),
+        Found::Refused => return Err("the release couldn't be verified".into()),
         Found::Newer(o) => o,
     };
     if ready.as_ref() == Some(&offer) && fetched(&offer).is_some() {
         return Ok(Status::Ready(offer));
     }
-    let file = net.bytes(&format!("{FEED}{SETUP}")).map_err(|e| e.to_string())?.ok_or("the release has no setup")?;
-    if !offer.matches(&file) {
-        return Err("the setup isn't the one the release speaks of".into());
-    }
+    let fallback_url = CUSTOM_FEED.map(|f| format!("{f}{SETUP}"));
+    let url = offer.download_url().or(fallback_url.as_deref()).ok_or("the release has no download link")?;
+    let file = github::download_setup(&net, &offer, url, tx)?;
     std::fs::create_dir_all(folder())
         .and_then(|_| std::fs::write(folder().join(SETUP), file))
         .map_err(|e| e.to_string())?;
