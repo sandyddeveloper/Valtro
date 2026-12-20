@@ -34,12 +34,9 @@ pub enum PhoneView {
 #[derive(Clone, Debug, PartialEq)]
 pub enum PhoneAction {
     View(PhoneView),
-    FocusInput,
+    OpenBrowserQr,
     Cmd(DeviceCmd),
     Call(CallActionCmd),
-    DialText,
-    OpenUrlText,
-    PushClipboard,
     PushShelf,
     StartReply(String),
     SendReply,

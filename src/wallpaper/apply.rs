@@ -8,6 +8,8 @@ use super::desk::{self, Slot};
 use super::sources::Section;
 use super::store::{Kept, WallpaperStore};
 use super::{JOB, NOT_KEPT, NOT_SET, News, OFFLINE, Pick, send};
+use crate::calendar::dates::Day;
+use crate::config::WallpaperQuality;
 use crate::events::EventSender;
 use crate::log;
 use crate::net::{self, Net};
@@ -41,8 +43,8 @@ fn desk_now() -> Vec<Slot> {
 }
 
 /// Puts picture `id` on every screen, keeping the user's own first.
-fn put_up(net: &Net, id: &str, size: (u32, u32)) -> Result<Kept, String> {
-    let file = full_file(net, id, size)?;
+fn put_up(net: &Net, id: &str, size: (u32, u32), max_out: Option<(u32, u32)>) -> Result<Kept, String> {
+    let file = full_file(net, id, size, max_out)?;
     let slots = desk::now().map_err(|_| NOT_SET)?;
     let kept = WallpaperStore::keep_yours(&slots, &WallpaperStore::read_kept()?).map_err(|e| {
         log::debug(&format!("keeping the old wallpaper failed: {e}"));
@@ -81,25 +83,50 @@ fn after_change(tx: &EventSender) {
     }
 }
 
-fn put_up_todays(section: Section, size: (u32, u32)) -> Result<bool, String> {
-    let net = Net::new().map_err(|_| OFFLINE)?;
-    let listed = todays(&net, section, size)?;
-    let first = listed.pictures.first().ok_or(OFFLINE)?;
-    if WallpaperStore::read_kept()?.daily == first.id {
+fn put_up_todays(section: Section, keyword: &str, quality: WallpaperQuality, size: (u32, u32)) -> Result<bool, String> {
+    if section == Section::Keyword && super::keyword::clean_keyword(keyword).is_empty() {
         return Ok(false);
     }
-    let kept = put_up(&net, &first.id, size)?;
-    WallpaperStore::write_json("kept.json", &Kept { daily: first.id.clone(), ..kept }).map_err(|e| e.to_string())?;
-    Ok(true)
+    let day = Day::today().number();
+    let target_key = super::keyword::cache_key(section.name(), keyword, quality);
+    let prev = WallpaperStore::read_kept()?;
+    if prev.daily_day == day && prev.daily_key == target_key && !prev.daily.is_empty() {
+        return Ok(false);
+    }
+    let net = Net::new().map_err(|_| OFFLINE)?;
+    let listed = todays(&net, section, keyword, quality, size)?;
+    let mut skip = prev.recent.clone();
+    let mut last_err: Result<(), String> = Err(OFFLINE.to_string());
+    for _ in 0..3 {
+        let Some(chosen) = super::keyword::pick_daily(&listed.pictures, &skip, &prev.daily, day, &target_key) else {
+            break;
+        };
+        match put_up(&net, &chosen.id, size, quality.max_save()) {
+            Ok(kept) => {
+                let recent = super::keyword::push_recent(&kept.recent, &chosen.id);
+                WallpaperStore::write_json(
+                    "kept.json",
+                    &Kept { daily: chosen.id.clone(), daily_day: day, daily_key: target_key, recent, ..kept },
+                )
+                .map_err(|e| e.to_string())?;
+                return Ok(true);
+            }
+            Err(e) => {
+                last_err = Err(e);
+                skip.push(chosen.id.clone());
+            }
+        }
+    }
+    last_err.map(|_| false)
 }
 
 /// Changes the wallpaper, as clicked.
-pub(super) fn choose(tx: EventSender, pick: Pick, size: (u32, u32)) {
+pub(super) fn choose(tx: EventSender, pick: Pick, size: (u32, u32), max_out: Option<(u32, u32)>) {
     net::spawn("wallpaper", move || {
         let _one = JOB.lock().unwrap_or_else(|e| e.into_inner());
         let done = match &pick {
             Pick::Yours => put_back(),
-            Pick::Picture(id) => Net::new().map_err(|_| OFFLINE.to_string()).and_then(|net| put_up(&net, id, size).map(|_| ())),
+            Pick::Picture(id) => Net::new().map_err(|_| OFFLINE.to_string()).and_then(|net| put_up(&net, id, size, max_out).map(|_| ())),
         };
         if done.is_ok() {
             after_change(&tx);
@@ -109,10 +136,10 @@ pub(super) fn choose(tx: EventSender, pick: Pick, size: (u32, u32)) {
 }
 
 /// Puts the section's picture of the day up if it hasn't been yet.
-pub(super) fn daily(tx: EventSender, section: Section, size: (u32, u32)) {
+pub(super) fn daily(tx: EventSender, section: Section, keyword: String, quality: WallpaperQuality, size: (u32, u32)) {
     net::spawn("wallpaper", move || {
         let _one = JOB.lock().unwrap_or_else(|e| e.into_inner());
-        let done = put_up_todays(section, size).inspect_err(|e| log::debug(e));
+        let done = put_up_todays(section, &keyword, quality, size).inspect_err(|e| log::debug(e));
         if done == Ok(true) {
             after_change(&tx);
         }

@@ -58,8 +58,7 @@ fn folder() -> PathBuf {
 }
 
 fn now_hm() -> String {
-    let t = unsafe { GetLocalTime() };
-    format!("{:02}:{:02}", t.wHour, t.wMinute)
+    crate::taskbar::clock::format_local(unsafe { GetLocalTime() }, true)
 }
 
 /// Returns the local `HH:MM` timestamp of the last successful release check.

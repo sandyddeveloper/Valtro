@@ -150,3 +150,73 @@ Checked at {}
 Download and install new releases automatically
 Downloading {}
 Downloading {} ({}%)
+12-hour
+12-hour or 24-hour clock format
+24-hour
+Time format
+Automatic weather location
+Detect your current city automatically for the weather
+Alarm tones and custom sounds for timers and reminders
+Alert volume
+Audio files
+Bell
+Break started ({} min)
+Chime
+Chime before calendar events
+Choose alert sound
+Choose file…
+Custom
+Custom file: {}
+Focus complete
+Gentle
+Keep ringing until turned off
+No custom file selected (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events
+Playback volume for timer, reminder, and custom sounds
+Plays when a countdown timer or focus session finishes
+Plays when a scheduled reminder or calendar event is due
+Pulse
+Radar
+Reminder sound
+Repeat timer and reminder alarms until you dismiss or snooze them
+Sounds
+Stop preview
+Test
+Timer sound
+Turn off
+Turn off alarm
+Best up to 8K
+Find
+No wallpapers matched this topic
+Save up to 8K resolution when available, or fit your screen size
+Screen size
+Topic
+Type a topic (e.g. avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers
+Wallpaper resolution
+BT Audio
+Browse Files
+Browse Shared Folder
+Connect BT
+Connect your phone
+Instant Safari / Chrome Wi-Fi link
+Pair App QR
+Phone Link
+Pull photos, docs & downloads from phone
+Push staged files or drag onto Dock
+Remote & Ring
+Same Wi-Fi
+Send Shelf
+Send Shelf to phone
+Share via Browser QR
+Transfer & Files
+Wireless Phone Hub
+{} indexed in Search & Files
+Bluetooth Audio
+Link on Wi-Fi or share via browser
+Media, Vol & Ring
+Open Valtro Mobile to scan QR
+Phone Shared Folder
+Push staged files
+Waiting for {} on Wi-Fi…
+Windows BT settings

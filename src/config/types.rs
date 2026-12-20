@@ -99,6 +99,38 @@ pub enum SortBy {
     Memory,
 }
 
+/// Preferred clock display format across the island, taskbar, and calendar.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum TimeFormat {
+    #[default]
+    System,
+    #[serde(rename = "12h")]
+    H12,
+    #[serde(rename = "24h")]
+    H24,
+}
+
+impl TimeFormat {
+    /// Serialized TOML value for this time format.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            TimeFormat::System => "system",
+            TimeFormat::H12 => "12h",
+            TimeFormat::H24 => "24h",
+        }
+    }
+
+    /// Converts an integer code back to `TimeFormat`.
+    pub fn from_u8(v: u8) -> Self {
+        match v {
+            1 => TimeFormat::H12,
+            2 => TimeFormat::H24,
+            _ => TimeFormat::System,
+        }
+    }
+}
+
 /// Global application settings under `[general]`.
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -110,6 +142,7 @@ pub struct General {
     pub follow: FollowMode,
     pub fixed_monitor: Option<String>,
     pub language: String,
+    pub time_format: TimeFormat,
     pub windows_accent: bool,
     pub chameleon: bool,
 }
@@ -124,6 +157,7 @@ impl Default for General {
             follow: FollowMode::Follow,
             fixed_monitor: None,
             language: crate::i18n::SYSTEM.to_string(),
+            time_format: TimeFormat::System,
             windows_accent: false,
             chameleon: false,
         }

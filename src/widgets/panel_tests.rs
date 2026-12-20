@@ -85,6 +85,18 @@ fn weather_is_asked_again_after_half_an_hour_or_sooner_after_a_failure() {
 }
 
 #[test]
+fn weather_card_prefers_auto_location_unless_manual_place_is_active() {
+    use super::weather_card::WeatherCard;
+    use crate::config::{TempUnit, WidgetsCfg};
+    let mut card = WeatherCard::default();
+    assert_eq!(card.query_key(), "");
+    card.follow(&WidgetsCfg { place: "London".into(), units: TempUnit::Auto, auto_location: false });
+    assert_eq!(card.query_key(), "London");
+    card.follow(&WidgetsCfg { place: "London".into(), units: TempUnit::Auto, auto_location: true });
+    assert_eq!(card.query_key(), "");
+}
+
+#[test]
 fn the_ring_starts_at_the_top_and_ends_where_its_part_ends() {
     let near = |p: Vector2, x: f32, y: f32| (p.x - x).abs() < 0.01 && (p.y - y).abs() < 0.01;
     let quarter = arc(0.0, 0.0, 10.0, 0.25);

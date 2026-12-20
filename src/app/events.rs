@@ -31,7 +31,12 @@ impl App {
             self.route_to_panels(&e);
         }
         match e {
-            AppEvent::ConfigChanged => self.reload_config(),
+            AppEvent::ConfigChanged => {
+                self.reload_config();
+                if !self.cfg.current.sounds.repeat_until_off && crate::sound::any_ringing() {
+                    crate::sound::stop_all();
+                }
+            }
             AppEvent::WorkArea => {
                 self.follow_work_area();
                 unsafe { SetTimer(Some(self.hwnd()), TIMER_AREA, AREA_AGAIN_MS, None); }
@@ -113,7 +118,7 @@ impl App {
                 self.route_to_panels(&e);
             }
             AppEvent::Media(_) | AppEvent::Lyrics { .. } | AppEvent::TimerEnded(_) | AppEvent::ReminderDue
-            | AppEvent::CalendarsChanged | AppEvent::EventSoon { .. } | AppEvent::DailyWallpaper | AppEvent::Search(_)
+            | AppEvent::SnoozeReminder { .. } | AppEvent::CalendarsChanged | AppEvent::EventSoon { .. } | AppEvent::DailyWallpaper | AppEvent::Search(_)
             | AppEvent::TaskSample(_) | AppEvent::ClipboardChanged | AppEvent::Notifications(_) | AppEvent::NotificationAccess(_) | AppEvent::Controls(_) => {
                 self.route_to_panels(&e);
             }

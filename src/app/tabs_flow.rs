@@ -34,11 +34,11 @@ impl App {
     pub(super) fn rest_size(&self) -> SizeClass {
         let island = &self.cfg.current.island;
         let wide_music = island.music_title || (self.cfg.current.music.lyrics && self.cfg.current.music.closed_lyrics);
-        app_rest_size(self.presence, self.is_live(), island.idle, island.music_line, wide_music, self.privacy_active() || self.focus_active())
+        app_rest_size(self.presence, self.is_live(), island.idle, island.music_line, wide_music, self.privacy_active() || self.focus_active() || self.has_active_alarm())
     }
 
     pub(super) fn rest_is_seen(&self, size: SizeClass) -> bool {
-        let active = self.privacy_active() || self.focus_active();
+        let active = self.privacy_active() || self.focus_active() || self.has_active_alarm();
         app_rest_seen(self.presence, size, self.is_live(), self.cfg.current.island.idle, active)
     }
 

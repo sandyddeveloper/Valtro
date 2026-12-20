@@ -33,6 +33,7 @@ mod presence;
 mod preview;
 mod screentime;
 mod search;
+mod sound;
 mod render;
 mod task_manager;
 mod todo;

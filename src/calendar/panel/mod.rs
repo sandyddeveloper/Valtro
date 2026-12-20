@@ -6,9 +6,6 @@ mod rows;
 #[cfg(test)]
 mod tests;
 
-use windows::Win32::System::Diagnostics::Debug::MessageBeep;
-use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
-
 use super::dates::{Day, Month, week_start};
 use super::feeds;
 use super::remind::{self, Reminders, when_text};
@@ -124,15 +121,13 @@ impl CalendarPanel {
         }
     }
 
-    fn say_due(&mut self, now: i64) -> bool {
+    fn say_due(&mut self, now: i64, sounds: &crate::config::SoundsCfg) -> bool {
         let due = self.reminders.take_due(now);
         if due.is_empty() {
             return false;
         }
         self.popups.extend(due.iter().map(|r| PopupKind::Reminder { what: r.what.clone(), when: when_text(r.at, now) }));
-        unsafe {
-            let _ = MessageBeep(MB_ICONINFORMATION);
-        }
+        crate::sound::start_alarm(crate::sound::AlertSource::Reminder, sounds);
         true
     }
 
@@ -216,11 +211,15 @@ impl Panel for CalendarPanel {
         true
     }
 
-    fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
+    fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         match e {
-            AppEvent::ReminderDue => self.say_due(remind::now()),
+            AppEvent::ReminderDue => self.say_due(remind::now(), &ctx.cfg.sounds),
+            AppEvent::SnoozeReminder { what, minutes } => self.reminders.add(what, remind::now() + i64::from(*minutes)),
             AppEvent::CalendarsChanged => true,
             AppEvent::EventSoon { what, at } => {
+                if ctx.cfg.sounds.calendar_events {
+                    crate::sound::play_once(&ctx.cfg.sounds.reminder_tone, &ctx.cfg.sounds.reminder_custom, ctx.cfg.sounds.volume);
+                }
                 self.popups.push(PopupKind::Reminder { what: what.clone(), when: when_text(*at, remind::now()) });
                 true
             }

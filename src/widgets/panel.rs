@@ -1,20 +1,19 @@
 //! The Widgets tab: three tiles side by side.
 
-use windows::Win32::System::Diagnostics::Debug::MessageBeep;
-use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
-
 use super::drives::{self, Drive};
 use super::drives_card::DrivesCard;
 use super::focus::FocusState;
-use super::timer::{self, Timer, left_text, now_ms};
+use super::timer::{self, State, Timer, left_text, now_ms};
 use super::timer_card::{TIMER_MIN_W, TimerCard};
 use super::weather_card::WeatherCard;
 use crate::calendar::dates::Day;
 use crate::config::Rgba;
 use crate::events::AppEvent;
+use crate::i18n::{tr, trf};
 use crate::layout::RectF;
 use crate::panels::{CountdownView, Ctx, Panel, PanelId};
 use crate::popups::PopupKind;
+use crate::sound::{self, AlertSource};
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
@@ -34,6 +33,7 @@ const TICK_MS: u32 = 1000;
 pub enum WidgetAction {
     /// Type (another) place for the weather.
     EditPlace,
+    UseCurrentLocation,
     SwitchUnit,
     Start(u32),
     StartFocus(u32, u32),
@@ -115,13 +115,16 @@ impl Panel for WidgetsPanel {
         let Action::Widget(a) = a else { return false };
         match a {
             WidgetAction::EditPlace => self.weather.edit(ctx.hwnd),
+            WidgetAction::UseCurrentLocation => self.weather.use_current_location(ctx.tx),
             WidgetAction::SwitchUnit => self.weather.switch_unit(),
             WidgetAction::Start(m) => {
+                sound::stop_alarm(AlertSource::Timer);
                 self.focus = self.focus.stop();
                 self.timer = self.timer.start(*m, now_ms());
                 timer::wait(self.timer, ctx.tx.clone());
             }
             WidgetAction::StartFocus(work, brk) => {
+                sound::stop_alarm(AlertSource::Timer);
                 self.focus = self.focus.start(*work, *brk);
                 self.timer = self.timer.start(*work, now_ms());
                 timer::wait(self.timer, ctx.tx.clone());
@@ -133,6 +136,7 @@ impl Panel for WidgetsPanel {
                 timer::wait(self.timer, ctx.tx.clone());
             }
             WidgetAction::Stop => {
+                sound::stop_alarm(AlertSource::Timer);
                 self.timer = self.timer.stop();
                 self.focus = self.focus.stop();
             }
@@ -147,6 +151,11 @@ impl Panel for WidgetsPanel {
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         match e {
             AppEvent::Weather { place, answer } => self.weather.on_weather(place, answer),
+            AppEvent::ConfigChanged => {
+                self.weather.follow(&ctx.cfg.widgets);
+                self.weather.ask(ctx.tx);
+                false
+            }
             AppEvent::TimerEnded(run) => {
                 let Some(t) = self.timer.ended(*run) else { return false };
                 if self.focus.is_active() {
@@ -158,16 +167,14 @@ impl Panel for WidgetsPanel {
                     if let Some(brk) = next_break {
                         self.timer = t.start(brk, now_ms());
                         timer::wait(self.timer, ctx.tx.clone());
-                    } else {
-                        self.timer = t;
+                        sound::play_once(&ctx.cfg.sounds.timer_tone, &ctx.cfg.sounds.timer_custom, ctx.cfg.sounds.volume);
+                        self.popups.push(PopupKind::Note { glyph: '\u{E916}', title: tr("Focus complete").into(), detail: trf("Break started ({} min)", &[&brk]) });
+                        return true;
                     }
-                } else {
-                    self.timer = t;
                 }
+                self.timer = t;
+                sound::start_alarm(AlertSource::Timer, &ctx.cfg.sounds);
                 self.popups.push(PopupKind::Timer { minutes: t.minutes });
-                unsafe {
-                    let _ = MessageBeep(MB_ICONINFORMATION);
-                }
                 true
             }
             _ => false,
@@ -187,11 +194,17 @@ impl Panel for WidgetsPanel {
     }
 
     fn countdown(&self) -> Option<String> {
+        if self.timer.state == State::Done {
+            return Some(tr("Time's up").into());
+        }
         let show = self.timer.is_running() || (self.focus.is_active() && self.timer.left(now_ms()).is_some());
         show.then(|| left_text(self.timer.left(now_ms()).unwrap_or(0)))
     }
 
     fn countdown_view(&self) -> Option<CountdownView> {
+        if self.timer.state == State::Done {
+            return Some(CountdownView { label: tr("Time's up").into(), fraction: 1.0, focus: false, is_break: false, paused: false, shielded: false, done: true });
+        }
         let now = now_ms();
         let left = self.timer.left(now)?;
         if !self.timer.is_running() && !self.focus.is_active() {
@@ -204,6 +217,7 @@ impl Panel for WidgetsPanel {
             is_break: self.focus.is_break(),
             paused: self.focus.is_paused(),
             shielded: self.focus.is_shielded(),
+            done: false,
         })
     }
 

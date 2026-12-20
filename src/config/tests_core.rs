@@ -165,13 +165,31 @@ fn chameleon_and_rain_auto_ambient_presets_parse_cleanly() {
     let def = parse("").unwrap();
     assert!(!def.general.chameleon);
     assert!(def.general.auto_update);
+    assert_eq!(def.general.time_format, TimeFormat::System);
+    assert!(def.widgets.auto_location);
+    assert!(!parse("[widgets]\nplace = \"London\"\n").unwrap().widgets.auto_location);
+    assert!(parse("[widgets]\nplace = \"London\"\nauto_location = true\n").unwrap().widgets.auto_location);
 
     let cfg = parse(
-        "[general]\nchameleon = true\nauto_update = false\n[island]\neffect = \"rain\"\n[taskbar]\neffect = \"auto\"\n",
+        "[general]\nchameleon = true\nauto_update = false\ntime_format = \"12h\"\n[island]\neffect = \"rain\"\n[taskbar]\neffect = \"auto\"\n",
     )
     .unwrap();
     assert!(cfg.general.chameleon);
     assert!(!cfg.general.auto_update);
+    assert_eq!(cfg.general.time_format, TimeFormat::H12);
+    assert_eq!(parse("[general]\ntime_format = \"24h\"\n").unwrap().general.time_format, TimeFormat::H24);
     assert_eq!(cfg.island.effect, AmbientEffect::Rain);
     assert_eq!(cfg.taskbar.effect, AmbientEffect::Auto);
+
+    assert!(def.sounds.repeat_until_off);
+    assert!(def.sounds.calendar_events);
+    assert_eq!((def.sounds.volume, def.sounds.timer_tone.as_str(), def.sounds.reminder_tone.as_str()), (85, "radar", "chime"));
+    let snd = parse("[sounds]\nrepeat_until_off = false\nvolume = 60\ntimer_tone = \"custom\"\ntimer_custom = \"C:\\\\alarm.mp3\"\n").unwrap();
+    assert!(!snd.sounds.repeat_until_off);
+    assert_eq!((snd.sounds.volume, snd.sounds.timer_tone.as_str(), snd.sounds.timer_custom.as_str()), (60, "custom", "C:\\alarm.mp3"));
+
+    assert_eq!((def.wallpapers.quality, def.wallpapers.keyword.as_str()), (WallpaperQuality::Best8K, ""));
+    let wp = parse("[wallpapers]\ndaily = true\nfrom = \"keyword\"\nkeyword = \"avengers\"\nquality = \"native\"\n").unwrap();
+    assert_eq!(wp.wallpapers.section(), Some(crate::wallpaper::sources::Section::Keyword));
+    assert_eq!((wp.wallpapers.keyword.as_str(), wp.wallpapers.quality), ("avengers", WallpaperQuality::Native));
 }

@@ -5,7 +5,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RET
 use super::bt_bridge::connect_or_open_settings;
 use super::panel::{PhoneAction, PhonePanel, PhoneView};
 use super::qr::QrMatrix;
-use super::{begin_pairing, call_cmd, dial, dismiss_notif, open_url, pull_file, push_clipboard, reply_notif, request_browse, send_cmd, unpair, web_share_url};
+use super::{begin_pairing, call_cmd, dismiss_notif, pull_file, reply_notif, request_browse, send_cmd, unpair, web_share_url};
 use crate::clipboard::watch::{self, Payload};
 use crate::i18n::{tr, trf};
 use crate::panels::Ctx;
@@ -22,9 +22,17 @@ pub(super) fn dispatch(panel: &mut PhonePanel, act: &PhoneAction, ctx: &mut Ctx)
                 request_browse(panel.scope, panel.current_folder.clone());
             }
         }
-        PhoneAction::FocusInput => {
+        PhoneAction::OpenBrowserQr => {
+            panel.view = PhoneView::Pair;
+            panel.web_qr = true;
+            panel.scroll = 0.0;
             panel.filter.release();
-            panel.input.focus(ctx.hwnd);
+            if panel.web_share.is_none() {
+                panel.web_share = web_share_url().map(|(u, ip, p)| {
+                    let qr = QrMatrix::encode(u.as_bytes());
+                    (u, ip, p, qr)
+                });
+            }
         }
         PhoneAction::FocusFilter => {
             panel.input.release();
@@ -37,29 +45,6 @@ pub(super) fn dispatch(panel: &mut PhonePanel, act: &PhoneAction, ctx: &mut Ctx)
         }
         PhoneAction::Call(cmd) => {
             call_cmd(*cmd, None);
-        }
-        PhoneAction::DialText => {
-            let text = panel.input.text.trim().to_string();
-            if !text.is_empty() && dial(&text) {
-                panel.status = Some(trf("Dialing {} on phone", &[&text]));
-                panel.input.text.clear();
-            }
-        }
-        PhoneAction::OpenUrlText => {
-            let text = panel.input.text.trim().to_string();
-            if !text.is_empty() && open_url(&text) {
-                panel.status = Some(tr("Opened link on phone").into());
-                panel.input.text.clear();
-            }
-        }
-        PhoneAction::PushClipboard => {
-            if let Some(text) = watch::read_text(ctx.hwnd).filter(|t| !t.trim().is_empty()) {
-                if push_clipboard(&text) {
-                    panel.status = Some(tr("Sent clipboard to phone").into());
-                }
-            } else {
-                panel.status = Some(tr("Clipboard is empty").into());
-            }
         }
         PhoneAction::PushShelf => panel.send_shelf(ctx),
         PhoneAction::StartReply(id) => {

@@ -13,9 +13,9 @@ pub(super) fn chosen_key(options: &'static [(&'static str, &'static str)], key: 
     options.iter().find(|(v, _)| key.is(v)).map_or("", |(v, _)| v)
 }
 
-/// Returns the core island pages: General, Appearance, Behaviour, and Popups.
+/// Returns the core island pages: General, Appearance, Behaviour, Popups, and Sounds.
 pub(super) fn island_pages() -> Vec<Page> {
-    vec![general_page(), appearance_page(), behaviour_page(), popups_page()]
+    vec![general_page(), appearance_page(), behaviour_page(), popups_page(), sounds_page()]
 }
 
 fn general_page() -> Page {
@@ -85,6 +85,17 @@ fn general_page() -> Page {
                 k!("Wider while music plays, with the title and artist beside the cover"),
                 toggle("island", "music_title", |c| c.island.music_title),
             ),
+            row(
+                k!("Time format"),
+                k!("12-hour or 24-hour clock format"),
+                Control::Choice {
+                    table: "general",
+                    key: "time_format",
+                    options: &[("system", k!("Same as Windows")), ("12h", k!("12-hour")), ("24h", k!("24-hour"))],
+                    get: |c| c.general.time_format.as_str(),
+                },
+            ).apart(),
+            row(k!("Automatic weather location"), k!("Detect your current city automatically for the weather"), toggle("widgets", "auto_location", |c| c.widgets.auto_location)),
             row(k!("Language"), k!("Of the words in the island, the dock and Settings"), Control::Language),
         ],
     }
@@ -203,6 +214,43 @@ fn popups_page() -> Page {
                 k!("Privacy dot & meeting mute"),
                 k!("Glowing camera/mic indicators and quick mute chip on the closed pill"),
                 toggle("island", "privacy_bar", |c| c.island.privacy_bar),
+            ),
+        ],
+    }
+}
+
+fn sounds_page() -> Page {
+    use super::super::sounds::SoundTarget;
+    Page {
+        title: k!("Sounds"),
+        glyph: '\u{E767}',
+        subtitle: k!("Alarm tones and custom sounds for timers and reminders"),
+        colour: Rgba(0xFF, 0x6B, 0x4A, 0xFF),
+        rows: vec![
+            row(
+                k!("Keep ringing until turned off"),
+                k!("Repeat timer and reminder alarms until you dismiss or snooze them"),
+                toggle("sounds", "repeat_until_off", |c| c.sounds.repeat_until_off),
+            ),
+            row(
+                k!("Chime before calendar events"),
+                k!("Play a reminder chime 10 minutes before followed calendar events"),
+                toggle("sounds", "calendar_events", |c| c.sounds.calendar_events),
+            ),
+            row(
+                k!("Alert volume"),
+                k!("Playback volume for timer, reminder, and custom sounds"),
+                slider("sounds", "volume", 10.0, 100.0, 5.0, "%", |c| f32::from(c.sounds.volume.clamp(10, 100))),
+            ),
+            row(
+                k!("Timer sound"),
+                k!("Plays when a countdown timer or focus session finishes"),
+                Control::Sound(SoundTarget::Timer),
+            ),
+            row(
+                k!("Reminder sound"),
+                k!("Plays when a scheduled reminder or calendar event is due"),
+                Control::Sound(SoundTarget::Reminder),
             ),
         ],
     }

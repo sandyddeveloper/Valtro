@@ -47,6 +47,21 @@ pub fn draw_update(p: &mut Painter, full: RectF, tabs: usize, hits: &mut Vec<Hit
     hits.push(HitRegion { rect: r, action: Action::Update, drag: false });
 }
 
+/// Draws a top-right Turn Off pill whenever a timer or reminder alarm is ringing.
+pub fn draw_alarm_stop(p: &mut Painter, full: RectF, tabs: usize, hits: &mut Vec<HitRegion>) {
+    let white = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    let st = TextStyle { size: 11.5, weight: 700, color: white, align: Align::Center, ..TextStyle::default() };
+    let word = tr("Turn off");
+    let r = update_place(full, tabs, p.text_width(word, &st).ceil() + 18.0);
+    p.round_rect(r, r.h / 2.0, Rgba(0xEF, 0x44, 0x44, 0xEC));
+    if r.w < UPDATE_W {
+        p.icon('\u{E711}', r, 11.0, white);
+    } else {
+        p.text(word, r, &st);
+    }
+    hits.push(HitRegion { rect: r, action: Action::StopAlarm, drag: false });
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Marker {
     slot: f32,

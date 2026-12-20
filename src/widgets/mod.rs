@@ -3,6 +3,7 @@
 pub mod drives;
 mod drives_card;
 pub mod focus;
+mod locate;
 pub mod panel;
 #[cfg(test)]
 mod panel_tests;

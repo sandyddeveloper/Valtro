@@ -6,10 +6,12 @@
 pub mod colours;
 pub mod desk;
 pub mod panel;
+mod panel_actions;
 pub mod sources;
 
 mod apply;
 mod catalog;
+pub(crate) mod keyword;
 mod render;
 mod state;
 mod store;
@@ -25,6 +27,7 @@ mod tests;
 
 use std::sync::Mutex;
 
+use crate::config::WallpaperQuality;
 use crate::events::{AppEvent, EventSender};
 use crate::monitors;
 use sources::{Picture, Section};
@@ -84,16 +87,16 @@ pub fn screen_size() -> (u32, u32) {
 }
 
 /// Fills a section: what is kept at once, then (with `refresh`) what is new.
-pub fn look(tx: EventSender, section: Section, refresh: bool) {
-    catalog::look(tx, section, refresh);
+pub fn look(tx: EventSender, section: Section, keyword: String, quality: WallpaperQuality, refresh: bool) {
+    catalog::look(tx, section, keyword, quality, refresh);
 }
 
 /// Changes the wallpaper, as clicked.
-pub fn choose(tx: EventSender, pick: Pick, size: (u32, u32)) {
-    apply::choose(tx, pick, size);
+pub fn choose(tx: EventSender, pick: Pick, size: (u32, u32), max_out: Option<(u32, u32)>) {
+    apply::choose(tx, pick, size, max_out);
 }
 
 /// Puts the section's picture of the day up if it hasn't been yet.
-pub fn daily(tx: EventSender, section: Section, size: (u32, u32)) {
-    apply::daily(tx, section, size);
+pub fn daily(tx: EventSender, section: Section, keyword: String, quality: WallpaperQuality, size: (u32, u32)) {
+    apply::daily(tx, section, keyword, quality, size);
 }

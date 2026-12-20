@@ -11,7 +11,7 @@ use crate::events::EventSender;
 use crate::i18n::{tr, trf};
 use crate::layout::RectF;
 use crate::log;
-use crate::settings::edit::{save_key, toml_string};
+use crate::settings::edit::{save_key, save_keys, toml_string};
 use crate::ui::field::Field;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Painter, TextStyle};
@@ -20,6 +20,7 @@ pub(super) const FRESH_MS: u64 = 30 * 60_000;
 /// After a failure, opening the tab again tries once more.
 pub(super) const RETRY_MS: u64 = 20_000;
 const GLYPH_EDIT: char = '\u{E70F}';
+const GLYPH_LOC: char = '\u{E81D}';
 
 /// Whether to ask for the weather again on opening the tab.
 pub(super) fn stale(asked: Option<u64>, failed: bool, now: u64) -> bool {
@@ -27,11 +28,11 @@ pub(super) fn stale(asked: Option<u64>, failed: bool, now: u64) -> bool {
     asked.is_none_or(|t| now.saturating_sub(t) >= keep)
 }
 
-/// Encapsulates the weather tile's place editing, refresh scheduling, and drawing.
-#[derive(Default)]
+/// Encapsulates the weather tile's place editing, auto-location, refresh scheduling, and drawing.
 pub(super) struct WeatherCard {
     /// The place from the settings, as typed.
     pub(super) place: String,
+    pub(super) auto_location: bool,
     units: TempUnit,
     field: Field,
     editing: bool,
@@ -42,13 +43,36 @@ pub(super) struct WeatherCard {
     waiting: bool,
 }
 
+impl Default for WeatherCard {
+    fn default() -> Self {
+        Self {
+            place: String::new(),
+            auto_location: true,
+            units: TempUnit::default(),
+            field: Field::default(),
+            editing: false,
+            report: None,
+            trouble: None,
+            asked: None,
+            waiting: false,
+        }
+    }
+}
+
 impl WeatherCard {
-    /// Follows the settings; another place makes the old report worthless.
+    /// Effective weather lookup key: `""` when auto-locating, else the chosen town.
+    pub(super) fn query_key(&self) -> &str {
+        if self.auto_location { "" } else { self.place.as_str() }
+    }
+
+    /// Follows the settings; changing auto/manual mode or place clears any stale report.
     pub(super) fn follow(&mut self, cfg: &WidgetsCfg) {
         self.units = cfg.units;
         let next = cfg.place.trim();
-        if self.place != next {
-            self.place = next.to_string();
+        let prev_key = self.query_key().to_string();
+        self.auto_location = cfg.auto_location;
+        self.place = next.to_string();
+        if prev_key != self.query_key() {
             self.report = None;
             self.trouble = None;
             self.asked = None;
@@ -56,12 +80,13 @@ impl WeatherCard {
     }
 
     pub(super) fn ask(&mut self, tx: &EventSender) {
-        if self.place.is_empty() || !stale(self.asked, self.trouble.is_some(), now_ms()) {
+        let key = self.query_key().to_string();
+        if (!self.auto_location && key.is_empty()) || !stale(self.asked, self.trouble.is_some(), now_ms()) {
             return;
         }
         self.asked = Some(now_ms());
         self.waiting = true;
-        weather::fetch(self.place.clone(), tx.clone());
+        weather::fetch(key, tx.clone());
     }
 
     pub(super) fn edit(&mut self, hwnd: HWND) {
@@ -87,7 +112,7 @@ impl WeatherCard {
     }
 
     pub(super) fn on_weather(&mut self, place: &str, answer: &Result<Report, Trouble>) -> bool {
-        if place != self.place {
+        if place != self.query_key() {
             return false;
         }
         self.waiting = false;
@@ -101,6 +126,21 @@ impl WeatherCard {
         true
     }
 
+    pub(super) fn use_current_location(&mut self, tx: &EventSender) {
+        self.stop_editing();
+        match save_keys("widgets", &[("auto_location", "true"), ("place", "\"\"")]) {
+            Ok(_) => {
+                self.auto_location = true;
+                self.place.clear();
+                self.report = None;
+                self.trouble = None;
+                self.asked = None;
+                self.ask(tx);
+            }
+            Err(e) => log::debug(&e),
+        }
+    }
+
     pub(super) fn on_char(&mut self, c: char, tx: &EventSender) -> bool {
         if !self.field.active() {
             return false;
@@ -109,7 +149,9 @@ impl WeatherCard {
             '\r' => {
                 let text = self.field.text.trim().to_string();
                 self.stop_editing();
-                if !text.is_empty() {
+                if text.is_empty() {
+                    self.use_current_location(tx);
+                } else {
                     self.save_place(text, tx);
                 }
             }
@@ -120,9 +162,10 @@ impl WeatherCard {
     }
 
     fn save_place(&mut self, place: String, tx: &EventSender) {
-        match save_key("widgets", "place", &toml_string(&place)) {
+        match save_keys("widgets", &[("place", &toml_string(&place)), ("auto_location", "false")]) {
             Ok(_) => {
                 self.place = place;
+                self.auto_location = false;
                 self.report = None;
                 self.trouble = None;
                 self.asked = None;
@@ -142,8 +185,11 @@ impl WeatherCard {
     }
 
     fn draw_report(&self, p: &mut Painter, r: RectF, w: &Report, theme: &Theme, hits: &mut Vec<HitRegion>) {
-        let head = RectF { h: 18.0, w: r.w - 22.0, ..r };
+        let head = RectF { h: 18.0, w: r.w - 44.0, ..r };
         p.text(&w.place, head, &text_style(12.5, 600, theme.text));
+        let loc = RectF { x: r.x + r.w - 42.0, y: r.y - 2.0, w: 22.0, h: 22.0 };
+        p.icon(GLYPH_LOC, loc, 11.0, if self.auto_location { theme.accent } else { theme.subtext });
+        hits.push(HitRegion { rect: loc, action: Action::Widget(WidgetAction::UseCurrentLocation), drag: false });
         let edit = RectF { x: r.x + r.w - 20.0, y: r.y - 2.0, w: 22.0, h: 22.0 };
         p.icon(GLYPH_EDIT, edit, 11.0, theme.subtext);
         hits.push(HitRegion { rect: edit, action: Action::Widget(WidgetAction::EditPlace), drag: false });
@@ -186,10 +232,14 @@ impl WeatherCard {
         if loading {
             return;
         }
-        let f = RectF { y: r.y + 120.0, h: 30.0, ..r };
+        let f = RectF { y: r.y + 120.0, w: (r.w - 36.0).max(40.0), h: 30.0, ..r };
         p.round_rect(f, f.h / 2.0, faint(theme.text, if self.field.active() { 0x2C } else { BUTTON_ALPHA }));
         let hint = if self.place.is_empty() { tr("Town or city") } else { self.place.as_str() };
-        self.field.draw(p, RectF { x: f.x + 14.0, w: f.w - 28.0, ..f }, hint, 12.5);
+        self.field.draw(p, RectF { x: f.x + 14.0, w: (f.w - 28.0).max(12.0), ..f }, hint, 12.5);
         hits.push(HitRegion { rect: f, action: Action::Widget(WidgetAction::EditPlace), drag: false });
+        let loc = RectF { x: r.x + r.w - 30.0, y: f.y, w: 30.0, h: 30.0 };
+        p.round_rect(loc, loc.h / 2.0, faint(theme.text, BUTTON_ALPHA));
+        p.icon(GLYPH_LOC, loc, 12.5, if self.auto_location { theme.accent } else { theme.text });
+        hits.push(HitRegion { rect: loc, action: Action::Widget(WidgetAction::UseCurrentLocation), drag: false });
     }
 }

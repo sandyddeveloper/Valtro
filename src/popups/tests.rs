@@ -1,6 +1,7 @@
 //! Unit tests for popup content formatting and FIFO replacement queue behavior.
 
 use super::*;
+use crate::layout::RectF;
 
 #[test]
 fn volume_content_shows_percent_and_mute_glyph() {
@@ -132,4 +133,25 @@ fn distraction_shield_only_filters_interrupting_toast_popups() {
     assert!(!PopupKind::Volume { level: 0.5, muted: false }.is_distraction());
     assert!(!PopupKind::Mic(true).is_distraction());
     assert!(!PopupKind::MobileCall { caller: "Alex".into(), number: "123".into(), active: false, hfp_ready: true }.is_distraction());
+}
+
+#[test]
+fn timer_and_reminder_alarm_popups_route_turn_off_and_snooze() {
+    let r = RectF { x: 0.0, y: 0.0, w: 380.0, h: 60.0 };
+    let timer = PopupKind::Timer { minutes: 10 };
+    let tb = timer_button(r);
+    assert_eq!(hit_popup(r, &timer, tb.x + 6.0, tb.y + 6.0), Some(PopupClick::StopTimer));
+    assert_eq!(hit_popup(r, &timer, 20.0, 20.0), Some(PopupClick::OpenWidgets));
+
+    let rem = PopupKind::Reminder { what: "Stand up".into(), when: "Now".into() };
+    let (snz, off) = reminder_buttons(r);
+    assert_eq!(hit_popup(r, &rem, off.x + 6.0, off.y + 6.0), Some(PopupClick::DismissReminder("Stand up".into())));
+    assert_eq!(hit_popup(r, &rem, snz.x + 6.0, snz.y + 6.0), Some(PopupClick::SnoozeReminder("Stand up".into())));
+    assert_eq!(hit_popup(r, &rem, 20.0, 20.0), Some(PopupClick::OpenCalendar));
+
+    let mut q = PopupQueue::default();
+    q.push(timer.clone(), 0, 1000);
+    q.push(rem.clone(), 0, 1000);
+    q.remove_where(500, |k| matches!(k, PopupKind::Timer { .. }));
+    assert_eq!(q.current(500), Some(&rem));
 }

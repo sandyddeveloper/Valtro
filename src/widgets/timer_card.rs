@@ -32,10 +32,10 @@ pub(super) const MINUTES: [u32; 4] = [5, 15, 25, 60];
 const GLYPH_PAUSE: char = '\u{E769}';
 const GLYPH_PLAY: char = '\u{E768}';
 const GLYPH_STOP: char = '\u{E711}';
-const GLYPH_DONE: char = '\u{E73E}';
 const GLYPH_SHIELD_ON: char = '\u{EA18}';
 const GLYPH_SHIELD_OFF: char = '\u{E83D}';
 const BREAK_COLOR: Rgba = Rgba(0x34, 0xC7, 0x59, 0xFF);
+const ALARM_COLOR: Rgba = Rgba(0xEF, 0x44, 0x44, 0xFF);
 
 /// Points round a circle from the top, clockwise, for `part` (0..=1) of it.
 pub(crate) fn arc(cx: f32, cy: f32, r: f32, part: f32) -> Vec<Vector2> {
@@ -100,8 +100,9 @@ impl TimerCard {
         let ring = ring_size(inner);
         let (cx, cy) = (inner.x + inner.w / 2.0, inner.y + ring / 2.0 + 2.0);
         let radius = (ring - RING_W) / 2.0;
-        let ring_color = if focus.is_break() { BREAK_COLOR } else { theme.accent };
-        p.stroke(&arc(cx, cy, radius, 1.0), RING_W, faint(ring_color, if done { 0xFF } else { 0x30 }));
+        let ring_color = if done { ALARM_COLOR } else if focus.is_break() { BREAK_COLOR } else { theme.accent };
+        let pulse = if done && (now / 450).is_multiple_of(2) { 0xFF } else if done { 0x7A } else { 0x30 };
+        p.stroke(&arc(cx, cy, radius, 1.0), RING_W, faint(ring_color, pulse));
         if !done && timer.fraction(now) > 0.0 {
             p.stroke(&arc(cx, cy, radius, timer.fraction(now)), RING_W, ring_color);
         }
@@ -109,7 +110,7 @@ impl TimerCard {
         // A smaller ring takes smaller numbers.
         let k = ring / RING;
         if done {
-            p.text(tr("Time's up"), face, &centered_style(14.0 * k.max(0.85), 600, theme.text));
+            p.text(tr("Time's up"), face, &centered_style(14.0 * k.max(0.85), 700, theme.text));
         } else {
             let left = timer.left(now).unwrap_or(0);
             let size = if left > 3_600_000 { 16.0 } else { 20.0 } * k.max(0.75);
@@ -122,7 +123,10 @@ impl TimerCard {
         let y = inner.y + inner.h - TIMER_BUTTON;
         let b = |x: f32| RectF { x: x - TIMER_BUTTON / 2.0, y, w: TIMER_BUTTON, h: TIMER_BUTTON };
         if done {
-            action_button(p, b(cx), GLYPH_DONE, 13.0, WidgetAction::Stop, hits);
+            let off_r = RectF { x: inner.x, y, w: inner.w, h: TIMER_BUTTON };
+            p.round_rect(off_r, TIMER_BUTTON / 2.0, faint(ALARM_COLOR, 0xDF));
+            p.text(tr("Turn off"), off_r, &centered_style(12.5, 700, Rgba(0xFF, 0xFF, 0xFF, 0xFF)));
+            hits.push(HitRegion { rect: off_r, action: Action::Widget(WidgetAction::Stop), drag: false });
         } else {
             let glyph = if timer.is_running() { GLYPH_PAUSE } else { GLYPH_PLAY };
             action_button(p, b(cx - BUTTON_SPREAD), glyph, 13.0, WidgetAction::PauseOrGoOn, hits);

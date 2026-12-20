@@ -13,7 +13,7 @@ fn bings_list_is_read_and_what_cannot_be_used_skipped() {
         { "urlbase": "https://elsewhere/OHR.A_1" },
         { "title": "no address" },
     ]}));
-    assert_eq!(got, [Picture { id: "OHR.OldTown_EN-US123".into(), title: "An old town".into() }]);
+    assert_eq!(got, [Picture { id: "OHR.OldTown_EN-US123".into(), title: "An old town".into(), ..Picture::default() }]);
     assert!(parse_bing(&json!({})).is_empty());
 }
 
@@ -38,7 +38,7 @@ fn photos_are_the_wide_ones_with_their_maker() {
         { "id": "7", "author": "Other", "width": 3000, "height": 4000 },
         { "id": "x/..", "author": "Other", "width": 6000, "height": 4000 },
     ]));
-    assert_eq!(got, [Picture { id: "ps-1015".into(), title: "Photo by Someone".into() }]);
+    assert_eq!(got, [Picture { id: "ps-1015".into(), title: "Photo by Someone".into(), ..Picture::default() }]);
 }
 
 #[test]

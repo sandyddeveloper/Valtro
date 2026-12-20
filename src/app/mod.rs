@@ -5,6 +5,7 @@
 //! In click mode only the visible island takes clicks. The cursor poll
 //! still follows the pointer between monitors.
 
+mod alarms;
 mod config_sync;
 mod constants;
 mod events;
@@ -95,6 +96,8 @@ pub struct App {
     popups: PopupQueue,
     /// Popups that wait until the island can show them.
     waiting: Vec<PopupKind>,
+    alarm_timer: Option<u32>,
+    alarm_reminders: Vec<(String, String)>,
     sources: SourceWatchers,
     privacy: crate::controls::privacy::PrivacySnapshot,
     /// Opened from elsewhere: give the pointer until this tick (ms) to arrive.
@@ -165,6 +168,8 @@ impl App {
             recheck_looks: 0,
             popups: PopupQueue::default(),
             waiting: Vec::new(),
+            alarm_timer: None,
+            alarm_reminders: Vec::new(),
             sources: SourceWatchers::default(),
             privacy: crate::controls::privacy::PrivacySnapshot::default(),
             held_until: None,
@@ -176,6 +181,7 @@ impl App {
             taskbar_created,
             mutex,
         };
+        crate::taskbar::clock::set_time_format(app.cfg.current.general.time_format);
         app.resize_content()?;
         taskbar::sync(&app.cfg.current, &app.dev, &app.tx);
         crate::phone::sync(&app.cfg.current, &app.tx);
@@ -236,6 +242,7 @@ impl App {
 
 impl Drop for App {
     fn drop(&mut self) {
+        crate::sound::stop_all();
         crate::phone::shutdown();
         taskbar::shutdown();
         tools::convert::end();

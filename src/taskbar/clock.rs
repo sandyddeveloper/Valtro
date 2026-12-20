@@ -1,11 +1,26 @@
 //! The bar clock: its text and when to redraw it next.
 
+use std::sync::atomic::{AtomicU8, Ordering};
+
 use windows::Win32::Foundation::SYSTEMTIME;
-use windows::Win32::Globalization::{DATE_LONGDATE, DATE_SHORTDATE, ENUM_DATE_FORMATS_FLAGS, GetDateFormatEx, GetTimeFormatEx, TIME_FORMAT_FLAGS, TIME_NOSECONDS, TIME_NOTIMEMARKER};
+use windows::Win32::Globalization::{DATE_LONGDATE, DATE_SHORTDATE, ENUM_DATE_FORMATS_FLAGS, GetDateFormatEx, GetTimeFormatEx, TIME_NOSECONDS, TIME_NOTIMEMARKER};
 use windows::Win32::System::SystemInformation::GetLocalTime;
 use windows::core::{PCWSTR, w};
 
+use crate::config::TimeFormat;
+
 const MINUTE_MS: u32 = 60_000;
+static TIME_FORMAT: AtomicU8 = AtomicU8::new(0);
+
+/// Sets the active 12h / 24h / system time display format globally for live clocks.
+pub fn set_time_format(fmt: TimeFormat) {
+    TIME_FORMAT.store(fmt as u8, Ordering::Relaxed);
+}
+
+/// Returns the currently active `TimeFormat`.
+pub fn current_time_format() -> TimeFormat {
+    TimeFormat::from_u8(TIME_FORMAT.load(Ordering::Relaxed))
+}
 
 /// Milliseconds from `sec:ms` past the minute to the next minute (1..=60000).
 pub fn ms_to_next_minute(sec: u16, ms: u16) -> u32 {
@@ -19,29 +34,38 @@ pub fn delay_now() -> u32 {
     ms_to_next_minute(t.wSecond, t.wMilliseconds)
 }
 
-/// (time, date) in the user's own formats, e.g. ("8:45 PM", "12/6/2026").
+/// (time, date) in the chosen format, e.g. ("8:45 PM", "12/6/2026") or ("20:45", "12/6/2026").
 pub fn clock_text() -> (String, String) {
-    (time_text(TIME_NOSECONDS), date_text())
+    let now = unsafe { GetLocalTime() };
+    (format_local(now, true), date_text())
 }
 
-/// The narrow bar's clock, as Windows shows it there: ("8:45", "12/6").
+/// The narrow bar's clock: hides the AM/PM marker so vertical docks fit cleanly.
 pub fn clock_text_short() -> (String, String) {
-    let year = unsafe { GetLocalTime() }.wYear;
-    (time_text(TIME_NOSECONDS | TIME_NOTIMEMARKER), strip_year(&date_text(), year))
+    let now = unsafe { GetLocalTime() };
+    (format_local(now, false), strip_year(&date_text(), now.wYear))
 }
 
-/// A time of day (minutes from midnight) in the user's format.
+/// A time of day (minutes from midnight) in the chosen format.
 pub fn time_of(minute: u16) -> String {
     let t = SYSTEMTIME { wHour: minute / 60 % 24, wMinute: minute % 60, ..Default::default() };
-    let mut buf = [0u16; 64];
-    let n = unsafe { GetTimeFormatEx(PCWSTR::null(), TIME_NOSECONDS, Some(&t), PCWSTR::null(), Some(&mut buf)) };
-    wide_to_string(&buf, n)
+    format_local(t, true)
 }
 
-// A null locale name is LOCALE_NAME_USER_DEFAULT.
-fn time_text(flags: TIME_FORMAT_FLAGS) -> String {
+/// Formats `t` using the active `TimeFormat` setting.
+pub fn format_local(t: SYSTEMTIME, show_marker: bool) -> String {
+    format_time_with(t, current_time_format(), show_marker)
+}
+
+/// Pure time formatter supporting explicit 12-hour, 24-hour, or Windows default locale.
+pub fn format_time_with(t: SYSTEMTIME, fmt: TimeFormat, show_marker: bool) -> String {
+    let (flags, pic) = match fmt {
+        TimeFormat::H24 => (TIME_NOSECONDS, w!("HH:mm")),
+        TimeFormat::H12 => (TIME_NOSECONDS, if show_marker { w!("h:mm tt") } else { w!("h:mm") }),
+        TimeFormat::System => (if show_marker { TIME_NOSECONDS } else { TIME_NOSECONDS | TIME_NOTIMEMARKER }, PCWSTR::null()),
+    };
     let mut buf = [0u16; 64];
-    let n = unsafe { GetTimeFormatEx(PCWSTR::null(), flags, None, PCWSTR::null(), Some(&mut buf)) };
+    let n = unsafe { GetTimeFormatEx(PCWSTR::null(), flags, Some(&t), pic, Some(&mut buf)) };
     wide_to_string(&buf, n)
 }
 
@@ -104,5 +128,18 @@ mod tests {
         assert_eq!(strip_year("06-12-2026", 2026), "06-12");
         assert_eq!(strip_year("2026-12-06", 2026), "12-06");
         assert_eq!(strip_year("6.12.26", 2026), "6.12");
+    }
+
+    #[test]
+    fn explicit_12h_and_24h_time_formats_render_correctly() {
+        let pm = SYSTEMTIME { wHour: 13, wMinute: 35, ..Default::default() };
+        let midnight = SYSTEMTIME { wHour: 0, wMinute: 5, ..Default::default() };
+        assert_eq!(format_time_with(pm, TimeFormat::H24, true), "13:35");
+        assert_eq!(format_time_with(midnight, TimeFormat::H24, true), "00:05");
+        let h12_short = format_time_with(pm, TimeFormat::H12, false);
+        assert_eq!(h12_short, "1:35");
+        let h12_full = format_time_with(pm, TimeFormat::H12, true);
+        assert!(h12_full.starts_with("1:35") && h12_full.len() > h12_short.len(), "{h12_full:?}");
+        assert_eq!(format_time_with(midnight, TimeFormat::H12, false), "12:05");
     }
 }

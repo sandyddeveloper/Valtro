@@ -10,7 +10,7 @@ use crate::ui::hit::Action;
 const AREA: RectF = RectF { x: 10.0, y: 40.0, w: 500.0, h: 168.0 };
 
 fn pics(n: usize) -> Vec<Picture> {
-    (0..n).map(|i| Picture { id: format!("p{i}"), title: String::new() }).collect()
+    (0..n).map(|i| Picture { id: format!("p{i}"), ..Picture::default() }).collect()
 }
 
 #[test]
@@ -61,10 +61,15 @@ fn a_list_is_looked_up_again_in_time_and_on_a_new_day() {
 }
 
 #[test]
-fn the_daily_picture_is_due_once_a_day_and_when_its_section_changes() {
-    let last = Some((0, 7, Section::Calm));
-    assert!(daily_due(None, 0, 7, Section::Calm) && !daily_due(last, 1, 7, Section::Calm));
-    assert!(daily_due(last, 1, 8, Section::Calm) && daily_due(last, 1, 7, Section::Space));
+fn the_daily_picture_is_due_once_a_day_when_section_keyword_or_quality_changes() {
+    use crate::config::WallpaperQuality::{Best8K, Native};
+    let last = Some((0, 7, Section::Calm, String::new(), Best8K));
+    assert!(daily_due(None, 0, 7, Section::Calm, "", Best8K));
+    assert!(!daily_due(last.as_ref(), 1, 7, Section::Calm, "", Best8K));
+    assert!(daily_due(last.as_ref(), 1, 8, Section::Calm, "", Best8K));
+    assert!(daily_due(last.as_ref(), 1, 7, Section::Space, "", Best8K));
+    assert!(daily_due(last.as_ref(), 1, 7, Section::Calm, "avengers", Best8K));
+    assert!(daily_due(last.as_ref(), 1, 7, Section::Calm, "", Native));
 }
 
 #[test]

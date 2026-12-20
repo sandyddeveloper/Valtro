@@ -18,6 +18,8 @@ fn cutting_keeps_the_middle_in_the_screens_shape() {
     assert_eq!(ImageCodec::middle((3440, 1440), (1920, 1080)), (440, 0, 2560, 1440));
     assert_eq!(ImageCodec::middle((1920, 1200), (1920, 1080)), (0, 60, 1920, 1080));
     assert_eq!(ImageCodec::middle((1, 1), (1920, 1080)), (0, 0, 1, 1));
+    assert_eq!(ImageCodec::output_size((7680, 4320), (1920, 1080), Some((7680, 4320))), (7680, 4320));
+    assert_eq!(ImageCodec::output_size((3840, 2160), (1920, 1080), None), (1920, 1080));
 }
 
 #[test]

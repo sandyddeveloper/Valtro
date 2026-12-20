@@ -11,7 +11,7 @@ use crate::presence::Presence;
 use crate::render::snow::{SnowSpec, WinterSnow};
 use crate::taskbar::clock;
 use crate::ui::painter::draw_on;
-use crate::ui::tabs::{draw_tabs, draw_update};
+use crate::ui::tabs::{draw_alarm_stop, draw_tabs, draw_update};
 use crate::update::{self, Status};
 
 use super::App;
@@ -67,6 +67,7 @@ impl App {
         let clock_scale = self.cfg.current.island.clock_scale();
         let was_closed_hits = self.has_closed_controls();
         let privacy_opt = self.cfg.current.island.privacy_bar.then_some(&self.privacy);
+        let alarm_active = self.has_active_alarm();
         let panels = &mut self.panels;
         let cv = panels.iter().find_map(|p| p.countdown_view());
         let mut hits = Vec::new();
@@ -79,7 +80,9 @@ impl App {
                 SizeClass::Expanded => {
                     p.keep_shapes();
                     let area = draw_tabs(p, full, &order, order[active], marker, &mut hits);
-                    if matches!(update::status(), Status::Ready(_)) {
+                    if alarm_active {
+                        draw_alarm_stop(p, full, order.len(), &mut hits);
+                    } else if matches!(update::status(), Status::Ready(_)) {
                         draw_update(p, full, order.len(), &mut hits);
                     }
                     panels[active].draw(p, area, &mut hits);
@@ -92,7 +95,7 @@ impl App {
                 }
                 SizeClass::Idle => {
                     let dot = panels.iter().find_map(|p| p.strip_indicator());
-                    super::pill_live::draw_idle_pill(p, full, &theme, dot, cv.as_ref(), privacy_opt, clock_scale, &mut hits);
+                    super::pill_live::draw_idle_pill(p, full, &theme, dot, cv.as_ref(), privacy_opt, alarm_active, clock_scale, &mut hits);
                 }
                 SizeClass::Level | SizeClass::Popup if popup_kind.is_some() => {
                     if let Some(k) = &popup_kind {
@@ -102,13 +105,13 @@ impl App {
                 SizeClass::Collapsed | SizeClass::Music if live.is_some() => {
                     if let Some(l) = &live {
                         let dot = panels.iter().find_map(|p| p.strip_indicator());
-                        super::pill_live::draw_music_pill(p, full, &theme, l, size, clock_on, dot, cv.as_ref(), privacy_opt, &mut hits);
+                        super::pill_live::draw_music_pill(p, full, &theme, l, size, clock_on, dot, cv.as_ref(), privacy_opt, alarm_active, &mut hits);
                     }
                 }
                 SizeClass::Level | SizeClass::Popup => {}
                 SizeClass::Collapsed | SizeClass::Music => {
                     let indicators: Vec<_> = panels.iter().filter_map(|p| p.strip_indicator()).collect();
-                    super::pill_live::draw_collapsed_pill(p, full, &theme, &indicators, cv.as_ref(), privacy_opt, &mut hits);
+                    super::pill_live::draw_collapsed_pill(p, full, &theme, &indicators, cv.as_ref(), privacy_opt, alarm_active, &mut hits);
                 }
             }
             if snow_on {

@@ -8,8 +8,9 @@ use super::super::apps::{self, AppsHit};
 use super::super::calendars::{CalHit, PROVIDERS};
 use super::super::edit::{toml_array, toml_string};
 use super::super::model::{Control, slider_toml, slider_value, toggle_panel};
+use super::super::sounds::{SoundHit, SoundTarget};
 use super::super::widgets::Pointer;
-use super::{CHECK_MS, Hit, TIMER_APPS, TIMER_CHECK, Win, shell_open};
+use super::{CHECK_MS, Hit, TIMER_APPS, TIMER_CHECK, TIMER_SOUND, Win, shell_open};
 use crate::calendar::feeds;
 use crate::config;
 use crate::i18n::tr;
@@ -89,6 +90,7 @@ impl Win {
             }
             Hit::Cal(h) => self.on_calendar(h),
             Hit::Apps(h) => self.on_apps(h),
+            Hit::Sound(h) => self.on_sound(h),
         }
         self.redraw();
     }
@@ -123,6 +125,67 @@ impl Win {
             }
             AppsHit::Player(id) => self.write("music", "player", &toml_string(&id)),
         }
+    }
+
+    fn on_sound(&mut self, h: SoundHit) {
+        let vol = self.view.cfg.sounds.volume;
+        match h {
+            SoundHit::Tone(target, key) => {
+                let (tone_key, _) = target.table_keys();
+                self.write("sounds", tone_key, &toml_string(key));
+                let custom = target.current(&self.view.cfg).1.to_string();
+                crate::sound::preview(key, &custom, vol);
+                unsafe { SetTimer(Some(self.hwnd), TIMER_SOUND, CHECK_MS, None); }
+            }
+            SoundHit::Test(target) => {
+                if crate::sound::is_previewing() {
+                    crate::sound::stop_preview();
+                } else {
+                    let (tone, custom) = target.current(&self.view.cfg);
+                    crate::sound::preview(tone, custom, vol);
+                    unsafe { SetTimer(Some(self.hwnd), TIMER_SOUND, CHECK_MS, None); }
+                }
+            }
+            SoundHit::Clear(target) => {
+                let (tone_key, custom_key) = target.table_keys();
+                let fallback = if target == SoundTarget::Timer { "radar" } else { "chime" };
+                let fallback_toml = toml_string(fallback);
+                let keys: Vec<(&str, &str)> = if crate::sound::tones::Tone::parse(target.current(&self.view.cfg).0) == crate::sound::tones::Tone::Custom {
+                    vec![(tone_key, &fallback_toml), (custom_key, "\"\"")]
+                } else {
+                    vec![(custom_key, "\"\"")]
+                };
+                self.write_all("sounds", &keys);
+            }
+            SoundHit::Browse(target) => self.browse_custom_sound(target, vol),
+        }
+    }
+
+    fn browse_custom_sound(&self, target: SoundTarget, volume: u8) {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        static OPEN: AtomicBool = AtomicBool::new(false);
+        if OPEN.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        let raw_hwnd = self.hwnd.0 as isize;
+        let _ = std::thread::Builder::new().name("pick-sound".into()).spawn(move || {
+            let owner = windows::Win32::Foundation::HWND(raw_hwnd as *mut _);
+            if let Some(path) = crate::sound::pick_audio_file(owner, tr("Choose alert sound"), tr("Audio files")) {
+                let (tone_key, custom_key) = target.table_keys();
+                let _ = super::super::edit::save_keys("sounds", &[(tone_key, "\"custom\""), (custom_key, &toml_string(&path))]);
+                crate::sound::preview("custom", &path, volume);
+                unsafe {
+                    SetTimer(Some(owner), TIMER_SOUND, CHECK_MS, None);
+                    let _ = windows::Win32::UI::WindowsAndMessaging::PostMessageW(
+                        Some(owner),
+                        windows::Win32::UI::WindowsAndMessaging::WM_ACTIVATE,
+                        windows::Win32::Foundation::WPARAM(1),
+                        windows::Win32::Foundation::LPARAM(0),
+                    );
+                }
+            }
+            OPEN.store(false, Ordering::SeqCst);
+        });
     }
 
     fn on_calendar(&mut self, h: CalHit) {

@@ -7,8 +7,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 use crate::layout::SizeClass;
-use crate::panels::PanelId;
-use crate::popups::{PopupClick, hit_popup};
+use crate::popups::hit_popup;
 use crate::presence::opens_on_hover;
 use crate::ui::hit::{Action, hit_test};
 use crate::ui::tabs::TAB_ROW_HEIGHT;
@@ -193,25 +192,14 @@ impl App {
         let Some(click) = self.popups.current(Self::now_ms()).and_then(|k| hit_popup(area, k, x, y)) else {
             return;
         };
-        let mut close_now = true;
-        match click {
-            PopupClick::OpenApp(id) => { crate::taskbar::pins::launch_app(&id); }
-            PopupClick::OpenPhone => {
-                self.select_tab(PanelId::Phone);
-                self.expand();
-                close_now = false;
-            }
-            PopupClick::OpenFile(path) => crate::phone::bt_bridge::open_local_file(&path),
-            PopupClick::AnswerCall => {
-                crate::phone::call_cmd(crate::phone::protocol::CallActionCmd::Answer, None);
-            }
-            PopupClick::DeclineCall => {
-                crate::phone::call_cmd(crate::phone::protocol::CallActionCmd::Decline, None);
-            }
+        let (close_now, alarm_handled) = self.handle_popup_click(click);
+        self.dwell.block_until_leave();
+        if alarm_handled {
+            self.sync_after_alarm_change();
+            return;
         }
         self.waiting.extend(self.popups.clear());
         unsafe { let _ = KillTimer(Some(self.hwnd()), super::constants::TIMER_POPUP); }
-        self.dwell.block_until_leave();
         if close_now {
             self.close_popup();
         }

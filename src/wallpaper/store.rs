@@ -20,6 +20,12 @@ pub(super) struct Kept {
     pub(super) yours: Vec<(String, String)>,
     /// The last picture put up by itself.
     pub(super) daily: String,
+    /// Calendar day number for `daily`, so a new day always rotates cleanly.
+    pub(super) daily_day: i64,
+    /// Canonical `section:keyword:quality` key that `daily` was chosen for.
+    pub(super) daily_key: String,
+    /// Recently applied daily picture IDs, newest first, to prevent repeats.
+    pub(super) recent: Vec<String>,
 }
 
 /// A section's pictures as last fetched.
@@ -28,6 +34,8 @@ pub(super) struct Kept {
 pub(super) struct Listed {
     /// The day they are for (see `Day::number`).
     pub(super) day: i64,
+    /// Cache key (`section:keyword:quality`) so keyword/quality changes bust stale lists.
+    pub(super) query: String,
     pub(super) pictures: Vec<Picture>,
 }
 

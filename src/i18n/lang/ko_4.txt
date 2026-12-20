@@ -3,15 +3,12 @@ Allow paired phones to update your Windows clipboard over LAN	페어링된 휴�
 Already linked — generate a fresh QR to pair another phone	이미 연결됨 — 다른 휴대폰을 연결하려면 새 QR을 생성하세요
 Android & iOS over same Wi-Fi and Bluetooth	동일 Wi-Fi 및 Bluetooth로 Android · iOS 연결
 Answer	받기
-Audio	오디오
 Auto-open received files	받은 파일 자동으로 열기
 BT	BT
 Bluetooth settings	Bluetooth 설정
 Bluetooth voice ready	Bluetooth 통화 오디오 준비됨
 Call active on phone	휴대폰에서 통화 중
 Call alerts in island	아일랜드에 통화 알림 표시
-Clip	클립
-Clipboard is empty	클립보드가 비어 있습니다
 Clipboard sync	클립보드 동기화
 Clipboard updated from phone	휴대폰에서 클립보드가 업데이트됨
 Connect on same Wi-Fi	같은 Wi-Fi에서 연결
@@ -20,8 +17,6 @@ Connected: {} ({})	연결됨: {} ({})
 Copy Link	링크 복사
 DND	방해금지
 Decline	거절
-Dial	전화 걸기
-Dialing {} on phone	휴대폰에서 {}로 전화 거는 중
 Docs	문서
 Downloads	다운로드
 Incoming call on phone	휴대폰 수신 전화
@@ -32,28 +27,23 @@ Mobile notifications	모바일 알림
 New QR	새 QR
 Next	다음
 No files on Shelf to send	전송할 파일이 선반에 없습니다
-No phone connected	연결된 휴대폰 없음
 No phone connected on Wi-Fi	Wi-Fi에 연결된 휴대폰이 없습니다
 No phone files listed yet	휴대폰 파일 목록이 아직 없습니다
 No phones paired yet — open the Phone tab in the island to scan QR	연결된 휴대폰 없음 — 아일랜드의 휴대폰 탭에서 QR을 스캔하세요
 On call · BT voice	통화 중 · BT 음성
-Open Pair to link your Android or iPhone on same Wi-Fi	같은 Wi-Fi의 Android 또는 iPhone을 연결하려면 페어링을 여세요
 Open files pushed from your phone automatically after saving	휴대폰에서 보낸 파일을 저장 후 자동으로 열기
-Opened link on phone	휴대폰에서 링크를 열었습니다
 Opening {}…	{} 여는 중…
 Pair	페어링
 Pairing & Bluetooth voice	페어링 및 Bluetooth 통화
 Pairing link copied	페어링 링크가 복사되었습니다
 Phone	휴대폰
 Phone disconnected	휴대폰 연결 해제됨
-Phone notifications appear here in real time	휴대폰 알림이 여기에 실시간으로 표시됩니다
 Pop the closed island open for mobile notifications and received files	모바일 알림 및 파일 수신 시 닫힌 아일랜드에 팝업 표시
 Popup banners	팝업 배너
 Push Shelf	선반 보내기
 Received folder	받은 폴더
 Received from phone	휴대폰에서 수신함
 Reply sent	답장을 보냈습니다
-Reply, number, or URL…	답장, 번호 또는 URL…
 Ring	벨 울리기
 Same Wi-Fi: {}:{} · Open Settings if needed	같은 Wi-Fi: {}:{} · 필요 시 설정 열기
 Saved {}	{} 저장됨
@@ -61,14 +51,12 @@ Scan with Valtro Mobile	Valtro Mobile로 스캔하세요
 Send	보내기
 Sending to phone…	휴대폰으로 보내는 중…
 Sending {} file(s) to phone…	{}개 파일을 휴대폰으로 보내는 중…
-Sent clipboard to phone	클립보드를 휴대폰으로 보냈습니다
 Sent {} file(s) to phone	{}개 파일을 휴대폰으로 보냈습니다
 Shelf	선반
 Show incoming call pill with Answer, Decline, and BT audio status	받기, 거절 및 BT 오디오 상태가 포함된 수신 전화 알약 표시
 Show phone alerts in the Phone tab and reply inline	휴대폰 탭에 알림을 표시하고 바로 답장
 Tap BT for call audio	통화 오디오를 위해 BT를 누르세요
 Type reply…	답장 입력…
-URL	URL
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	QR 페어링은 아일랜드 휴대폰 탭, 통화 음성은 Windows Bluetooth를 사용하세요
 Vol+	음량+
 Vol-	음량-
@@ -165,3 +153,73 @@ Checked at {}	{}에 확인됨
 Download and install new releases automatically	새 릴리스를 자동으로 다운로드하여 설치
 Downloading {}	{} 다운로드 중
 Downloading {} ({}%)	{} 다운로드 중 ({}%)
+12-hour	12시간제
+12-hour or 24-hour clock format	12시간제 또는 24시간제 시계 형식
+24-hour	24시간제
+Time format	시간 형식
+Automatic weather location	자동 날씨 위치
+Detect your current city automatically for the weather	날씨를 위해 현재 도시를 자동으로 감지합니다
+Alarm tones and custom sounds for timers and reminders	타이머 및 알림을 위한 알람음과 사용자 지정 사운드
+Alert volume	알림 음량
+Audio files	오디오 파일
+Bell	벨
+Break started ({} min)	휴식 시작 ({}분)
+Chime	차임벨
+Chime before calendar events	일정 시작 전에 알림음 울리기
+Choose alert sound	알림 소리 선택
+Choose file…	파일 선택…
+Custom	사용자 지정
+Custom file: {}	사용자 지정 파일: {}
+Focus complete	집중 시간 완료
+Gentle	부드러움
+Keep ringing until turned off	끌 때까지 계속 울리기
+No custom file selected (.wav, .mp3, .m4a, .flac)	선택된 사용자 파일 없음 (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events	구독한 캘린더 일정 10분 전에 알림음을 재생합니다
+Playback volume for timer, reminder, and custom sounds	타이머, 알림 및 사용자 지정 소리 재생 음량
+Plays when a countdown timer or focus session finishes	카운트다운 타이머 또는 집중 세션이 끝나면 재생됩니다
+Plays when a scheduled reminder or calendar event is due	예약된 알림이나 일정 시간이 되면 재생됩니다
+Pulse	펄스
+Radar	레이더
+Reminder sound	알림 소리
+Repeat timer and reminder alarms until you dismiss or snooze them	끄거나 다시 알림을 누를 때까지 타이머와 알림 소리를 반복합니다
+Sounds	소리
+Stop preview	미리 듣기 중지
+Test	테스트
+Timer sound	타이머 소리
+Turn off	끄기
+Turn off alarm	알람 끄기
+Best up to 8K	최고 화질(최대 8K)
+Find	찾기
+No wallpapers matched this topic	이 주제와 일치하는 배경화면이 없습니다
+Save up to 8K resolution when available, or fit your screen size	가능한 경우 최대 8K로 저장하거나 화면 크기에 맞추기
+Screen size	화면 크기
+Topic	주제
+Type a topic (e.g. avengers)…	주제 입력(예: avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers	8K 배경화면을 찾으려면 위에 주제(예: avengers)를 입력하세요
+Wallpaper resolution	배경화면 해상도
+BT Audio	BT 오디오
+Browse Files	파일 탐색
+Browse Shared Folder	공유 폴더 탐색
+Connect BT	BT 연결
+Connect your phone	휴대폰 연결
+Instant Safari / Chrome Wi-Fi link	Safari / Chrome 즉시 Wi-Fi 링크
+Pair App QR	앱 QR 연결
+Phone Link	모바일 링크
+Pull photos, docs & downloads from phone	휴대폰 사진, 문서 및 다운로드 가져오기
+Push staged files or drag onto Dock	파일 전송 또는 독에 드롭
+Remote & Ring	리모컨 및 벨 울림
+Same Wi-Fi	같은 Wi-Fi
+Send Shelf	선반 보내기
+Send Shelf to phone	선반을 휴대폰으로 보내기
+Share via Browser QR	브라우저 QR로 공유
+Transfer & Files	전송 및 파일
+Wireless Phone Hub	무선 휴대폰 허브
+{} indexed in Search & Files	검색 및 파일에 {}개 색인됨
+Bluetooth Audio	블루투스 오디오
+Link on Wi-Fi or share via browser	Wi-Fi 연결 또는 브라우저 공유
+Media, Vol & Ring	미디어, 음량 및 벨
+Open Valtro Mobile to scan QR	Valtro Mobile을 열어 QR 스캔
+Phone Shared Folder	휴대폰 공유 폴더
+Push staged files	선반 파일 전송
+Waiting for {} on Wi-Fi…	Wi-Fi에서 {} 대기 중…
+Windows BT settings	Windows BT 설정

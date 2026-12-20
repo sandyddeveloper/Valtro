@@ -3,6 +3,7 @@
 use super::super::apps;
 use super::super::calendars;
 use super::super::model::{Control, Row, languages};
+use super::super::sounds;
 use super::super::widgets::{self, INSET, Pointer, faint};
 use super::Hit;
 use super::dock_styles::STYLES_H;
@@ -41,6 +42,7 @@ pub(super) fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::AiAssistants => apps::assistants_height(cfg, w),
         Control::AiAdd => apps::add_height(cfg, w),
         Control::Player => apps::player_height(cfg, w),
+        Control::Sound(_) => sounds::height(w),
         Control::Muted | Control::Skipped => 100.0,
         Control::DataFolder => 150.0,
         Control::Updates => 112.0,

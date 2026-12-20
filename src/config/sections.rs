@@ -51,6 +51,32 @@ pub struct PopupsCfg {
     pub duration_ms: u32,
 }
 
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct SoundsCfg {
+    pub repeat_until_off: bool,
+    pub calendar_events: bool,
+    pub volume: u8,
+    pub timer_tone: String,
+    pub timer_custom: String,
+    pub reminder_tone: String,
+    pub reminder_custom: String,
+}
+
+impl Default for SoundsCfg {
+    fn default() -> Self {
+        Self {
+            repeat_until_off: true,
+            calendar_events: true,
+            volume: 85,
+            timer_tone: "radar".into(),
+            timer_custom: String::new(),
+            reminder_tone: "chime".into(),
+            reminder_custom: String::new(),
+        }
+    }
+}
+
 impl Default for PopupsCfg {
     fn default() -> Self {
         Self {
@@ -178,11 +204,39 @@ impl TempUnit {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Default)]
+#[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct WidgetsCfg {
     pub place: String,
     pub units: TempUnit,
+    pub auto_location: bool,
+}
+
+impl Default for WidgetsCfg {
+    fn default() -> Self {
+        Self { place: String::new(), units: TempUnit::default(), auto_location: true }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum WallpaperQuality {
+    #[default]
+    Best8K,
+    Native,
+}
+
+impl WallpaperQuality {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Best8K => "best8k",
+            Self::Native => "native",
+        }
+    }
+
+    pub fn max_save(self) -> Option<(u32, u32)> {
+        (self == Self::Best8K).then_some((7680, 4320))
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize, Default)]
@@ -190,6 +244,8 @@ pub struct WidgetsCfg {
 pub struct WallpapersCfg {
     pub daily: bool,
     pub from: Section,
+    pub keyword: String,
+    pub quality: WallpaperQuality,
 }
 
 impl WallpapersCfg {

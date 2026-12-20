@@ -3,15 +3,12 @@ Allow paired phones to update your Windows clipboard over LAN	Autoriser les tél
 Already linked — generate a fresh QR to pair another phone	Déjà lié — générez un nouveau QR pour associer un autre téléphone
 Android & iOS over same Wi-Fi and Bluetooth	Android et iOS via le même Wi-Fi et Bluetooth
 Answer	Répondre
-Audio	Audio
 Auto-open received files	Ouvrir automatiquement les fichiers reçus
 BT	BT
 Bluetooth settings	Paramètres Bluetooth
 Bluetooth voice ready	Voix Bluetooth prête
 Call active on phone	Appel en cours sur le téléphone
 Call alerts in island	Alertes d'appel dans l'îlot
-Clip	Presse
-Clipboard is empty	Le presse-papiers est vide
 Clipboard sync	Sync. presse-papiers
 Clipboard updated from phone	Presse-papiers mis à jour depuis le téléphone
 Connect on same Wi-Fi	Connecter sur le même Wi-Fi
@@ -20,8 +17,6 @@ Connected: {} ({})	Connecté : {} ({})
 Copy Link	Copier le lien
 DND	NPD
 Decline	Refuser
-Dial	Appeler
-Dialing {} on phone	Appel de {} sur le téléphone
 Docs	Docs
 Downloads	Téléchargements
 Incoming call on phone	Appel entrant sur le téléphone
@@ -32,28 +27,23 @@ Mobile notifications	Notifications mobiles
 New QR	Nouveau QR
 Next	Suivant
 No files on Shelf to send	Aucun fichier sur l'étagère à envoyer
-No phone connected	Aucun téléphone connecté
 No phone connected on Wi-Fi	Aucun téléphone connecté en Wi-Fi
 No phone files listed yet	Aucun fichier du téléphone listé
 No phones paired yet — open the Phone tab in the island to scan QR	Aucun téléphone associé — ouvrez l'onglet Téléphone dans l'îlot pour scanner le QR
 On call · BT voice	En appel · Voix BT
-Open Pair to link your Android or iPhone on same Wi-Fi	Ouvrez Associer pour lier votre Android ou iPhone sur le même Wi-Fi
 Open files pushed from your phone automatically after saving	Ouvrir automatiquement les fichiers envoyés par le téléphone après sauvegarde
-Opened link on phone	Lien ouvert sur le téléphone
 Opening {}…	Ouverture de {}…
 Pair	Associer
 Pairing & Bluetooth voice	Appairage et voix Bluetooth
 Pairing link copied	Lien d'appairage copié
 Phone	Téléphone
 Phone disconnected	Téléphone déconnecté
-Phone notifications appear here in real time	Les notifications du téléphone s'affichent ici en temps réel
 Pop the closed island open for mobile notifications and received files	Afficher les notifications mobiles et fichiers reçus sur l'îlot fermé
 Popup banners	Bannières contextuelles
 Push Shelf	Envoyer étagère
 Received folder	Dossier des reçus
 Received from phone	Reçu du téléphone
 Reply sent	Réponse envoyée
-Reply, number, or URL…	Réponse, numéro ou URL…
 Ring	Sonner
 Same Wi-Fi: {}:{} · Open Settings if needed	Même Wi-Fi : {}:{} · Ouvrez Réglages si besoin
 Saved {}	Enregistré : {}
@@ -61,14 +51,12 @@ Scan with Valtro Mobile	Scannez avec Valtro Mobile
 Send	Envoyer
 Sending to phone…	Envoi vers le téléphone…
 Sending {} file(s) to phone…	Envoi de {} fichier(s) vers le téléphone…
-Sent clipboard to phone	Presse-papiers envoyé au téléphone
 Sent {} file(s) to phone	{} fichier(s) envoyé(s) au téléphone
 Shelf	Étagère
 Show incoming call pill with Answer, Decline, and BT audio status	Afficher la pilule d'appel avec Répondre, Refuser et statut audio BT
 Show phone alerts in the Phone tab and reply inline	Afficher les alertes mobiles dans l'onglet Téléphone et répondre directement
 Tap BT for call audio	Touchez BT pour l'audio d'appel
 Type reply…	Écrire une réponse…
-URL	URL
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Utilisez l'onglet Téléphone pour le QR et Bluetooth Windows pour les appels
 Vol+	Vol+
 Vol-	Vol-
@@ -165,3 +153,73 @@ Checked at {}	Vérifié à {}
 Download and install new releases automatically	Télécharger et installer automatiquement les nouvelles versions
 Downloading {}	Téléchargement de {}
 Downloading {} ({}%)	Téléchargement de {} ({}%)
+12-hour	12 heures
+12-hour or 24-hour clock format	Format d’horloge 12 heures ou 24 heures
+24-hour	24 heures
+Time format	Format de l’heure
+Automatic weather location	Localisation météo automatique
+Detect your current city automatically for the weather	Détecter automatiquement votre ville actuelle pour la météo
+Alarm tones and custom sounds for timers and reminders	Sonneries et sons personnalisés pour les minuteurs et rappels
+Alert volume	Volume des alertes
+Audio files	Fichiers audio
+Bell	Cloche
+Break started ({} min)	Pause commencée ({} min)
+Chime	Carillon
+Chime before calendar events	Sonner avant les événements du calendrier
+Choose alert sound	Choisir un son d'alerte
+Choose file…	Choisir un fichier…
+Custom	Personnalisé
+Custom file: {}	Fichier personnalisé : {}
+Focus complete	Concentration terminée
+Gentle	Doux
+Keep ringing until turned off	Sonner jusqu'à l'arrêt manuel
+No custom file selected (.wav, .mp3, .m4a, .flac)	Aucun fichier choisi (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events	Jouer un carillon 10 minutes avant les événements suivis
+Playback volume for timer, reminder, and custom sounds	Volume de lecture des minuteurs, rappels et sons personnalisés
+Plays when a countdown timer or focus session finishes	Retentit lorsqu'un minuteur ou une session de concentration se termine
+Plays when a scheduled reminder or calendar event is due	Retentit lorsqu'un rappel ou un événement arrive à échéance
+Pulse	Impulsion
+Radar	Radar
+Reminder sound	Son de rappel
+Repeat timer and reminder alarms until you dismiss or snooze them	Répéter les alarmes des minuteurs et rappels jusqu'à l'arrêt ou le report
+Sounds	Sons
+Stop preview	Arrêter l'aperçu
+Test	Tester
+Timer sound	Son du minuteur
+Turn off	Arrêter
+Turn off alarm	Arrêter l'alarme
+Best up to 8K	Meilleur jusqu'en 8K
+Find	Trouver
+No wallpapers matched this topic	Aucun fond d'écran trouvé pour ce sujet
+Save up to 8K resolution when available, or fit your screen size	Enregistrer jusqu'en 8K si disponible, ou à la taille de l'écran
+Screen size	Taille de l'écran
+Topic	Thème
+Type a topic (e.g. avengers)…	Saisir un thème (ex. avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers	Saisissez un thème ci-dessus (ex. avengers) pour des fonds 8K
+Wallpaper resolution	Résolution du fond d'écran
+BT Audio	Audio BT
+Browse Files	Parcourir fichiers
+Browse Shared Folder	Parcourir le dossier partagé
+Connect BT	Connecter BT
+Connect your phone	Connecter votre téléphone
+Instant Safari / Chrome Wi-Fi link	Lien Wi-Fi instantané Safari / Chrome
+Pair App QR	QR de l'app
+Phone Link	Lien Mobile
+Pull photos, docs & downloads from phone	Récupérer photos, docs et téléchargements
+Push staged files or drag onto Dock	Envoyer les fichiers ou déposer sur le Dock
+Remote & Ring	Contrôle & sonnerie
+Same Wi-Fi	Même Wi-Fi
+Send Shelf	Envoyer l'étagère
+Send Shelf to phone	Envoyer l'étagère au mobile
+Share via Browser QR	Partager via QR navigateur
+Transfer & Files	Transferts & fichiers
+Wireless Phone Hub	Hub mobile sans fil
+{} indexed in Search & Files	{} indexé(s) dans Recherche & Fichiers
+Bluetooth Audio	Audio Bluetooth
+Link on Wi-Fi or share via browser	Lier en Wi-Fi ou via le navigateur
+Media, Vol & Ring	Média, volume et sonnerie
+Open Valtro Mobile to scan QR	Ouvrir Valtro Mobile pour scanner
+Phone Shared Folder	Dossier partagé du téléphone
+Push staged files	Envoyer les fichiers préparés
+Waiting for {} on Wi-Fi…	En attente de {} sur Wi-Fi…
+Windows BT settings	Paramètres BT Windows

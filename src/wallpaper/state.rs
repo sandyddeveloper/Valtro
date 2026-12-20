@@ -65,8 +65,17 @@ pub(super) fn stale(last: Option<(u64, i64, bool)>, now: u64, today: i64) -> boo
     last.is_none_or(|(at, day, ok)| day != today || now.saturating_sub(at) >= if ok { FRESH_MS } else { RETRY_MS })
 }
 
-pub(super) fn daily_due(last: Option<(u64, i64, Section)>, now: u64, today: i64, section: Section) -> bool {
-    last.is_none_or(|(at, day, s)| day != today || s != section || now.saturating_sub(at) >= FRESH_MS)
+pub(super) fn daily_due(
+    last: Option<&(u64, i64, Section, String, crate::config::WallpaperQuality)>,
+    now: u64,
+    today: i64,
+    section: Section,
+    keyword: &str,
+    quality: crate::config::WallpaperQuality,
+) -> bool {
+    last.is_none_or(|(at, day, s, kw, q)| {
+        *day != today || *s != section || kw != keyword || *q != quality || now.saturating_sub(*at) >= FRESH_MS
+    })
 }
 
 /// The cards in order: today's picture, the user's own under it, the rest.

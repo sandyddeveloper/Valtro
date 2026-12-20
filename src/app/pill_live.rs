@@ -7,6 +7,7 @@ use crate::config::{Rgba, Theme};
 use crate::controls::audio::Audio;
 use crate::controls::privacy::PrivacySnapshot;
 use crate::events::AppEvent;
+use crate::i18n::tr;
 use crate::layout::{RectF, SizeClass};
 use crate::panels::{CountdownView, Ctx, PanelId, StripIndicator};
 use crate::taskbar;
@@ -26,6 +27,13 @@ pub(super) const MIC_MUTED: Rgba = Rgba(0xFF, 0x45, 0x3A, 0xFF);
 const GLYPH_MIC: char = '\u{E720}';
 const GLYPH_MIC_OFF: char = '\u{EC54}';
 const GLYPH_PAUSE: char = '\u{E769}';
+const WHITE: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
+
+fn draw_alarm_chip(p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
+    p.round_rect(r, r.h / 2.0, MIC_MUTED);
+    p.text(tr("Off"), r, &TextStyle { size: 10.0, weight: 700, color: WHITE, align: Align::Center, ..TextStyle::default() });
+    hits.push(HitRegion { rect: r, action: Action::StopAlarm, drag: false });
+}
 
 pub(super) fn faint(c: Rgba, a: u8) -> Rgba {
     Rgba(c.0, c.1, c.2, a)
@@ -80,34 +88,36 @@ pub(super) fn draw_idle_pill(
     dot: Option<StripIndicator>,
     cv: Option<&CountdownView>,
     privacy: Option<&PrivacySnapshot>,
+    alarm_active: bool,
     clock_scale: f32,
     hits: &mut Vec<HitRegion>,
 ) {
     let mut area = full;
+    let mut right_end = full.x + full.w;
     let cy = full.y + full.h / 2.0;
+    if alarm_active || cv.is_some_and(|c| c.done) {
+        let stop_r = RectF { x: right_end - 40.0, y: cy - 9.0, w: 34.0, h: 18.0 };
+        draw_alarm_chip(p, stop_r, hits);
+        right_end = stop_r.x - 2.0;
+        area.w = (right_end - area.x).max(0.0);
+    }
     if let Some(cv) = cv.filter(|c| c.focus) {
         let ring_r = RectF { x: full.x + 8.0, y: cy - 8.0, w: 16.0, h: 16.0 };
         draw_mini_ring(p, ring_r, cv, theme.accent);
-        hits.push(HitRegion {
-            rect: RectF { x: full.x + 4.0, y: full.y, w: (full.w * 0.5).max(32.0), h: full.h },
-            action: Action::Widget(WidgetAction::PauseOrGoOn),
-            drag: false,
-        });
+        hits.push(HitRegion { rect: RectF { x: full.x + 4.0, y: full.y, w: (full.w * 0.5).max(32.0), h: full.h }, action: Action::Widget(WidgetAction::PauseOrGoOn), drag: false });
         area.x += 18.0;
-        area.w = (area.w - 18.0).max(0.0);
+        area.w = (right_end - area.x).max(0.0);
     }
     if let Some(snap) = privacy.filter(|s| s.any_active()) {
         let chip_w = 20.0;
-        let mute_r = RectF { x: full.x + full.w - chip_w - 6.0, y: cy - 9.0, w: chip_w, h: 18.0 };
+        let mute_r = RectF { x: right_end - chip_w - 6.0, y: cy - 9.0, w: chip_w, h: 18.0 };
         draw_mute_chip(p, mute_r, snap, theme, hits);
         let dots_w = (if snap.cam_active() { 10.0 } else { 0.0 }) + (if snap.mic_active() { 10.0 } else { 0.0 });
         draw_sensor_dots(p, snap, mute_r.x - dots_w + 2.0, cy);
-        let trim = chip_w + dots_w + 8.0;
-        area.w = (area.w - trim).max(0.0);
+        right_end = mute_r.x - dots_w - 2.0;
+        area.w = (right_end - area.x).max(0.0);
     }
-    let label = cv.map(|c| c.label.clone()).or_else(|| {
-        privacy.filter(|s| s.any_active()).and_then(|s| s.active_app().map(str::to_string))
-    });
+    let label = cv.map(|c| c.label.clone()).or_else(|| privacy.filter(|s| s.any_active()).and_then(|s| s.active_app().map(str::to_string)));
     draw_idle(p, area, theme, dot, label, clock_scale);
 }
 
@@ -119,10 +129,16 @@ pub(super) fn draw_collapsed_pill(
     indicators: &[StripIndicator],
     cv: Option<&CountdownView>,
     privacy: Option<&PrivacySnapshot>,
+    alarm_active: bool,
     hits: &mut Vec<HitRegion>,
 ) {
     let cy = full.y + full.h / 2.0;
     let mut right_edge = full.x + full.w - 12.0;
+    if alarm_active || cv.is_some_and(|c| c.done) {
+        let stop_r = RectF { x: right_edge - 34.0, y: cy - 9.0, w: 34.0, h: 18.0 };
+        draw_alarm_chip(p, stop_r, hits);
+        right_edge = stop_r.x - 4.0;
+    }
     if let Some(snap) = privacy.filter(|s| s.any_active()) {
         let mute_r = RectF { x: right_edge - 20.0, y: cy - 9.0, w: 20.0, h: 18.0 };
         draw_mute_chip(p, mute_r, snap, theme, hits);
@@ -144,11 +160,7 @@ pub(super) fn draw_collapsed_pill(
         let txt_w = (right_edge - ind_w - txt_x - 4.0).max(0.0);
         let col = if cv.is_break { CAM_GREEN } else { theme.accent };
         p.text(&cv.label, RectF { x: txt_x, y: full.y, w: txt_w, h: full.h }, &TextStyle { size: 11.5, weight: 600, color: col, mono: true, ..TextStyle::default() });
-        hits.push(HitRegion {
-            rect: RectF { x: full.x + 6.0, y: full.y, w: (txt_x - full.x + txt_w).min(full.w * 0.55), h: full.h },
-            action: Action::Widget(WidgetAction::PauseOrGoOn),
-            drag: false,
-        });
+        hits.push(HitRegion { rect: RectF { x: full.x + 6.0, y: full.y, w: (txt_x - full.x + txt_w).min(full.w * 0.55), h: full.h }, action: Action::Widget(WidgetAction::PauseOrGoOn), drag: false });
     } else if let Some(summary) = privacy.and_then(PrivacySnapshot::summary) {
         let w = (right_edge - ind_w - full.x - 14.0).max(0.0);
         p.text(&summary, RectF { x: full.x + 12.0, y: full.y, w, h: full.h }, &TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() });
@@ -166,6 +178,7 @@ pub(super) fn draw_music_pill(
     dot: Option<StripIndicator>,
     cv: Option<&CountdownView>,
     privacy: Option<&PrivacySnapshot>,
+    alarm_active: bool,
     hits: &mut Vec<HitRegion>,
 ) {
     let art_r = RectF { x: full.x + LIVE_PAD, y: (full.h - LIVE_ART) / 2.0, w: LIVE_ART, h: LIVE_ART };
@@ -175,6 +188,11 @@ pub(super) fn draw_music_pill(
     }
     let cy = full.y + full.h / 2.0;
     let mut right_edge = full.x + full.w - LIVE_PAD - 4.0 - LIVE_BARS_W - 6.0;
+    if alarm_active || cv.is_some_and(|c| c.done) {
+        let stop_r = RectF { x: right_edge - 34.0, y: cy - 9.0, w: 34.0, h: 18.0 };
+        draw_alarm_chip(p, stop_r, hits);
+        right_edge = stop_r.x - 4.0;
+    }
     if let Some(snap) = privacy.filter(|s| s.any_active()) {
         let mute_r = RectF { x: right_edge - 20.0, y: cy - 9.0, w: 20.0, h: 18.0 };
         draw_mute_chip(p, mute_r, snap, theme, hits);
@@ -230,12 +248,21 @@ impl App {
                 }
                 true
             }
+            Action::StopAlarm => {
+                self.stop_all_alarms();
+                true
+            }
             Action::Widget(w) => {
+                let stop_hit = matches!(w, WidgetAction::Stop);
                 let hwnd = self.tx.hwnd();
                 if let Some(p) = self.panels.iter_mut().find(|p| p.id() == PanelId::Widgets) {
                     let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
                     p.on_action(&Action::Widget(w), &mut ctx);
-                    self.redraw();
+                    if stop_hit {
+                        self.on_widget_stop();
+                    } else {
+                        self.redraw();
+                    }
                     return true;
                 }
                 false
@@ -257,7 +284,7 @@ mod tests {
         let theme = Theme::default();
         let mut hits = Vec::new();
         crate::ui::painter::shot::clear("privacy_idle_test", 148, 30, |p| {
-            draw_idle_pill(p, RectF { x: 0.0, y: 0.0, w: 148.0, h: 30.0 }, &theme, None, None, Some(&snap), 1.0, &mut hits);
+            draw_idle_pill(p, RectF { x: 0.0, y: 0.0, w: 148.0, h: 30.0 }, &theme, None, None, Some(&snap), false, 1.0, &mut hits);
         });
         assert!(hits.iter().any(|h| matches!(h.action, Action::QuickMicMute)));
         assert!(!closed_click_through(OpenOn::Hover, !hits.is_empty(), false));

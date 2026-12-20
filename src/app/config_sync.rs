@@ -114,18 +114,15 @@ impl App {
 
     /// Looks for the picture of the day now and then while that is on.
     fn update_daily(&mut self) {
-        let from = self.cfg.current.wallpapers.section();
-        if from == self.sources.daily_from {
-            return;
-        }
+        let wp = &self.cfg.current.wallpapers;
+        let from = wp.section().map(|s| (s, crate::wallpaper::keyword::clean_keyword(&wp.keyword), wp.quality));
+        if from == self.sources.daily_from { return; }
         self.sources.daily_from = from;
         unsafe {
-            if from.is_some() {
+            if self.sources.daily_from.is_some() {
                 SetTimer(Some(self.hwnd()), TIMER_DAILY, DAILY_MS, None);
                 self.tx.send(AppEvent::DailyWallpaper);
-            } else {
-                let _ = KillTimer(Some(self.hwnd()), TIMER_DAILY);
-            }
+            } else { let _ = KillTimer(Some(self.hwnd()), TIMER_DAILY); }
         }
     }
 
@@ -180,12 +177,10 @@ impl App {
     }
 
     pub(super) fn sync_ambient_weather(&self) {
-        let want = self.cfg.current.island.effect == crate::config::AmbientEffect::Auto
-            || self.cfg.current.taskbar.effect == crate::config::AmbientEffect::Auto;
-        let place = self.cfg.current.widgets.place.trim();
-        if !want || place.is_empty() || !crate::render::snow::WinterSnow::weather_needs_refresh() {
-            return;
-        }
+        let auto_fx = self.cfg.current.island.effect == crate::config::AmbientEffect::Auto || self.cfg.current.taskbar.effect == crate::config::AmbientEffect::Auto;
+        let want = auto_fx || self.panels.iter().any(|p| p.id() == PanelId::Widgets);
+        let place = if self.cfg.current.widgets.auto_location { "" } else { self.cfg.current.widgets.place.trim() };
+        if !want || (place.is_empty() && !self.cfg.current.widgets.auto_location) || !crate::render::snow::WinterSnow::weather_needs_refresh() { return; }
         static ASKED: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
         let mut guard = ASKED.lock().unwrap_or_else(|e| e.into_inner());
         if guard.is_some_and(|t| t.elapsed() < std::time::Duration::from_secs(60)) {
@@ -205,6 +200,7 @@ impl App {
         if crate::i18n::apply(&self.cfg.current.general.language) {
             crate::settings::window::reread();
         }
+        crate::taskbar::clock::set_time_format(self.cfg.current.general.time_format);
         self.set_island_theme();
         crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
         crate::music::session::set_player(&self.cfg.current.music.player);

@@ -141,6 +141,13 @@ fn phone_panel_renders_live_files_and_pair_views_cleanly() {
         panel.view = view;
         shot::tab_as(name, PanelId::Phone, |p, area, hits| panel.draw(p, area, hits));
     }
+    // Disconnected hero layout and connected Transfer Hub layout also render cleanly.
+    panel.notifs.clear();
+    panel.view = PhoneView::Live;
+    shot::tab_as("tab-phone-hero", PanelId::Phone, |p, area, hits| {
+        panel.draw(p, area, hits);
+        assert!(hits.iter().any(|h| matches!(h.action, crate::ui::hit::Action::Phone(super::panel::PhoneAction::OpenBrowserQr))));
+    });
 }
 
 #[test]

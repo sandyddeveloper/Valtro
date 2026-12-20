@@ -31,6 +31,7 @@ pub enum Action {
     SetVolume(f32),
     ToggleMute,
     QuickMicMute,
+    StopAlarm,
 }
 
 /// Interactive DIP bounding box recorded during panel rendering.

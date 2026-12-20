@@ -3,6 +3,7 @@
 use super::super::apps;
 use super::super::calendars;
 use super::super::model::{Control, Row, chosen_language, languages, slider_toml};
+use super::super::sounds;
 use super::super::widgets::{self, INSET, Look, R_CARD, R_CONTROL, WHITE, faint, lit};
 use super::cards::{draw_data, draw_phone_bridge, draw_updates, labels, theme_name};
 use super::{Hit, View};
@@ -118,6 +119,11 @@ impl View {
                     _ => apps::draw_player(p, &self.ptr, r, &self.cfg, &mut got),
                 }
                 hits.extend(got.into_iter().map(|(r, h)| (r, Hit::Apps(h))));
+            }
+            Control::Sound(target) => {
+                let mut got = Vec::new();
+                sounds::draw(p, &self.ptr, r, *target, &self.cfg, &mut got);
+                hits.extend(got.into_iter().map(|(r, h)| (r, Hit::Sound(h))));
             }
         }
     }

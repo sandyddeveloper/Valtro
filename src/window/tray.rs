@@ -20,6 +20,7 @@ pub enum TrayCommand {
     Quit,
     ShowWindowsTaskbar,
     Update,
+    StopAlarm,
 }
 
 const ID_SETTINGS: u32 = 1;
@@ -28,10 +29,14 @@ const ID_RESTART: u32 = 3;
 const ID_QUIT: u32 = 4;
 const ID_SHOW_TASKBAR: u32 = 5;
 const ID_UPDATE: u32 = 6;
+const ID_STOP_ALARM: u32 = 7;
 const SEPARATOR: u32 = 0;
 
-pub fn menu_items(paused: bool, taskbar: bool, update: bool) -> Vec<(u32, &'static str)> {
-    let mut items = if update { vec![(ID_UPDATE, tr("Install update")), (SEPARATOR, "")] } else { Vec::new() };
+pub fn menu_items(paused: bool, taskbar: bool, update: bool, alarm: bool) -> Vec<(u32, &'static str)> {
+    let mut items = if alarm { vec![(ID_STOP_ALARM, tr("Turn off alarm")), (SEPARATOR, "")] } else { Vec::new() };
+    if update {
+        items.extend([(ID_UPDATE, tr("Install update")), (SEPARATOR, "")]);
+    }
     items.extend([
         (ID_SETTINGS, tr("Settings")),
         (ID_PAUSE, if paused { tr("Show notch") } else { tr("Pause notch") }),
@@ -92,11 +97,11 @@ impl Tray {
         NOTIFYICONDATAW { cbSize: size_of::<NOTIFYICONDATAW>() as u32, hWnd: self.hwnd, uID: 1, ..Default::default() }
     }
 
-    pub fn show_menu(&self, paused: bool, taskbar: bool, update: bool, dark: bool) -> Option<TrayCommand> {
+    pub fn show_menu(&self, paused: bool, taskbar: bool, update: bool, alarm: bool, dark: bool) -> Option<TrayCommand> {
         theme_menus(dark);
         unsafe {
             let menu = CreatePopupMenu().ok()?;
-            for (id, label) in menu_items(paused, taskbar, update) {
+            for (id, label) in menu_items(paused, taskbar, update, alarm) {
                 if id == SEPARATOR {
                     let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
                 } else {
@@ -115,6 +120,7 @@ impl Tray {
                 ID_QUIT => Some(TrayCommand::Quit),
                 ID_SHOW_TASKBAR => Some(TrayCommand::ShowWindowsTaskbar),
                 ID_UPDATE => Some(TrayCommand::Update),
+                ID_STOP_ALARM => Some(TrayCommand::StopAlarm),
                 _ => None,
             }
         }
@@ -159,10 +165,11 @@ mod tests {
 
     #[test]
     fn app_menu_offers_show_windows_taskbar_only_with_the_bar_on() {
-        assert!(menu_items(false, true, false).iter().any(|(_, s)| *s == "Show Windows taskbar"));
-        assert!(!menu_items(false, false, false).iter().any(|(_, s)| *s == "Show Windows taskbar"));
-        assert!(menu_items(true, false, false).iter().any(|(_, s)| *s == "Show notch"));
-        let has = |update| menu_items(false, false, update).iter().any(|(_, s)| *s == "Install update");
+        assert!(menu_items(false, true, false, false).iter().any(|(_, s)| *s == "Show Windows taskbar"));
+        assert!(!menu_items(false, false, false, false).iter().any(|(_, s)| *s == "Show Windows taskbar"));
+        assert!(menu_items(true, false, false, false).iter().any(|(_, s)| *s == "Show notch"));
+        let has = |update| menu_items(false, false, update, false).iter().any(|(_, s)| *s == "Install update");
         assert!(has(true) && !has(false));
+        assert!(menu_items(false, false, false, true).iter().any(|(_, s)| *s == "Turn off alarm"));
     }
 }

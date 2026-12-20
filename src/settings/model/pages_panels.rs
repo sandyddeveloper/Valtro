@@ -56,6 +56,16 @@ fn tabs_page() -> Page {
                 row(k!("Preview files with Space"), k!("In Explorer and on the desktop; arrow keys go on, Space or Esc closes"), toggle("preview", "enabled", |c| c.preview.enabled)).apart(),
                 row(k!("New wallpaper every day"), k!("From the section you switch \"Daily\" on for in the Wallpapers tab"), toggle("wallpapers", "daily", |c| c.wallpapers.daily)),
                 row(
+                    k!("Wallpaper resolution"),
+                    k!("Save up to 8K resolution when available, or fit your screen size"),
+                    Control::Choice {
+                        table: "wallpapers",
+                        key: "quality",
+                        options: &[("best8k", k!("Best up to 8K")), ("native", k!("Screen size"))],
+                        get: |c| c.wallpapers.quality.name(),
+                    },
+                ),
+                row(
                     k!("Temperature"),
                     k!("For the weather in the Widgets tab"),
                     Control::Choice {

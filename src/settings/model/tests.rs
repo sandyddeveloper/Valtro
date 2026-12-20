@@ -79,11 +79,12 @@ fn cards_of(title: &str) -> Vec<std::ops::Range<usize>> {
 
 #[test]
 fn rows_are_grouped_into_cards() {
-    assert_eq!(cards_of("General"), [0..4, 4..10, 10..13, 13..14]);
+    assert_eq!(cards_of("General"), [0..4, 4..10, 10..13, 13..15, 15..16]);
     // The theme cards stand alone; sizes and corners each have their own card.
     assert_eq!(cards_of("Appearance"), [0..1, 1..10, 10..15, 15..18]);
     let behaviour = cards_of("Behaviour");
     assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..5));
+    assert_eq!(cards_of("Sounds"), [0..3, 3..4, 4..5]);
     assert_eq!(cards_of("Data & about"), [0..1, 1..2, 2..3]);
     let tabs = cards_of("Tabs");
     assert_eq!(tabs[0], 0..PANELS.len(), "tabs on and off share the first card");

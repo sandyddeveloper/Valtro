@@ -18,7 +18,7 @@ use super::super::apps;
 use super::super::model::pages;
 use super::super::widgets::{self, Pointer, WHITE, faint};
 use super::{
-    Hit, MK_LBUTTON, SLIDE_FRAME_MS, TIMER_APPS, TIMER_CHECK, TIMER_SLIDE, View,
+    Hit, MK_LBUTTON, SLIDE_FRAME_MS, TIMER_APPS, TIMER_CHECK, TIMER_SLIDE, TIMER_SOUND, View,
     WHEEL_STEP, WM_MOUSELEAVE, Win, read_config,
 };
 use crate::calendar::feeds::{self, Check};
@@ -105,9 +105,7 @@ impl Win {
                 self.redraw();
             }
             WM_TIMER => return self.on_timer(wparam.0),
-            WM_CLOSE => unsafe {
-                let _ = DestroyWindow(self.hwnd);
-            },
+            WM_CLOSE => unsafe { crate::sound::stop_preview(); let _ = DestroyWindow(self.hwnd); },
             _ => return None,
         }
         Some(LRESULT(0))
@@ -170,29 +168,20 @@ impl Win {
     fn on_timer(&mut self, id: usize) -> Option<LRESULT> {
         match id {
             TIMER_APPS => {
-                if !apps::looking() {
-                    unsafe {
-                        let _ = KillTimer(Some(self.hwnd), TIMER_APPS);
-                    }
-                }
+                if !apps::looking() { unsafe { let _ = KillTimer(Some(self.hwnd), TIMER_APPS); } }
                 self.redraw();
             }
             TIMER_SLIDE => {
                 let done = self.view.flip.is_none_or(|(.., at)| at.elapsed() >= Duration::from_millis(widgets::SWITCH_MS));
-                if done {
-                    self.view.flip = None;
-                    unsafe {
-                        let _ = KillTimer(Some(self.hwnd), TIMER_SLIDE);
-                    }
-                }
+                if done { self.view.flip = None; unsafe { let _ = KillTimer(Some(self.hwnd), TIMER_SLIDE); } }
                 self.redraw();
             }
             TIMER_CHECK => {
-                if feeds::check() != Check::Checking {
-                    unsafe {
-                        let _ = KillTimer(Some(self.hwnd), TIMER_CHECK);
-                    }
-                }
+                if feeds::check() != Check::Checking { unsafe { let _ = KillTimer(Some(self.hwnd), TIMER_CHECK); } }
+                self.redraw();
+            }
+            TIMER_SOUND => {
+                if !crate::sound::is_previewing() { unsafe { let _ = KillTimer(Some(self.hwnd), TIMER_SOUND); } }
                 self.redraw();
             }
             _ => return None,

@@ -4,18 +4,20 @@
 use std::collections::HashMap;
 
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
+use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RETURN};
 
 use super::render::wheel_step;
 use super::sources::Section;
-use super::state::{Changes, Shelf, daily_due, now_ms, stale};
-use super::{News, Pick, choose, daily, look, screen_size};
+use super::state::{Changes, Shelf, now_ms, stale};
+use super::{News, Pick, choose, look, screen_size};
 use crate::calendar::dates::Day;
+use crate::config::WallpaperQuality;
 use crate::events::AppEvent;
 use crate::layout::RectF;
 use crate::log;
 use crate::panels::{Ctx, Panel, PanelId};
 use crate::render::image::upload_pbgra;
-use crate::settings::edit::save_key;
+use crate::ui::field::Field;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::Painter;
 
@@ -25,24 +27,34 @@ pub enum WallAction {
     Section(Section),
     Choose(Pick),
     ToggleDaily,
+    ToggleQuality,
+    FocusKeyword,
+    ApplyKeyword,
+    ClearKeyword,
     Retry,
 }
 
-/// Wallpapers tab controller managing section feeds, thumbnail uploads, and daily rotation.
+/// Wallpapers tab controller managing section feeds, keyword 8K search, and daily rotation.
 #[derive(Default)]
 pub struct WallPanel {
     pub(super) shelves: HashMap<Section, Shelf>,
     /// The section on view.
     pub(super) section: Section,
     /// Chosen by a click, so opening the tab keeps to it.
-    section_picked: bool,
+    pub(super) section_picked: bool,
     pub(super) thumbs: HashMap<Pick, ID2D1Bitmap1>,
     pub(super) current: Option<Pick>,
     pub(super) changes: Changes,
     pub(super) trouble: Option<String>,
-    /// The picture of the day: when it was last seen to, and for what.
-    daily_at: Option<(u64, i64, Section)>,
-    daily_running: bool,
+    /// Current saved topic keyword for `Section::Keyword`.
+    pub(super) keyword: String,
+    /// Target save quality (`Best8K` or `Native`).
+    pub(super) quality: WallpaperQuality,
+    /// Inline topic search input field.
+    pub(super) field: Field,
+    /// Last daily check: `(timestamp, day, section, keyword, quality)`.
+    pub(super) daily_at: Option<(u64, i64, Section, String, WallpaperQuality)>,
+    pub(super) daily_running: bool,
     /// The section a new picture comes from every day, if that is on.
     pub(super) daily: Option<Section>,
     size: (u32, u32),
@@ -58,44 +70,13 @@ impl WallPanel {
         self.shelves.entry(self.section).or_default()
     }
 
-    fn look(&mut self, ctx: &Ctx) {
+    pub(super) fn look(&mut self, ctx: &Ctx) {
         let today = Day::today().number();
+        let (kw, q) = (self.keyword.clone(), self.quality);
         let shelf = self.shelf();
         let refresh = !shelf.looking && stale(shelf.looked, now_ms(), today);
         shelf.looking |= refresh;
-        look(ctx.tx.clone(), self.section, refresh);
-    }
-
-    fn see_to_daily(&mut self, ctx: &Ctx) {
-        let Some(section) = ctx.cfg.wallpapers.section() else { return };
-        self.start_daily(ctx, section);
-    }
-
-    fn start_daily(&mut self, ctx: &Ctx, section: Section) {
-        let today = Day::today().number();
-        if self.daily_running || !daily_due(self.daily_at, now_ms(), today, section) {
-            return;
-        }
-        self.daily_running = true;
-        self.daily_at = Some((now_ms(), today, section));
-        daily(ctx.tx.clone(), section, screen_size());
-    }
-
-    /// The switch: this section gives a new picture every day, or none does.
-    fn toggle_daily(&mut self, ctx: &Ctx) {
-        let on = self.daily != Some(self.section);
-        let saved = save_key("wallpapers", "from", &format!("\"{}\"", self.section.name()))
-            .and_then(|_| save_key("wallpapers", "daily", if on { "true" } else { "false" }));
-        match saved {
-            Ok(c) => {
-                self.daily = c.wallpapers.section();
-                if let Some(s) = self.daily {
-                    self.daily_at = None;
-                    self.start_daily(ctx, s);
-                }
-            }
-            Err(e) => self.trouble = Some(e),
-        }
+        look(ctx.tx.clone(), self.section, kw, q, refresh);
     }
 
     fn news(&mut self, n: &News, ctx: &Ctx) {
@@ -120,7 +101,7 @@ impl WallPanel {
             News::Changed(r) => {
                 self.trouble = r.clone().err();
                 if let Some(next) = self.changes.done() {
-                    choose(ctx.tx.clone(), next, self.size);
+                    choose(ctx.tx.clone(), next, self.size, self.quality.max_save());
                 }
             }
             News::Daily(r) => {
@@ -143,6 +124,17 @@ impl Panel for WallPanel {
     fn on_open(&mut self, ctx: &mut Ctx) {
         self.open = true;
         self.daily = ctx.cfg.wallpapers.section();
+        let cfg_kw = super::keyword::clean_keyword(&ctx.cfg.wallpapers.keyword);
+        let cfg_q = ctx.cfg.wallpapers.quality;
+        if !self.field.active() && cfg_kw != self.keyword {
+            self.keyword = cfg_kw.clone();
+            self.field.text = cfg_kw;
+            self.shelves.remove(&Section::Keyword);
+        }
+        if cfg_q != self.quality {
+            self.quality = cfg_q;
+            self.shelves.clear();
+        }
         if !self.section_picked {
             self.section = ctx.cfg.wallpapers.from;
         }
@@ -155,7 +147,36 @@ impl Panel for WallPanel {
     fn on_close(&mut self, _ctx: &mut Ctx) {
         // The pictures are read again when next opened.
         self.open = false;
+        self.field.release();
         self.thumbs = HashMap::new();
+    }
+
+    fn holds_open(&self) -> bool {
+        self.field.active()
+    }
+
+    fn on_char(&mut self, c: char, ctx: &mut Ctx) -> bool {
+        if !self.field.active() {
+            return false;
+        }
+        match c {
+            '\r' | '\n' => self.apply_keyword(ctx),
+            '\u{1b}' => self.field.release(),
+            _ => self.field.type_char(c),
+        }
+        true
+    }
+
+    fn on_key(&mut self, key: VIRTUAL_KEY, ctx: &mut Ctx) -> bool {
+        if !self.field.active() {
+            return false;
+        }
+        match key {
+            VK_RETURN => self.apply_keyword(ctx),
+            VK_ESCAPE => self.field.release(),
+            _ => return false,
+        }
+        true
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
@@ -166,6 +187,7 @@ impl Panel for WallPanel {
         let Action::Wall(a) = a else { return false };
         match a {
             WallAction::Section(s) => {
+                self.field.let_go();
                 if *s == self.section {
                     return false;
                 }
@@ -176,15 +198,26 @@ impl Panel for WallPanel {
                 self.look(ctx);
             }
             WallAction::Choose(pick) => {
+                self.field.let_go();
                 if self.changes.running.is_none() && self.current.as_ref() == Some(pick) {
                     return false;
                 }
                 self.trouble = None;
                 if let Some(now) = self.changes.click(pick) {
-                    choose(ctx.tx.clone(), now, self.size);
+                    choose(ctx.tx.clone(), now, self.size, self.quality.max_save());
                 }
             }
-            WallAction::ToggleDaily => self.toggle_daily(ctx),
+            WallAction::ToggleDaily => {
+                self.field.let_go();
+                self.toggle_daily(ctx);
+            }
+            WallAction::ToggleQuality => self.toggle_quality(ctx),
+            WallAction::FocusKeyword => self.field.focus(ctx.hwnd),
+            WallAction::ApplyKeyword => self.apply_keyword(ctx),
+            WallAction::ClearKeyword => {
+                self.field.text.clear();
+                self.field.focus(ctx.hwnd);
+            }
             WallAction::Retry => {
                 self.shelf().looked = None;
                 self.trouble = None;

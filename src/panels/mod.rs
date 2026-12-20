@@ -165,6 +165,7 @@ pub struct CountdownView {
     pub is_break: bool,
     pub paused: bool,
     pub shielded: bool,
+    pub done: bool,
 }
 
 /// Live activity snapshot rendered on the collapsed island.

@@ -41,6 +41,8 @@ pub enum Control {
     AiAdd,
     /// The music player the island follows.
     Player,
+    /// Timer or reminder tone & custom audio picker.
+    Sound(super::sounds::SoundTarget),
     /// The languages as chips (`general.language`).
     Language,
 }
@@ -82,6 +84,7 @@ impl Control {
                 | Control::AiAssistants
                 | Control::AiAdd
                 | Control::Player
+                | Control::Sound(_)
         )
     }
 }

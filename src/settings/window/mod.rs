@@ -28,6 +28,7 @@ pub(super) use host::{read_config, shell_open};
 use super::apps::AppsHit;
 use super::calendars::CalHit;
 use super::model::Page;
+use super::sounds::SoundHit;
 use super::widgets::Pointer;
 use crate::config::{Config, Rgba};
 use crate::layout::RectF;
@@ -54,9 +55,9 @@ pub(super) const CARD_GAP: f32 = 18.0;
 pub(super) const BOTTOM_ROOM: f32 = 28.0;
 pub(super) const WHEEL_STEP: f32 = 60.0;
 /// The sidebar's pages: where the first is, how far apart, how tall.
-pub(super) const NAV_TOP: f32 = 76.0;
-pub(super) const NAV_STEP: f32 = 37.0;
-pub(super) const NAV_H: f32 = 34.0;
+pub(super) const NAV_TOP: f32 = 64.0;
+pub(super) const NAV_STEP: f32 = 35.0;
+pub(super) const NAV_H: f32 = 32.0;
 /// From the window's side to a sidebar line.
 pub(super) const NAV_X: f32 = 8.0;
 /// A sidebar line's icon, and the accent bar of the chosen one.
@@ -81,6 +82,8 @@ pub(super) const CHECK_MS: u32 = 250;
 /// Redraws a switch while it slides.
 pub(super) const TIMER_SLIDE: usize = 3;
 pub(super) const SLIDE_FRAME_MS: u32 = 15;
+/// Refreshes the Test / Stop preview button while an alert preview plays.
+pub(super) const TIMER_SOUND: usize = 4;
 
 /// The window's colour where Windows shows no Mica (transparency off).
 pub(super) const SOLID: Rgba = Rgba(0x20, 0x20, 0x20, 0xFF);
@@ -108,6 +111,7 @@ pub(super) enum Hit {
     InstallUpdate,
     Cal(CalHit),
     Apps(AppsHit),
+    Sound(SoundHit),
 }
 
 pub(super) struct Win {

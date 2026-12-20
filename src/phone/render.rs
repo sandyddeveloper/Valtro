@@ -1,9 +1,9 @@
 //! Direct2D glass renderer for the expanded `Phone` Dynamic Island tab.
 
 use super::files_view::draw_files;
+use super::live_view::draw_live;
 use super::paired_devices;
 use super::panel::{PhoneAction, PhonePanel, PhoneView};
-use super::protocol::{CallActionCmd, CallPhase, DeviceCmd};
 use crate::config::Rgba;
 use crate::i18n::{tr, trf};
 use crate::layout::RectF;
@@ -46,94 +46,47 @@ pub(super) fn draw_panel(p: &mut Painter, area: RectF, state: &mut PhonePanel, h
 
 fn draw_header(p: &mut Painter, r: RectF, state: &PhonePanel, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
-    let title = match (&state.device, state.battery) {
-        (Some(d), Some((b, chg))) => format!("{} ({}) · {b}%{}", d.name, d.os.label(), if chg { " +" } else { "" }),
-        (Some(d), None) => format!("{} ({})", d.name, d.os.label()),
-        (None, _) => tr("No phone connected").into(),
-    };
-    let dot_c = if state.device.is_some() { Rgba(0x34, 0xD3, 0x99, 0xFF) } else { theme.subtext };
-    p.circle(r.x + 8.0, r.y + r.h / 2.0, 4.0, dot_c);
-    let st = TextStyle { size: 12.5, weight: 600, color: theme.text, ..TextStyle::default() };
-    p.text(&title, RectF { x: r.x + 18.0, y: r.y + 7.0, w: (r.w - 250.0).max(80.0), h: 20.0 }, &st);
+    let linked = state.device.is_some();
+    let dot_c = if linked { Rgba(0x34, 0xD3, 0x99, 0xFF) } else { theme.subtext };
+    p.circle(r.x + 8.0, r.y + r.h / 2.0, 4.5, dot_c);
 
+    let title = match &state.device {
+        Some(d) => format!("{} · {}", d.name, d.os.label()),
+        None => tr("Phone Link").into(),
+    };
+    let title_st = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
+    let bat_w = if state.battery.is_some() { 54.0 } else { 0.0 };
+    let seg_w = 192.0;
+    let title_w = (r.w - seg_w - bat_w - 30.0).max(60.0);
+    let tw = p.text_width(&title, &title_st).ceil().min(title_w);
+    p.text(&title, RectF { x: r.x + 18.0, y: r.y + 7.0, w: title_w, h: 20.0 }, &title_st);
+
+    if let Some((b, chg)) = state.battery {
+        let pill = RectF { x: r.x + 24.0 + tw, y: r.y + 6.0, w: 48.0, h: 20.0 };
+        let fg = if b <= 20 && !chg { Rgba(0xEF, 0x44, 0x44, 0xFF) } else { Rgba(0x34, 0xD3, 0x99, 0xFF) };
+        let bg = if b <= 20 && !chg { Rgba(0xEF, 0x44, 0x44, 0x26) } else { Rgba(0x34, 0xD3, 0x99, 0x26) };
+        p.round_rect(pill, 10.0, bg);
+        let lbl = if chg { format!("+{b}%") } else { format!("{b}%") };
+        p.text(&lbl, pill, &TextStyle { size: 10.5, weight: 700, color: fg, align: Align::Center, ..TextStyle::default() });
+    }
+
+    let seg_bg = RectF { x: r.x + r.w - seg_w, y: r.y + 3.0, w: seg_w, h: 28.0 };
+    p.round_rect(seg_bg, 10.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x10));
     let tabs = [(PhoneView::Live, k!("Live")), (PhoneView::Files, k!("Files")), (PhoneView::Pair, k!("Pair"))];
-    let mut x = r.x + r.w - 186.0;
-    for (view, key) in tabs {
-        let chip = RectF { x, y: r.y + 4.0, w: 58.0, h: 24.0 };
+    let cell_w = (seg_w - 8.0) / 3.0;
+    for (i, (view, key)) in tabs.into_iter().enumerate() {
+        let chip = RectF { x: seg_bg.x + 4.0 + i as f32 * cell_w, y: seg_bg.y + 3.0, w: cell_w, h: 22.0 };
         let active = state.view == view;
-        let bg = if active { Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x42) } else { Rgba(theme.text.0, theme.text.1, theme.text.2, 0x12) };
-        p.round_rect(chip, 8.0, bg);
-        let ts = TextStyle { size: 11.5, weight: if active { 600 } else { 400 }, color: theme.text, align: Align::Center, ..TextStyle::default() };
+        if active {
+            p.round_rect(chip, 7.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x48));
+        }
+        let ts = TextStyle { size: 11.5, weight: if active { 600 } else { 400 }, color: if active { theme.text } else { theme.subtext }, align: Align::Center, ..TextStyle::default() };
         p.text(tr(key), chip, &ts);
         hits.push(HitRegion { rect: chip, action: Action::Phone(PhoneAction::View(view)), drag: false });
-        x += 62.0;
     }
 }
 
-fn draw_live(p: &mut Painter, r: RectF, state: &mut PhonePanel, hits: &mut Vec<HitRegion>) {
-    let left_w = (r.w * 0.43).floor();
-    let left = RectF { w: left_w, ..r };
-    let right = RectF { x: r.x + left_w + GAP, w: (r.w - left_w - GAP).max(0.0), ..r };
-    draw_controls_col(p, left, state, hits);
-    draw_notif_col(p, right, state, hits);
-}
-
-fn draw_controls_col(p: &mut Painter, r: RectF, state: &mut PhonePanel, hits: &mut Vec<HitRegion>) {
-    let theme = p.theme.clone();
-    let call_active = !matches!(state.call.phase, CallPhase::Idle | CallPhase::Ended);
-    let top_h = if call_active { 78.0 } else { 60.0 };
-    let card = RectF { h: top_h, ..r };
-    p.round_rect(card, 12.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x10));
-
-    if call_active {
-        let who = if state.call.caller.is_empty() { &state.call.number } else { &state.call.caller };
-        p.text(who, RectF { x: card.x + 10.0, y: card.y + 8.0, w: card.w - 20.0, h: 18.0 }, &TextStyle { size: 12.5, weight: 600, color: theme.text, ..TextStyle::default() });
-        let hfp = if state.bt.connected && state.bt.hfp_audio { tr("Bluetooth voice ready") } else { tr("Tap BT for call audio") };
-        p.text(hfp, RectF { x: card.x + 10.0, y: card.y + 26.0, w: card.w - 20.0, h: 14.0 }, &TextStyle { size: 10.5, color: theme.subtext, ..TextStyle::default() });
-        let btns = [
-            (tr("Answer"), Rgba(0x22, 0xC5, 0x5E, 0x80), PhoneAction::Call(CallActionCmd::Answer)),
-            (tr("Decline"), Rgba(0xEF, 0x44, 0x44, 0x80), PhoneAction::Call(CallActionCmd::Decline)),
-            (tr("BT"), Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x40), PhoneAction::BluetoothAudio),
-        ];
-        draw_mini_row(p, RectF { x: card.x + 10.0, y: card.y + 46.0, w: card.w - 20.0, h: 24.0 }, &btns, hits);
-    } else {
-        let box_r = RectF { x: card.x + 8.0, y: card.y + 7.0, w: card.w - 16.0, h: 22.0 };
-        p.round_rect(box_r, 6.0, Rgba(0, 0, 0, 0x38));
-        state.input.draw(p, RectF { x: box_r.x + 6.0, w: box_r.w - 12.0, ..box_r }, tr("Reply, number, or URL…"), 11.5);
-        hits.push(HitRegion { rect: box_r, action: Action::Phone(PhoneAction::FocusInput), drag: false });
-        let row = [
-            (tr("Dial"), Rgba(0x22, 0xC5, 0x5E, 0x45), PhoneAction::DialText),
-            (tr("URL"), Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x45), PhoneAction::OpenUrlText),
-            (tr("Clip"), Rgba(theme.text.0, theme.text.1, theme.text.2, 0x1E), PhoneAction::PushClipboard),
-        ];
-        draw_mini_row(p, RectF { x: card.x + 8.0, y: card.y + 33.0, w: card.w - 16.0, h: 22.0 }, &row, hits);
-    }
-
-    let grid_y = card.y + card.h + 6.0;
-    let cmds = [
-        ('\u{EA8F}', k!("Ring"), PhoneAction::Cmd(DeviceCmd::FindPhone)),
-        ('\u{E768}', k!("Media"), PhoneAction::Cmd(DeviceCmd::PlayPause)),
-        ('\u{E893}', k!("Next"), PhoneAction::Cmd(DeviceCmd::Next)),
-        ('\u{E995}', k!("Vol+"), PhoneAction::Cmd(DeviceCmd::VolUp)),
-        ('\u{E993}', k!("Vol-"), PhoneAction::Cmd(DeviceCmd::VolDown)),
-        ('\u{E708}', k!("DND"), PhoneAction::Cmd(DeviceCmd::ToggleDnd)),
-        ('\u{E7B8}', k!("Shelf"), PhoneAction::PushShelf),
-        ('\u{E702}', k!("Audio"), PhoneAction::BluetoothAudio),
-    ];
-    let cols = 4;
-    let tile_w = (r.w - 3.0 * 5.0) / cols as f32;
-    let tile_h = ((r.h - top_h - 14.0) / 2.0).clamp(32.0, 44.0);
-    for (idx, (glyph, key, act)) in cmds.into_iter().enumerate() {
-        let (cx, cy) = (idx % cols, idx / cols);
-        let tile = RectF { x: r.x + cx as f32 * (tile_w + 5.0), y: grid_y + cy as f32 * (tile_h + 5.0), w: tile_w, h: tile_h };
-        p.round_rect(tile, 10.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x12));
-        p.icon(glyph, RectF { h: tile.h * 0.56, ..tile }, 13.0, theme.text);
-        p.text(tr(key), RectF { y: tile.y + tile.h * 0.50, h: tile.h * 0.45, ..tile }, &TextStyle { size: 9.5, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
-        hits.push(HitRegion { rect: tile, action: Action::Phone(act), drag: false });
-    }
-}
-
-fn draw_mini_row(p: &mut Painter, area: RectF, items: &[(&str, Rgba, PhoneAction)], hits: &mut Vec<HitRegion>) {
+pub(super) fn draw_mini_row(p: &mut Painter, area: RectF, items: &[(&str, Rgba, PhoneAction)], hits: &mut Vec<HitRegion>) {
     let w = (area.w - (items.len().saturating_sub(1)) as f32 * 5.0) / items.len().max(1) as f32;
     for (i, (label, bg, act)) in items.iter().enumerate() {
         let b = RectF { x: area.x + i as f32 * (w + 5.0), y: area.y, w, h: area.h };
@@ -143,63 +96,30 @@ fn draw_mini_row(p: &mut Painter, area: RectF, items: &[(&str, Rgba, PhoneAction
     }
 }
 
-fn draw_notif_col(p: &mut Painter, r: RectF, state: &mut PhonePanel, hits: &mut Vec<HitRegion>) {
-    let theme = p.theme.clone();
-    p.round_rect(r, 12.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x0C));
-    if state.notifs.is_empty() {
-        let sub = if state.device.is_some() { tr("Phone notifications appear here in real time") } else { tr("Open Pair to link your Android or iPhone on same Wi-Fi") };
-        p.text(sub, RectF { x: r.x + 12.0, y: r.y + r.h * 0.40, w: r.w - 24.0, h: 20.0 }, &TextStyle { size: 11.5, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
-        return;
-    }
-    p.push_clip(r);
-    let reply_bar_h = if state.reply_to.is_some() { 32.0 } else { 0.0 };
-    let mut y = r.y + 6.0 - state.scroll;
-    let item_h = 46.0;
-    for n in &state.notifs {
-        if y + item_h >= r.y && y <= r.y + r.h - reply_bar_h {
-            let card = RectF { x: r.x + 6.0, y, w: r.w - 12.0, h: item_h };
-            p.round_rect(card, 9.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x10));
-            p.text(&format!("{} · {}", n.app, n.title), RectF { x: card.x + 8.0, y: card.y + 4.0, w: card.w - 56.0, h: 16.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.text, ..TextStyle::default() });
-            p.text(&n.body, RectF { x: card.x + 8.0, y: card.y + 22.0, w: card.w - 56.0, h: 18.0 }, &TextStyle { size: 10.5, color: theme.subtext, ..TextStyle::default() });
-            if n.can_reply {
-                let rep = RectF { x: card.x + card.w - 48.0, y: card.y + 11.0, w: 22.0, h: 22.0 };
-                p.icon('\u{E97A}', rep, 12.0, theme.accent);
-                hits.push(HitRegion { rect: rep, action: Action::Phone(PhoneAction::StartReply(n.id.clone())), drag: false });
-            }
-            let dis = RectF { x: card.x + card.w - 24.0, y: card.y + 11.0, w: 20.0, h: 22.0 };
-            p.icon('\u{E711}', dis, 10.0, theme.subtext);
-            hits.push(HitRegion { rect: dis, action: Action::Phone(PhoneAction::DismissNotif(n.id.clone())), drag: false });
-        }
-        y += item_h + 5.0;
-    }
-    if state.reply_to.is_some() {
-        let bar = RectF { x: r.x + 6.0, y: r.y + r.h - 28.0, w: r.w - 12.0, h: 24.0 };
-        p.round_rect(bar, 8.0, Rgba(0, 0, 0, 0xB8));
-        state.input.draw(p, RectF { x: bar.x + 8.0, w: bar.w - 60.0, ..bar }, tr("Type reply…"), 11.0);
-        let send = RectF { x: bar.x + bar.w - 46.0, y: bar.y + 2.0, w: 42.0, h: 20.0 };
-        p.round_rect(send, 6.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x60));
-        p.text(tr("Send"), send, &TextStyle { size: 10.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
-        hits.push(HitRegion { rect: send, action: Action::Phone(PhoneAction::SendReply), drag: false });
-    }
-    p.pop_clip();
-}
-
 fn draw_pair(p: &mut Painter, r: RectF, state: &PhonePanel, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
-    let qr_side = r.h.min(156.0);
-    let qr_r = RectF { x: r.x + 4.0, y: r.y + (r.h - qr_side) / 2.0, w: qr_side, h: qr_side };
+    let qr_wrap_side = r.h.min(156.0);
+    let qr_wrap = RectF { x: r.x + 2.0, y: r.y + (r.h - qr_wrap_side) / 2.0, w: qr_wrap_side, h: qr_wrap_side };
+    p.round_rect(qr_wrap, 12.0, Rgba(0xFF, 0xFF, 0xFF, 0xFA));
+    p.round_rect_stroke(qr_wrap, 12.0, 1.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x45));
+
+    let qr_r = qr_wrap.inset(7.0);
     let qr_opt = if state.web_qr {
         state.web_share.as_ref().and_then(|(_, _, _, q)| q.as_ref())
     } else {
         state.pair.as_ref().and_then(|ps| ps.qr.as_ref())
     };
     if let Some(qr) = qr_opt {
-        qr.draw(p, qr_r, Rgba(0x11, 0x11, 0x11, 0xFF), Rgba(0xFF, 0xFF, 0xFF, 0xFA));
+        qr.draw(p, qr_r, Rgba(0x0D, 0x11, 0x1C, 0xFF), Rgba(0xFF, 0xFF, 0xFF, 0xFF));
     }
-    let rx = qr_r.x + qr_side + 14.0;
+
+    let rx = qr_wrap.x + qr_wrap_side + 16.0;
     let rw = (r.x + r.w - rx).max(80.0);
+    let card = RectF { x: rx - 4.0, y: r.y, w: rw + 4.0, h: r.h };
+    p.round_rect(card, 12.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x0C));
+
     let heading = if state.web_qr { tr("Scan with Google Lens / Camera") } else { tr("Scan with Valtro Mobile") };
-    p.text(heading, RectF { x: rx, y: r.y + 4.0, w: rw, h: 20.0 }, &TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() });
+    p.text(heading, RectF { x: rx + 8.0, y: r.y + 8.0, w: rw - 16.0, h: 20.0 }, &TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() });
     let info = if state.web_qr {
         match &state.web_share {
             Some((_, ip, port, _)) => trf("Browser Share: {}:{} · No app needed", &[ip, port]),
@@ -211,17 +131,17 @@ fn draw_pair(p: &mut Painter, r: RectF, state: &PhonePanel, hits: &mut Vec<HitRe
             None => tr("Already linked — generate a fresh QR to pair another phone").into(),
         }
     };
-    p.text(&info, RectF { x: rx, y: r.y + 26.0, w: rw, h: 24.0 }, &TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() });
+    p.text(&info, RectF { x: rx + 8.0, y: r.y + 30.0, w: rw - 16.0, h: 20.0 }, &TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() });
     let mode_label = if state.web_qr { tr("App QR") } else { tr("Browser QR") };
     let row = [
-        (tr("New QR"), Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x45), PhoneAction::RefreshPair),
-        (tr("Copy Link"), Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16), PhoneAction::CopyPairUri),
-        (mode_label, Rgba(0x06, 0xB6, 0xD4, 0x40), PhoneAction::ToggleQrMode),
+        (tr("New QR"), Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x48), PhoneAction::RefreshPair),
+        (tr("Copy Link"), Rgba(theme.text.0, theme.text.1, theme.text.2, 0x18), PhoneAction::CopyPairUri),
+        (mode_label, Rgba(0x06, 0xB6, 0xD4, 0x44), PhoneAction::ToggleQrMode),
     ];
-    draw_mini_row(p, RectF { x: rx, y: r.y + 58.0, w: rw.min(280.0), h: 24.0 }, &row, hits);
-    let mut y = r.y + 92.0;
+    draw_mini_row(p, RectF { x: rx + 8.0, y: r.y + 56.0, w: (rw - 16.0).min(290.0), h: 24.0 }, &row, hits);
+    let mut y = r.y + 88.0;
     for d in paired_devices().into_iter().take(2) {
-        let chip = RectF { x: rx, y, w: rw.min(280.0), h: 22.0 };
+        let chip = RectF { x: rx + 8.0, y, w: (rw - 16.0).min(290.0), h: 22.0 };
         p.round_rect(chip, 7.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x10));
         p.text(&format!("{} ({})", d.name, d.os.label()), RectF { x: chip.x + 8.0, y: chip.y + 3.0, w: chip.w - 60.0, h: 16.0 }, &TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() });
         let rem = RectF { x: chip.x + chip.w - 50.0, y: chip.y + 2.0, w: 46.0, h: 18.0 };

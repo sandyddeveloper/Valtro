@@ -3,15 +3,12 @@ Allow paired phones to update your Windows clipboard over LAN	允许已配对手
 Already linked — generate a fresh QR to pair another phone	已连接 — 生成新二维码以配对其他手机
 Android & iOS over same Wi-Fi and Bluetooth	通过同一 Wi-Fi 与蓝牙连接 Android 和 iOS
 Answer	接听
-Audio	音频
 Auto-open received files	自动打开接收的文件
 BT	蓝牙
 Bluetooth settings	蓝牙设置
 Bluetooth voice ready	蓝牙通话音频已就绪
 Call active on phone	手机正在通话
 Call alerts in island	在灵动岛显示来电提醒
-Clip	剪贴
-Clipboard is empty	剪贴板为空
 Clipboard sync	剪贴板同步
 Clipboard updated from phone	已从手机更新剪贴板
 Connect on same Wi-Fi	在同一 Wi-Fi 下连接
@@ -20,8 +17,6 @@ Connected: {} ({})	已连接：{} ({})
 Copy Link	复制链接
 DND	勿扰
 Decline	拒接
-Dial	拨号
-Dialing {} on phone	正在通过手机拨打 {}
 Docs	文档
 Downloads	下载
 Incoming call on phone	手机有来电
@@ -32,28 +27,23 @@ Mobile notifications	手机通知
 New QR	刷新二维码
 Next	下一曲
 No files on Shelf to send	暂存架上没有可发送的文件
-No phone connected	未连接手机
 No phone connected on Wi-Fi	Wi-Fi 上未连接手机
 No phone files listed yet	尚未列出手机文件
 No phones paired yet — open the Phone tab in the island to scan QR	尚未配对手机 — 请在灵动岛打开手机标签页扫描二维码
 On call · BT voice	通话中 · 蓝牙音频
-Open Pair to link your Android or iPhone on same Wi-Fi	打开配对页面以通过同一 Wi-Fi 连接 Android 或 iPhone
 Open files pushed from your phone automatically after saving	保存后自动打开手机发来的文件
-Opened link on phone	已在手机上打开链接
 Opening {}…	正在打开 {}…
 Pair	配对
 Pairing & Bluetooth voice	配对与蓝牙通话音频
 Pairing link copied	已复制配对链接
 Phone	手机
 Phone disconnected	手机已断开连接
-Phone notifications appear here in real time	手机通知将实时显示在此处
 Pop the closed island open for mobile notifications and received files	收到手机通知或文件时在灵动岛弹出提示
 Popup banners	弹窗横幅
 Push Shelf	发送暂存架
 Received folder	接收文件夹
 Received from phone	来自手机的文件
 Reply sent	已发送回复
-Reply, number, or URL…	输入回复、号码或网址…
 Ring	响铃
 Same Wi-Fi: {}:{} · Open Settings if needed	同一 Wi-Fi：{}:{} · 如需请打开设置
 Saved {}	已保存 {}
@@ -61,14 +51,12 @@ Scan with Valtro Mobile	使用 Valtro Mobile 扫码
 Send	发送
 Sending to phone…	正在发送到手机…
 Sending {} file(s) to phone…	正在发送 {} 个文件到手机…
-Sent clipboard to phone	已将剪贴板发送到手机
 Sent {} file(s) to phone	已发送 {} 个文件到手机
 Shelf	暂存架
 Show incoming call pill with Answer, Decline, and BT audio status	显示带接听、拒接和蓝牙音频状态的来电胶囊
 Show phone alerts in the Phone tab and reply inline	在手机标签页显示手机通知并直接回复
 Tap BT for call audio	点击蓝牙启用通话音频
 Type reply…	输入回复…
-URL	网址
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	在灵动岛手机页扫码配对；配对 Windows 蓝牙以传输通话语音
 Vol+	音量+
 Vol-	音量-
@@ -165,3 +153,73 @@ Checked at {}	于 {} 检查
 Download and install new releases automatically	自动下载并安装新版本
 Downloading {}	正在下载 {}
 Downloading {} ({}%)	正在下载 {} ({}%)
+12-hour	12 小时制
+12-hour or 24-hour clock format	12 小时或 24 小时时钟格式
+24-hour	24 小时制
+Time format	时间格式
+Automatic weather location	自动天气位置
+Detect your current city automatically for the weather	自动检测您当前所在的城市以获取天气
+Alarm tones and custom sounds for timers and reminders	计时器和提醒的闹铃声及自定义音频
+Alert volume	提醒音量
+Audio files	音频文件
+Bell	钟声
+Break started ({} min)	休息开始 ({} 分钟)
+Chime	风铃声
+Chime before calendar events	日历日程前响铃提醒
+Choose alert sound	选择提醒音效
+Choose file…	选择文件…
+Custom	自定义
+Custom file: {}	自定义文件: {}
+Focus complete	专注时段完成
+Gentle	柔和
+Keep ringing until turned off	持续响铃直至手动关闭
+No custom file selected (.wav, .mp3, .m4a, .flac)	未选择自定义文件 (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events	在已关注的日历事件开始前 10 分钟响铃提示
+Playback volume for timer, reminder, and custom sounds	计时器、提醒和自定义音效的播放音量
+Plays when a countdown timer or focus session finishes	倒计时或专注时段结束时播放
+Plays when a scheduled reminder or calendar event is due	日程或已设定的提醒到期时播放
+Pulse	脉冲
+Radar	雷达
+Reminder sound	提醒铃声
+Repeat timer and reminder alarms until you dismiss or snooze them	循环播放计时器和提醒铃声，直到您关闭或稍后提醒
+Sounds	铃声
+Stop preview	停止试听
+Test	试听
+Timer sound	计时器铃声
+Turn off	关闭
+Turn off alarm	关闭闹铃
+Best up to 8K	最佳画质（最高 8K）
+Find	查找
+No wallpapers matched this topic	未找到匹配此主题的壁纸
+Save up to 8K resolution when available, or fit your screen size	可用时保存最高 8K 分辨率，或适配屏幕大小
+Screen size	屏幕尺寸
+Topic	主题
+Type a topic (e.g. avengers)…	输入主题（如 avengers）…
+Type a topic above (e.g. avengers) for 8K wallpapers	在上方输入主题（如 avengers）以获取 8K 壁纸
+Wallpaper resolution	壁纸分辨率
+BT Audio	蓝牙音频
+Browse Files	浏览文件
+Browse Shared Folder	浏览共享文件夹
+Connect BT	连接蓝牙
+Connect your phone	连接手机
+Instant Safari / Chrome Wi-Fi link	Safari / Chrome 即时 Wi-Fi 链接
+Pair App QR	应用二维码配对
+Phone Link	手机互联
+Pull photos, docs & downloads from phone	从手机拉取照片、文档和下载文件
+Push staged files or drag onto Dock	发送文件或直接拖到程序坞
+Remote & Ring	遥控与响铃
+Same Wi-Fi	同一 Wi-Fi
+Send Shelf	发送暂存区
+Send Shelf to phone	将暂存区发送到手机
+Share via Browser QR	通过浏览器二维码分享
+Transfer & Files	传输与文件
+Wireless Phone Hub	无线手机中心
+{} indexed in Search & Files	{} 个文件已索引到搜索与文件
+Bluetooth Audio	蓝牙音频
+Link on Wi-Fi or share via browser	同一 Wi-Fi 连接或浏览器分享
+Media, Vol & Ring	媒体、音量与响铃
+Open Valtro Mobile to scan QR	打开 Valtro Mobile 扫描二维码
+Phone Shared Folder	手机共享文件夹
+Push staged files	发送暂存文件
+Waiting for {} on Wi-Fi…	正在 Wi-Fi 上等待 {}…
+Windows BT settings	Windows 蓝牙设置

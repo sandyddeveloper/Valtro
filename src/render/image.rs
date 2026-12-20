@@ -130,7 +130,23 @@ impl ImageCodec {
         ((w - fit_w.min(w)) / 2, (h - fit_h.min(h)) / 2, fit_w, fit_h)
     }
 
+    pub(crate) fn output_size(cropped: (u32, u32), screen: (u32, u32), max_out: Option<(u32, u32)>) -> (u32, u32) {
+        let Some((mw, mh)) = max_out else { return screen };
+        if cropped.0 <= screen.0 && cropped.1 <= screen.1 {
+            return screen;
+        }
+        if cropped.0 <= mw && cropped.1 <= mh {
+            return cropped;
+        }
+        let s = (mw as f64 / cropped.0.max(1) as f64).min(mh as f64 / cropped.1.max(1) as f64);
+        (((cropped.0 as f64 * s).round() as u32).max(1), ((cropped.1 as f64 * s).round() as u32).max(1))
+    }
+
     pub fn save_cut(bytes: &[u8], to: (u32, u32), file: &std::path::Path) -> Result<()> {
+        Self::save_cut_max(bytes, to, None, file)
+    }
+
+    pub fn save_cut_max(bytes: &[u8], screen: (u32, u32), max_out: Option<(u32, u32)>, file: &std::path::Path) -> Result<()> {
         unsafe {
             let wic: IWICImagingFactory = CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER)?;
             let stream = wic.CreateStream()?;
@@ -139,7 +155,8 @@ impl ImageCodec {
             let frame = decoder.GetFrame(0)?;
             let (mut w, mut h) = (0u32, 0u32);
             frame.GetSize(&mut w, &mut h)?;
-            let (x, y, cw, ch) = Self::middle((w, h), to);
+            let (x, y, cw, ch) = Self::middle((w, h), screen);
+            let to = Self::output_size((cw, ch), screen, max_out);
             let cut = wic.CreateBitmapClipper()?;
             cut.Initialize(&frame, &WICRect { X: x as i32, Y: y as i32, Width: cw as i32, Height: ch as i32 })?;
             let conv = wic.CreateFormatConverter()?;
@@ -225,5 +242,6 @@ pub fn accent_from_pixels(bgra: &[u8]) -> Option<Rgba> { ImageCodec::accent_from
 pub fn decode_art(dev: &RenderDevice, bytes: &[u8], max_px: u32) -> Result<Art> { ImageCodec::decode_art(dev, bytes, max_px) }
 pub fn decode_pixels(bytes: &[u8], max_px: u32) -> Result<(u32, u32, Vec<u8>)> { ImageCodec::decode_pixels(bytes, max_px) }
 pub fn save_cut(bytes: &[u8], to: (u32, u32), file: &std::path::Path) -> Result<()> { ImageCodec::save_cut(bytes, to, file) }
+pub fn save_cut_max(bytes: &[u8], screen: (u32, u32), max_out: Option<(u32, u32)>, file: &std::path::Path) -> Result<()> { ImageCodec::save_cut_max(bytes, screen, max_out, file) }
 pub fn exe_icon(dev: &RenderDevice, path: &str) -> Result<ID2D1Bitmap1> { ImageCodec::exe_icon(dev, path) }
 pub fn icon_bitmap(dev: &RenderDevice, icon: HICON, max_px: u32) -> Result<ID2D1Bitmap1> { ImageCodec::icon_bitmap(dev, icon, max_px) }

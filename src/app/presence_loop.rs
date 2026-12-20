@@ -77,7 +77,8 @@ impl App {
         let cfg = &self.cfg.current.island;
         let screen = self.monitor.rect;
         let (fullscreen, maximized) = foreground::screen_state(&foreground::app_windows(screen), screen);
-        presence(fullscreen, maximized, cfg)
+        let p = presence(fullscreen, maximized, cfg);
+        if !self.paused && self.has_active_alarm() && p.blocks_island() { Presence::Normal } else { p }
     }
 
     pub(super) fn on_foreground_message(&mut self) -> Option<LRESULT> {
@@ -161,7 +162,8 @@ impl App {
             }
             return;
         }
-        if opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
+        let hold_popup = self.size.is_popup() && super::popups_flow::popup_holds_buttons(self.popups.current(now));
+        if !hold_popup && opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
             self.open_from_closed();
             return;
         }
@@ -200,6 +202,7 @@ impl App {
             },
             TrayCommand::Quit => self.quit(),
             TrayCommand::Update => self.install_update(),
+            TrayCommand::StopAlarm => self.stop_all_alarms(),
             TrayCommand::ShowWindowsTaskbar => match crate::settings::edit::save_key("taskbar", "enabled", "false") {
                 Ok(cfg) => taskbar::sync(&cfg, &self.dev, &self.tx),
                 Err(e) => {
@@ -233,7 +236,7 @@ impl App {
 
     /// Automatically starts `--update` when `[general].auto_update` is enabled and the user isn't mid-call or typing.
     pub(super) fn try_auto_install(&mut self) -> bool {
-        if !self.cfg.current.general.auto_update || self.paused || self.size == SizeClass::Expanded || self.privacy_active() {
+        if !self.cfg.current.general.auto_update || self.paused || self.size == SizeClass::Expanded || self.privacy_active() || self.has_active_alarm() {
             return false;
         }
         let Status::Ready(offer) = update::status() else { return false };
@@ -264,6 +267,7 @@ impl App {
             self.paused,
             taskbar::enabled(),
             matches!(update::status(), Status::Ready(_)),
+            self.has_active_alarm(),
             tray::wants_dark_menu(self.cfg.current.active_theme()),
         ) {
             self.run_tray(cmd);

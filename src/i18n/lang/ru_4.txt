@@ -3,15 +3,12 @@ Allow paired phones to update your Windows clipboard over LAN	Разрешить
 Already linked — generate a fresh QR to pair another phone	Уже подключено — создайте новый QR-код для другого телефона
 Android & iOS over same Wi-Fi and Bluetooth	Android и iOS по общему Wi-Fi и Bluetooth
 Answer	Ответить
-Audio	Аудио
 Auto-open received files	Автоматически открывать полученные файлы
 BT	BT
 Bluetooth settings	Настройки Bluetooth
 Bluetooth voice ready	Голос по Bluetooth готов
 Call active on phone	Активный вызов на телефоне
 Call alerts in island	Оповещения о звонках на острове
-Clip	Буфер
-Clipboard is empty	Буфер обмена пуст
 Clipboard sync	Синхронизация буфера обмена
 Clipboard updated from phone	Буфер обмена обновлён с телефона
 Connect on same Wi-Fi	Подключать по общему Wi-Fi
@@ -20,8 +17,6 @@ Connected: {} ({})	Подключено: {} ({})
 Copy Link	Копировать ссылку
 DND	Не беспокоить
 Decline	Отклонить
-Dial	Вызов
-Dialing {} on phone	Набор {} на телефоне
 Docs	Документы
 Downloads	Загрузки
 Incoming call on phone	Входящий звонок на телефоне
@@ -32,28 +27,23 @@ Mobile notifications	Уведомления с телефона
 New QR	Новый QR
 Next	След.
 No files on Shelf to send	На полке нет файлов для отправки
-No phone connected	Телефон не подключён
 No phone connected on Wi-Fi	Нет подключённого телефона по Wi-Fi
 No phone files listed yet	Файлы телефона ещё не загружены
 No phones paired yet — open the Phone tab in the island to scan QR	Нет сопряжённых телефонов — откройте вкладку Телефон на острове для сканирования QR
 On call · BT voice	Разговор · голос BT
-Open Pair to link your Android or iPhone on same Wi-Fi	Откройте Пару для подключения Android или iPhone по общему Wi-Fi
 Open files pushed from your phone automatically after saving	Автоматически открывать файлы с телефона после сохранения
-Opened link on phone	Ссылка открыта на телефоне
 Opening {}…	Открытие {}…
 Pair	Пара
 Pairing & Bluetooth voice	Сопряжение и голос по Bluetooth
 Pairing link copied	Ссылка сопряжения скопирована
 Phone	Телефон
 Phone disconnected	Телефон отключён
-Phone notifications appear here in real time	Уведомления с телефона появляются здесь в реальном времени
 Pop the closed island open for mobile notifications and received files	Показывать всплывающие окна на острове для уведомлений и файлов с телефона
 Popup banners	Всплывающие баннеры
 Push Shelf	Отправить полку
 Received folder	Папка загрузок
 Received from phone	Получено с телефона
 Reply sent	Ответ отправлен
-Reply, number, or URL…	Ответ, номер или URL…
 Ring	Звонок
 Same Wi-Fi: {}:{} · Open Settings if needed	Общий Wi-Fi: {}:{} · При необходимости откройте настройки
 Saved {}	Сохранено: {}
@@ -61,14 +51,12 @@ Scan with Valtro Mobile	Сканируйте в Valtro Mobile
 Send	Отправить
 Sending to phone…	Отправка на телефон…
 Sending {} file(s) to phone…	Отправка {} файл(ов) на телефон…
-Sent clipboard to phone	Буфер обмена отправлен на телефон
 Sent {} file(s) to phone	На телефон отправлено файлов: {}
 Shelf	Полка
 Show incoming call pill with Answer, Decline, and BT audio status	Показывать звонок на острове с кнопками ответа, сброса и статусом BT
 Show phone alerts in the Phone tab and reply inline	Показывать уведомления с телефона во вкладке Телефон и отвечать на них
 Tap BT for call audio	Нажмите BT для звука вызова
 Type reply…	Введите ответ…
-URL	URL
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Используйте вкладку Телефон для QR-кода и Bluetooth Windows для голоса вызовов
 Vol+	Гром+
 Vol-	Гром-
@@ -165,3 +153,73 @@ Checked at {}	Проверено в {}
 Download and install new releases automatically	Автоматически скачивать и устанавливать новые версии
 Downloading {}	Загрузка {}
 Downloading {} ({}%)	Загрузка {} ({}%)
+12-hour	12-часовой
+12-hour or 24-hour clock format	12-часовой или 24-часовой формат времени
+24-hour	24-часовой
+Time format	Формат времени
+Automatic weather location	Автоопределение местоположения погоды
+Detect your current city automatically for the weather	Автоматически определять текущий город для прогноза погоды
+Alarm tones and custom sounds for timers and reminders	Мелодии и свои звуки для таймеров и напоминаний
+Alert volume	Громкость сигнала
+Audio files	Аудиофайлы
+Bell	Колокол
+Break started ({} min)	Перерыв начался ({} мин)
+Chime	Перезвон
+Chime before calendar events	Сигнал перед событиями календаря
+Choose alert sound	Выбрать звук сигнала
+Choose file…	Выбрать файл…
+Custom	Свой
+Custom file: {}	Свой файл: {}
+Focus complete	Фокус завершён
+Gentle	Мягкий
+Keep ringing until turned off	Звенеть, пока не выключите
+No custom file selected (.wav, .mp3, .m4a, .flac)	Свой файл не выбран (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events	Воспроизводить сигнал за 10 минут до событий календаря
+Playback volume for timer, reminder, and custom sounds	Громкость воспроизведения для таймера, напоминаний и своих звуков
+Plays when a countdown timer or focus session finishes	Играет по окончании таймера или сессии фокуса
+Plays when a scheduled reminder or calendar event is due	Играет при наступлении запланированного напоминания или события
+Pulse	Пульс
+Radar	Радар
+Reminder sound	Звук напоминания
+Repeat timer and reminder alarms until you dismiss or snooze them	Повторять сигналы таймера и напоминаний до отключения или отсрочки
+Sounds	Звуки
+Stop preview	Остановить тест
+Test	Тест
+Timer sound	Звук таймера
+Turn off	Выключить
+Turn off alarm	Выключить будильник
+Best up to 8K	Лучшее до 8K
+Find	Найти
+No wallpapers matched this topic	Обои по этой теме не найдены
+Save up to 8K resolution when available, or fit your screen size	Сохранять до 8K при наличии или подгонять под экран
+Screen size	Размер экрана
+Topic	Тема
+Type a topic (e.g. avengers)…	Введите тему (напр. avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers	Введите тему выше (напр. avengers) для обоев 8K
+Wallpaper resolution	Разрешение обоев
+BT Audio	BT-аудио
+Browse Files	Обзор файлов
+Browse Shared Folder	Открыть общую папку
+Connect BT	Подкл. BT
+Connect your phone	Подключите телефон
+Instant Safari / Chrome Wi-Fi link	Мгновенная ссылка Wi-Fi для Safari / Chrome
+Pair App QR	QR приложения
+Phone Link	Связь с телефоном
+Pull photos, docs & downloads from phone	Забрать фото, документы и загрузки с телефона
+Push staged files or drag onto Dock	Отправьте файлы или перетащите на док
+Remote & Ring	Пульт и звонок
+Same Wi-Fi	Общий Wi-Fi
+Send Shelf	Отпр. полку
+Send Shelf to phone	Отправить полку на телефон
+Share via Browser QR	Поделиться по QR-ссылке
+Transfer & Files	Передача и файлы
+Wireless Phone Hub	Беспроводной хаб телефона
+{} indexed in Search & Files	{} в индексе Поиска и Файлов
+Bluetooth Audio	Bluetooth-аудио
+Link on Wi-Fi or share via browser	Связь по Wi-Fi или браузер-QR
+Media, Vol & Ring	Медиа, громкость и звонок
+Open Valtro Mobile to scan QR	Откройте Valtro Mobile для скана QR
+Phone Shared Folder	Общая папка телефона
+Push staged files	Отправить файлы с полки
+Waiting for {} on Wi-Fi…	Ожидание {} в Wi-Fi…
+Windows BT settings	Настройки BT Windows

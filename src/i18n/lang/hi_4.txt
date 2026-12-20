@@ -3,15 +3,12 @@ Allow paired phones to update your Windows clipboard over LAN	पेयर क�
 Already linked — generate a fresh QR to pair another phone	पहले से जुड़ा है — दूसरा फ़ोन जोड़ने के लिए नया QR बनाएँ
 Android & iOS over same Wi-Fi and Bluetooth	एक ही Wi-Fi और Bluetooth पर Android व iOS
 Answer	उठाएँ
-Audio	ऑडियो
 Auto-open received files	प्राप्त फ़ाइलें अपने-आप खोलें
 BT	BT
 Bluetooth settings	Bluetooth सेटिंग्स
 Bluetooth voice ready	Bluetooth कॉल ऑडियो तैयार
 Call active on phone	फ़ोन पर कॉल चालू है
 Call alerts in island	आइलैंड में कॉल अलर्ट
-Clip	क्लिप
-Clipboard is empty	क्लिपबोर्ड खाली है
 Clipboard sync	क्लिपबोर्ड सिंक
 Clipboard updated from phone	फ़ोन से क्लिपबोर्ड अपडेट हुआ
 Connect on same Wi-Fi	समान Wi-Fi पर कनेक्ट करें
@@ -20,8 +17,6 @@ Connected: {} ({})	कनेक्टेड: {} ({})
 Copy Link	लिंक कॉपी करें
 DND	DND
 Decline	अस्वीकार करें
-Dial	डायल
-Dialing {} on phone	फ़ोन पर {} डायल किया जा रहा है
 Docs	दस्तावेज़
 Downloads	डाउनलोड
 Incoming call on phone	फ़ोन पर इनकमिंग कॉल
@@ -32,28 +27,23 @@ Mobile notifications	मोबाइल सूचनाएँ
 New QR	नया QR
 Next	अगला
 No files on Shelf to send	भेजने के लिए शेल्फ़ में कोई फ़ाइल नहीं है
-No phone connected	कोई फ़ोन कनेक्ट नहीं है
 No phone connected on Wi-Fi	Wi-Fi पर कोई फ़ोन कनेक्ट नहीं है
 No phone files listed yet	अभी तक फ़ोन की कोई फ़ाइल नहीं दिखी
 No phones paired yet — open the Phone tab in the island to scan QR	अभी कोई फ़ोन पेयर नहीं है — QR स्कैन करने के लिए आइलैंड में फ़ोन टैब खोलें
 On call · BT voice	कॉल पर · BT ऑडियो
-Open Pair to link your Android or iPhone on same Wi-Fi	समान Wi-Fi पर Android या iPhone जोड़ने के लिए पेयर खोलें
 Open files pushed from your phone automatically after saving	फ़ोन से भेजी गई फ़ाइलें सेव होने के बाद अपने-आप खोलें
-Opened link on phone	फ़ोन पर लिंक खोला गया
 Opening {}…	{} खोल रहे हैं…
 Pair	पेयर
 Pairing & Bluetooth voice	पेयरिंग और Bluetooth कॉल ऑडियो
 Pairing link copied	पेयरिंग लिंक कॉपी हो गया
 Phone	फ़ोन
 Phone disconnected	फ़ोन डिस्कनेक्ट हुआ
-Phone notifications appear here in real time	फ़ोन की सूचनाएँ यहाँ रीयल-टाइम में दिखेंगी
 Pop the closed island open for mobile notifications and received files	मोबाइल सूचनाओं और प्राप्त फ़ाइलों के लिए बंद आइलैंड पर पॉपअप दिखाएँ
 Popup banners	पॉपअप बैनर
 Push Shelf	शेल्फ़ भेजें
 Received folder	प्राप्त फ़ोल्डर
 Received from phone	फ़ोन से प्राप्त
 Reply sent	जवाब भेजा गया
-Reply, number, or URL…	जवाब, नंबर या URL…
 Ring	रिंग
 Same Wi-Fi: {}:{} · Open Settings if needed	समान Wi-Fi: {}:{} · ज़रूरत होने पर सेटिंग्स खोलें
 Saved {}	{} सेव किया गया
@@ -61,14 +51,12 @@ Scan with Valtro Mobile	Valtro Mobile से स्कैन करें
 Send	भेजें
 Sending to phone…	फ़ोन पर भेजा जा रहा है…
 Sending {} file(s) to phone…	फ़ोन पर {} फ़ाइल(ें) भेजी जा रही हैं…
-Sent clipboard to phone	क्लिपबोर्ड फ़ोन पर भेजा गया
 Sent {} file(s) to phone	फ़ोन पर {} फ़ाइल(ें) भेजी गईं
 Shelf	शेल्फ़
 Show incoming call pill with Answer, Decline, and BT audio status	जवाब, अस्वीकार और BT ऑडियो स्थिति के साथ कॉल पिल दिखाएँ
 Show phone alerts in the Phone tab and reply inline	फ़ोन टैब में मोबाइल अलर्ट दिखाएँ और सीधे जवाब दें
 Tap BT for call audio	कॉल ऑडियो के लिए BT दबाएँ
 Type reply…	जवाब लिखें…
-URL	URL
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	QR पेयरिंग के लिए फ़ोन टैब और कॉल वॉइस के लिए Windows Bluetooth उपयोग करें
 Vol+	Vol+
 Vol-	Vol-
@@ -165,3 +153,73 @@ Checked at {}	{} पर जांचा गया
 Download and install new releases automatically	नए रिलीज़ अपने आप डाउनलोड और इंस्टॉल करें
 Downloading {}	{} डाउनलोड हो रहा है
 Downloading {} ({}%)	{} डाउनलोड हो रहा है ({}%)
+12-hour	12 घंटे
+12-hour or 24-hour clock format	12-घंटे या 24-घंटे की घड़ी का प्रारूप
+24-hour	24 घंटे
+Time format	समय का प्रारूप
+Automatic weather location	स्वचालित मौसम स्थान
+Detect your current city automatically for the weather	मौसम के लिए अपने वर्तमान शहर का स्वचालित रूप से पता लगाएं
+Alarm tones and custom sounds for timers and reminders	टाइमर और रिमाइंडर के लिए अलार्म टोन और कस्टम ध्वनि
+Alert volume	अलर्ट वॉल्यूम
+Audio files	ऑडियो फ़ाइलें
+Bell	घंटी
+Break started ({} min)	ब्रेक शुरू ({} मि)
+Chime	चाइम
+Chime before calendar events	कैलेंडर ईवेंट से पहले अलार्म बजाएं
+Choose alert sound	अलर्ट ध्वनि चुनें
+Choose file…	फ़ाइल चुनें…
+Custom	कस्टम
+Custom file: {}	कस्टम फ़ाइल: {}
+Focus complete	फ़ोकस पूरा हुआ
+Gentle	सौम्य
+Keep ringing until turned off	बंद करने तक बजते रहें
+No custom file selected (.wav, .mp3, .m4a, .flac)	कोई कस्टम फ़ाइल नहीं चुनी गई (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events	कैलेंडर ईवेंट से 10 मिनट पहले रिमाइंडर ध्वनि बजाएं
+Playback volume for timer, reminder, and custom sounds	टाइमर, रिमाइंडर और कस्टम ध्वनियों का प्लेबैक वॉल्यूम
+Plays when a countdown timer or focus session finishes	काउंटडाउन टाइमर या फ़ोकस सत्र पूरा होने पर बजता है
+Plays when a scheduled reminder or calendar event is due	नियत रिमाइंडर या कैलेंडर ईवेंट का समय होने पर बजता है
+Pulse	पल्स
+Radar	रडार
+Reminder sound	रिमाइंडर ध्वनि
+Repeat timer and reminder alarms until you dismiss or snooze them	बंद करने या स्नूज़ करने तक टाइमर और रिमाइंडर अलार्म दोहराएं
+Sounds	ध्वनियाँ
+Stop preview	प्रीव्यू रोकें
+Test	टेस्ट
+Timer sound	टाइमर ध्वनि
+Turn off	बंद करें
+Turn off alarm	अलार्म बंद करें
+Best up to 8K	सर्वश्रेष्ठ (8K तक)
+Find	खोजें
+No wallpapers matched this topic	इस विषय के लिए कोई वॉलपेपर नहीं मिला
+Save up to 8K resolution when available, or fit your screen size	उपलब्ध होने पर 8K तक सहेजें, या स्क्रीन के आकार में फिट करें
+Screen size	स्क्रीन का आकार
+Topic	विषय
+Type a topic (e.g. avengers)…	विषय लिखें (जैसे avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers	8K वॉलपेपर के लिए ऊपर विषय लिखें (जैसे avengers)
+Wallpaper resolution	वॉलपेपर रिज़ॉल्यूशन
+BT Audio	BT ऑडियो
+Browse Files	फ़ाइलें देखें
+Browse Shared Folder	साझा फ़ोल्डर देखें
+Connect BT	BT जोड़ें
+Connect your phone	अपना फ़ोन कनेक्ट करें
+Instant Safari / Chrome Wi-Fi link	तुरंत Safari / Chrome वाई-फ़ाई लिंक
+Pair App QR	ऐप QR जोड़ें
+Phone Link	फ़ोन लिंक
+Pull photos, docs & downloads from phone	फ़ोन से फ़ोटो, दस्तावेज़ और डाउनलोड लाएँ
+Push staged files or drag onto Dock	फ़ाइलें भेजें या डॉक पर छोड़ें
+Remote & Ring	रिमोट और रिंग
+Same Wi-Fi	एक ही वाई-फ़ाई
+Send Shelf	शेल्फ़ भेजें
+Send Shelf to phone	शेल्फ़ फ़ोन पर भेजें
+Share via Browser QR	ब्राउज़र QR से साझा करें
+Transfer & Files	ट्रांसफ़र और फ़ाइलें
+Wireless Phone Hub	वायरलेस फ़ोन हब
+{} indexed in Search & Files	{} खोज और फ़ाइलों में अनुक्रमित
+Bluetooth Audio	ब्लूटूथ ऑडियो
+Link on Wi-Fi or share via browser	वाई-फ़ाई या ब्राउज़र से साझा करें
+Media, Vol & Ring	मीडिया, आवाज़ और रिंग
+Open Valtro Mobile to scan QR	QR स्कैन करने के लिए Valtro Mobile खोलें
+Phone Shared Folder	फ़ोन का साझा फ़ोल्डर
+Push staged files	तैयार फ़ाइलें भेजें
+Waiting for {} on Wi-Fi…	वाई-फ़ाई पर {} की प्रतीक्षा…
+Windows BT settings	Windows BT सेटिंग्स

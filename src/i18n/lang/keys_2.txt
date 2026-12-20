@@ -168,7 +168,6 @@ No more fit
 No networks found
 No output device
 No paired devices
-No phone connected
 No phone connected on Wi-Fi
 No phone files listed yet
 No phones paired yet — open the Phone tab in the island to scan QR
@@ -228,7 +227,6 @@ Opacity
 Open
 Open Google Calendar's settings with the button below.
 Open Outlook's shared calendar settings with the button below.
-Open Pair to link your Android or iPhone on same Wi-Fi
 Open Todoist's integration settings with the button below.
 Open Valtro when you sign in
 Open after hovering
@@ -242,7 +240,6 @@ Open island key
 Open network
 Open width
 Open {}
-Opened link on phone
 Opening {}…
 Opens Windows' search
 Opens or closes the island from any app

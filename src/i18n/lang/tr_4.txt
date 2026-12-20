@@ -3,15 +3,12 @@ Allow paired phones to update your Windows clipboard over LAN	Eşleşen telefonl
 Already linked — generate a fresh QR to pair another phone	Zaten bağlı — başka bir telefon eşleştirmek için yeni QR oluşturun
 Android & iOS over same Wi-Fi and Bluetooth	Aynı Wi-Fi ve Bluetooth üzerinden Android ve iOS
 Answer	Yanıtla
-Audio	Ses
 Auto-open received files	Alınan dosyaları otomatik aç
 BT	BT
 Bluetooth settings	Bluetooth ayarları
 Bluetooth voice ready	Bluetooth ses hazır
 Call active on phone	Telefonda aktif arama
 Call alerts in island	Adada arama bildirimleri
-Clip	Pano
-Clipboard is empty	Pano boş
 Clipboard sync	Pano eşitleme
 Clipboard updated from phone	Pano telefondan güncellendi
 Connect on same Wi-Fi	Aynı Wi-Fi üzerinde bağlan
@@ -20,8 +17,6 @@ Connected: {} ({})	Bağlı: {} ({})
 Copy Link	Bağlantıyı kopyala
 DND	Rahatsız etme
 Decline	Reddet
-Dial	Ara
-Dialing {} on phone	Telefondan {} aranıyor
 Docs	Belgeler
 Downloads	İndirilenler
 Incoming call on phone	Telefonda gelen arama
@@ -32,28 +27,23 @@ Mobile notifications	Mobil bildirimler
 New QR	Yeni QR
 Next	Sonraki
 No files on Shelf to send	Gönderilecek dosya rafta yok
-No phone connected	Bağlı telefon yok
 No phone connected on Wi-Fi	Wi-Fi üzerinde bağlı telefon yok
 No phone files listed yet	Henüz telefon dosyası listelenmedi
 No phones paired yet — open the Phone tab in the island to scan QR	Henüz telefon eşlenmedi — QR taramak için adadaki Telefon sekmesini açın
 On call · BT voice	Görüşmede · BT ses
-Open Pair to link your Android or iPhone on same Wi-Fi	Aynı Wi-Fi üzerindeki Android veya iPhone cihazınızı bağlamak için Eşle sekmesini açın
 Open files pushed from your phone automatically after saving	Telefondan gönderilen dosyaları kaydettikten sonra otomatik aç
-Opened link on phone	Bağlantı telefonda açıldı
 Opening {}…	{} açılıyor…
 Pair	Eşle
 Pairing & Bluetooth voice	Eşleme ve Bluetooth ses
 Pairing link copied	Eşleme bağlantısı kopyalandı
 Phone	Telefon
 Phone disconnected	Telefon bağlantısı kesildi
-Phone notifications appear here in real time	Telefon bildirimleri burada gerçek zamanlı görünür
 Pop the closed island open for mobile notifications and received files	Mobil bildirimler ve alınan dosyalar için kapalı adayı açılır pencere olarak göster
 Popup banners	Açılır bildirimler
 Push Shelf	Rafı gönder
 Received folder	Alınanlar klasörü
 Received from phone	Telefondan alındı
 Reply sent	Yanıt gönderildi
-Reply, number, or URL…	Yanıt, numara veya URL…
 Ring	Çaldır
 Same Wi-Fi: {}:{} · Open Settings if needed	Aynı Wi-Fi: {}:{} · Gerekirse Ayarları açın
 Saved {}	{} kaydedildi
@@ -61,14 +51,12 @@ Scan with Valtro Mobile	Valtro Mobile ile tarayın
 Send	Gönder
 Sending to phone…	Telefona gönderiliyor…
 Sending {} file(s) to phone…	Telefona {} dosya gönderiliyor…
-Sent clipboard to phone	Pano telefona gönderildi
 Sent {} file(s) to phone	Telefona {} dosya gönderildi
 Shelf	Raf
 Show incoming call pill with Answer, Decline, and BT audio status	Yanıtla, Reddet ve BT ses durumu içeren arama hapını göster
 Show phone alerts in the Phone tab and reply inline	Telefon bildirimlerini Telefon sekmesinde göster ve satır içi yanıtla
 Tap BT for call audio	Arama sesi için BT'ye dokunun
 Type reply…	Yanıt yazın…
-URL	URL
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	QR eşleme için Telefon sekmesini, arama sesi için Windows Bluetooth kullanın
 Vol+	Ses+
 Vol-	Ses-
@@ -165,3 +153,73 @@ Checked at {}	{} saatinde denetlendi
 Download and install new releases automatically	Yeni sürümleri otomatik indirip yükle
 Downloading {}	{} indiriliyor
 Downloading {} ({}%)	{} indiriliyor ({}%)
+12-hour	12 saat
+12-hour or 24-hour clock format	12 saat veya 24 saat saat biçimi
+24-hour	24 saat
+Time format	Saat biçimi
+Automatic weather location	Otomatik hava durumu konumu
+Detect your current city automatically for the weather	Hava durumu için mevcut şehrinizi otomatik algılayın
+Alarm tones and custom sounds for timers and reminders	Zamanlayıcılar ve anımsatıcılar için alarm tonları ve özel sesler
+Alert volume	Uyarı sesi seviyesi
+Audio files	Ses dosyaları
+Bell	Çan
+Break started ({} min)	Mola başladı ({} dk)
+Chime	Çınlama
+Chime before calendar events	Takvim etkinliklerinden önce çal
+Choose alert sound	Uyarı sesi seç
+Choose file…	Dosya seç…
+Custom	Özel
+Custom file: {}	Özel dosya: {}
+Focus complete	Odak tamamlandı
+Gentle	Yumuşak
+Keep ringing until turned off	Kapatılana kadar çalmaya devam et
+No custom file selected (.wav, .mp3, .m4a, .flac)	Özel dosya seçilmedi (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events	Takip edilen takvim etkinliklerinden 10 dk önce uyarı çal
+Playback volume for timer, reminder, and custom sounds	Zamanlayıcı, anımsatıcı ve özel sesler için çalma düzeyi
+Plays when a countdown timer or focus session finishes	Zamanlayıcı veya odak oturumu bittiğinde çalar
+Plays when a scheduled reminder or calendar event is due	Zamanlanmış anımsatıcı veya takvim etkinliği geldiğinde çalar
+Pulse	Darbe
+Radar	Radar
+Reminder sound	Anımsatıcı sesi
+Repeat timer and reminder alarms until you dismiss or snooze them	Kapatana veya erteleyene kadar zamanlayıcı ve anımsatıcı alarmlarını tekrarla
+Sounds	Sesler
+Stop preview	Önizlemeyi durdur
+Test	Test et
+Timer sound	Zamanlayıcı sesi
+Turn off	Kapat
+Turn off alarm	Alarmı kapat
+Best up to 8K	8K'ya kadar en iyi
+Find	Bul
+No wallpapers matched this topic	Bu konuyla eşleşen duvar kağıdı bulunamadı
+Save up to 8K resolution when available, or fit your screen size	Mümkünse 8K'ya kadar kaydet veya ekran boyutuna sığdır
+Screen size	Ekran boyutu
+Topic	Konu
+Type a topic (e.g. avengers)…	Konu yazın (örn. avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers	8K duvar kağıtları için yukarıya bir konu yazın (örn. avengers)
+Wallpaper resolution	Duvar kağıdı çözünürlüğü
+BT Audio	BT Ses
+Browse Files	Dosyalara göz at
+Browse Shared Folder	Paylaşılan klasöre göz at
+Connect BT	BT Bağla
+Connect your phone	Telefonunuzu bağlayın
+Instant Safari / Chrome Wi-Fi link	Safari / Chrome için anında Wi-Fi bağlantısı
+Pair App QR	Uygulama QR
+Phone Link	Telefon Bağlantısı
+Pull photos, docs & downloads from phone	Telefondan fotoğraf, belge ve indirilenleri al
+Push staged files or drag onto Dock	Dosyaları gönder veya Dock'a bırak
+Remote & Ring	Kumanda ve zil
+Same Wi-Fi	Aynı Wi-Fi
+Send Shelf	Rafı Gönder
+Send Shelf to phone	Rafı telefona gönder
+Share via Browser QR	Tarayıcı QR ile paylaş
+Transfer & Files	Aktarım ve Dosyalar
+Wireless Phone Hub	Kablosuz Telefon Merkezi
+{} indexed in Search & Files	Arama ve Dosyalarda {} öğe dizinlendi
+Bluetooth Audio	Bluetooth Ses
+Link on Wi-Fi or share via browser	Wi-Fi ile bağlan veya tarayıcıda paylaş
+Media, Vol & Ring	Medya, ses ve zil
+Open Valtro Mobile to scan QR	QR taramak için Valtro Mobile'ı açın
+Phone Shared Folder	Telefon Paylaşılan Klasörü
+Push staged files	Raftaki dosyaları gönder
+Waiting for {} on Wi-Fi…	Wi-Fi üzerinde {} bekleniyor…
+Windows BT settings	Windows BT ayarları

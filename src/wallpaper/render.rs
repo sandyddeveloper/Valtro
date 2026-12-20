@@ -2,15 +2,17 @@
 
 use super::Pick;
 use super::panel::{WallAction, WallPanel};
-use super::sources::SECTIONS;
+use super::sources::{SECTIONS, Section};
 use super::state::cards;
-use crate::config::{Rgba, Theme};
+use crate::config::{Rgba, Theme, WallpaperQuality};
 use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
 const HEAD_H: f32 = 28.0;
+const BAR_H: f32 = 26.0;
+const BAR_GAP: f32 = 4.0;
 pub(super) const GAP: f32 = 8.0;
 const ROWS: usize = 2;
 const RADIUS: f32 = 12.0;
@@ -72,7 +74,10 @@ impl WallPanel {
     pub(super) fn draw_panel(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
         self.draw_head(p, RectF { h: HEAD_H, y: area.y - 4.0, ..area }, &theme, hits);
-        let strip = RectF { y: area.y + HEAD_H, h: area.h - HEAD_H, ..area };
+        let bar_y = area.y + HEAD_H - 2.0;
+        self.draw_topic_bar(p, RectF { y: bar_y, h: BAR_H, ..area }, &theme, hits);
+        let top = HEAD_H + BAR_H + BAR_GAP;
+        let strip = RectF { y: area.y + top, h: (area.h - top).max(0.0), ..area };
         if self.shelf().pictures.is_empty() {
             self.draw_empty(p, strip, &theme, hits);
             if let Some(t) = &self.trouble {
@@ -88,7 +93,8 @@ impl WallPanel {
         for (i, pick) in cards.iter().enumerate() {
             let r = card_rect(i, strip, scroll);
             if let Some(seen) = visible(r, strip) {
-                self.draw_card(p, r, pick, i == 0, &theme);
+                let res = self.res_of(pick);
+                self.draw_card(p, r, pick, res, i == 0, &theme);
                 hits.push(HitRegion { rect: seen, action: Action::Wall(WallAction::Choose(pick.clone())), drag: false });
             }
         }
@@ -96,6 +102,50 @@ impl WallPanel {
         if let Some(t) = &self.trouble {
             self.draw_trouble(p, strip, t);
         }
+    }
+
+    fn res_of(&self, pick: &Pick) -> (u32, u32) {
+        let Pick::Picture(id) = pick else { return (0, 0) };
+        self.shelves.get(&self.section).and_then(|s| s.pictures.iter().find(|p| &p.id == id)).map_or((0, 0), |p| p.res)
+    }
+
+    /// Topic search box + 8K quality pill + Find button below the category chips.
+    fn draw_topic_bar(&self, p: &mut Painter, r: RectF, theme: &Theme, hits: &mut Vec<HitRegion>) {
+        let q_label = match self.quality {
+            WallpaperQuality::Best8K => "8K",
+            WallpaperQuality::Native => "HD",
+        };
+        let btn_st = TextStyle { size: 11.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
+        let find_s = tr("Find");
+        let find_w = (p.text_width(find_s, &btn_st).ceil() + 20.0).max(48.0);
+        let q_w = 34.0;
+        let has_text = !self.field.text.trim().is_empty();
+        let clr_w = if has_text { 22.0 } else { 0.0 };
+        let clr_gap = if has_text { 4.0 } else { 0.0 };
+        let right_w = find_w + q_w + 10.0 + clr_w + clr_gap;
+        let bar = RectF { w: (r.w - right_w).max(90.0), ..r };
+        self.field.draw_bar(p, bar, tr("Type a topic (e.g. avengers)…"), Some('\u{E721}'));
+        hits.push(HitRegion { rect: bar, action: Action::Wall(WallAction::FocusKeyword), drag: false });
+
+        let mut x = bar.x + bar.w + 5.0;
+        if has_text {
+            let clr = RectF { x, y: r.y + 2.0, w: clr_w, h: r.h - 4.0 };
+            p.round_rect(clr, 7.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16));
+            p.icon('\u{E711}', clr, 9.5, theme.subtext);
+            hits.push(HitRegion { rect: clr, action: Action::Wall(WallAction::ClearKeyword), drag: false });
+            x += clr_w + 4.0;
+        }
+        let find = RectF { x, y: r.y + 2.0, w: find_w, h: r.h - 4.0 };
+        p.round_rect(find, 7.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x45));
+        p.text(find_s, find, &btn_st);
+        hits.push(HitRegion { rect: find, action: Action::Wall(WallAction::ApplyKeyword), drag: false });
+
+        let q = RectF { x: find.x + find.w + 5.0, y: r.y + 2.0, w: q_w, h: r.h - 4.0 };
+        let best = self.quality == WallpaperQuality::Best8K;
+        let q_bg = if best { Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x2E) } else { Rgba(theme.text.0, theme.text.1, theme.text.2, 0x14) };
+        p.round_rect(q, 7.0, q_bg);
+        p.text(q_label, q, &TextStyle { color: if best { theme.accent } else { theme.subtext }, ..btn_st });
+        hits.push(HitRegion { rect: q, action: Action::Wall(WallAction::ToggleQuality), drag: false });
     }
 
     /// The chips on the left, the section's switch on the right.
@@ -150,7 +200,7 @@ impl WallPanel {
         p.text(words, pill, &st);
     }
 
-    fn draw_card(&self, p: &mut Painter, r: RectF, pick: &Pick, todays: bool, theme: &Theme) {
+    fn draw_card(&self, p: &mut Painter, r: RectF, pick: &Pick, res: (u32, u32), todays: bool, theme: &Theme) {
         let on = self.current.as_ref() == Some(pick);
         let inner = if on {
             p.round_rect(r, RADIUS, theme.accent);
@@ -182,6 +232,12 @@ impl WallPanel {
             p.round_rect(tag, 9.0, SHADE);
             p.text(name, tag, &small);
         }
+        if let Some(badge) = super::keyword::res_badge(res) {
+            let bw = p.text_width(badge, &small).ceil() + 10.0;
+            let br = RectF { x: r.x + r.w - bw - 7.0, y: r.y + r.h - 25.0, w: bw, h: 18.0 };
+            p.round_rect(br, 9.0, SHADE);
+            p.text(badge, br, &small);
+        }
         if on {
             let c = RectF { x: r.x + r.w - 25.0, y: r.y + 7.0, w: 18.0, h: 18.0 };
             p.round_rect(c, 9.0, SHADE);
@@ -193,10 +249,14 @@ impl WallPanel {
         }
     }
 
-    /// Nothing to show but the user's own wallpaper.
+    /// Nothing to show yet or the user's own wallpaper only.
     fn draw_empty(&self, p: &mut Painter, r: RectF, theme: &Theme, hits: &mut Vec<HitRegion>) {
         let mid = r.y + r.h / 2.0;
         let st = TextStyle { size: 12.5, color: theme.subtext, align: Align::Center, ..TextStyle::default() };
+        if self.section == Section::Keyword && super::keyword::clean_keyword(&self.keyword).is_empty() {
+            p.text(tr("Type a topic above (e.g. avengers) for 8K wallpapers"), RectF { y: mid - 10.0, h: 20.0, ..r }, &st);
+            return;
+        }
         if self.shelves.get(&self.section).is_none_or(|s| s.looking) {
             p.text(tr("Getting today's pictures…"), RectF { y: mid - 10.0, h: 20.0, ..r }, &st);
             return;

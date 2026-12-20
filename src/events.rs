@@ -45,6 +45,7 @@ pub enum AppEvent {
     TimerEnded(u64),
     FocusLogged { day: i64, ms: u64 },
     ReminderDue,
+    SnoozeReminder { what: String, minutes: u32 },
     CalendarsChanged,
     EventSoon { what: String, at: i64 },
     Wallpaper(crate::wallpaper::News),

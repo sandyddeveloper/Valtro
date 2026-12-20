@@ -13,7 +13,6 @@ Paused
 Permission wasn't given
 Phone
 Phone disconnected
-Phone notifications appear here in real time
 Photos
 Pick an area or a window, from any app
 Pin to taskbar
@@ -57,7 +56,6 @@ Remove Valtro
 Remove Valtro from this PC?
 Removing. Windows may ask for your permission…
 Reply sent
-Reply, number, or URL…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
 Restart
 Right
@@ -98,7 +96,6 @@ Send to Phone
 Sending to Phone
 Sending to phone…
 Sending {} file(s) to phone…
-Sent clipboard to phone
 Sent {} file(s) to phone
 Set up
 Setting up
@@ -245,6 +242,5 @@ Type a prompt, then pick an AI…
 Type reply…
 Type your town to see it here
 Typing
-URL
 Under the record: the apps' icons, without their names
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.

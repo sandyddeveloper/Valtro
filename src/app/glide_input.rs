@@ -137,8 +137,18 @@ impl App {
                 self.install_update();
                 false
             }
+            Action::StopAlarm => {
+                self.stop_all_alarms();
+                false
+            }
             #[allow(unreachable_patterns)]
-            a => self.with_active(|p, ctx| p.on_action(a, ctx)),
+            a => {
+                let changed = self.with_active(|p, ctx| p.on_action(a, ctx));
+                if matches!(a, Action::Widget(crate::widgets::panel::WidgetAction::Stop)) {
+                    self.on_widget_stop();
+                }
+                changed
+            }
         };
         if redraw {
             self.redraw();

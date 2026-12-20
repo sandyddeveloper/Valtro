@@ -46,7 +46,6 @@ Apps show up here once they play something.
 Apps, Windows settings and your files, by name
 Area
 Assistants
-Audio
 Auto
 Auto-hide
 Auto-open received files
@@ -110,11 +109,9 @@ Click
 Click one to show or hide it in the AI tab
 Click to add
 Clicking an item also pastes it where you were typing
-Clip
 Clipboard
 Clipboard history
 Clipboard history, screenshots and wallpapers
-Clipboard is empty
 Clipboard settings
 Clipboard sync
 Clipboard updated from phone
@@ -178,8 +175,6 @@ Desktop PCs only
 Desktop apps & files
 Desktop is empty
 Desktop {}
-Dial
-Dialing {} on phone
 Disconnect
 Disconnected
 Display

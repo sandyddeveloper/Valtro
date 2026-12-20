@@ -16,7 +16,7 @@ use crate::window::overlay;
 
 use super::App;
 use super::constants::{BAR_CATCH_DIP, BAR_CLEAR_DIP, FADE_IN_MS};
-use super::popups_flow::app_of_popup;
+use super::popups_flow::popup_clickable;
 use super::presence_loop::allows_island_action;
 
 impl App {
@@ -124,7 +124,7 @@ impl App {
         } else if !allow_region {
             true
         } else if self.size.is_popup() {
-            app_of_popup(self.popups.current(Self::now_ms())).is_none()
+            !popup_clickable(self.popups.current(Self::now_ms()))
         } else {
             closed_click_through(self.cfg.current.island.open_on, self.has_closed_controls(), self.idle_hidden())
         };

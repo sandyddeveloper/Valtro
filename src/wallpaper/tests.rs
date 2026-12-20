@@ -38,7 +38,7 @@ fn copies_keep_a_picture_extension() {
 
 #[test]
 fn kept_state_reads_back_and_an_old_file_still_reads() {
-    let k = Kept { yours: vec![("A".into(), "yours-1-0.jpg".into())], daily: "OHR.X_1".into() };
+    let k = Kept { yours: vec![("A".into(), "yours-1-0.jpg".into())], daily: "OHR.X_1".into(), ..Kept::default() };
     assert_eq!(serde_json::from_str::<Kept>(&serde_json::to_string(&k).unwrap()).unwrap(), k);
     assert_eq!(serde_json::from_str::<Kept>("{}").unwrap(), Kept::default());
 }
@@ -68,7 +68,7 @@ fn nothing_is_deleted_while_windows_does_not_say_what_it_shows() {
 #[test]
 fn an_empty_desktop_never_replaces_the_picture_kept() {
     let folder = Path::new(FOLDER);
-    let kept = Kept { yours: vec![("A".into(), "yours-1-0.jpg".into())], daily: String::new() };
+    let kept = Kept { yours: vec![("A".into(), "yours-1-0.jpg".into())], ..Kept::default() };
     assert!(!WallpaperStore::is_new_own(&slot(""), &kept, folder));
     // A plain-colour desktop is remembered when nothing was kept yet.
     assert!(WallpaperStore::is_new_own(&slot(""), &Kept::default(), folder));
@@ -82,10 +82,10 @@ fn an_empty_desktop_never_replaces_the_picture_kept() {
 #[test]
 fn each_screen_keeps_its_own_picture() {
     let folder = Path::new(FOLDER);
-    let kept = Kept { yours: vec![("A".into(), "yours-1-0.jpg".into()), ("B".into(), "yours-1-1.jpg".into())], daily: "d".into() };
+    let kept = Kept { yours: vec![("A".into(), "yours-1-0.jpg".into()), ("B".into(), "yours-1-1.jpg".into())], daily: "d".into(), ..Kept::default() };
     // The other screen's copy stays when one gets a new picture.
     let next = WallpaperStore::with_own(&kept, "B", "yours-2-0.png".into());
-    assert_eq!(next, Kept { yours: vec![("A".into(), "yours-1-0.jpg".into()), ("B".into(), "yours-2-0.png".into())], daily: "d".into() });
+    assert_eq!(next, Kept { yours: vec![("A".into(), "yours-1-0.jpg".into()), ("B".into(), "yours-2-0.png".into())], daily: "d".into(), ..Kept::default() });
     // Going back: A its own, B gone, C (new) the first there is.
     let on = |screen: &str| Slot { screen: screen.into(), path: "x".into() };
     let back = WallpaperStore::own_slots(&next, &[on("A"), on("C")], folder);
@@ -119,8 +119,9 @@ fn every_section_gives_pictures() {
     let net = Net::new().unwrap();
     let (day, size) = (Day::today().number(), screen_size());
     for (s, name, _) in SECTIONS {
-        let got = sources::fetch(&net, s, day, size).unwrap();
-        let tomorrow = sources::fetch(&net, s, day + 1, size).unwrap();
+        let kw = if s == super::Section::Keyword { "avengers" } else { "" };
+        let got = sources::fetch_for(&net, s, kw, crate::config::WallpaperQuality::Best8K, day, size).unwrap();
+        let tomorrow = sources::fetch_for(&net, s, kw, crate::config::WallpaperQuality::Best8K, day + 1, size).unwrap();
         assert!(got.len() >= 8, "{name}: {}", got.len());
         let first = &got[0].id;
         fetched(&net, first, THUMB, true).unwrap_or_else(|e| panic!("{name} card: {e}"));

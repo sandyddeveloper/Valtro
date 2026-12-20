@@ -28,10 +28,11 @@ pub enum Section {
     Minimal,
     Today,
     Photos,
+    Keyword,
 }
 
 /// Ordered list of `(Section, config_key, display_label_key)` entries.
-pub const SECTIONS: [(Section, &str, &str); 9] = [
+pub const SECTIONS: [(Section, &str, &str); 10] = [
     (Section::Calm, "calm", k!("Calm")),
     (Section::Anime, "anime", k!("Anime")),
     (Section::Ghibli, "ghibli", k!("Ghibli")),
@@ -41,6 +42,7 @@ pub const SECTIONS: [(Section, &str, &str); 9] = [
     (Section::Minimal, "minimal", k!("Minimal")),
     (Section::Today, "today", k!("Today")),
     (Section::Photos, "photos", k!("Photos")),
+    (Section::Keyword, "keyword", k!("Topic")),
 ];
 
 impl Section {
@@ -62,7 +64,7 @@ impl Section {
             Section::Space => Some(("100", "space -women")),
             Section::City => Some(("100", "cityscape -women")),
             Section::Minimal => Some(("100", "minimalism -women")),
-            Section::Today | Section::Photos => None,
+            Section::Today | Section::Photos | Section::Keyword => None,
         }
     }
 
@@ -73,10 +75,15 @@ impl Section {
 }
 
 /// Metadata for one selectable remote wallpaper.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Picture {
     pub id: String,
     pub title: String,
+    /// Native width and height in pixels (`(0, 0)` when unknown).
+    pub res: (u32, u32),
+    /// Popularity score used to rank non-poster high-resolution results.
+    pub favs: u32,
 }
 
 /// Encapsulates wallpaper feed parsing, safe-ID validation, and network retrieval.
@@ -85,8 +92,28 @@ pub struct WallpaperSourceClient;
 impl WallpaperSourceClient {
     /// Fetches day-indexed pictures for `section` sized to at least `size`.
     pub fn fetch(net: &Net, section: Section, day: i64, size: (u32, u32)) -> windows::core::Result<Vec<Picture>> {
+        Self::fetch_for(net, section, "", crate::config::WallpaperQuality::Best8K, day, size)
+    }
+
+    /// Fetches pictures for `section`, using custom keyword + 8K->4K tiers for `Section::Keyword`.
+    pub fn fetch_for(
+        net: &Net,
+        section: Section,
+        keyword: &str,
+        quality: crate::config::WallpaperQuality,
+        day: i64,
+        size: (u32, u32),
+    ) -> windows::core::Result<Vec<Picture>> {
+        if section == Section::Keyword {
+            return super::keyword::fetch_keyword(net, keyword, quality, size);
+        }
         if let Some((kind, query)) = section.search() {
-            let ask = |page| Ok::<_, windows::core::Error>(net.json(&wallhaven_search(kind, query, page, size))?.as_ref().map(parse_wallhaven));
+            let min = if quality == crate::config::WallpaperQuality::Best8K {
+                (size.0.max(3840), size.1.max(2160))
+            } else {
+                size
+            };
+            let ask = |page| Ok::<_, windows::core::Error>(net.json(&wallhaven_search(kind, query, page, min))?.as_ref().map(parse_wallhaven));
             let (page, mut round) = page_of(day, DAYS);
             let Some((mut pictures, pages)) = ask(page)? else { return Ok(Vec::new()) };
             if pages < DAYS {
@@ -140,7 +167,11 @@ pub(crate) fn safe_id(id: &str) -> bool {
 }
 
 fn picture(id: String, title: &str) -> Option<Picture> {
-    safe_id(&id).then(|| Picture { id, title: title.trim().to_string() })
+    safe_id(&id).then(|| Picture { id, title: title.trim().to_string(), res: (0, 0), favs: 0 })
+}
+
+fn picture_meta(id: String, title: &str, res: (u32, u32), favs: u32) -> Option<Picture> {
+    safe_id(&id).then(|| Picture { id, title: title.trim().to_string(), res, favs })
 }
 
 fn list<'a>(v: &'a Value, key: &str) -> impl Iterator<Item = &'a Value> {
@@ -165,8 +196,14 @@ pub(crate) fn parse_wallhaven(v: &Value) -> (Vec<Picture>, i64) {
             _ => return None,
         };
         let id = text(i, "id");
+        let w = i.get("dimension_x").and_then(Value::as_u64).unwrap_or(0) as u32;
+        let h = i.get("dimension_y").and_then(Value::as_u64).unwrap_or(0) as u32;
+        if !super::keyword::is_landscape((w, h)) {
+            return None;
+        }
+        let favs = i.get("favorites").and_then(Value::as_u64).unwrap_or(0) as u32;
         let plain = id.len() >= 4 && id.chars().all(|c| c.is_ascii_alphanumeric());
-        (plain && text(i, "purity") == "sfw").then(|| picture(format!("wh-{id}-{ext}"), ""))?
+        (plain && text(i, "purity") == "sfw").then(|| picture_meta(format!("wh-{id}-{ext}"), "", (w, h), favs))?
     };
     let pages = v.pointer("/meta/last_page").and_then(Value::as_i64).unwrap_or(1);
     (list(v, "data").filter_map(one).collect(), pages.clamp(1, DAYS))
@@ -205,7 +242,11 @@ pub(crate) fn ratio((w, h): (u32, u32)) -> &'static str {
 
 pub(crate) fn wallhaven_search(kind: &str, query: &str, page: i64, size: (u32, u32)) -> String {
     let (w, h) = (size.0.min(ENOUGH.0), size.1.min(ENOUGH.1));
-    let (q, shape) = (url_encode(query), ratio(size));
+    wallhaven_query(kind, query, page, (w, h), ratio(size))
+}
+
+pub(super) fn wallhaven_query(kind: &str, query: &str, page: i64, (w, h): (u32, u32), shape: &str) -> String {
+    let q = url_encode(query);
     format!("{WALLHAVEN}?q={q}&categories={kind}&purity=100&sorting=favorites&atleast={w}x{h}&ratios={shape}&page={page}")
 }
 
@@ -213,16 +254,34 @@ pub fn fetch(net: &Net, section: Section, day: i64, size: (u32, u32)) -> windows
     WallpaperSourceClient::fetch(net, section, day, size)
 }
 
-pub fn address(id: &str, size: (u32, u32), small: bool) -> Option<String> {
-    WallpaperSourceClient::address(id, size, small)
+pub fn fetch_for(
+    net: &Net,
+    section: Section,
+    keyword: &str,
+    quality: crate::config::WallpaperQuality,
+    day: i64,
+    size: (u32, u32),
+) -> windows::core::Result<Vec<Picture>> {
+    WallpaperSourceClient::fetch_for(net, section, keyword, quality, day, size)
+}
+
+pub fn address(id: &str, (w, h): (u32, u32), small: bool) -> Option<String> {
+    WallpaperSourceClient::address(id, (w, h), small)
 }
 
 pub fn is_picture(bytes: &[u8]) -> bool {
     bytes.len() > 1024 && (bytes.starts_with(&[0xFF, 0xD8, 0xFF]) || bytes.starts_with(b"\x89PNG\r\n\x1a\n"))
 }
 
-pub fn file_name(id: &str, (w, h): (u32, u32)) -> String {
-    format!("{id}_{w}x{h}.jpg")
+pub fn file_name_for(id: &str, (w, h): (u32, u32), max_out: Option<(u32, u32)>) -> String {
+    match max_out {
+        Some((mw, _)) => format!("{id}_{w}x{h}q{mw}.jpg"),
+        None => format!("{id}_{w}x{h}.jpg"),
+    }
+}
+
+pub fn file_name(id: &str, size: (u32, u32)) -> String {
+    file_name_for(id, size, None)
 }
 
 pub fn id_of_file(name: &str) -> Option<&str> {

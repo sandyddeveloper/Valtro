@@ -5,6 +5,7 @@ pub mod bt_bridge;
 pub mod crypto;
 pub mod discovery;
 mod files_view;
+mod live_view;
 pub mod panel;
 pub mod protocol;
 pub mod qr;

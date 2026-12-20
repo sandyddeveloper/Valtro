@@ -3,15 +3,12 @@ Allow paired phones to update your Windows clipboard over LAN	Cho phép điện 
 Already linked — generate a fresh QR to pair another phone	Đã kết nối — tạo mã QR mới để ghép đôi điện thoại khác
 Android & iOS over same Wi-Fi and Bluetooth	Android & iOS qua cùng Wi-Fi và Bluetooth
 Answer	Trả lời
-Audio	Âm thanh
 Auto-open received files	Tự động mở tệp đã nhận
 BT	BT
 Bluetooth settings	Cài đặt Bluetooth
 Bluetooth voice ready	Âm thanh Bluetooth sẵn sàng
 Call active on phone	Cuộc gọi đang diễn ra trên điện thoại
 Call alerts in island	Thông báo cuộc gọi trên đảo
-Clip	Clip
-Clipboard is empty	Khay nhớ tạm trống
 Clipboard sync	Đồng bộ khay nhớ tạm
 Clipboard updated from phone	Đã cập nhật khay nhớ tạm từ điện thoại
 Connect on same Wi-Fi	Kết nối trên cùng Wi-Fi
@@ -20,8 +17,6 @@ Connected: {} ({})	Đã kết nối: {} ({})
 Copy Link	Sao chép liên kết
 DND	DND
 Decline	Từ chối
-Dial	Gọi
-Dialing {} on phone	Đang gọi {} trên điện thoại
 Docs	Tài liệu
 Downloads	Tải xuống
 Incoming call on phone	Cuộc gọi đến trên điện thoại
@@ -32,28 +27,23 @@ Mobile notifications	Thông báo điện thoại
 New QR	QR mới
 Next	Tiếp
 No files on Shelf to send	Không có tệp nào trên kệ để gửi
-No phone connected	Chưa kết nối điện thoại
 No phone connected on Wi-Fi	Không có điện thoại nào kết nối Wi-Fi
 No phone files listed yet	Chưa tải danh sách tệp từ điện thoại
 No phones paired yet — open the Phone tab in the island to scan QR	Chưa ghép đôi điện thoại — mở tab Điện thoại trên đảo để quét QR
 On call · BT voice	Đang gọi · Âm thanh BT
-Open Pair to link your Android or iPhone on same Wi-Fi	Mở Ghép đôi để kết nối Android hoặc iPhone trên cùng Wi-Fi
 Open files pushed from your phone automatically after saving	Tự động mở tệp được gửi từ điện thoại sau khi lưu
-Opened link on phone	Đã mở liên kết trên điện thoại
 Opening {}…	Đang mở {}…
 Pair	Ghép đôi
 Pairing & Bluetooth voice	Ghép đôi & âm thanh Bluetooth
 Pairing link copied	Đã sao chép liên kết ghép đôi
 Phone	Điện thoại
 Phone disconnected	Đã ngắt kết nối điện thoại
-Phone notifications appear here in real time	Thông báo từ điện thoại sẽ hiển thị theo thời gian thực tại đây
 Pop the closed island open for mobile notifications and received files	Bật cửa sổ nổi trên đảo khi có thông báo hoặc tệp từ điện thoại
 Popup banners	Biểu ngữ bật lên
 Push Shelf	Gửi từ kệ
 Received folder	Thư mục đã nhận
 Received from phone	Đã nhận từ điện thoại
 Reply sent	Đã gửi trả lời
-Reply, number, or URL…	Trả lời, số hoặc URL…
 Ring	Đổ chuông
 Same Wi-Fi: {}:{} · Open Settings if needed	Cùng Wi-Fi: {}:{} · Mở Cài đặt nếu cần
 Saved {}	Đã lưu {}
@@ -61,14 +51,12 @@ Scan with Valtro Mobile	Quét bằng Valtro Mobile
 Send	Gửi
 Sending to phone…	Đang gửi tới điện thoại…
 Sending {} file(s) to phone…	Đang gửi {} tệp tới điện thoại…
-Sent clipboard to phone	Đã gửi khay nhớ tạm tới điện thoại
 Sent {} file(s) to phone	Đã gửi {} tệp tới điện thoại
 Shelf	Kệ
 Show incoming call pill with Answer, Decline, and BT audio status	Hiển thị thanh cuộc gọi đến với Trả lời, Từ chối và trạng thái BT
 Show phone alerts in the Phone tab and reply inline	Hiển thị cảnh báo điện thoại trong tab Điện thoại và trả lời trực tiếp
 Tap BT for call audio	Nhấn BT để bật âm thanh cuộc gọi
 Type reply…	Nhập trả lời…
-URL	URL
 Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice	Dùng tab Điện thoại để quét QR; ghép Bluetooth Windows cho âm thanh gọi
 Vol+	Âm+
 Vol-	Âm-
@@ -165,3 +153,73 @@ Checked at {}	Đã kiểm tra lúc {}
 Download and install new releases automatically	Tự động tải xuống và cài đặt bản phát hành mới
 Downloading {}	Đang tải {}
 Downloading {} ({}%)	Đang tải {} ({}%)
+12-hour	12 giờ
+12-hour or 24-hour clock format	Định dạng đồng hồ 12 giờ hoặc 24 giờ
+24-hour	24 giờ
+Time format	Định dạng giờ
+Automatic weather location	Vị trí thời tiết tự động
+Detect your current city automatically for the weather	Tự động phát hiện thành phố hiện tại của bạn cho thời tiết
+Alarm tones and custom sounds for timers and reminders	Âm báo và âm thanh tùy chỉnh cho hẹn giờ và lời nhắc
+Alert volume	Âm lượng báo thức
+Audio files	Tệp âm thanh
+Bell	Chuông
+Break started ({} min)	Nghỉ giải lao ({} phút)
+Chime	Chuông gió
+Chime before calendar events	Phát chuông trước sự kiện lịch
+Choose alert sound	Chọn âm thanh báo thức
+Choose file…	Chọn tệp…
+Custom	Tùy chỉnh
+Custom file: {}	Tệp tùy chỉnh: {}
+Focus complete	Hoàn thành tập trung
+Gentle	Nhẹ nhàng
+Keep ringing until turned off	Tiếp tục reo đến khi tắt
+No custom file selected (.wav, .mp3, .m4a, .flac)	Chưa chọn tệp tùy chỉnh (.wav, .mp3, .m4a, .flac)
+Play a reminder chime 10 minutes before followed calendar events	Phát chuông nhắc 10 phút trước các sự kiện lịch đang theo dõi
+Playback volume for timer, reminder, and custom sounds	Âm lượng phát cho hẹn giờ, lời nhắc và âm thanh tùy chỉnh
+Plays when a countdown timer or focus session finishes	Phát khi hết giờ hẹn giờ hoặc phiên tập trung
+Plays when a scheduled reminder or calendar event is due	Phát khi đến giờ lời nhắc hoặc sự kiện đã lên lịch
+Pulse	Nhịp
+Radar	Radar
+Reminder sound	Âm thanh lời nhắc
+Repeat timer and reminder alarms until you dismiss or snooze them	Lặp lại chuông hẹn giờ và lời nhắc đến khi bạn tắt hoặc báo lại
+Sounds	Âm thanh
+Stop preview	Dừng nghe thử
+Test	Nghe thử
+Timer sound	Âm thanh hẹn giờ
+Turn off	Tắt
+Turn off alarm	Tắt báo thức
+Best up to 8K	Tốt nhất lên tới 8K
+Find	Tìm
+No wallpapers matched this topic	Không tìm thấy hình nền nào cho chủ đề này
+Save up to 8K resolution when available, or fit your screen size	Lưu tối đa 8K khi có sẵn, hoặc vừa kích thước màn hình
+Screen size	Kích thước màn hình
+Topic	Chủ đề
+Type a topic (e.g. avengers)…	Nhập chủ đề (vd: avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers	Nhập chủ đề ở trên (vd: avengers) để tìm hình nền 8K
+Wallpaper resolution	Độ phân giải hình nền
+BT Audio	Âm thanh BT
+Browse Files	Duyệt tệp
+Browse Shared Folder	Duyệt thư mục chia sẻ
+Connect BT	Kết nối BT
+Connect your phone	Kết nối điện thoại
+Instant Safari / Chrome Wi-Fi link	Liên kết Wi-Fi tức thì cho Safari / Chrome
+Pair App QR	QR ứng dụng
+Phone Link	Kết nối Điện thoại
+Pull photos, docs & downloads from phone	Lấy ảnh, tài liệu & tải xuống từ điện thoại
+Push staged files or drag onto Dock	Gửi tệp hoặc kéo thả lên Dock
+Remote & Ring	Điều khiển & Đổ chuông
+Same Wi-Fi	Cùng Wi-Fi
+Send Shelf	Gửi Kệ tệp
+Send Shelf to phone	Gửi Kệ tệp sang điện thoại
+Share via Browser QR	Chia sẻ qua QR trình duyệt
+Transfer & Files	Truyền tải & Tệp
+Wireless Phone Hub	Trung tâm Điện thoại Không dây
+{} indexed in Search & Files	{} tệp đã lập chỉ mục trong Tìm kiếm & Tệp
+Bluetooth Audio	Âm thanh Bluetooth
+Link on Wi-Fi or share via browser	Kết nối Wi-Fi hoặc qua trình duyệt
+Media, Vol & Ring	Nhạc, âm lượng & chuông
+Open Valtro Mobile to scan QR	Mở Valtro Mobile để quét QR
+Phone Shared Folder	Thư mục chia sẻ điện thoại
+Push staged files	Gửi các tệp đang giữ
+Waiting for {} on Wi-Fi…	Đang chờ {} qua Wi-Fi…
+Windows BT settings	Cài đặt BT Windows

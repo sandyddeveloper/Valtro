@@ -22,8 +22,8 @@ use serde::Deserialize;
 
 pub use sections::{
     AiApp, AiCfg, CalendarCfg, ClipboardCfg, LATER_PANELS, MusicCfg, NotificationsCfg, PANELS,
-    PANELS_VERSION, PopupsCfg, PreviewCfg, ScreenshotsCfg, SearchCfg, TaskMgrCfg, TempUnit,
-    WallpapersCfg, WidgetsCfg, with_panel,
+    PANELS_VERSION, PopupsCfg, PreviewCfg, ScreenshotsCfg, SearchCfg, SoundsCfg, TaskMgrCfg, TempUnit,
+    WallpaperQuality, WallpapersCfg, WidgetsCfg, with_panel,
 };
 pub use phone::PhoneCfg;
 pub use bar_style::{AppsLayout, BarStyle, BarStyleSpec};
@@ -37,7 +37,7 @@ pub use taskbar::normalize_status_order;
 pub use theme::{OPACITY_MIN, Theme, ThemeRegistry, WALLPAPER_THEME, set_wallpaper_theme};
 pub use types::{
     AmbientEffect, Backdrop, CLOCK_SIZE_MAX, CLOCK_SIZE_MIN, Dodge, FollowMode, General, Idle, IslandCfg,
-    OpenOn, Rgba, Shape, SortBy,
+    OpenOn, Rgba, Shape, SortBy, TimeFormat,
 };
 
 /// Root application configuration deserialized from `data/config.toml`.
@@ -51,6 +51,7 @@ pub struct Config {
     pub panels: Vec<String>,
     pub panels_version: u32,
     pub popups: PopupsCfg,
+    pub sounds: SoundsCfg,
     pub music: MusicCfg,
     pub calendar: CalendarCfg,
     pub clipboard: ClipboardCfg,
@@ -76,6 +77,7 @@ impl Default for Config {
             panels: PANELS.map(String::from).to_vec(),
             panels_version: 0,
             popups: PopupsCfg::default(),
+            sounds: SoundsCfg::default(),
             music: MusicCfg::default(),
             calendar: CalendarCfg::default(),
             clipboard: ClipboardCfg::default(),
@@ -157,6 +159,9 @@ pub fn parse(text: &str) -> Result<Config, ConfigError> {
         cfg.themes = cfg.themes.iter().map(|(name, t)| (name.clone(), t.with_opacity(percent))).collect();
     }
     cfg.add_later_panels();
+    if !cfg.widgets.place.trim().is_empty() && !text.contains("auto_location") {
+        cfg.widgets.auto_location = false;
+    }
     Ok(cfg)
 }
 

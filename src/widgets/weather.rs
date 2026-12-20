@@ -89,10 +89,10 @@ pub fn fahrenheit(unit: TempUnit, country: &str) -> bool {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-struct Place {
-    name: String,
-    country: String,
-    at: (f64, f64),
+pub(super) struct Place {
+    pub name: String,
+    pub country: String,
+    pub at: (f64, f64),
 }
 
 /// Encapsulates Open-Meteo geocoding and forecast HTTP queries.
@@ -155,9 +155,17 @@ impl WeatherClient {
     }
 
     fn look_up(&self, asked: &str) -> windows::core::Result<Result<Report, Trouble>> {
-        let find = format!("https://geocoding-api.open-meteo.com/v1/search?name={}&count=1&language=en&format=json", url_encode(asked));
-        let Some(found) = self.net.json(&find)? else { return Ok(Err(Trouble::Offline)) };
-        let Some(place) = Self::parse_place(&found) else { return Ok(Err(Trouble::NoSuchPlace)) };
+        let place = if asked.trim().is_empty() {
+            let Some(p) = super::locate::current_place(&self.net)? else {
+                return Ok(Err(Trouble::Offline));
+            };
+            p
+        } else {
+            let find = format!("https://geocoding-api.open-meteo.com/v1/search?name={}&count=1&language=en&format=json", url_encode(asked));
+            let Some(found) = self.net.json(&find)? else { return Ok(Err(Trouble::Offline)) };
+            let Some(p) = Self::parse_place(&found) else { return Ok(Err(Trouble::NoSuchPlace)) };
+            p
+        };
         let (lat, lon) = place.at;
         let url = format!(
             "https://api.open-meteo.com/v1/forecast?latitude={lat:.2}&longitude={lon:.2}\

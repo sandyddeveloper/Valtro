@@ -143,11 +143,15 @@ impl App {
     }
 
     pub(super) fn push_popup(&mut self, k: PopupKind) {
+        self.track_alarm_popup(&k);
         if self.panels.iter().any(|p| p.blocks_distractions()) && k.is_distraction() {
             return;
         }
+        if is_alarm_popup(&k) && !self.paused && self.presence.blocks_island() {
+            self.on_foreground();
+        }
         if !allows_island_action(self.paused, self.presence) || self.size == SizeClass::Expanded {
-            if k.can_wait() {
+            if k.can_wait() || is_alarm_popup(&k) {
                 self.waiting.push(k);
             }
             return;
@@ -168,6 +172,12 @@ impl App {
 
     pub(super) fn show_current_popup(&mut self) {
         let now = Self::now_ms();
+        if self.popups.current(now).is_none()
+            && self.cfg.current.sounds.repeat_until_off
+            && let Some(next) = self.next_ringing_popup()
+        {
+            self.popups.push(next, now, self.cfg.current.popups.duration_ms as u64);
+        }
         let showing = self.popups.current(now).map(PopupKind::size);
         let Some(size) = showing else {
             unsafe {
@@ -216,6 +226,8 @@ pub(super) fn tab_on_open(popup: Option<&PopupKind>, ids: &[PanelId], active: us
     match popup {
         Some(PopupKind::Notification { .. }) => ids.iter().position(|i| *i == PanelId::Notifications).unwrap_or(active),
         Some(PopupKind::MobileCall { .. } | PopupKind::MobileNotif { .. }) => ids.iter().position(|i| *i == PanelId::Phone).unwrap_or(active),
+        Some(PopupKind::Timer { .. }) => ids.iter().position(|i| *i == PanelId::Widgets).unwrap_or(active),
+        Some(PopupKind::Reminder { .. }) => ids.iter().position(|i| *i == PanelId::Calendar).unwrap_or(active),
         _ => active,
     }
 }
@@ -225,4 +237,20 @@ pub(super) fn app_of_popup(popup: Option<&PopupKind>) -> Option<&str> {
         Some(PopupKind::Notification { aumid, .. }) if !aumid.is_empty() => Some(aumid),
         _ => None,
     }
+}
+
+pub(super) fn is_alarm_popup(popup: &PopupKind) -> bool {
+    matches!(popup, PopupKind::Timer { .. } | PopupKind::Reminder { .. })
+}
+
+pub(super) fn popup_clickable(popup: Option<&PopupKind>) -> bool {
+    app_of_popup(popup).is_some()
+        || matches!(
+            popup,
+            Some(PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::MobileCall { .. } | PopupKind::MobileNotif { .. } | PopupKind::MobileFile { .. })
+        )
+}
+
+pub(super) fn popup_holds_buttons(popup: Option<&PopupKind>) -> bool {
+    matches!(popup, Some(PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::MobileCall { .. }))
 }
