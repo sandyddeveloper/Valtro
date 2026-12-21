@@ -2,8 +2,10 @@
 //! in real time, verified, fetched with live progress, and installed cleanly.
 //! The copy from the Microsoft Store does none of this: the Store updates it.
 
+mod apply;
 mod github;
 pub mod offer;
+mod state;
 
 use std::cell::RefCell;
 use std::path::PathBuf;
@@ -12,12 +14,12 @@ use std::time::Duration;
 
 use windows::Win32::System::SystemInformation::GetLocalTime;
 
+pub use apply::{Finished, finish, install};
+pub(crate) use apply::record_setup_error;
 use crate::config::data_dir;
 use crate::events::{AppEvent, EventSender};
-use crate::i18n::tr;
 use crate::log;
 use crate::net::{self, Net};
-use crate::setup::install;
 use crate::store::STORE;
 use crate::window::tray::TrayCommand;
 use offer::{Found, Offer};
@@ -29,8 +31,8 @@ pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
 const CUSTOM_FEED: Option<&str> = option_env!("VALTRO_FEED");
 const SETUP: &str = "Valtro-Setup.exe";
 const EVERY: Duration = Duration::from_secs(60);
-/// Wait briefly after sign-in/boot so networking is settled before first real-time check.
-const FIRST: Duration = Duration::from_secs(3);
+/// Wait after sign-in/boot so networking and desktop settle before first real-time check.
+const FIRST: Duration = Duration::from_secs(20);
 
 #[derive(Clone, Debug, PartialEq, Default)]
 pub enum Status {
@@ -66,9 +68,15 @@ pub fn last_checked() -> Option<String> {
     LAST_CHECK.with_borrow(Clone::clone)
 }
 
-/// Returns true if auto-update hasn't already attempted `version` during this session.
-pub fn should_auto_install(version: &str) -> bool {
-    AUTO_TRIED.with_borrow(|v| v.as_deref() != Some(version))
+/// True when auto-update should try `offer` (not tried this session and not blocked on disk).
+pub fn should_auto_install(offer: &Offer) -> bool {
+    let tried = AUTO_TRIED.with_borrow(|v| v.as_deref() == Some(offer.version.as_str()));
+    !tried && !state::is_blocked(&folder(), offer)
+}
+
+/// True when `offer` already failed or matched the running app on disk.
+pub fn is_blocked(offer: &Offer) -> bool {
+    state::is_blocked(&folder(), offer)
 }
 
 /// Records that auto-update has attempted installing `version` in this session.
@@ -191,7 +199,7 @@ fn look(ready: &Option<Offer>, tx: &EventSender) -> Result<Status, String> {
         Found::Refused => return Err("the release couldn't be verified".into()),
         Found::Newer(o) => o,
     };
-    if ready.as_ref() == Some(&offer) && fetched(&offer).is_some() {
+    if (ready.as_ref() == Some(&offer) || !offer.sha256().is_empty()) && fetched(&offer).is_some() {
         return Ok(Status::Ready(offer));
     }
     let fallback_url = CUSTOM_FEED.map(|f| format!("{f}{SETUP}"));
@@ -201,64 +209,6 @@ fn look(ready: &Option<Offer>, tx: &EventSender) -> Result<Status, String> {
         .and_then(|_| std::fs::write(folder().join(SETUP), file))
         .map_err(|e| e.to_string())?;
     Ok(Status::Ready(offer))
-}
-
-/// Starts the fetched setup; it waits for this program to end, takes its
-/// place and starts it again.
-pub fn install() -> Result<(), String> {
-    let Status::Ready(offer) = status() else { return Err(tr("There is no update").into()) };
-    // Once more: it has been lying there.
-    let Some(file) = fetched(&offer) else {
-        check_now();
-        return Err(tr("The update is being fetched again").into());
-    };
-    // Outside our folder, which it works on.
-    let setup = std::env::temp_dir().join(SETUP);
-    std::fs::write(&setup, file).map_err(|e| e.to_string())?;
-    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let dir = exe.parent().ok_or("no folder")?;
-    let from = folder().join("from.txt");
-    let _ = std::fs::write(&from, env!("CARGO_PKG_VERSION"));
-    install::start_setup(&setup, crate::setup::UPDATE, dir).inspect_err(|_| {
-        // Nothing was tried, so the next start has nothing to report.
-        let _ = std::fs::remove_file(&from);
-    })
-}
-
-#[derive(Debug, PartialEq)]
-pub enum Finished {
-    /// This is the new version.
-    New,
-    /// The old one had to be started again.
-    Not,
-}
-
-fn how_it_went(from: &str) -> Finished {
-    if from.trim() == env!("CARGO_PKG_VERSION") { Finished::Not } else { Finished::New }
-}
-
-/// At the start: tidies up after an update; None: there was none.
-pub fn finish() -> Option<Finished> {
-    if STORE {
-        return None;
-    }
-    if let Some(app) = data_dir().parent() {
-        install::tidy(app);
-    }
-    let dir = folder();
-    let from = std::fs::read_to_string(dir.join("from.txt")).ok()?;
-    net::spawn("update-tidy", move || {
-        // The setup that started us is about to end.
-        for _ in 0..20 {
-            let setup = std::env::temp_dir().join(SETUP);
-            if (!setup.exists() || std::fs::remove_file(&setup).is_ok()) && std::fs::remove_dir_all(&dir).is_ok() {
-                return;
-            }
-            std::thread::sleep(Duration::from_millis(500));
-        }
-        log::debug("update: its folder is still in use");
-    });
-    Some(how_it_went(&from))
 }
 
 #[cfg(test)]
@@ -278,12 +228,6 @@ mod tests {
         assert_eq!(after(None, &Some(o.clone())), Status::Ready(o.clone()));
         assert_eq!(after(Some(Status::Latest), &None), Status::Latest);
         assert_eq!(after(Some(Status::Ready(o.clone())), &None), Status::Ready(o));
-    }
-
-    #[test]
-    fn the_same_version_again_means_it_didnt_work() {
-        assert_eq!(how_it_went(concat!(env!("CARGO_PKG_VERSION"), "\r\n")), Finished::Not);
-        assert_eq!(how_it_went("0.0.1"), Finished::New);
     }
 
     #[test]

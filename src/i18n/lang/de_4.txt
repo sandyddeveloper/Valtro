@@ -223,3 +223,6 @@ Phone Shared Folder	Geteilter Telefonordner
 Push staged files	Dateien von der Ablage senden
 Waiting for {} on Wi-Fi…	Warte auf {} im WLAN…
 Windows BT settings	Windows-BT-Einstellungen
+Update failed	Update fehlgeschlagen
+Release {} matches this app already.	Version {} entspricht bereits dieser App.
+Release {} still reports version {}.	Version {} meldet weiterhin Version {}.

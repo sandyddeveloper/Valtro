@@ -71,7 +71,7 @@ pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
     }
     let theme = p.theme.clone();
     let is_alarm = matches!(k, PopupKind::Timer { .. } | PopupKind::Reminder { .. });
-    let accent = if matches!(k, PopupKind::Error(_)) || is_alarm { Rgba(0xFF, 0x6B, 0x6B, 0xFF) } else { theme.accent };
+    let accent = if matches!(k, PopupKind::Error(_) | PopupKind::UpdateError(_)) || is_alarm { Rgba(0xFF, 0x6B, 0x6B, 0xFF) } else { theme.accent };
     let tile = RectF { x: r.x + 12.0, y: r.y + (r.h - 40.0) / 2.0, w: 40.0, h: 40.0 };
     let app = match k {
         PopupKind::Notification { aumid, .. } => crate::ui::app_icons::get(aumid),

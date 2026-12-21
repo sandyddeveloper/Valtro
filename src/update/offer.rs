@@ -118,6 +118,16 @@ impl Offer {
         self.url.as_deref()
     }
 
+    /// Expected setup byte size from the release feed.
+    pub(super) fn size(&self) -> u64 {
+        self.size
+    }
+
+    /// Expected lowercase hex SHA-256 digest when published by the release feed.
+    pub(super) fn sha256(&self) -> &str {
+        &self.sha256
+    }
+
     /// `file` is the very setup file the offer is about.
     pub fn matches(&self, file: &[u8]) -> bool {
         if file.len() as u64 != self.size {

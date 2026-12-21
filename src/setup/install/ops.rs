@@ -1,8 +1,12 @@
 //! Windows registry Apps & Features registration, Start Menu shortcut, and file uninstallation helpers.
 
 use std::io;
+use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
+
+const DETACHED_PROCESS: u32 = 0x0000_0008;
+const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
 
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance, IPersistFile};
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, REG_DWORD, REG_SZ, RegDeleteTreeW, RegSetKeyValueW};
@@ -10,7 +14,7 @@ use windows::Win32::UI::Shell::{FOLDERID_Programs, IShellLinkW, ShellLink};
 use windows::core::{HSTRING, Interface, w};
 
 use super::super::identity;
-use super::{APPS_KEY, EXE, NEW, OLD, known, patiently, quit_running, start, this_as};
+use super::{APPS_KEY, EXE, NEW, OLD, known, patiently, quit_in, start, this_as};
 use crate::i18n::{tr, trf};
 use crate::log;
 
@@ -68,7 +72,17 @@ pub fn leave_and_uninstall() -> Result<(), String> {
 /// Starts the setup `exe` from its own folder, to do `what` with `dir`.
 pub fn start_setup(exe: &Path, what: &str, dir: &Path) -> Result<(), String> {
     let home = exe.parent().ok_or("no folder")?;
-    Command::new(exe).arg(what).arg(dir).current_dir(home).spawn().map(|_| ()).map_err(|e| e.to_string())
+    Command::new(exe)
+        .arg(what)
+        .arg(dir)
+        .current_dir(home)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .creation_flags(DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP)
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| e.to_string())
 }
 
 /// Takes everything back; settings and history only if `data`.
@@ -76,7 +90,7 @@ pub fn uninstall(dir: &Path, data: bool) -> Result<(), String> {
     if !dir.join(EXE).is_file() {
         return Err(tr("Valtro isn't in that folder any more").into());
     }
-    quit_running()?;
+    quit_in(dir)?;
     // All or nothing: its watchdog, or a scanner, can still hold it.
     if let Err(e) = patiently(|| free(&dir.join(EXE))) {
         let _ = start(dir);

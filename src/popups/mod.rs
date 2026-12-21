@@ -28,6 +28,7 @@ pub enum PopupKind {
     BluetoothGone { name: String },
     Wifi { name: String, connected: bool },
     Error(String),
+    UpdateError(String),
     Timer { minutes: u32 },
     Reminder { what: String, when: String },
     Notification { app: String, title: String, aumid: String },
@@ -46,7 +47,7 @@ const CALL_MS: u64 = 25_000;
 impl PopupKind {
     fn duration(&self, configured: u64) -> u64 {
         match self {
-            PopupKind::Error(_) => ERROR_MS,
+            PopupKind::Error(_) | PopupKind::UpdateError(_) => ERROR_MS,
             PopupKind::Timer { .. } => TIMER_MS,
             PopupKind::Reminder { .. } => REMINDER_MS,
             PopupKind::MobileCall { active: false, .. } => CALL_MS,
@@ -194,6 +195,7 @@ pub fn popup_content(k: &PopupKind) -> PopupContent {
             ('\u{E701}', name.clone(), word.into(), None)
         }
         PopupKind::Error(msg) => ('\u{E783}', tr("Settings error").into(), msg.clone(), None),
+        PopupKind::UpdateError(msg) => ('\u{E783}', tr("Update failed").into(), msg.clone(), None),
         PopupKind::Timer { minutes } => ('\u{E916}', tr("Time's up").into(), trf("Your {} minute timer", &[minutes]), None),
         PopupKind::Reminder { what, when } => ('\u{E787}', what.clone(), when.clone(), None),
         PopupKind::Notification { app, title, .. } => ('\u{EA8F}', app.clone(), title.clone(), None),

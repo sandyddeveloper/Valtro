@@ -223,3 +223,6 @@ Phone Shared Folder	Carpeta compartida del móvil
 Push staged files	Enviar archivos del estante
 Waiting for {} on Wi-Fi…	Esperando a {} en Wi-Fi…
 Windows BT settings	Ajustes BT de Windows
+Update failed	Error al actualizar
+Release {} matches this app already.	La versión {} ya coincide con esta aplicación.
+Release {} still reports version {}.	La versión {} sigue informando la versión {}.

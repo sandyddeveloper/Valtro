@@ -216,13 +216,13 @@ impl App {
     pub(super) fn install_update(&mut self) {
         match update::install() {
             Ok(()) => self.quit(),
-            Err(e) => self.push_popup(PopupKind::Error(e)),
+            Err(e) => self.push_popup(PopupKind::UpdateError(e)),
         }
     }
 
     pub(super) fn on_update(&mut self, s: Status) {
         let ready = match &s {
-            Status::Ready(o) => Some(o.version.clone()),
+            Status::Ready(o) if !update::is_blocked(o) => Some(o.version.clone()),
             _ => None,
         };
         if update::note(s) && !self.try_auto_install()
@@ -240,11 +240,14 @@ impl App {
             return false;
         }
         let Status::Ready(offer) = update::status() else { return false };
-        if !update::should_auto_install(&offer.version) {
+        if !update::should_auto_install(&offer) {
             return false;
         }
         update::mark_auto_attempted(&offer.version);
-        self.install_update();
+        match update::install() {
+            Ok(()) => self.quit(),
+            Err(e) => crate::log::debug(&format!("auto-update skipped: {e}")),
+        }
         true
     }
 

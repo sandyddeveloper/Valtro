@@ -223,3 +223,6 @@ Phone Shared Folder	手机共享文件夹
 Push staged files	发送暂存文件
 Waiting for {} on Wi-Fi…	正在 Wi-Fi 上等待 {}…
 Windows BT settings	Windows 蓝牙设置
+Update failed	更新失败
+Release {} matches this app already.	版本 {} 已与此应用一致。
+Release {} still reports version {}.	版本 {} 仍报告版本号 {}。

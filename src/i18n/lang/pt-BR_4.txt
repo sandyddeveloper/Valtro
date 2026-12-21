@@ -223,3 +223,6 @@ Phone Shared Folder	Pasta compartilhada do celular
 Push staged files	Enviar arquivos da estante
 Waiting for {} on Wi-Fi…	Aguardando {} no Wi-Fi…
 Windows BT settings	Bluetooth do Windows
+Update failed	Falha na atualização
+Release {} matches this app already.	A versão {} já corresponde a este aplicativo.
+Release {} still reports version {}.	A versão {} ainda informa a versão {}.

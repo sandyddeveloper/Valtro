@@ -223,3 +223,6 @@ Phone Shared Folder	Thư mục chia sẻ điện thoại
 Push staged files	Gửi các tệp đang giữ
 Waiting for {} on Wi-Fi…	Đang chờ {} qua Wi-Fi…
 Windows BT settings	Cài đặt BT Windows
+Update failed	Cập nhật thất bại
+Release {} matches this app already.	Bản phát hành {} đã khớp với ứng dụng này.
+Release {} still reports version {}.	Bản phát hành {} vẫn báo phiên bản {}.

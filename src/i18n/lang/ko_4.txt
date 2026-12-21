@@ -223,3 +223,6 @@ Phone Shared Folder	휴대폰 공유 폴더
 Push staged files	선반 파일 전송
 Waiting for {} on Wi-Fi…	Wi-Fi에서 {} 대기 중…
 Windows BT settings	Windows BT 설정
+Update failed	업데이트 실패
+Release {} matches this app already.	릴리스 {}은(는) 이미 이 앱과 일치합니다.
+Release {} still reports version {}.	릴리스 {}이(가) 여전히 버전 {}을(를) 보고합니다.

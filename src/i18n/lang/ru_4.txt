@@ -223,3 +223,6 @@ Phone Shared Folder	Общая папка телефона
 Push staged files	Отправить файлы с полки
 Waiting for {} on Wi-Fi…	Ожидание {} в Wi-Fi…
 Windows BT settings	Настройки BT Windows
+Update failed	Ошибка обновления
+Release {} matches this app already.	Выпуск {} уже совпадает с этим приложением.
+Release {} still reports version {}.	Выпуск {} по-прежнему сообщает версию {}.

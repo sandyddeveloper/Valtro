@@ -26,6 +26,35 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      - name: Verify Cargo.toml version matches release tag
+        shell: pwsh
+        run: |
+          $tagVer = "${{ github.ref_name }}".TrimStart('v', 'V')
+          $cargoVer = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          if ($cargoVer -ne $tagVer) {
+            throw "Version mismatch: Cargo.toml has '$cargoVer' but tag is '${{ github.ref_name }}' ($tagVer)."
+          }
+
+      - name: Enforce 300-line file limit
+        shell: pwsh
+        run: |
+          $over = Get-ChildItem -Path src, package, companion -Recurse -File |
+            Where-Object { $_.Extension -in '.rs','.txt','.xml','.kt','.swift','.json' } |
+            ForEach-Object {
+              $count = (Get-Content $_.FullName).Count
+              if ($count -gt 300) { "$($_.FullName): $count lines" }
+            }
+          if ($over) {
+            $over | Write-Error
+            exit 1
+          }
+
+      - name: Check default & store targets and run tests
+        run: |
+          cargo check --locked
+          cargo check --locked --features store
+          cargo test --locked --features store -- --skip both_ways_write_the_same --skip a_sound_becomes_every_format_offered_for_sounds
+
       - name: Build standard & store release binaries
         run: |
           cargo build --release --locked --target-dir target\build

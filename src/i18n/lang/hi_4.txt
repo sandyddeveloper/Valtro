@@ -223,3 +223,6 @@ Phone Shared Folder	फ़ोन का साझा फ़ोल्डर
 Push staged files	तैयार फ़ाइलें भेजें
 Waiting for {} on Wi-Fi…	वाई-फ़ाई पर {} की प्रतीक्षा…
 Windows BT settings	Windows BT सेटिंग्स
+Update failed	अपडेट विफल रहा
+Release {} matches this app already.	रिलीज़ {} पहले से इस ऐप से मेल खाती है।
+Release {} still reports version {}.	रिलीज़ {} अभी भी संस्करण {} दिखाती है।

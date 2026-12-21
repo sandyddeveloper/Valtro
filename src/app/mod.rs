@@ -202,7 +202,9 @@ impl App {
         app.sync_ambient_weather();
         match update::finish() {
             Some(Finished::New) => app.note(GLYPH_UPDATE, crate::i18n::tr("Updated"), &crate::i18n::trf("This is Valtro {}", &[&env!("CARGO_PKG_VERSION")])),
-            Some(Finished::Not) => app.push_popup(PopupKind::Error(crate::i18n::tr("The update couldn't be put in place. Nothing has changed.").into())),
+            Some(Finished::Not(reason)) => app.push_popup(PopupKind::UpdateError(
+                reason.unwrap_or_else(|| crate::i18n::tr("The update couldn't be put in place. Nothing has changed.").into()),
+            )),
             None => {}
         }
         Ok(app)

@@ -223,3 +223,6 @@ Phone Shared Folder	Telefon Paylaşılan Klasörü
 Push staged files	Raftaki dosyaları gönder
 Waiting for {} on Wi-Fi…	Wi-Fi üzerinde {} bekleniyor…
 Windows BT settings	Windows BT ayarları
+Update failed	Güncelleme başarısız
+Release {} matches this app already.	Sürüm {} zaten bu uygulamayla eşleşiyor.
+Release {} still reports version {}.	Sürüm {} hâlâ {} sürümünü bildiriyor.

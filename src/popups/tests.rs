@@ -95,6 +95,10 @@ fn error_and_bluetooth_durations() {
     let mut q = PopupQueue::default();
     q.push(PopupKind::Error("bad".into()), 0, 1500);
     assert!(q.current(4999).is_some() && q.current(5001).is_none());
+    let u = PopupKind::UpdateError("same".into());
+    assert_eq!(popup_content(&u).title, "Update failed");
+    q.push(u, 0, 1500);
+    assert!(q.current(4999).is_some() && q.current(5001).is_none());
     let mut qb = PopupQueue::default();
     qb.push(PopupKind::Bluetooth { name: "Buds".into(), battery: Some(80) }, 0, 1500);
     assert!(qb.current(2999).is_some() && qb.current(3001).is_none());

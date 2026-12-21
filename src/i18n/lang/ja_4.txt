@@ -223,3 +223,6 @@ Phone Shared Folder	スマホ共有フォルダ
 Push staged files	一時トレイのファイルを送信
 Waiting for {} on Wi-Fi…	Wi-Fi で {} を待機中…
 Windows BT settings	Windows BT 設定
+Update failed	更新に失敗しました
+Release {} matches this app already.	リリース {} はすでにこのアプリと一致しています。
+Release {} still reports version {}.	リリース {} は引き続きバージョン {} を報告しています。

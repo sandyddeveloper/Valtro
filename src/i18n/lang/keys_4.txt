@@ -220,3 +220,6 @@ Phone Shared Folder
 Push staged files
 Waiting for {} on Wi-Fi…
 Windows BT settings
+Update failed
+Release {} matches this app already.
+Release {} still reports version {}.

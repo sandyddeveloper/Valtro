@@ -223,3 +223,6 @@ Phone Shared Folder	תיקייה משותפת בטלפון
 Push staged files	שלח קבצים מוכנים
 Waiting for {} on Wi-Fi…	ממתין ל-{} ב-Wi-Fi…
 Windows BT settings	הגדרות Bluetooth של Windows
+Update failed	העדכון נכשל
+Release {} matches this app already.	גרסה {} כבר תואמת ליישום זה.
+Release {} still reports version {}.	גרסה {} עדיין מדווחת על גרסה {}.

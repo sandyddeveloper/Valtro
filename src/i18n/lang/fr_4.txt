@@ -223,3 +223,6 @@ Phone Shared Folder	Dossier partagé du téléphone
 Push staged files	Envoyer les fichiers préparés
 Waiting for {} on Wi-Fi…	En attente de {} sur Wi-Fi…
 Windows BT settings	Paramètres BT Windows
+Update failed	Échec de la mise à jour
+Release {} matches this app already.	La version {} correspond déjà à cette application.
+Release {} still reports version {}.	La version {} indique toujours la version {}.
