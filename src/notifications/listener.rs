@@ -17,6 +17,7 @@ use windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName;
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
 
 use super::store::NotifItem;
+use super::toast_xml;
 use crate::events::{AppEvent, EventSender};
 use crate::log;
 
@@ -184,26 +185,69 @@ fn read_all(l: &UserNotificationListener) -> windows::core::Result<Vec<NotifItem
     Ok(out)
 }
 
+fn split_attribution(lines: &[String]) -> (String, String, String) {
+    let clean: Vec<&str> = lines.iter().map(|l| l.trim()).filter(|l| !l.is_empty()).collect();
+    if clean.is_empty() {
+        return (String::new(), String::new(), String::new());
+    }
+    let title = clean[0].to_string();
+    let rest = &clean[1..];
+    if rest.len() >= 2 && looks_like_domain(rest[rest.len() - 1]) {
+        return (title, rest[..rest.len() - 1].join("\n"), rest[rest.len() - 1].to_string());
+    }
+    (title, rest.join("\n"), String::new())
+}
+
+fn looks_like_domain(s: &str) -> bool {
+    !s.contains(' ') && s.contains('.') && s.len() <= 64 && s.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | ':' | '/'))
+}
+
 fn to_item(n: &UserNotification) -> windows::core::Result<NotifItem> {
     let info = n.AppInfo()?;
     let app = info.DisplayInfo().and_then(|d| d.DisplayName()).map(|s| s.to_string_lossy()).unwrap_or_default();
     let aumid = info.AppUserModelId().map(|s| s.to_string_lossy()).unwrap_or_default();
-    let lines: Vec<String> = n
-        .Notification()?
-        .Visual()?
-        .GetBinding(&KnownNotificationBindings::ToastGeneric()?)
-        .and_then(|b| b.GetTextElements())
-        .map(|els| els.into_iter().filter_map(|t| t.Text().ok()).map(|s| s.to_string_lossy()).collect())
-        .unwrap_or_default();
-    let (title, body) = split_text(&lines);
+    // Note: in `windows` 0.101, `UserNotification.Notification()` exposes only `Visual`
+    // (`NotificationBinding` text + hints), not raw `Data::Xml::Dom::XmlDocument` XML.
+    let binding = n.Notification()?.Visual()?.GetBinding(&KnownNotificationBindings::ToastGeneric()?).ok();
+    let (mut lines, mut hero_uri, mut logo_uri, mut xml_actions, mut hint_attr) = (Vec::new(), None, None, Vec::new(), String::new());
+    if let Some(b) = &binding {
+        if let Ok(hints) = b.Hints() {
+            for pair in hints {
+                let (Ok(k), Ok(v)) = (pair.Key(), pair.Value()) else { continue };
+                let (ks, vs) = (k.to_string_lossy().to_ascii_lowercase(), v.to_string_lossy());
+                if vs.contains("<toast") || vs.contains("<visual") {
+                    let p = toast_xml::parse_toast_xml(&vs);
+                    hero_uri = hero_uri.or(p.hero_uri);
+                    logo_uri = logo_uri.or(p.logo_uri);
+                    xml_actions.extend(p.actions.into_iter().map(|a| a.content));
+                } else if (ks.contains("hero") || ks == "image") && hero_uri.is_none() && !vs.trim().is_empty() {
+                    hero_uri = Some(vs);
+                } else if ks.contains("logo") && logo_uri.is_none() && !vs.trim().is_empty() {
+                    logo_uri = Some(vs);
+                }
+            }
+        }
+        if let Ok(els) = b.GetTextElements() {
+            for t in els {
+                let Ok(txt) = t.Text() else { continue };
+                let s = txt.to_string_lossy();
+                let is_attr = t.Hints().ok().and_then(|h| h.Lookup(&windows::core::HSTRING::from("placement")).ok())
+                    .is_some_and(|p| p.to_string_lossy().eq_ignore_ascii_case("attribution"));
+                if is_attr && hint_attr.is_empty() && !s.trim().is_empty() { hint_attr = s.trim().into(); } else { lines.push(s); }
+            }
+        }
+    }
+    let (title, body, split_attr) = split_attribution(&lines);
+    let attribution = if !hint_attr.is_empty() { hint_attr } else { split_attr };
     let at_ms = winrt_time_to_unix_ms(n.CreationTime()?.universal_time);
-    Ok(NotifItem { id: n.Id()?, aumid, app, title, body, at_ms })
+    let actions = if !xml_actions.is_empty() { xml_actions } else { toast_xml::build_default_actions(&app, &title, &body, &attribution) };
+    Ok(NotifItem { id: n.Id()?, aumid, app, title, body, at_ms, attribution, hero_uri, logo_uri, actions })
 }
 
 fn digest(items: &[NotifItem]) -> u64 {
     let mut h = DefaultHasher::new();
     for i in items {
-        (i.id, &i.title, &i.body).hash(&mut h);
+        (i.id, &i.title, &i.body, &i.attribution, &i.hero_uri, &i.logo_uri, &i.actions).hash(&mut h);
     }
     h.finish().max(1)
 }

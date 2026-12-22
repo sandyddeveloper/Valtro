@@ -100,7 +100,6 @@ Pause in games, video & calls	Пауза в играх, видео и звонк
 Paused while in fullscreen / call	Пауза во время полного экрана / звонка
 Paused · Turn on in Settings → Sidebar & Live	Пауза · Включите в Настройках → Боковая панель
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Компактные котировки или счёт на закрытой панели
-Pinned Todo ({})	Закреплённые задачи ({})
 Pinned note on pill	Закреплённая заметка на панели
 Popup and chime when plugged in and reaching 80% or 100%	Уведомление и звук при зарядке до 80% или 100%
 Press Refresh or add tickers in [markets]	Нажмите «Обновить» или добавьте тикеры в [markets]
@@ -144,3 +143,66 @@ Wi-Fi reconnected	Wi-Fi переподключён
 Widget wheel	Колесо виджетов
 Windows didn't reconnect Wi-Fi	Windows не удалось переподключить Wi-Fi
 {} words · {} lines	{} слов · {} строк
+Dismiss	Скрыть
+Floating glass toasts	Плавающие стеклянные уведомления
+Hide native Win 10/11 banners and restore them when turned off	Скрывает баннеры Win 10/11 и восстанавливает при выключении
+History	История
+History items to keep	Хранить записей в истории
+How many glass cards show at once in the bottom-right corner	Сколько карточек показывать справа внизу
+Keep notification history	Сохранять историю уведомлений
+Max stacked toasts	Максимум уведомлений в стопке
+No notification history	История уведомлений пуста
+Oldest items are pruned automatically beyond this count	Старые записи удаляются автоматически сверх лимита
+Past notifications stay saved here until cleared	Прошлые уведомления хранятся здесь до очистки
+Pause in fullscreen	Пауза в полноэкранном режиме
+Replace Windows banners	Заменить баннеры Windows
+Save arrived notifications locally so you can review or clear them	Локально сохраняет уведомления для просмотра и очистки
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	Секунд до скрытия (0 — не скрывать; пауза при наведении)
+Show Valtro's Option B corner glass cards instead of pill popups	Показывать стеклянные карточки в углу вместо всплывающей пилюли
+Suppress transient toast cards while gaming or watching fullscreen video	Скрывать всплывающие карточки в играх и полноэкранном видео
+Toast visible duration	Время показа уведомления
+Amavasai & Pournami	Амавасья и Пурнима
+Australia	Австралия
+Auto uses your Windows country; pick a region for government holidays	Авто берёт страну Windows; выберите регион для праздников
+Canada	Канада
+Highlight Sundays and regional public holidays in red	Выделять воскресенья и госпраздники красным цветом
+Holiday region	Регион праздников
+India	Индия
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	Отмечать новолуние (Амавасья) и полнолуние (Пурнима)
+Show Valentine's Day, Women's Day, Mother's Day and regional days	Показывать День святого Валентина, 8 Марта, День матери и другие даты
+Singapore	Сингапур
+Special & observance days	Особые и памятные дни
+Sunday · Holiday	Воскресенье · Выходной
+Sundays & government holidays	Воскресенья и госпраздники
+UK	Великобритания
+United States	США
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

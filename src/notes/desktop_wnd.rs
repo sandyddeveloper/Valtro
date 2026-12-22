@@ -8,8 +8,9 @@ use windows::Win32::System::SystemInformation::GetTickCount64;
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VIRTUAL_KEY, VK_LBUTTON, VK_RBUTTON};
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, GetCursorPos, IDC_ARROW, KillTimer, LoadCursorW, RegisterClassExW,
-    WA_INACTIVE, WM_ACTIVATE, WM_CHAR, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEWHEEL, WM_TIMER,
-    WNDCLASSEXW, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
+    WA_INACTIVE, WM_ACTIVATE, WM_CAPTURECHANGED, WM_CHAR, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP,
+    WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_TIMER, WNDCLASSEXW, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW,
+    WS_EX_TOPMOST, WS_POPUP,
 };
 use windows::core::{PCWSTR, Result, w};
 
@@ -43,13 +44,18 @@ pub(super) unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, l
     HOST.with(|cell| {
         if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() && h.hwnd == hwnd {
             match msg {
-                WM_LBUTTONDOWN => { h.handle_click(lp); return LRESULT(0); }
-                WM_LBUTTONUP => return LRESULT(0),
+                WM_LBUTTONDOWN => { h.on_pointer_down(lp); return LRESULT(0); }
+                WM_MOUSEMOVE => { h.on_pointer_move(lp); return LRESULT(0); }
+                WM_LBUTTONUP => { h.on_pointer_up(lp); return LRESULT(0); }
+                WM_CAPTURECHANGED => {
+                    if let Some(d) = h.card_drag.take() && d.active { h.redraw(); }
+                    return LRESULT(0);
+                }
                 WM_ACTIVATE if (wp.0 & 0xFFFF) as u32 == WA_INACTIVE && h.phase == Phase::Open && unsafe { GetTickCount64() }.saturating_sub(h.opened_ms) > 120 => {
                     h.close_modal();
                     return LRESULT(0);
                 }
-                WM_TIMER if wp.0 == TIMER_EXT_WATCH && h.phase == Phase::Open => {
+                WM_TIMER if wp.0 == TIMER_EXT_WATCH && h.phase == Phase::Open && h.card_drag.is_none() => {
                     let mut pt = POINT::default();
                     let raw = unsafe { (GetAsyncKeyState(i32::from(VK_LBUTTON.0)) | GetAsyncKeyState(i32::from(VK_RBUTTON.0))) as u16 };
                     let held = (raw & 0x8000) != 0;

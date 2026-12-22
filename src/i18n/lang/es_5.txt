@@ -100,7 +100,6 @@ Pause in games, video & calls	Pausar en juegos, vídeos y llamadas
 Paused while in fullscreen / call	Pausado en pantalla completa / llamada
 Paused · Turn on in Settings → Sidebar & Live	Pausado · Activa en Ajustes → Barra lateral
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Fija divisas, cripto, acciones o marcadores en la píldora
-Pinned Todo ({})	Tareas fijadas ({})
 Pinned note on pill	Nota fijada en píldora
 Popup and chime when plugged in and reaching 80% or 100%	Aviso y sonido al cargar al 80% o 100%
 Press Refresh or add tickers in [markets]	Pulsa Actualizar o añade símbolos en [markets]
@@ -144,3 +143,66 @@ Wi-Fi reconnected	Wi-Fi reconectado
 Widget wheel	Rueda de widgets
 Windows didn't reconnect Wi-Fi	Windows no reconectó el Wi-Fi
 {} words · {} lines	{} palabras · {} líneas
+Dismiss	Descartar
+Floating glass toasts	Avisos flotantes de cristal
+Hide native Win 10/11 banners and restore them when turned off	Oculta los banners nativos de Win 10/11 y los restaura al desactivar
+History	Historial
+History items to keep	Elementos del historial a guardar
+How many glass cards show at once in the bottom-right corner	Cuántas tarjetas de cristal se muestran abajo a la derecha
+Keep notification history	Guardar historial de notificaciones
+Max stacked toasts	Máximo de avisos apilados
+No notification history	Sin historial de notificaciones
+Oldest items are pruned automatically beyond this count	Los más antiguos se eliminan automáticamente al superar este límite
+Past notifications stay saved here until cleared	Las notificaciones pasadas permanecen aquí hasta borrarlas
+Pause in fullscreen	Pausar en pantalla completa
+Replace Windows banners	Reemplazar banners de Windows
+Save arrived notifications locally so you can review or clear them	Guarda las notificaciones localmente para revisarlas o borrarlas
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	Segundos antes de ocultarse (0 permanece; pausa al pasar el cursor)
+Show Valtro's Option B corner glass cards instead of pill popups	Muestra las tarjetas de cristal en la esquina en vez de la píldora
+Suppress transient toast cards while gaming or watching fullscreen video	Oculta los avisos temporales durante juegos o vídeo a pantalla completa
+Toast visible duration	Duración visible del aviso
+Amavasai & Pournami	Amavasai y Pournami
+Australia	Australia
+Auto uses your Windows country; pick a region for government holidays	Auto usa el país de Windows; elige región para festivos
+Canada	Canadá
+Highlight Sundays and regional public holidays in red	Resalta domingos y festivos oficiales en rojo
+Holiday region	Región de festivos
+India	India
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	Marca luna nueva (Amavasai) y luna llena (Pournami)
+Show Valentine's Day, Women's Day, Mother's Day and regional days	Muestra San Valentín, Día de la Mujer, Día de la Madre y más
+Singapore	Singapur
+Special & observance days	Días especiales y conmemoraciones
+Sunday · Holiday	Domingo · Festivo
+Sundays & government holidays	Domingos y festivos oficiales
+UK	Reino Unido
+United States	Estados Unidos
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

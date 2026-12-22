@@ -39,7 +39,6 @@ pub enum TodoAction {
     ToggleSub(u64, usize),
     ShowDone,
     ClearDone,
-    CloseSticky,
 }
 
 pub struct TodoPanel {
@@ -208,7 +207,6 @@ impl Panel for TodoPanel {
             TodoAction::ToggleSub(id, s) => { self.store.toggle_subtask(*id, *s); ctx.tx.send(AppEvent::TodoChanged); }
             TodoAction::ShowDone => self.store.show_done = !self.store.show_done,
             TodoAction::ClearDone => { self.store.clear_done(); ctx.tx.send(AppEvent::TodoChanged); }
-            TodoAction::CloseSticky => sticky::close_to_pill(),
         }
         true
     }

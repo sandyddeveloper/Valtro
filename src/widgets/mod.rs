@@ -1,5 +1,6 @@
 //! The Widgets tab: weather, the drives, and a timer.
 
+pub mod ambient_card;
 pub mod drives;
 mod drives_card;
 pub mod eyecare;

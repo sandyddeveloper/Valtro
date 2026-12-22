@@ -4,6 +4,7 @@
 //! notifications, and music titles fit cleanly without mid-label truncation.
 
 use crate::config::{IslandCfg, Theme};
+use crate::controls::meeting::MeetingSnapshot;
 use crate::controls::privacy::PrivacySnapshot;
 use crate::layout::{OPEN_WIDTH_MIN, SizeClass, island_size_dip, shoulder_dip};
 use crate::panels::{CountdownView, Live, StripIndicator, VitalsHud};
@@ -24,6 +25,7 @@ pub(super) struct FitInput<'a> {
     pub live: Option<&'a Live>,
     pub cv: Option<&'a CountdownView>,
     pub privacy: Option<&'a PrivacySnapshot>,
+    pub meeting: Option<&'a MeetingSnapshot>,
     pub vitals: Option<&'a VitalsHud>,
     pub suite: &'a SuitePillInput,
     pub indicators: &'a [StripIndicator],
@@ -53,7 +55,10 @@ pub(super) fn closed_size_dip(measure: impl Fn(&str, &TextStyle) -> f32, inp: &F
             let suite_r = suite_reserve(&measure, inp.cfg, inp.size, inp.suite, busy);
             let alarm_r = if alarm_done { 42.0 } else { 0.0 };
             let focus_l = if inp.cv.is_some_and(|c| c.focus) { 18.0 } else { 0.0 };
-            let priv_r = priv_on.map_or(0.0, |s| 32.0 + dots_width(s));
+            let priv_r = inp.meeting.map_or_else(
+                || priv_on.map_or(0.0, |s| 32.0 + dots_width(s)),
+                |ms| super::meeting_loop::meeting_reserve(&measure, ms) + 6.0,
+            );
             let label = inp.cv.map(|c| c.label.as_str()).or_else(|| priv_on.and_then(|s| s.active_app()));
             let mid = idle_content_w(&measure, inp.theme, inp.indicators.first(), label, inp.cfg.clock_scale());
             focus_l + mid + priv_r + alarm_r + suite_r + vitals_r
@@ -63,7 +68,7 @@ pub(super) fn closed_size_dip(measure: impl Fn(&str, &TextStyle) -> f32, inp: &F
             let left = LIVE_PAD + LIVE_ART + 9.0;
             let right = LIVE_PAD + 4.0 + LIVE_BARS_W + 9.0
                 + if alarm_done { 38.0 } else { 0.0 }
-                + if priv_on.is_some() { 24.0 } else { 0.0 }
+                + inp.meeting.map_or(if priv_on.is_some() { 24.0 } else { 0.0 }, |ms| super::meeting_loop::meeting_reserve(&measure, ms))
                 + if inp.cv.is_some_and(|c| c.focus) { 20.0 } else { 0.0 };
             let mid = match live_middle(inp.size, inp.clock_on) {
                 LiveMiddle::Title => live_title_need(&measure, l, inp.theme) + 6.0,
@@ -76,7 +81,10 @@ pub(super) fn closed_size_dip(measure: impl Fn(&str, &TextStyle) -> f32, inp: &F
             let vitals_r = vitals_badge_reserve(&measure, inp.size, inp.vitals, busy);
             let suite_r = suite_reserve(&measure, inp.cfg, inp.size, inp.suite, busy);
             let alarm_r = if alarm_done { 38.0 } else { 0.0 };
-            let priv_r = priv_on.map_or(0.0, |s| 26.0 + dots_width(s));
+            let priv_r = inp.meeting.map_or_else(
+                || priv_on.map_or(0.0, |s| 26.0 + dots_width(s)),
+                |ms| super::meeting_loop::meeting_reserve(&measure, ms),
+            );
             let ind_w: f32 = inp.indicators.iter().map(|i| strip_indicator_w(&measure, i, 16.0).max(16.0)).sum();
             let focus_st = TextStyle { size: 11.5, weight: 600, mono: true, ..TextStyle::default() };
             let sum_st = TextStyle { size: 11.0, weight: 600, ..TextStyle::default() };
@@ -109,6 +117,7 @@ impl App {
         let suite = self.suite_pill_input();
         let indicators: Vec<_> = self.panels.iter().filter_map(|p| p.strip_indicator()).collect();
         let privacy = cfg.island.privacy_bar.then_some(&self.privacy);
+        let meeting = self.active_meeting();
         let mon_w = self.area.width().max(self.monitor.rect.width()) as f32 / self.monitor.scale.max(1.0);
         let inp = FitInput {
             cfg: &cfg.island,
@@ -118,6 +127,7 @@ impl App {
             live: live.as_ref(),
             cv: cv.as_ref(),
             privacy,
+            meeting,
             vitals: vitals.as_ref(),
             suite: &suite,
             indicators: &indicators,
@@ -174,6 +184,7 @@ mod tests {
             live: None,
             cv: None,
             privacy: None,
+            meeting: None,
             vitals: Some(&vitals),
             suite: &empty_suite,
             indicators: &ind,
@@ -193,7 +204,7 @@ mod tests {
         let empty_suite = SuitePillInput::default();
         let (col_w, _) = closed_size_dip(mono_measure, &FitInput {
             cfg: &cfg, theme: &theme, size: SizeClass::Collapsed, monitor_w_dip: 1920.0,
-            live: None, cv: None, privacy: Some(&privacy), vitals: None, suite: &empty_suite, indicators: &[],
+            live: None, cv: None, privacy: Some(&privacy), meeting: None, vitals: None, suite: &empty_suite, indicators: &[],
             alarm_active: false, popup: None, clock_on: false,
         });
         assert!(col_w > island_size_dip(&cfg, SizeClass::Collapsed).0);
@@ -206,7 +217,7 @@ mod tests {
         };
         let (mus_w, _) = closed_size_dip(mono_measure, &FitInput {
             cfg: &cfg, theme: &theme, size: SizeClass::Music, monitor_w_dip: 1920.0,
-            live: Some(&song), cv: None, privacy: Some(&privacy), vitals: None, suite: &empty_suite, indicators: &[],
+            live: Some(&song), cv: None, privacy: Some(&privacy), meeting: None, vitals: None, suite: &empty_suite, indicators: &[],
             alarm_active: false, popup: None, clock_on: false,
         });
         assert!(mus_w > island_size_dip(&cfg, SizeClass::Music).0);
@@ -215,7 +226,7 @@ mod tests {
         let long_popup = PopupKind::Notification { app: "Very Long Notification Application Title".into(), title: "Someone sent a detailed message that exceeds 380 dip".into(), aumid: String::new() };
         let (pop_w, _) = closed_size_dip(mono_measure, &FitInput {
             cfg: &cfg, theme: &theme, size: SizeClass::Popup, monitor_w_dip: 1920.0,
-            live: None, cv: None, privacy: None, vitals: None, suite: &empty_suite, indicators: &[],
+            live: None, cv: None, privacy: None, meeting: None, vitals: None, suite: &empty_suite, indicators: &[],
             alarm_active: false, popup: Some(&long_popup), clock_on: false,
         });
         assert!(pop_w > island_size_dip(&cfg, SizeClass::Popup).0);

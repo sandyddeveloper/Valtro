@@ -11,7 +11,7 @@ use crate::taskbar;
 use super::App;
 use super::constants::{
     TIMER_ACCENT, TIMER_AREA, TIMER_CLIP, TIMER_COLLAPSE, TIMER_DAILY, TIMER_EYECARE, TIMER_IDLE, TIMER_KEYS, TIMER_LYRIC, TIMER_POLL, TIMER_POPUP, TIMER_PREVIEW,
-    TIMER_RECHECK, TIMER_SETTLE, TIMER_SHOT, TIMER_SNOW, TIMER_SUITE, TIMER_TICK,
+    TIMER_RECHECK, TIMER_SETTLE, TIMER_SHOT, TIMER_SNOW, TIMER_SUITE, TIMER_MEETING, TIMER_TICK,
 };
 use super::presence_loop::held_open;
 
@@ -64,6 +64,10 @@ impl App {
             }
             TIMER_SUITE => {
                 self.on_suite_timer();
+                Some(LRESULT(0))
+            }
+            TIMER_MEETING => {
+                self.on_meeting_timer();
                 Some(LRESULT(0))
             }
             TIMER_CLIP => {

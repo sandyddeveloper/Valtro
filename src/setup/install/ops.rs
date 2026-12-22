@@ -97,6 +97,7 @@ pub fn uninstall(dir: &Path, data: bool) -> Result<(), String> {
         return Err(trf("Valtro is still in use: {}", &[&e]));
     }
     identity::unregister();
+    crate::notifications::banner_takeover::restore_all();
     if let Err(e) = crate::autostart::remove() {
         log::debug(&format!("setup: {e}"));
     }

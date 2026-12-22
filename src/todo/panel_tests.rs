@@ -1,5 +1,5 @@
 use super::panel::TodoPanel;
-use super::sticky_draw::draw_sticky_paper;
+use super::sticky_draw::draw_sticky_card;
 use super::store::TodoFilter;
 use super::{MOST, Priority, RepeatRule, Todo, ordered};
 use crate::calendar::remind;
@@ -97,15 +97,13 @@ fn subtasks_priority_tags_repeat_and_due_reminders_work() {
 
 #[test]
 fn sticky_paper_and_trophy_celebration_render_cleanly() {
-    let items = vec![Todo { id: 1, text: "Finish plan".into(), due: Some(NOW + 15), pinned_paper: true, priority: Priority::High, ..Todo::default() }];
+    let todo = Todo { id: 1, text: "Finish plan".into(), due: Some(NOW + 15), pinned_paper: true, priority: Priority::High, ..Todo::default() };
     crate::ui::painter::shot::take("todo_sticky_paper", 276, 170, |p| {
-        let mut hits = Vec::new();
-        let l = draw_sticky_paper(p, RectF { x: 0.0, y: 0.0, w: 276.0, h: 170.0 }, &items, NOW, None, &mut hits);
+        let l = draw_sticky_card(p, RectF { x: 0.0, y: 0.0, w: 276.0, h: 170.0 }, &todo, 0, 2, 92, NOW, None, false);
         assert!(!l.is_empty());
     });
     crate::ui::painter::shot::take("todo_sticky_trophy", 276, 198, |p| {
-        let mut hits = Vec::new();
-        let _ = draw_sticky_paper(p, RectF { x: 0.0, y: 0.0, w: 276.0, h: 198.0 }, &items, NOW, Some(("Finish plan", 0.5)), &mut hits);
+        let _ = draw_sticky_card(p, RectF { x: 0.0, y: 0.0, w: 276.0, h: 198.0 }, &todo, 0, 1, 92, NOW, Some(("Finish plan", 0.5)), false);
     });
 }
 

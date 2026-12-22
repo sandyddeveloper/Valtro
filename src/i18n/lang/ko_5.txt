@@ -100,7 +100,6 @@ Pause in games, video & calls	게임, 영상 및 통화 중 일시중지
 Paused while in fullscreen / call	전체 화면/통화 중 일시중지됨
 Paused · Turn on in Settings → Sidebar & Live	일시중지 · 설정 → 사이드바에서 켜기
 Pin a compact FX, crypto, stock or score chip on the closed top pill	닫힌 알약에 환율/주식/점수 칩 고정
-Pinned Todo ({})	고정된 할 일 ({})
 Pinned note on pill	알약에 고정 메모
 Popup and chime when plugged in and reaching 80% or 100%	충전 중 80% 또는 100% 도달 시 알림
 Press Refresh or add tickers in [markets]	새로고침하거나 [markets]에 종목 추가
@@ -144,3 +143,66 @@ Wi-Fi reconnected	Wi-Fi 다시 연결됨
 Widget wheel	위젯 휠
 Windows didn't reconnect Wi-Fi	Windows가 Wi-Fi에 다시 연결하지 못함
 {} words · {} lines	{}단어 · {}줄
+Dismiss	닫기
+Floating glass toasts	플로팅 글래스 알림
+Hide native Win 10/11 banners and restore them when turned off	Win 10/11 기본 배너를 숨기고 끄면 복원합니다
+History	기록
+History items to keep	보관할 기록 개수
+How many glass cards show at once in the bottom-right corner	오른쪽 아래에 동시에 표시할 카드 수
+Keep notification history	알림 기록 저장
+Max stacked toasts	최대 쌓이는 알림 수
+No notification history	알림 기록이 없습니다
+Oldest items are pruned automatically beyond this count	이 개수를 넘으면 오래된 항목부터 삭제됩니다
+Past notifications stay saved here until cleared	지우기 전까지 지난 알림이 여기에 저장됩니다
+Pause in fullscreen	전체 화면에서 일시 중지
+Replace Windows banners	Windows 배너 대체
+Save arrived notifications locally so you can review or clear them	수신된 알림을 로컬에 저장하여 다시 보거나 지웁니다
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	자동 닫힘 시간(초) (0은 유지, 마우스 올리면 일시 정지)
+Show Valtro's Option B corner glass cards instead of pill popups	알약 팝업 대신 모서리에 글래스 카드를 표시
+Suppress transient toast cards while gaming or watching fullscreen video	게임 또는 전체 화면 동영상 중 임시 카드를 숨깁니다
+Toast visible duration	알림 표시 시간
+Amavasai & Pournami	아마바사이 & 푸르나미
+Australia	호주
+Auto uses your Windows country; pick a region for government holidays	자동은 Windows 국가를 사용하며, 공휴일 지역을 선택할 수 있습니다
+Canada	캐나다
+Highlight Sundays and regional public holidays in red	일요일과 지역 공휴일을 빨간색으로 강조합니다
+Holiday region	공휴일 지역
+India	인도
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	삭(아마바사이)과 보름(푸르나미) 날짜를 표시합니다
+Show Valentine's Day, Women's Day, Mother's Day and regional days	발렌타인데이, 여성의 날, 어버이날 및 지역 기념일 표시
+Singapore	싱가포르
+Special & observance days	특별 기념일
+Sunday · Holiday	일요일 · 휴일
+Sundays & government holidays	일요일 및 공휴일
+UK	영국
+United States	미국
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

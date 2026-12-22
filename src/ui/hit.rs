@@ -21,6 +21,7 @@ pub enum Action {
     Todo(crate::todo::panel::TodoAction),
     Note(crate::notes::panel::NoteAction),
     Widget(crate::widgets::panel::WidgetAction),
+    Ambient(crate::widgets::ambient_card::AmbientAction),
     Vitals(crate::vitals::actions::VitalsAction),
     Net(crate::network::panel::NetAction),
     Markets(crate::network::markets_panel::MarketAction),
@@ -41,6 +42,7 @@ pub enum Action {
     SetVolume(f32),
     ToggleMute,
     QuickMicMute,
+    MeetingCycleOutput,
     StopAlarm,
 }
 
@@ -60,6 +62,9 @@ pub fn drag_action(base: &Action, f: f32, done: bool) -> Action {
         Action::VolumeBar => Action::SetVolume(f),
         Action::Ctl(CtlAction::Slider(s)) => Action::Ctl(CtlAction::Slide(*s, f, done)),
         Action::Vitals(VitalsAction::FanSlider) => Action::Vitals(VitalsAction::SlideFan(f, done)),
+        Action::Ambient(crate::widgets::ambient_card::AmbientAction::SetLayer(i, _)) => {
+            Action::Ambient(crate::widgets::ambient_card::AmbientAction::SetLayer(*i, (f.clamp(0.0, 1.0) * 100.0).round() as u8))
+        }
         _ if done => Action::Music(crate::music::MusicAction::Seek(f)),
         _ => Action::SeekPreview(f),
     }

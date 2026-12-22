@@ -7,6 +7,8 @@ mod parse;
 pub mod remind;
 pub mod sticky;
 mod sticky_draw;
+mod sticky_host;
+mod sticky_layout;
 mod sticky_wnd;
 pub mod store;
 mod views;

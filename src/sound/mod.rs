@@ -1,6 +1,8 @@
 //! Alert & reminder sound engine: synthesized presets, custom audio decoding,
 //! continuous loop until turned off, and one-shot preview playback.
 
+pub mod ambient;
+pub mod ambient_player;
 mod decode;
 mod player;
 pub mod tones;

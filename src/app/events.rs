@@ -84,6 +84,7 @@ impl App {
             AppEvent::Volume { level, muted, popup: true } if self.cfg.current.popups.volume => self.push_popup(PopupKind::Volume { level, muted }),
             AppEvent::MicMuted(m) => {
                 self.privacy.mic_muted = m;
+                self.sync_meeting_state();
                 if self.cfg.current.popups.mic {
                     self.push_popup(PopupKind::Mic(m));
                 }
@@ -93,6 +94,7 @@ impl App {
             }
             AppEvent::Privacy(snap) => {
                 self.privacy = snap;
+                self.sync_meeting_state();
                 if !self.rest_changed() && self.size != crate::layout::SizeClass::Expanded {
                     self.redraw();
                 }
@@ -109,6 +111,7 @@ impl App {
             AppEvent::Weather { ref answer, .. } => {
                 if let Ok(report) = answer {
                     WinterSnow::sync_weather(report.sky, report.is_day, report.now);
+                    crate::sound::ambient::sync_weather_sky(&format!("{:?}", report.sky));
                     self.redraw();
                 }
                 self.route_to_panels(&e);

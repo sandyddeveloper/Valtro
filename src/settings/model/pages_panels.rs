@@ -153,6 +153,33 @@ fn calendar_page() -> Page {
         rows: vec![
             row(k!("Your calendars"), k!("Google Calendar, Outlook or Todoist, by their secret link"), Control::Calendars),
             row(k!("A note before events"), k!("On the island, 10 minutes before each one starts"), toggle("calendar", "notes", |c| c.calendar.notes)),
+            row(
+                k!("Sundays & government holidays"),
+                k!("Highlight Sundays and regional public holidays in red"),
+                toggle("calendar", "show_holidays", |c| c.calendar.show_holidays),
+            ),
+            row(
+                k!("Amavasai & Pournami"),
+                k!("Mark New Moon (Amavasai) and Full Moon (Pournami) dates"),
+                toggle("calendar", "show_moon_phases", |c| c.calendar.show_moon_phases),
+            ),
+            row(
+                k!("Special & observance days"),
+                k!("Show Valentine's Day, Women's Day, Mother's Day and regional days"),
+                toggle("calendar", "show_special_days", |c| c.calendar.show_special_days),
+            ),
+            row(
+                k!("Holiday region"),
+                k!("Auto uses your Windows country; pick a region for government holidays"),
+                Control::Choice {
+                    table: "calendar",
+                    key: "holiday_country",
+                    options: &[("", k!("Auto")), ("IN", k!("India")), ("US", k!("United States")), ("GB", k!("UK")), ("CA", k!("Canada")), ("AU", k!("Australia")), ("SG", k!("Singapore"))],
+                    get: |c| match c.calendar.holiday_country.as_str() {
+                        "IN" => "IN", "US" => "US", "GB" => "GB", "CA" => "CA", "AU" => "AU", "SG" => "SG", _ => "",
+                    },
+                },
+            ),
         ],
     }
 }
@@ -181,6 +208,41 @@ fn notifications_page() -> Page {
         colour: Rgba(0x2E, 0xAD, 0x5B, 0xFF),
         rows: vec![
             row(k!("Show notifications"), k!("Mirror Windows notifications in the island"), toggle("notifications", "enabled", |c| c.notifications.enabled)),
+            row(
+                k!("Floating glass toasts"),
+                k!("Show Valtro's Option B corner glass cards instead of pill popups"),
+                toggle("notifications", "custom_toasts", |c| c.notifications.custom_toasts),
+            ),
+            row(
+                k!("Replace Windows banners"),
+                k!("Hide native Win 10/11 banners and restore them when turned off"),
+                toggle("notifications", "replace_windows_banners", |c| c.notifications.replace_windows_banners),
+            ),
+            row(
+                k!("Toast visible duration"),
+                k!("Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)"),
+                slider("notifications", "duration_sec", 0.0, 30.0, 1.0, " s", |c| c.notifications.duration_sec as f32),
+            ),
+            row(
+                k!("Max stacked toasts"),
+                k!("How many glass cards show at once in the bottom-right corner"),
+                slider("notifications", "max_visible", 1.0, 4.0, 1.0, "", |c| c.notifications.max_visible as f32),
+            ),
+            row(
+                k!("Keep notification history"),
+                k!("Save arrived notifications locally so you can review or clear them"),
+                toggle("notifications", "keep_history", |c| c.notifications.keep_history),
+            ),
+            row(
+                k!("History items to keep"),
+                k!("Oldest items are pruned automatically beyond this count"),
+                slider("notifications", "max_history", 25.0, 300.0, 25.0, "", |c| c.notifications.max_history as f32),
+            ),
+            row(
+                k!("Pause in fullscreen"),
+                k!("Suppress transient toast cards while gaming or watching fullscreen video"),
+                toggle("notifications", "pause_in_fullscreen", |c| c.notifications.pause_in_fullscreen),
+            ),
             row(
                 k!("Pop up when Windows' banners are off"),
                 k!("Turn off an app's banners in Windows to see it only here"),

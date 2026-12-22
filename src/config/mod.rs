@@ -2,6 +2,7 @@
 
 pub mod accent;
 pub mod bar_style;
+pub mod notifications;
 pub mod phone;
 pub mod sections;
 pub mod suite;
@@ -22,8 +23,9 @@ use std::path::PathBuf;
 
 use serde::Deserialize;
 
+pub use notifications::NotificationsCfg;
 pub use sections::{
-    AiApp, AiCfg, CalendarCfg, ClipboardCfg, LATER_PANELS, MusicCfg, NotificationsCfg, PANELS,
+    AiApp, AiCfg, CalendarCfg, ClipboardCfg, LATER_PANELS, MusicCfg, PANELS,
     PANELS_VERSION, PopupsCfg, PreviewCfg, ScreenshotsCfg, SearchCfg, SoundsCfg, TaskMgrCfg, TempUnit,
     WallpaperQuality, WallpapersCfg, WidgetsCfg, with_panel,
 };

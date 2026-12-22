@@ -1,11 +1,14 @@
 //! The Calendar tab: the picked day and its reminders at the left, its month
 //! at the right.
 
+mod extras;
 mod render;
 mod rows;
 #[cfg(test)]
 mod tests;
 
+pub use extras::{AddMode, CalAction};
+use super::custom_days;
 use super::dates::{Day, Month, week_start};
 use super::feeds;
 use super::remind::{self, Reminders, when_text};
@@ -18,14 +21,13 @@ use crate::popups::PopupKind;
 use crate::ui::field::Field;
 use crate::ui::glide::Request;
 use crate::ui::hit::{Action, HitRegion};
-use crate::ui::painter::{Painter, TextStyle};
-use render::NAMES_H;
+use crate::ui::painter::Painter;
 use rows::GLYPH_BELL;
 
 /// The day's column, and the space between it and the month (DIP).
 pub(super) const DAY_W: f32 = 196.0;
-const GAP: f32 = 18.0;
-const HEAD_H: f32 = 26.0;
+pub(super) const GAP: f32 = 18.0;
+pub(super) const HEAD_H: f32 = 26.0;
 /// The mark on the closed island for one that was missed.
 const MISSED: Rgba = Rgba(0xFF, 0xC4, 0x4D, 0xFF);
 const WHEEL_NOTCH: i32 = 120;
@@ -35,8 +37,8 @@ pub(super) const LAST_MONTH: i32 = 2060 * 12 + 11;
 /// How often the time is looked at.
 const TICK_MS: u32 = 1000;
 /// The day itself and the box to write a reminder in.
-const DAY_H: f32 = 64.0;
-const WRITE_H: f32 = 30.0;
+pub(super) const DAY_H: f32 = 64.0;
+pub(super) const WRITE_H: f32 = 30.0;
 
 pub(super) fn month_number(m: Month) -> i32 {
     m.year * 12 + i32::from(m.month) - 1
@@ -44,18 +46,6 @@ pub(super) fn month_number(m: Month) -> i32 {
 
 pub(super) fn month_from(n: i32) -> Month {
     Month { year: n.div_euclid(12), month: n.rem_euclid(12) as u8 + 1 }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub enum CalAction {
-    /// Months forward (or back).
-    Move(i32),
-    Pick(Day),
-    Today,
-    /// Into the box for a new reminder.
-    Write,
-    /// The one at this time, with these words.
-    Remove(i64, String),
 }
 
 pub struct CalendarPanel {
@@ -72,12 +62,17 @@ pub struct CalendarPanel {
     request: Option<Request>,
     pub(super) reminders: Reminders,
     pub(super) field: Field,
+    pub(super) add_mode: AddMode,
     /// Rows of the day's reminders scrolled past, and whether the wheel is
     /// over them.
     first: usize,
     over_day: bool,
     /// The day's column as drawn last.
-    day_area: RectF,
+    pub(super) day_area: RectF,
+    pub(super) show_holidays: bool,
+    pub(super) show_moon_phases: bool,
+    pub(super) show_special_days: bool,
+    pub(super) country: String,
     popups: Vec<PopupKind>,
 }
 
@@ -86,19 +81,10 @@ impl CalendarPanel {
     pub(super) fn bare() -> Self {
         let today = Day::today();
         CalendarPanel {
-            month: Month::of(today),
-            picked: today,
-            week_starts: 0,
-            wheel: 0,
-            month_pos: None,
-            grid_h: 0.0,
-            request: None,
-            reminders: Reminders::default(),
-            field: Field::default(),
-            first: 0,
-            over_day: false,
-            day_area: RectF::default(),
-            popups: Vec::new(),
+            month: Month::of(today), picked: today, week_starts: 0, wheel: 0, month_pos: None, grid_h: 0.0,
+            request: None, reminders: Reminders::default(), field: Field::default(), add_mode: AddMode::default(),
+            first: 0, over_day: false, day_area: RectF::default(), show_holidays: true, show_moon_phases: true,
+            show_special_days: true, country: super::holidays::resolve_country(""), popups: Vec::new(),
         }
     }
 
@@ -111,13 +97,19 @@ impl CalendarPanel {
     /// Enter: the reminder is set, and its day shown. Otherwise the words
     /// stay, with what is missing below them.
     pub(super) fn set_reminder(&mut self, now: i64) {
+        if let Some(kind) = self.add_mode.custom_kind() {
+            if custom_days::add(self.picked.month, self.picked.day, &self.field.text, kind).is_some() {
+                self.field.text.clear();
+                self.add_mode = AddMode::Reminder;
+            }
+            return;
+        }
         let Ok((what, at)) = words::read(&self.field.text, self.picked, now) else { return };
         if self.reminders.add(&what, at) {
             self.field.text.clear();
             let day = Day::from_number(at.div_euclid(DAY_MIN));
             self.go_to(day);
-            let mine = self.reminders.on(day).iter().position(|r| r.at == at && r.what == what).unwrap_or(0);
-            self.first = mine;
+            self.first = self.reminders.on(day).iter().position(|r| r.at == at && r.what == what).unwrap_or(0);
         }
     }
 
@@ -140,6 +132,17 @@ impl CalendarPanel {
         let events = feeds::on(d).len();
         self.first = if events > 0 { 0 } else { self.reminders.on(d).iter().position(|r| !r.said).unwrap_or(0) };
     }
+
+    pub(super) fn sync_calendar_cfg(&mut self, ctx: &Ctx) {
+        let c = &ctx.cfg.calendar;
+        self.show_holidays = c.show_holidays;
+        self.show_moon_phases = c.show_moon_phases;
+        self.show_special_days = c.show_special_days;
+        self.country = super::holidays::resolve_country(&c.holiday_country);
+        if c.show_holidays {
+            super::holidays::ensure_loaded(&c.holiday_country, ctx.tx);
+        }
+    }
 }
 
 impl Panel for CalendarPanel {
@@ -147,7 +150,8 @@ impl Panel for CalendarPanel {
         PanelId::Calendar
     }
 
-    fn on_open(&mut self, _ctx: &mut Ctx) {
+    fn on_open(&mut self, ctx: &mut Ctx) {
+        self.sync_calendar_cfg(ctx);
         self.week_starts = week_start();
         self.wheel = 0;
         self.go_to(Day::today());
@@ -156,37 +160,12 @@ impl Panel for CalendarPanel {
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
         self.field.release();
+        self.add_mode = AddMode::Reminder;
         self.reminders.see();
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
-        let today = Day::today();
-        let left = RectF { w: DAY_W, ..area };
-        self.day_area = left;
-        self.draw_day(p, RectF { h: DAY_H, ..left }, today);
-        let write = RectF { y: left.y + left.h - WRITE_H, h: WRITE_H, ..left };
-        let list = RectF { y: left.y + DAY_H, h: left.h - DAY_H - WRITE_H - 6.0, ..left };
-        match self.understood(remind::now()) {
-            Some((words, good)) => {
-                let h = 18.0;
-                self.draw_reminders(p, RectF { h: list.h - h, ..list }, hits);
-                let color = if good { p.theme.accent } else { p.theme.subtext };
-                p.text(
-                    &words,
-                    RectF { x: list.x + 4.0, y: write.y - h - 3.0, w: list.w - 4.0, h },
-                    &TextStyle { size: 11.5, weight: 600, color, ..TextStyle::default() },
-                );
-            }
-            None => self.draw_reminders(p, list, hits),
-        }
-        self.draw_write(p, write, hits);
-        let right = RectF { x: area.x + DAY_W + GAP, w: area.w - DAY_W - GAP, ..area };
-        self.grid_h = (right.h - HEAD_H - 2.0 - NAMES_H).max(1.0);
-        if let Some(at) = self.month_pos {
-            self.month = month_from(at.round() as i32);
-        }
-        self.draw_head(p, RectF { h: HEAD_H, ..right }, today, hits);
-        self.draw_month(p, RectF { y: right.y + HEAD_H + 2.0, h: right.h - HEAD_H - 2.0, ..right }, today, hits);
+        extras::draw_panel(self, p, area, hits);
     }
 
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
@@ -206,13 +185,19 @@ impl Panel for CalendarPanel {
             CalAction::Pick(d) => self.go_to(*d),
             CalAction::Today => self.go_to(Day::today()),
             CalAction::Write => self.field.focus(ctx.hwnd),
+            CalAction::ToggleAddMode(m) => {
+                self.add_mode = if self.add_mode == *m { AddMode::Reminder } else { *m };
+                self.field.focus(ctx.hwnd);
+            }
             CalAction::Remove(at, what) => self.reminders.remove(*at, what),
+            CalAction::RemoveCustom(id) => { custom_days::remove(*id); }
         }
         true
     }
 
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         match e {
+            AppEvent::ConfigChanged => { self.sync_calendar_cfg(ctx); true }
             AppEvent::ReminderDue => self.say_due(remind::now(), &ctx.cfg.sounds),
             AppEvent::SnoozeReminder { what, minutes } => self.reminders.add(what, remind::now() + i64::from(*minutes)),
             AppEvent::CalendarsChanged => true,
@@ -233,7 +218,10 @@ impl Panel for CalendarPanel {
         }
         match c {
             '\r' => self.set_reminder(remind::now()),
-            '\u{1b}' if self.field.text.is_empty() => self.field.release(),
+            '\u{1b}' if self.field.text.is_empty() => {
+                self.add_mode = AddMode::Reminder;
+                self.field.release();
+            }
             c => self.field.type_char(c),
         }
         true

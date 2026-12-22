@@ -129,11 +129,22 @@ pub struct AiApp {
 #[serde(default, deny_unknown_fields)]
 pub struct CalendarCfg {
     pub notes: bool,
+    pub show_holidays: bool,
+    pub show_moon_phases: bool,
+    pub show_special_days: bool,
+    /// Two-letter ISO country code (`"IN"`, `"US"`, etc.); empty auto-detects from Windows region.
+    pub holiday_country: String,
 }
 
 impl Default for CalendarCfg {
     fn default() -> Self {
-        Self { notes: true }
+        Self {
+            notes: true,
+            show_holidays: true,
+            show_moon_phases: true,
+            show_special_days: true,
+            holiday_country: String::new(),
+        }
     }
 }
 
@@ -155,24 +166,6 @@ impl Default for ClipboardCfg {
             capture_private: !crate::store::STORE,
             paste_on_click: true,
             skip_apps: Vec::new(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, Deserialize)]
-#[serde(default, deny_unknown_fields)]
-pub struct NotificationsCfg {
-    pub enabled: bool,
-    pub muted_apps: Vec<String>,
-    pub without_banners: bool,
-}
-
-impl Default for NotificationsCfg {
-    fn default() -> Self {
-        Self {
-            enabled: true,
-            muted_apps: Vec::new(),
-            without_banners: false,
         }
     }
 }

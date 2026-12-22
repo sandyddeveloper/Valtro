@@ -2,8 +2,11 @@
 
 use std::collections::HashSet;
 
+use serde::{Deserialize, Serialize};
+
 /// A single mirrored Windows toast notification.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct NotifItem {
     pub id: u32,
     pub aumid: String,
@@ -11,6 +14,10 @@ pub struct NotifItem {
     pub title: String,
     pub body: String,
     pub at_ms: i64,
+    pub attribution: String,
+    pub hero_uri: Option<String>,
+    pub logo_uri: Option<String>,
+    pub actions: Vec<String>,
 }
 
 /// In-memory notification store supporting upserts, sync, and per-app grouping.
@@ -82,7 +89,7 @@ mod tests {
     use super::*;
 
     fn n(id: u32, app: &str, at: i64) -> NotifItem {
-        NotifItem { id, aumid: format!("{app}.id"), app: app.into(), title: format!("t{id}"), body: String::new(), at_ms: at }
+        NotifItem { id, aumid: format!("{app}.id"), app: app.into(), title: format!("t{id}"), body: String::new(), at_ms: at, ..Default::default() }
     }
 
     #[test]
@@ -136,5 +143,16 @@ mod tests {
         let muted = ["WhatsApp".to_string()];
         assert!(is_muted("whatsapp", &muted));
         assert!(!is_muted("WhatsApp Beta", &muted));
+    }
+
+    #[test]
+    fn legacy_json_deserializes_with_defaults() {
+        let old = r#"{"id":42,"aumid":"App.Id","app":"Mail","title":"Hi","body":"Hello","at_ms":1000}"#;
+        let item: NotifItem = serde_json::from_str(old).unwrap();
+        assert_eq!(item.id, 42);
+        assert!(item.attribution.is_empty());
+        assert_eq!(item.hero_uri, None);
+        assert_eq!(item.logo_uri, None);
+        assert!(item.actions.is_empty());
     }
 }

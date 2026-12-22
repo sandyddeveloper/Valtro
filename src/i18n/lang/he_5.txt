@@ -100,7 +100,6 @@ Pause in games, video & calls	השהה במשחקים, וידאו ושיחות
 Paused while in fullscreen / call	מושהה במסך מלא / שיחה
 Paused · Turn on in Settings → Sidebar & Live	מושהה · הפעל בהגדרות ← סרגל צד
 Pin a compact FX, crypto, stock or score chip on the closed top pill	הצמד מדד מטבע, מניה או תוצאה בגלולה הסגורה
-Pinned Todo ({})	משימות מוצמדות ({})
 Pinned note on pill	פתק מוצמד בגלולה
 Popup and chime when plugged in and reaching 80% or 100%	חלון קופץ וצליל בהגעה ל-80% או 100% בטעינה
 Press Refresh or add tickers in [markets]	לחץ רענן או הוסף סימולים ב-[markets]
@@ -144,3 +143,66 @@ Wi-Fi reconnected	ה-Wi-Fi התחבר מחדש
 Widget wheel	גלגל וידג'טים
 Windows didn't reconnect Wi-Fi	Windows לא חיבר מחדש את ה-Wi-Fi
 {} words · {} lines	{} מילים · {} שורות
+Dismiss	סגור
+Floating glass toasts	התראות זכוכית צפות
+Hide native Win 10/11 banners and restore them when turned off	הסתר באנרים של Win 10/11 ושחזר בעת כיבוי
+History	היסטוריה
+History items to keep	פריטי היסטוריה לשמירה
+How many glass cards show at once in the bottom-right corner	כמה כרטיסים מוצגים יחד בפינה הימנית התחתונה
+Keep notification history	שמור היסטוריית התראות
+Max stacked toasts	מקסימום התראות מוערמות
+No notification history	אין היסטוריית התראות
+Oldest items are pruned automatically beyond this count	פריטים ישנים נמחקים אוטומטית מעבר למספר זה
+Past notifications stay saved here until cleared	התראות קודמות נשמרות כאן עד למחיקה
+Pause in fullscreen	השהה במסך מלא
+Replace Windows banners	החלף באנרים של Windows
+Save arrived notifications locally so you can review or clear them	שמור התראות מקומית לצפייה או מחיקה
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	שניות עד הסתרה (0 נשאר פתוח; מושהה במעבר עכבר)
+Show Valtro's Option B corner glass cards instead of pill popups	הצג כרטיסי זכוכית בפינה במקום חלוניות גלולה
+Suppress transient toast cards while gaming or watching fullscreen video	הסתר כרטיסים זמניים בזמן משחק או וידאו במסך מלא
+Toast visible duration	משך הצגת התראה
+Amavasai & Pournami	אמאוואסי ופורנאמי
+Australia	אוסטרליה
+Auto uses your Windows country; pick a region for government holidays	אוטומטי משתמש במדינת Windows; בחר אזור לחגים
+Canada	קנדה
+Highlight Sundays and regional public holidays in red	הדגש ימי ראשון וחגים לאומיים באדום
+Holiday region	אזור חגים
+India	הודו
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	סמן תאריכי מולד (אמאוואסי) וירח מלא (פורנאמי)
+Show Valentine's Day, Women's Day, Mother's Day and regional days	הצג את ולנטיין, יום האישה, יום האם וימים אזוריים
+Singapore	סינגפור
+Special & observance days	ימים מיוחדים ומועדים
+Sunday · Holiday	יום ראשון · חג
+Sundays & government holidays	ימי ראשון וחגים רשמיים
+UK	בריטניה
+United States	ארצות הברית
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

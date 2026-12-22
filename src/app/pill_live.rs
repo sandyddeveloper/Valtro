@@ -5,6 +5,7 @@ use windows::Win32::Foundation::LPARAM;
 
 use crate::config::{Rgba, Theme};
 use crate::controls::audio::Audio;
+use crate::controls::meeting::MeetingSnapshot;
 use crate::controls::privacy::PrivacySnapshot;
 use crate::events::AppEvent;
 use crate::i18n::tr;
@@ -29,15 +30,8 @@ const GLYPH_MIC_OFF: char = '\u{EC54}';
 const GLYPH_PAUSE: char = '\u{E769}';
 const WHITE: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
 
-fn draw_alarm_chip(p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
-    p.round_rect(r, r.h / 2.0, MIC_MUTED);
-    p.text(tr("Off"), r, &TextStyle { size: 10.0, weight: 700, color: WHITE, align: Align::Center, ..TextStyle::default() });
-    hits.push(HitRegion { rect: r, action: Action::StopAlarm, drag: false });
-}
-
-pub(super) fn faint(c: Rgba, a: u8) -> Rgba {
-    Rgba(c.0, c.1, c.2, a)
-}
+fn draw_alarm_chip(p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) { p.round_rect(r, r.h / 2.0, MIC_MUTED); p.text(tr("Off"), r, &TextStyle { size: 10.0, weight: 700, color: WHITE, align: Align::Center, ..TextStyle::default() }); hits.push(HitRegion { rect: r, action: Action::StopAlarm, drag: false }); }
+pub(super) fn faint(c: Rgba, a: u8) -> Rgba { Rgba(c.0, c.1, c.2, a) }
 
 /// Draws a miniature circular progress ring centered inside `box_r`.
 pub(super) fn draw_mini_ring(p: &mut Painter, box_r: RectF, cv: &CountdownView, accent: Rgba) {
@@ -57,17 +51,8 @@ pub(super) fn draw_mini_ring(p: &mut Painter, box_r: RectF, cv: &CountdownView, 
 
 /// Draws glowing camera/microphone indicator dots centered inside `r`, advancing `x`.
 pub(super) fn draw_sensor_dots(p: &mut Painter, snap: &PrivacySnapshot, mut x: f32, cy: f32) -> f32 {
-    if snap.cam_active() {
-        p.circle(x, cy, 5.2, faint(CAM_GREEN, 0x38));
-        p.circle(x, cy, 2.8, CAM_GREEN);
-        x += 10.0;
-    }
-    if snap.mic_active() {
-        let col = if snap.mic_muted { MIC_MUTED } else { MIC_AMBER };
-        p.circle(x, cy, 5.2, faint(col, 0x38));
-        p.circle(x, cy, 2.8, col);
-        x += 10.0;
-    }
+    if snap.cam_active() { p.circle(x, cy, 5.2, faint(CAM_GREEN, 0x38)); p.circle(x, cy, 2.8, CAM_GREEN); x += 10.0; }
+    if snap.mic_active() { let col = if snap.mic_muted { MIC_MUTED } else { MIC_AMBER }; p.circle(x, cy, 5.2, faint(col, 0x38)); p.circle(x, cy, 2.8, col); x += 10.0; }
     x
 }
 
@@ -90,6 +75,7 @@ pub(super) fn draw_idle_pill(
     dot: Option<StripIndicator>,
     cv: Option<&CountdownView>,
     privacy: Option<&PrivacySnapshot>,
+    meeting: Option<&MeetingSnapshot>,
     alarm_active: bool,
     clock_scale: f32,
     hits: &mut Vec<HitRegion>,
@@ -110,9 +96,11 @@ pub(super) fn draw_idle_pill(
         area.x += 18.0;
         area.w = (right_end - area.x).max(0.0);
     }
-    if let Some(snap) = privacy.filter(|s| s.any_active()) {
-        let chip_w = 20.0;
-        let mute_r = RectF { x: right_end - chip_w - 6.0, y: cy - 9.0, w: chip_w, h: 18.0 };
+    if let (Some(ms), Some(snap)) = (meeting, privacy) {
+        right_end = super::meeting_loop::draw_meeting_strip(p, ms, snap, theme, right_end, cy, hits);
+        area.w = (right_end - area.x).max(0.0);
+    } else if let Some(snap) = privacy.filter(|s| s.any_active()) {
+        let mute_r = RectF { x: right_end - 26.0, y: cy - 9.0, w: 20.0, h: 18.0 };
         draw_mute_chip(p, mute_r, snap, theme, hits);
         let dots_w = (if snap.cam_active() { 10.0 } else { 0.0 }) + (if snap.mic_active() { 10.0 } else { 0.0 });
         draw_sensor_dots(p, snap, mute_r.x - dots_w + 2.0, cy);
@@ -131,6 +119,7 @@ pub(super) fn draw_collapsed_pill(
     indicators: &[StripIndicator],
     cv: Option<&CountdownView>,
     privacy: Option<&PrivacySnapshot>,
+    meeting: Option<&MeetingSnapshot>,
     alarm_active: bool,
     hits: &mut Vec<HitRegion>,
 ) {
@@ -141,7 +130,9 @@ pub(super) fn draw_collapsed_pill(
         draw_alarm_chip(p, stop_r, hits);
         right_edge = stop_r.x - 4.0;
     }
-    if let Some(snap) = privacy.filter(|s| s.any_active()) {
+    if let (Some(ms), Some(snap)) = (meeting, privacy) {
+        right_edge = super::meeting_loop::draw_meeting_strip(p, ms, snap, theme, right_edge, cy, hits);
+    } else if let Some(snap) = privacy.filter(|s| s.any_active()) {
         let mute_r = RectF { x: right_edge - 20.0, y: cy - 9.0, w: 20.0, h: 18.0 };
         draw_mute_chip(p, mute_r, snap, theme, hits);
         let dots_w = (if snap.cam_active() { 10.0 } else { 0.0 }) + (if snap.mic_active() { 10.0 } else { 0.0 });
@@ -180,6 +171,7 @@ pub(super) fn draw_music_pill(
     dot: Option<StripIndicator>,
     cv: Option<&CountdownView>,
     privacy: Option<&PrivacySnapshot>,
+    meeting: Option<&MeetingSnapshot>,
     alarm_active: bool,
     hits: &mut Vec<HitRegion>,
 ) {
@@ -195,7 +187,9 @@ pub(super) fn draw_music_pill(
         draw_alarm_chip(p, stop_r, hits);
         right_edge = stop_r.x - 4.0;
     }
-    if let Some(snap) = privacy.filter(|s| s.any_active()) {
+    if let (Some(ms), Some(snap)) = (meeting, privacy) {
+        right_edge = super::meeting_loop::draw_meeting_strip(p, ms, snap, theme, right_edge, cy, hits);
+    } else if let Some(snap) = privacy.filter(|s| s.any_active()) {
         let mute_r = RectF { x: right_edge - 20.0, y: cy - 9.0, w: 20.0, h: 18.0 };
         draw_mute_chip(p, mute_r, snap, theme, hits);
         let dot_col = if snap.cam_active() { CAM_GREEN } else if snap.mic_muted { MIC_MUTED } else { MIC_AMBER };
@@ -254,6 +248,10 @@ impl App {
                 }
                 true
             }
+            Action::MeetingCycleOutput => {
+                self.cycle_meeting_output();
+                true
+            }
             Action::StopAlarm => {
                 self.stop_all_alarms();
                 true
@@ -285,7 +283,7 @@ mod tests {
         let theme = Theme::default();
         let mut hits = Vec::new();
         crate::ui::painter::shot::clear("privacy_idle_test", 148, 30, |p| {
-            draw_idle_pill(p, RectF { x: 0.0, y: 0.0, w: 148.0, h: 30.0 }, &theme, None, None, Some(&snap), false, 1.0, &mut hits);
+            draw_idle_pill(p, RectF { x: 0.0, y: 0.0, w: 148.0, h: 30.0 }, &theme, None, None, Some(&snap), None, false, 1.0, &mut hits);
         });
         assert!(hits.iter().any(|h| matches!(h.action, Action::QuickMicMute)));
         assert!(!closed_click_through(OpenOn::Hover, !hits.is_empty(), false));

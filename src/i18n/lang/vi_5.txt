@@ -100,7 +100,6 @@ Pause in games, video & calls	Tạm dừng khi chơi game, xem phim, gọi
 Paused while in fullscreen / call	Đang tạm dừng do toàn màn hình / gọi
 Paused · Turn on in Settings → Sidebar & Live	Tạm dừng · Bật trong Cài đặt → Thanh bên
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Ghim tỷ giá, cổ phiếu hoặc tỷ số lên thanh trên cùng
-Pinned Todo ({})	Việc đã ghim ({})
 Pinned note on pill	Ghi chú ghim trên thanh
 Popup and chime when plugged in and reaching 80% or 100%	Thông báo và chuông khi sạc đạt 80% hoặc 100%
 Press Refresh or add tickers in [markets]	Nhấn Làm mới hoặc thêm mã vào [markets]
@@ -144,3 +143,66 @@ Wi-Fi reconnected	Đã kết nối lại Wi-Fi
 Widget wheel	Bánh xe tiện ích
 Windows didn't reconnect Wi-Fi	Windows không kết nối lại được Wi-Fi
 {} words · {} lines	{} từ · {} dòng
+Dismiss	Bỏ qua
+Floating glass toasts	Thông báo kính nổi
+Hide native Win 10/11 banners and restore them when turned off	Ẩn biểu ngữ Win 10/11 gốc và khôi phục khi tắt
+History	Lịch sử
+History items to keep	Số mục lịch sử giữ lại
+How many glass cards show at once in the bottom-right corner	Số thẻ hiển thị cùng lúc ở góc dưới bên phải
+Keep notification history	Lưu lịch sử thông báo
+Max stacked toasts	Số thông báo xếp chồng tối đa
+No notification history	Chưa có lịch sử thông báo
+Oldest items are pruned automatically beyond this count	Các mục cũ nhất sẽ tự xóa khi vượt quá giới hạn này
+Past notifications stay saved here until cleared	Thông báo cũ được lưu tại đây cho đến khi xóa
+Pause in fullscreen	Tạm dừng khi toàn màn hình
+Replace Windows banners	Thay thế biểu ngữ Windows
+Save arrived notifications locally so you can review or clear them	Lưu thông báo cục bộ để xem lại hoặc xóa
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	Số giây trước khi tự ẩn (0 giữ nguyên; tạm dừng khi di chuột)
+Show Valtro's Option B corner glass cards instead of pill popups	Hiển thị thẻ kính ở góc thay cho popup trên thanh trên
+Suppress transient toast cards while gaming or watching fullscreen video	Tạm ẩn thẻ thông báo khi chơi game hoặc xem toàn màn hình
+Toast visible duration	Thời gian hiển thị thông báo
+Amavasai & Pournami	Amavasai & Pournami
+Australia	Úc
+Auto uses your Windows country; pick a region for government holidays	Tự động dùng quốc gia Windows; chọn khu vực cho ngày lễ
+Canada	Canada
+Highlight Sundays and regional public holidays in red	Tô đỏ Chủ nhật và các ngày lễ chính thức
+Holiday region	Khu vực ngày lễ
+India	Ấn Độ
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	Đánh dấu ngày Trăng non (Amavasai) và Trăng tròn (Pournami)
+Show Valentine's Day, Women's Day, Mother's Day and regional days	Hiển thị lễ Tình nhân, Quốc tế Phụ nữ, Ngày của Mẹ và các ngày đặc biệt
+Singapore	Singapore
+Special & observance days	Ngày đặc biệt & kỷ niệm
+Sunday · Holiday	Chủ nhật · Nghỉ lễ
+Sundays & government holidays	Chủ nhật & ngày lễ chính thức
+UK	Vương quốc Anh
+United States	Hoa Kỳ
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

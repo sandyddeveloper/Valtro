@@ -100,7 +100,6 @@ Pause in games, video & calls	गेम, वीडियो और कॉल म
 Paused while in fullscreen / call	फ़ुलस्क्रीन / कॉल के दौरान रुका हुआ
 Paused · Turn on in Settings → Sidebar & Live	रुका हुआ · सेटिंग्स → साइडबार में चालू करें
 Pin a compact FX, crypto, stock or score chip on the closed top pill	बंद पिल पर मुद्रा, शेयर, क्रिप्टो या स्कोर पिन करें
-Pinned Todo ({})	पिन किए गए कार्य ({})
 Pinned note on pill	पिल पर पिन नोट
 Popup and chime when plugged in and reaching 80% or 100%	चार्जर लगे होने पर 80% या 100% पर पॉपअप और ध्वनि
 Press Refresh or add tickers in [markets]	रिफ्रेश दबाएँ या [markets] में टिकर जोड़ें
@@ -144,3 +143,66 @@ Wi-Fi reconnected	वाई-फ़ाई पुनः जुड़ गया
 Widget wheel	विजेट व्हील
 Windows didn't reconnect Wi-Fi	Windows वाई-फ़ाई पुनः कनेक्ट नहीं कर सका
 {} words · {} lines	{} शब्द · {} पंक्तियाँ
+Dismiss	हटाएँ
+Floating glass toasts	फ्लोटिंग ग्लास टोस्ट
+Hide native Win 10/11 banners and restore them when turned off	Win 10/11 बैनर छिपाएँ और बंद करने पर वापस लाएँ
+History	इतिहास
+History items to keep	सहेजे जाने वाले इतिहास आइटम
+How many glass cards show at once in the bottom-right corner	नीचे-दाएँ कोने में एक साथ दिखने वाले कार्ड
+Keep notification history	सूचना इतिहास सहेजें
+Max stacked toasts	अधिकतम स्टैक्ड टोस्ट
+No notification history	कोई सूचना इतिहास नहीं
+Oldest items are pruned automatically beyond this count	इस संख्या से पुराने आइटम स्वतः हट जाते हैं
+Past notifications stay saved here until cleared	पिछली सूचनाएँ साफ़ करने तक यहाँ सहेजी रहती हैं
+Pause in fullscreen	फ़ुलस्क्रीन में रोकें
+Replace Windows banners	Windows बैनर बदलें
+Save arrived notifications locally so you can review or clear them	आई हुई सूचनाओं को देखने या साफ़ करने के लिए स्थानीय रूप से सहेजें
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	स्वतः छिपने का समय सेकंड में (0 पर खुला रहेगा; होवर पर रुकेगा)
+Show Valtro's Option B corner glass cards instead of pill popups	पिल पॉपअप के बजाय कोने में Valtro ग्लास कार्ड दिखाएँ
+Suppress transient toast cards while gaming or watching fullscreen video	गेमिंग या फ़ुलस्क्रीन वीडियो के दौरान अस्थायी कार्ड रोकें
+Toast visible duration	टोस्ट दिखने की अवधि
+Amavasai & Pournami	अमावस्या और पूर्णिमा
+Australia	ऑस्ट्रेलिया
+Auto uses your Windows country; pick a region for government holidays	ऑटो आपका Windows देश लेता है; सरकारी छुट्टियों के लिए क्षेत्र चुनें
+Canada	कनाडा
+Highlight Sundays and regional public holidays in red	रविवार और क्षेत्रीय सरकारी छुट्टियाँ लाल रंग में दिखाएँ
+Holiday region	छुट्टियों का क्षेत्र
+India	भारत
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	अमावस्या (नया चाँद) और पूर्णिमा (पूर्ण चाँद) तिथियाँ चिह्नित करें
+Show Valentine's Day, Women's Day, Mother's Day and regional days	वैलेंटाइन्स डे, महिला दिवस, मदर्स डे और क्षेत्रीय दिवस दिखाएँ
+Singapore	सिंगापुर
+Special & observance days	विशेष और स्मरण दिवस
+Sunday · Holiday	रविवार · अवकाश
+Sundays & government holidays	रविवार और सरकारी छुट्टियाँ
+UK	यूके
+United States	अमेरिका
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

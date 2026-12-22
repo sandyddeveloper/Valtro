@@ -2,10 +2,12 @@
 //! by app. Click opens the app, × dismisses (in Windows too).
 
 use super::actions::{Access, unread_badge};
+use super::history::HistoryStore;
 use super::listener::{Listener, has_package_identity};
 use super::render::{Card, DANGER, WHEEL_STEP, card_at};
 use super::store::NotifStore;
 use super::swipe::{Lift, Swipe};
+use crate::config::data_dir;
 use crate::events::{AppEvent, EventSender};
 use crate::layout::RectF;
 use crate::panels::{Ctx, Panel, PanelId, StripIndicator};
@@ -16,6 +18,13 @@ use crate::ui::painter::Painter;
 
 const GLYPH_DOT: char = '\u{E91F}';
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NotifTab {
+    #[default]
+    Live,
+    History,
+}
+
 /// User actions emitted by the Notifications panel.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum NotifAction {
@@ -24,6 +33,10 @@ pub enum NotifAction {
     DismissAll,
     /// Never pop up this item's app again.
     Mute(u32),
+    /// Switch between active Windows items and persisted History.
+    Tab(NotifTab),
+    /// Remove a single persisted History record by `(id, at_ms)`.
+    RemoveHistory(u32, i64),
     /// Get the identity Windows asks for.
     SetUp,
 }
@@ -31,6 +44,8 @@ pub enum NotifAction {
 /// Dynamic Island panel mirroring Windows toast notifications grouped by app.
 pub struct NotifPanel {
     pub(super) store: NotifStore,
+    pub(super) history: HistoryStore,
+    pub(super) tab: NotifTab,
     pub(super) access: Access,
     pub(super) listener: Option<Listener>,
     pub(super) primed: bool,
@@ -52,8 +67,12 @@ impl NotifPanel {
         if identity {
             crate::ui::app_icons::start(ctx_tx.clone());
         }
+        let mut history = HistoryStore::default();
+        history.load(data_dir().join("notif_history.json"));
         NotifPanel {
             store: NotifStore::default(),
+            history,
+            tab: NotifTab::Live,
             access: if identity { Access::Waiting } else { Access::NoIdentity },
             listener: identity.then(|| Listener::start(ctx_tx.clone())),
             primed: false,
@@ -94,6 +113,8 @@ impl Panel for NotifPanel {
             NotifAction::Open(id) => self.open(id),
             NotifAction::Dismiss(id) => self.dismiss(id),
             NotifAction::Mute(id) => return self.mute(id, ctx),
+            NotifAction::Tab(t) => { self.tab = t; self.scroll = 0.0; self.clear_armed = None; }
+            NotifAction::RemoveHistory(id, at_ms) => self.history.remove(id, at_ms),
             NotifAction::SetUp => self.start_setup(ctx),
             NotifAction::DismissAll => self.dismiss_all(),
         }

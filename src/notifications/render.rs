@@ -1,7 +1,7 @@
 //! Rendering and card hit-geometry helpers for `NotifPanel`.
 
 use super::actions::{Access, now_unix_ms};
-use super::panel::{NotifAction, NotifPanel};
+use super::panel::{NotifAction, NotifPanel, NotifTab};
 use super::store::NotifItem;
 use crate::clipboard::panel::relative_time;
 use crate::config::Rgba;
@@ -56,12 +56,16 @@ impl NotifPanel {
     pub(super) fn draw_panel(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
         // Only what this drawing shows can be pressed.
         self.cards.clear();
-        if self.draw_access(p, area, hits) {
+        if self.tab == NotifTab::Live && self.draw_access(p, area, hits) {
             return;
         }
-        let groups = self.store.grouped();
-        self.draw_head(p, RectF { h: HEAD_H, ..area }, self.store.items.len(), hits);
+        let count = if self.tab == NotifTab::History { self.history.items.len() } else { self.store.items.len() };
+        self.draw_head(p, RectF { h: HEAD_H, ..area }, count, hits);
         let list = RectF { y: area.y + HEAD_H + 8.0, h: area.h - HEAD_H - 8.0, ..area };
+        if self.tab == NotifTab::History {
+            return self.draw_history(p, list, hits);
+        }
+        let groups = self.store.grouped();
         if groups.is_empty() {
             return self.draw_message(
                 p,
@@ -150,12 +154,26 @@ impl NotifPanel {
 
     fn draw_head(&self, p: &mut Painter, r: RectF, count: usize, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
-        let t = TextStyle { size: 13.0, weight: 700, color: theme.text, ..TextStyle::default() };
-        let title = tr("Notifications");
-        let tw = p.text_width(title, &t).ceil().min(r.w * 0.5);
-        p.text(title, RectF { w: tw + 2.0, ..r }, &t);
+        let mut x = r.x;
+        for (tab, label) in [(NotifTab::Live, tr("Live")), (NotifTab::History, tr("History"))] {
+            let active = self.tab == tab;
+            let st = TextStyle {
+                size: 11.5,
+                weight: if active { 700 } else { 500 },
+                color: if active { theme.text } else { theme.subtext },
+                align: Align::Center,
+                ..TextStyle::default()
+            };
+            let w = (p.text_width(label, &st).ceil() + 20.0).max(52.0);
+            let pill = RectF { x, y: r.y, w, h: r.h };
+            let bg = if active { Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x36) } else { Rgba(theme.text.0, theme.text.1, theme.text.2, 0x12) };
+            p.round_rect(pill, r.h / 2.0, bg);
+            p.text(label, pill, &st);
+            hits.push(HitRegion { rect: pill, action: Action::Notif(NotifAction::Tab(tab)), drag: false });
+            x += w + 6.0;
+        }
         let c = TextStyle { size: 12.0, color: theme.subtext, ..TextStyle::default() };
-        p.text(&count.to_string(), RectF { x: r.x + (tw + 8.0).max(104.0), w: 40.0, ..r }, &c);
+        p.text(&count.to_string(), RectF { x: x + 4.0, w: 36.0, ..r }, &c);
         if count == 0 {
             return;
         }
@@ -172,10 +190,38 @@ impl NotifPanel {
         hits.push(HitRegion { rect: b, action: Action::Notif(NotifAction::DismissAll), drag: false });
     }
 
+    fn draw_history(&mut self, p: &mut Painter, list: RectF, hits: &mut Vec<HitRegion>) {
+        if self.history.items.is_empty() {
+            return self.draw_message(p, list, tr("No notification history"), tr("Past notifications stay saved here until cleared"));
+        }
+        let total = self.history.items.len() as f32 * (ITEM_H + GAP);
+        self.scroll = self.scroll.clamp(0.0, (total - list.h).max(0.0));
+        crate::ui::scroll::report(list, self.scroll, total, false, WHEEL_STEP);
+        let now = now_unix_ms();
+        p.push_clip(list);
+        let mut y = list.y - self.scroll;
+        for it in &self.history.items {
+            let r = RectF { x: list.x, y, w: list.w, h: ITEM_H };
+            if r.y + r.h >= list.y && r.y <= list.y + list.h {
+                self.draw_item_row(p, r, it, now, true, hits);
+            }
+            y += ITEM_H + GAP;
+        }
+        p.pop_clip();
+        hits.retain(|h| {
+            !matches!(h.action, Action::Notif(NotifAction::Open(_) | NotifAction::RemoveHistory(..) | NotifAction::Mute(_)))
+                || (h.rect.y + h.rect.h > list.y && h.rect.y < list.y + list.h)
+        });
+    }
+
     fn draw_item(&self, p: &mut Painter, r: RectF, it: &NotifItem, now: i64, hits: &mut Vec<HitRegion>) {
+        self.draw_item_row(p, r, it, now, false, hits);
+    }
+
+    fn draw_item_row(&self, p: &mut Painter, r: RectF, it: &NotifItem, now: i64, is_history: bool, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
         // A card being swiped follows the pointer.
-        let r = match self.swipe.filter(|s| s.id() == it.id) {
+        let r = match (!is_history).then(|| self.swipe.filter(|s| s.id() == it.id)).flatten() {
             Some(s) => RectF { x: r.x + s.offset(), ..r },
             None => r,
         };
@@ -200,6 +246,7 @@ impl NotifPanel {
         p.icon(GLYPH_MUTE, mute, 11.0, theme.subtext);
         hits.push(HitRegion { rect: mute, action: Action::Notif(NotifAction::Mute(it.id)), drag: false });
         p.icon(GLYPH_CLOSE, close, 10.0, theme.subtext);
-        hits.push(HitRegion { rect: close, action: Action::Notif(NotifAction::Dismiss(it.id)), drag: false });
+        let rm = if is_history { NotifAction::RemoveHistory(it.id, it.at_ms) } else { NotifAction::Dismiss(it.id) };
+        hits.push(HitRegion { rect: close, action: Action::Notif(rm), drag: false });
     }
 }

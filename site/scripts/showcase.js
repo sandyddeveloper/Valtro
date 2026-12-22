@@ -255,7 +255,7 @@
   const editions = {
     setup: { label: 'Download Valtro-Setup.exe', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe', size: '5.9 MB' },
     portable: { label: 'Download Portable ZIP', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-portable-x64.zip', size: '2.8 MB zip' },
-    msix: { label: 'Download Store MSIX', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.5.msix', size: 'Store bundle' },
+    msix: { label: 'Download Store MSIX', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.6.msix', size: 'Store bundle' },
   };
   const updateAdvisor = () => {
     let mb = 16;

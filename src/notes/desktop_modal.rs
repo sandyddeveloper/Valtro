@@ -1,5 +1,5 @@
 //! Centered Desktop Notes Folder Modal (`ValtroNotesModal`): unfolds cleanly at screen center
-//! with Folder Icons, saved note cards, inline editing, Pin, Soft Trash, and outside-click close.
+//! with Folder Icons, drag-and-drop between folders, interactive checklist strip, and outside-click close.
 
 use std::cell::RefCell;
 
@@ -12,7 +12,9 @@ use windows::Win32::UI::WindowsAndMessaging::{
     SetWindowPos, ShowWindow,
 };
 
-use super::desktop_draw::{DeskAction, DeskHit, MODAL_H, MODAL_W, draw_modal};
+use super::desktop_check::toggle_task;
+use super::desktop_drag::CardDrag;
+use super::desktop_draw::{DeskAction, DeskHit, DragVisual, MODAL_H, MODAL_W, draw_modal};
 use super::desktop_wnd::create_hwnd;
 use super::store::{NoteFilter, NotesStore};
 use crate::clipboard::panel::tick_ms;
@@ -52,6 +54,8 @@ pub(super) struct NotesDesktopHost {
     pub content_h: f32,
     pub grid_rect: RectF,
     pub hits: Vec<DeskHit>,
+    pub folder_drops: Vec<(RectF, String)>,
+    pub card_drag: Option<CardDrag>,
     pub phase: Phase,
     pub opened_ms: u64,
     pub was_ext_down: bool,
@@ -92,23 +96,29 @@ impl NotesDesktopHost {
         let full = RectF { x: 0.0, y: 0.0, w: self.modal_rect.width() as f32 / s, h: self.modal_rect.height() as f32 / s };
         let spec = self.cfg.taskbar.style.spec();
         let rad = self.cfg.island.radius_expanded.clamp(14.0, 28.0);
+        let drag_vis = self.card_drag.as_ref().filter(|d| d.active).map(|d| DragVisual {
+            note_id: d.note_id,
+            title: d.title.as_str(),
+            cursor: d.cursor_dip,
+            hover_folder: d.hover_folder.as_deref(),
+            accent: d.accent,
+        });
         let (store, search, ed_id, ed, scr) = (&self.store, &self.search, self.editing_id, &mut self.editor, self.scroll);
         let (cu, eu) = (self.copied_until, self.exported_until);
         let mut res = None;
         let _ = draw_on(self.visual.content_surface(), &self.dev.dwrite, &self.text, &theme, s, |p| {
-            res = Some(draw_modal(p, full, &theme, spec, rad, store, search, ed_id, ed, scr, cu, eu));
+            res = Some(draw_modal(p, full, &theme, spec, rad, store, search, ed_id, ed, scr, cu, eu, drag_vis));
         });
-        if let Some((hits, grid, ch)) = res {
-            (self.hits, self.grid_rect, self.content_h) = (hits, grid, ch);
-            self.scroll = self.scroll.min((ch - grid.h).max(0.0)).max(0.0);
+        if let Some(out) = res {
+            (self.hits, self.grid_rect, self.content_h, self.folder_drops) = (out.hits, out.grid, out.content_h, out.folder_drops);
+            self.scroll = self.scroll.min((out.content_h - out.grid.h).max(0.0)).max(0.0);
         }
     }
 
     fn open_modal(&mut self, focus_id: Option<u64>) {
         if matches!(self.phase, Phase::Open | Phase::Opening) {
             if let Some(id) = focus_id && let Some(txt) = self.store.select_by_id(id) {
-                self.editing_id = Some(id);
-                self.editor.set(&txt);
+                (self.editing_id, _) = (Some(id), self.editor.set(&txt));
                 self.editor.keys.focus(self.hwnd);
                 self.redraw();
             }
@@ -116,10 +126,9 @@ impl NotesDesktopHost {
             return;
         }
         self.store.load(data_dir().join("notes.json"));
-        (self.editing_id, self.scroll, self.opened_ms) = (None, 0.0, unsafe { GetTickCount64() });
+        (self.editing_id, self.scroll, self.card_drag, self.opened_ms) = (None, 0.0, None, unsafe { GetTickCount64() });
         if let Some(id) = focus_id && let Some(txt) = self.store.select_by_id(id) {
-            self.editing_id = Some(id);
-            self.editor.set(&txt);
+            (self.editing_id, _) = (Some(id), self.editor.set(&txt));
             self.search.release();
             self.editor.keys.focus(self.hwnd);
         }
@@ -148,11 +157,8 @@ impl NotesDesktopHost {
 
     pub(super) fn close_modal(&mut self) {
         if matches!(self.phase, Phase::Hidden | Phase::Closing) { return; }
-        if self.editing_id.is_some() {
-            self.store.update_open_text(self.editor.text());
-            self.store.save(true);
-            self.tx.send(AppEvent::NotesChanged);
-        }
+        self.card_drag = None;
+        if self.editing_id.is_some() { self.save_and_notify(); }
         (self.search.release(), self.editor.keys.release());
         overlay::set_click_through(self.hwnd, true);
         unsafe { let _ = KillTimer(Some(self.hwnd), TIMER_EXT_WATCH); }
@@ -180,11 +186,6 @@ impl NotesDesktopHost {
         overlay::set_click_through(self.hwnd, false);
         self.hwnd_rect = RectI::default();
         self.tx.send(AppEvent::SidebarMerged);
-    }
-
-    fn dip_at(&self, lp: LPARAM) -> (f32, f32) {
-        let (s, cx, cy) = (self.monitor.scale.max(1.0), (lp.0 & 0xFFFF) as i16 as i32, (lp.0 >> 16) as i16 as i32);
-        ((self.hwnd_rect.left + cx - self.modal_rect.left) as f32 / s, (self.hwnd_rect.top + cy - self.modal_rect.top) as f32 / s)
     }
 
     pub(super) fn save_and_notify(&mut self) {
@@ -236,6 +237,13 @@ impl NotesDesktopHost {
             DeskAction::SetFolder(f) => { self.store.set_open_folder(&f); self.tx.send(AppEvent::NotesChanged); self.redraw(); }
             DeskAction::SetColor(c) => { self.store.set_open_color(c); self.tx.send(AppEvent::NotesChanged); self.redraw(); }
             DeskAction::InsertCheck => { for ch in "\n- [ ] ".chars() { self.editor.on_char(ch, self.hwnd); } self.save_and_notify(); self.redraw(); }
+            DeskAction::ToggleCheck(line_idx) => if let Some(updated) = toggle_task(self.editor.text(), line_idx) {
+                let prev_scroll = self.editor.scroll;
+                self.editor.set(&updated);
+                self.editor.scroll = prev_scroll;
+                self.save_and_notify();
+                self.redraw();
+            }
             DeskAction::CopyOpen => if let Some(n) = self.store.open_note() { let _ = crate::clipboard::watch::write(self.hwnd, crate::clipboard::watch::Payload::Text(&n.text)); self.copied_until = tick_ms() + 1800; self.redraw(); }
             DeskAction::ExportOpen => if self.store.export_open_md().is_some() { self.exported_until = tick_ms() + 1800; self.redraw(); }
         }
@@ -252,9 +260,9 @@ pub fn sync(cfg: &Config, dev: &RenderDevice, tx: &EventSender, monitor: Monitor
                 hwnd, visual, dev: dev.clone(), text: TextCache::default(), tx: tx.clone(),
                 cfg: cfg.clone(), monitor: monitor.clone(), pill_rect, store: NotesStore::default(),
                 search: Field::default(), editor: TextBox::default(), editing_id: None, scroll: 0.0,
-                content_h: 0.0, grid_rect: RectF::default(), hits: Vec::new(), phase: Phase::Hidden,
-                opened_ms: 0, was_ext_down: false, copied_until: 0, exported_until: 0,
-                modal_rect: RectI::default(), hwnd_rect: RectI::default(),
+                content_h: 0.0, grid_rect: RectF::default(), hits: Vec::new(), folder_drops: Vec::new(),
+                card_drag: None, phase: Phase::Hidden, opened_ms: 0, was_ext_down: false,
+                copied_until: 0, exported_until: 0, modal_rect: RectI::default(), hwnd_rect: RectI::default(),
             });
         }
         if let Some(h) = b.as_mut() {
@@ -264,20 +272,6 @@ pub fn sync(cfg: &Config, dev: &RenderDevice, tx: &EventSender, monitor: Monitor
     });
 }
 
-pub fn open() {
-    HOST.with(|cell| {
-        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.open_modal(None); }
-    });
-}
-
-pub fn open_note(id: u64) {
-    HOST.with(|cell| {
-        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.open_modal(Some(id)); }
-    });
-}
-
-pub fn shutdown() {
-    HOST.with(|cell| {
-        if let Some(h) = cell.borrow_mut().take() { unsafe { let _ = DestroyWindow(h.hwnd); } }
-    });
-}
+pub fn open() { HOST.with(|cell| { if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.open_modal(None); } }); }
+pub fn open_note(id: u64) { HOST.with(|cell| { if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.open_modal(Some(id)); } }); }
+pub fn shutdown() { HOST.with(|cell| { if let Some(h) = cell.borrow_mut().take() { unsafe { let _ = DestroyWindow(h.hwnd); } } }); }

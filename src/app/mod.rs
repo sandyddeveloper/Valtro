@@ -12,6 +12,7 @@ mod events;
 mod glide_input;
 mod keyboard;
 mod live_draw;
+mod meeting_loop;
 mod pill_fit;
 mod pill_live;
 mod pill_suite;
@@ -105,6 +106,7 @@ pub struct App {
     alarm_reminders: Vec<(String, String)>,
     sources: SourceWatchers,
     privacy: crate::controls::privacy::PrivacySnapshot,
+    meeting: meeting_loop::MeetingController,
     /// Opened from elsewhere: give the pointer until this tick (ms) to arrive.
     held_until: Option<u64>,
     preview: Option<Preview>,
@@ -178,6 +180,7 @@ impl App {
             alarm_reminders: Vec::new(),
             sources: SourceWatchers::default(),
             privacy: crate::controls::privacy::PrivacySnapshot::default(),
+            meeting: meeting_loop::MeetingController::default(),
             held_until: None,
             preview: None,
             picker: None,
@@ -258,6 +261,7 @@ impl Drop for App {
         crate::sidebar::shutdown();
         crate::todo::sticky::shutdown();
         crate::notes::desktop_modal::shutdown();
+        crate::notifications::toast_host::shutdown();
         taskbar::shutdown();
         tools::convert::end();
         foreground::stop();

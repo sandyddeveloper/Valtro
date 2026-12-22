@@ -87,8 +87,8 @@ fn pin_toggle_and_folder_color_render_desktop_modal() {
     let mut ed = TextBox::default();
     let search = Field::default();
     crate::ui::painter::shot::take("notes_desktop_modal", MODAL_W as u32, MODAL_H as u32, |p| {
-        let (hits, _, _) = draw_modal(p, RectF { x: 0.0, y: 0.0, w: MODAL_W, h: MODAL_H }, &theme, spec, 20.0, &n.store, &search, None, &mut ed, 0.0, 0, 0);
-        assert!(!hits.is_empty());
+        let out = draw_modal(p, RectF { x: 0.0, y: 0.0, w: MODAL_W, h: MODAL_H }, &theme, spec, 20.0, &n.store, &search, None, &mut ed, 0.0, 0, 0, None);
+        assert!(!out.hits.is_empty());
     });
 
     n.store.unpin_all();

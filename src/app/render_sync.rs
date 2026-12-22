@@ -61,7 +61,8 @@ impl App {
         let glow = slim_glow(live.as_ref().map(|l| l.color), self.cfg.current.music.tint);
         self.follow_music_colour(live.as_ref().filter(|l| l.art.is_some()).map(|l| l.color));
         let (clock_on, clock_scale, was_closed_hits) = (self.cfg.current.music.clock, self.cfg.current.island.clock_scale(), self.has_closed_controls());
-        let (privacy_opt, alarm_active, eye_cv) = (self.cfg.current.island.privacy_bar.then_some(&self.privacy), self.has_active_alarm(), self.eyecare_countdown());
+            let (privacy_opt, meeting_opt, alarm_active, eye_cv) = (self.cfg.current.island.privacy_bar.then_some(self.privacy.clone()), self.active_meeting().cloned(), self.has_active_alarm(), self.eyecare_countdown());
+        let (privacy_ref, meeting_ref) = (privacy_opt.as_ref(), meeting_opt.as_ref());
         let (suite_in, island_copy) = (self.suite_pill_input(), self.cfg.current.island.clone());
         let (show_more, more_lit, more_top) = (self.cfg.current.sidebar.has_more_widgets(), self.more_lit(), self.showing_more_top());
         let more_ids: Vec<PanelId> = self.suite.more_panels.iter().map(|p| p.id()).collect();
@@ -101,9 +102,9 @@ impl App {
                 SizeClass::Idle => {
                     p.keep_shapes();
                     let dot = panels.iter().find_map(|p| p.strip_indicator());
-                    let busy = alarm_active || cv.is_some() || privacy_opt.is_some_and(|pr| pr.any_active());
+                    let busy = alarm_active || cv.is_some() || privacy_ref.is_some_and(|pr| pr.any_active());
                     let area = super::pill_suite::draw_closed_extras(p, full, size, &theme, vitals_hud.as_ref(), &island_copy, &suite_in, busy, &mut hits);
-                    super::pill_live::draw_idle_pill(p, area, &theme, dot, cv.as_ref(), privacy_opt, alarm_active, clock_scale, &mut hits);
+                    super::pill_live::draw_idle_pill(p, area, &theme, dot, cv.as_ref(), privacy_ref, meeting_ref, alarm_active, clock_scale, &mut hits);
                     shapes = p.take_shapes();
                 }
                 SizeClass::Level | SizeClass::Popup if popup_kind.is_some() => {
@@ -115,7 +116,7 @@ impl App {
                     if let Some(l) = &live {
                         p.keep_shapes();
                         let dot = panels.iter().find_map(|p| p.strip_indicator());
-                        super::pill_live::draw_music_pill(p, full, &theme, l, size, clock_on, dot, cv.as_ref(), privacy_opt, alarm_active, &mut hits);
+                        super::pill_live::draw_music_pill(p, full, &theme, l, size, clock_on, dot, cv.as_ref(), privacy_ref, meeting_ref, alarm_active, &mut hits);
                         shapes = p.take_shapes();
                     }
                 }
@@ -123,9 +124,9 @@ impl App {
                 SizeClass::Collapsed | SizeClass::Music => {
                     p.keep_shapes();
                     let indicators: Vec<_> = panels.iter().filter_map(|p| p.strip_indicator()).collect();
-                    let busy = alarm_active || cv.is_some() || privacy_opt.is_some_and(|pr| pr.any_active());
+                    let busy = alarm_active || cv.is_some() || privacy_ref.is_some_and(|pr| pr.any_active());
                     let area = super::pill_suite::draw_closed_extras(p, full, size, &theme, vitals_hud.as_ref(), &island_copy, &suite_in, busy, &mut hits);
-                    super::pill_live::draw_collapsed_pill(p, area, &theme, &indicators, cv.as_ref(), privacy_opt, alarm_active, &mut hits);
+                    super::pill_live::draw_collapsed_pill(p, area, &theme, &indicators, cv.as_ref(), privacy_ref, meeting_ref, alarm_active, &mut hits);
                     shapes = p.take_shapes();
                 }
             }

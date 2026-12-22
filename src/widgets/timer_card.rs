@@ -34,6 +34,7 @@ const GLYPH_PLAY: char = '\u{E768}';
 const GLYPH_STOP: char = '\u{E711}';
 const GLYPH_SHIELD_ON: char = '\u{EA18}';
 const GLYPH_SHIELD_OFF: char = '\u{E83D}';
+const GLYPH_SOUND: char = '\u{E7F6}';
 const BREAK_COLOR: Rgba = Rgba(0x34, 0xC7, 0x59, 0xFF);
 const ALARM_COLOR: Rgba = Rgba(0xEF, 0x44, 0x44, 0xFF);
 
@@ -49,10 +50,15 @@ pub(crate) fn arc(cx: f32, cy: f32, r: f32, part: f32) -> Vec<Vector2> {
         .collect()
 }
 
+/// Effective header height above minute buttons: 1 row when wide, 2 balanced rows when narrow.
+fn header_h(inner: RectF) -> f32 {
+    if inner.w >= 100.0 { TIMER_HEAD } else { 50.0 }
+}
+
 /// One column of minutes when each is tall enough to click, else two.
 pub(super) fn minute_columns(inner: RectF) -> usize {
     let n = MINUTES.len() as f32;
-    let one = (inner.h - TIMER_HEAD - (n - 1.0) * MINUTE_GAP) / n;
+    let one = (inner.h - header_h(inner) - (n - 1.0) * MINUTE_GAP) / n;
     if one >= MINUTE_MIN_H { 1 } else { 2 }
 }
 
@@ -60,9 +66,10 @@ pub(super) fn minute_columns(inner: RectF) -> usize {
 pub(super) fn minute_rows(inner: RectF) -> Vec<RectF> {
     let cols = minute_columns(inner);
     let rows = MINUTES.len().div_ceil(cols) as f32;
-    let top = inner.y + TIMER_HEAD;
+    let head = header_h(inner);
+    let top = inner.y + head;
     let w = (inner.w - (cols - 1) as f32 * MINUTE_GAP) / cols as f32;
-    let h = ((inner.h - TIMER_HEAD - (rows - 1.0) * MINUTE_GAP) / rows).max(0.0);
+    let h = ((inner.h - head - (rows - 1.0) * MINUTE_GAP) / rows).max(0.0);
     (0..MINUTES.len())
         .map(|i| RectF { x: inner.x + (i % cols) as f32 * (w + MINUTE_GAP), y: top + (i / cols) as f32 * (h + MINUTE_GAP), w, h })
         .collect()
@@ -84,10 +91,10 @@ fn action_button(p: &mut Painter, r: RectF, glyph: char, icon_size: f32, a: Widg
 pub(super) struct TimerCard;
 
 impl TimerCard {
-    pub(super) fn draw(p: &mut Painter, r: RectF, timer: Timer, focus: FocusState, hits: &mut Vec<HitRegion>) {
+    pub(super) fn draw(p: &mut Painter, r: RectF, timer: Timer, focus: FocusState, show_ambient: bool, hits: &mut Vec<HitRegion>) {
         let inner = draw_tile_surface(p, r);
         if timer.state == State::Idle {
-            Self::draw_minutes(p, inner, focus, hits);
+            Self::draw_minutes(p, inner, focus, show_ambient, hits);
         } else {
             Self::draw_countdown(p, inner, timer, focus, hits);
         }
@@ -134,17 +141,36 @@ impl TimerCard {
         }
     }
 
-    /// No timer running: Focus launcher + Shield toggle, and quick minute buttons.
-    fn draw_minutes(p: &mut Painter, inner: RectF, focus: FocusState, hits: &mut Vec<HitRegion>) {
+    /// No timer running: Focus launcher + Shield & Soundscape toggles, and quick minute buttons.
+    fn draw_minutes(p: &mut Painter, inner: RectF, focus: FocusState, show_ambient: bool, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
-        let focus_w = (inner.w - 24.0).max(40.0);
-        let focus_btn = RectF { x: inner.x, y: inner.y, w: focus_w, h: 20.0 };
+        let (focus_btn, snd_r, sh_r) = if inner.w >= 100.0 {
+            let gap = 4.0;
+            let btn_w = 22.0;
+            let focus_w = (inner.w - (btn_w + gap) * 2.0).max(40.0);
+            (
+                RectF { x: inner.x, y: inner.y, w: focus_w, h: 20.0 },
+                RectF { x: inner.x + inner.w - btn_w * 2.0 - gap, y: inner.y, w: btn_w, h: 20.0 },
+                RectF { x: inner.x + inner.w - btn_w, y: inner.y, w: btn_w, h: 20.0 },
+            )
+        } else {
+            let gap = 4.0;
+            let half = ((inner.w - gap) * 0.5).max(16.0);
+            (
+                RectF { x: inner.x, y: inner.y, w: inner.w, h: 20.0 },
+                RectF { x: inner.x, y: inner.y + 24.0, w: half, h: 20.0 },
+                RectF { x: inner.x + half + gap, y: inner.y + 24.0, w: inner.w - half - gap, h: 20.0 },
+            )
+        };
         p.round_rect(focus_btn, 10.0, faint(theme.accent, 0x32));
-        let focus_lbl = if focus_w >= 76.0 { tr("Focus 25/5") } else { tr("Focus") };
+        let focus_lbl = if focus_btn.w >= 76.0 { tr("Focus 25/5") } else { tr("Focus") };
         p.text(focus_lbl, focus_btn, &centered_style(11.0, 700, theme.accent));
         hits.push(HitRegion { rect: focus_btn, action: Action::Widget(WidgetAction::StartFocus(25, 5)), drag: false });
 
-        let sh_r = RectF { x: inner.x + inner.w - 20.0, y: inner.y, w: 20.0, h: 20.0 };
+        p.round_rect(snd_r, 10.0, faint(if show_ambient { theme.accent } else { theme.text }, if show_ambient { 0x32 } else { 0x1E }));
+        p.icon(GLYPH_SOUND, snd_r, 10.5, if show_ambient { theme.accent } else { theme.subtext });
+        hits.push(HitRegion { rect: snd_r, action: Action::Widget(WidgetAction::ToggleAmbient), drag: false });
+
         let sh_col = if focus.shield { theme.accent } else { faint(theme.subtext, 0x80) };
         p.round_rect(sh_r, 10.0, faint(if focus.shield { theme.accent } else { theme.text }, 0x1E));
         p.icon(if focus.shield { GLYPH_SHIELD_ON } else { GLYPH_SHIELD_OFF }, sh_r, 11.0, sh_col);

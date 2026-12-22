@@ -127,6 +127,9 @@ impl App {
         sidebar::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         crate::todo::sticky::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         crate::notes::desktop_modal::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
+        crate::notifications::toast_host::sync(cfg, &self.dev, &self.tx, self.monitor.clone());
+        let take_over = cfg.notifications.enabled && cfg.notifications.custom_toasts && cfg.notifications.replace_windows_banners && crate::notifications::listener::has_package_identity();
+        crate::notifications::banner_takeover::sync(take_over);
         let dl_on = cfg.island.pill_downloads;
         if dl_on && self.suite.dl_watch.is_none() && let Some(dir) = downloads_dir() {
             self.suite.dl_watch = Some(DownloadWatch::start(dir, self.tx.clone()));

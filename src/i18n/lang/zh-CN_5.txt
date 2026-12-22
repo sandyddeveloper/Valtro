@@ -100,7 +100,6 @@ Pause in games, video & calls	游戏、视频与通话时暂停
 Paused while in fullscreen / call	全屏/通话时已暂停
 Paused · Turn on in Settings → Sidebar & Live	已暂停 · 请在 设置 → 侧边栏与实时 开启
 Pin a compact FX, crypto, stock or score chip on the closed top pill	在收起的胶囊上显示精简汇率、股票、加密货币或比分
-Pinned Todo ({})	置顶待办 ({})
 Pinned note on pill	胶囊显示置顶便签
 Popup and chime when plugged in and reaching 80% or 100%	接通电源充至 80% 或 100% 时弹窗并提示
 Press Refresh or add tickers in [markets]	点击刷新或在 [markets] 添加代码
@@ -144,3 +143,66 @@ Wi-Fi reconnected	Wi-Fi 已重新连接
 Widget wheel	组件轮
 Windows didn't reconnect Wi-Fi	Windows 未能重新连接 Wi-Fi
 {} words · {} lines	{} 词 · {} 行
+Dismiss	忽略
+Floating glass toasts	悬浮毛玻璃通知
+Hide native Win 10/11 banners and restore them when turned off	隐藏原生 Win 10/11 横幅，关闭时自动恢复
+History	历史
+History items to keep	保留的历史记录数
+How many glass cards show at once in the bottom-right corner	右下角同时显示的卡片数量
+Keep notification history	保留通知历史
+Max stacked toasts	最大堆叠数量
+No notification history	暂无通知历史
+Oldest items are pruned automatically beyond this count	超过此数量时会自动清理最早的记录
+Past notifications stay saved here until cleared	过去的通知将保存在此处直到清除
+Pause in fullscreen	全屏时暂停
+Replace Windows banners	接管 Windows 横幅
+Save arrived notifications locally so you can review or clear them	在本地保存通知以便查看或清除
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	自动隐藏秒数（0 表示常驻；悬停时暂停）
+Show Valtro's Option B corner glass cards instead of pill popups	在右下角显示毛玻璃卡片而非顶部胶囊弹窗
+Suppress transient toast cards while gaming or watching fullscreen video	游戏或全屏视频时暂停弹出通知卡片
+Toast visible duration	通知显示时长
+Amavasai & Pournami	新月与满月
+Australia	澳大利亚
+Auto uses your Windows country; pick a region for government holidays	自动使用 Windows 地区；也可指定国家获取法定节假日
+Canada	加拿大
+Highlight Sundays and regional public holidays in red	用红色标出星期日和法定节假日
+Holiday region	节假日地区
+India	印度
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	标记新月（Amavasai）与满月（Pournami）日期
+Show Valentine's Day, Women's Day, Mother's Day and regional days	显示情人节、妇女节、母亲节及地区纪念日
+Singapore	新加坡
+Special & observance days	特别与纪念日
+Sunday · Holiday	星期日 · 节假日
+Sundays & government holidays	星期日与法定节假日
+UK	英国
+United States	美国
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

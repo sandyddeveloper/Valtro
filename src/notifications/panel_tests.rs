@@ -8,7 +8,7 @@ use crate::layout::RectF;
 use crate::panels::{Panel, PanelId};
 
 fn n(id: u32, app: &str) -> NotifItem {
-    NotifItem { id, aumid: String::new(), app: app.into(), title: "t".into(), body: String::new(), at_ms: id as i64 }
+    NotifItem { id, aumid: String::new(), app: app.into(), title: "t".into(), body: String::new(), at_ms: id as i64, ..Default::default() }
 }
 
 #[test]

@@ -1,6 +1,9 @@
 //! Advanced Notes core: folders, color accents, #tags, checklists, URL detection, and soft trash.
 
+mod desktop_check;
+mod desktop_drag;
 pub mod desktop_draw;
+mod desktop_editor;
 pub mod desktop_modal;
 mod desktop_wnd;
 pub mod panel;

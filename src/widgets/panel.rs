@@ -1,5 +1,6 @@
 //! The Widgets tab: three tiles side by side.
 
+use super::ambient_card::{AmbientAction, draw_ambient_card};
 use super::drives::{self, Drive};
 use super::drives_card::DrivesCard;
 use super::focus::FocusState;
@@ -38,6 +39,7 @@ pub enum WidgetAction {
     Start(u32),
     StartFocus(u32, u32),
     ToggleShield,
+    ToggleAmbient,
     PauseOrGoOn,
     Stop,
     /// Show this drive in File Explorer.
@@ -51,6 +53,8 @@ pub struct WidgetsPanel {
     pub(super) drives: Vec<Drive>,
     pub(super) timer: Timer,
     pub(super) focus: FocusState,
+    pub(super) show_ambient: bool,
+    pub(super) ambient: crate::sound::ambient::AmbientState,
     popups: Vec<PopupKind>,
 }
 
@@ -98,6 +102,7 @@ impl Panel for WidgetsPanel {
         self.weather.follow(&ctx.cfg.widgets);
         self.weather.ask(ctx.tx);
         self.drives = drives::read();
+        self.ambient = crate::sound::ambient::load();
     }
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
@@ -105,13 +110,39 @@ impl Panel for WidgetsPanel {
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
-        let (weather, drives, timer) = columns(area);
+        let (weather, middle, timer) = columns(area);
         self.weather.draw(p, weather, hits);
-        DrivesCard::draw(p, drives, &self.drives, hits);
-        TimerCard::draw(p, timer, self.timer, self.focus, hits);
+        if self.show_ambient {
+            let mut amb_hits = Vec::new();
+            draw_ambient_card(p, middle, &self.ambient, &mut amb_hits);
+            for (r, act) in amb_hits {
+                let drag = matches!(act, AmbientAction::SetLayer(..));
+                hits.push(HitRegion { rect: r, action: Action::Ambient(act), drag });
+            }
+        } else {
+            DrivesCard::draw(p, middle, &self.drives, hits);
+        }
+        TimerCard::draw(p, timer, self.timer, self.focus, self.show_ambient, hits);
     }
 
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
+        if let Action::Ambient(act) = a {
+            self.ambient = match act {
+                AmbientAction::TogglePlay => crate::sound::ambient::toggle_play(),
+                AmbientAction::ToggleFocusSync => crate::sound::ambient::toggle_focus_sync(),
+                AmbientAction::ToggleWeatherSync => crate::sound::ambient::toggle_weather_sync(),
+                AmbientAction::SetLayer(idx, vol) => crate::sound::ambient::set_layer(*idx, *vol),
+            };
+            if matches!(act, AmbientAction::ToggleWeatherSync) && let Some(r) = &self.weather.report {
+                crate::sound::ambient::sync_weather_sky(&format!("{:?}", r.sky));
+                self.ambient = crate::sound::ambient::snapshot();
+            }
+            if matches!(act, AmbientAction::ToggleFocusSync) {
+                crate::sound::ambient::sync_focus_active(self.focus.is_active() && !self.focus.is_paused());
+                self.ambient = crate::sound::ambient::snapshot();
+            }
+            return true;
+        }
         let Action::Widget(a) = a else { return false };
         match a {
             WidgetAction::EditPlace => self.weather.edit(ctx.hwnd),
@@ -120,25 +151,30 @@ impl Panel for WidgetsPanel {
             WidgetAction::Start(m) => {
                 sound::stop_alarm(AlertSource::Timer);
                 self.focus = self.focus.stop();
+                sound::ambient::sync_focus_active(false);
                 self.timer = self.timer.start(*m, now_ms());
                 timer::wait(self.timer, ctx.tx.clone());
             }
             WidgetAction::StartFocus(work, brk) => {
                 sound::stop_alarm(AlertSource::Timer);
                 self.focus = self.focus.start(*work, *brk);
+                sound::ambient::sync_focus_active(true);
                 self.timer = self.timer.start(*work, now_ms());
                 timer::wait(self.timer, ctx.tx.clone());
             }
             WidgetAction::ToggleShield => self.focus = self.focus.toggle_shield(),
+            WidgetAction::ToggleAmbient => self.show_ambient = !self.show_ambient,
             WidgetAction::PauseOrGoOn => {
                 self.timer = self.timer.pause_or_go_on(now_ms());
                 self.focus = self.focus.toggle_pause();
+                sound::ambient::sync_focus_active(self.focus.is_active() && !self.focus.is_paused());
                 timer::wait(self.timer, ctx.tx.clone());
             }
             WidgetAction::Stop => {
                 sound::stop_alarm(AlertSource::Timer);
                 self.timer = self.timer.stop();
                 self.focus = self.focus.stop();
+                sound::ambient::sync_focus_active(false);
             }
             WidgetAction::OpenDrive(letter) => {
                 crate::controls::system::open(&drives::root(*letter));
@@ -173,6 +209,7 @@ impl Panel for WidgetsPanel {
                     }
                 }
                 self.timer = t;
+                sound::ambient::sync_focus_active(false);
                 sound::start_alarm(AlertSource::Timer, &ctx.cfg.sounds);
                 self.popups.push(PopupKind::Timer { minutes: t.minutes });
                 true

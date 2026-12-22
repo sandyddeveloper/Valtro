@@ -55,7 +55,7 @@ mod tests {
     use super::*;
 
     fn note(id: u32, aumid: &str) -> NotifItem {
-        NotifItem { id, aumid: aumid.into(), app: String::new(), title: String::new(), body: String::new(), at_ms: 0 }
+        NotifItem { id, aumid: aumid.into(), app: String::new(), title: String::new(), body: String::new(), at_ms: 0, ..Default::default() }
     }
 
     #[test]

@@ -5,8 +5,10 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use windows::Win32::System::SystemInformation::GetTickCount64;
 
-use super::panel::NotifPanel;
+use super::banner_takeover;
+use super::panel::{NotifPanel, NotifTab};
 use super::store::{NotifItem, is_muted, muted_with};
+use super::toast_host;
 use super::windows_settings::{self, Allowed};
 use crate::events::AppEvent;
 use crate::panels::Ctx;
@@ -83,18 +85,36 @@ impl NotifPanel {
             *looked.entry(i.aumid.clone()).or_insert_with(|| windows_settings::for_app(&i.aumid))
         };
         let kept: Vec<NotifItem> = items.iter().filter(|i| allowed(i) != Allowed::Nothing).cloned().collect();
-        let without = ctx.cfg.notifications.without_banners;
+        let without = ctx.cfg.notifications.without_banners || ctx.cfg.notifications.replace_windows_banners;
         let banners: HashSet<u32> = kept
             .iter()
             .filter(|i| windows_settings::pops(allowed(i), without))
             .map(|i| i.id)
             .collect();
         let items = &kept[..];
+        if ctx.cfg.notifications.replace_windows_banners {
+            for i in items {
+                banner_takeover::suppress_app_if_active(&i.aumid);
+            }
+        }
         let known: HashSet<u32> = self.store.items.iter().map(|i| i.id).collect();
         let fresh = new_popups(&known, items, &ctx.cfg.notifications.muted_apps, self.primed, &|i| {
             banners.contains(&i.id)
         });
-        if ctx.cfg.popups.notifications {
+        if ctx.cfg.notifications.keep_history {
+            let max_h = ctx.cfg.notifications.clamped_history();
+            for i in &fresh {
+                self.history.record((*i).clone(), max_h);
+            }
+        }
+        let paused_fs = ctx.cfg.notifications.pause_in_fullscreen && crate::monitors::game_holds_screen();
+        if ctx.cfg.notifications.custom_toasts {
+            if !paused_fs {
+                for i in &fresh {
+                    toast_host::push((*i).clone());
+                }
+            }
+        } else if ctx.cfg.popups.notifications {
             self.popups.extend(fresh.iter().map(|i| PopupKind::Notification {
                 app: i.app.clone(),
                 title: i.title.clone(),
@@ -113,13 +133,14 @@ impl NotifPanel {
     /// Opens the app that sent `id`, which is then read: it leaves the list,
     /// as in Windows' notification centre (#73).
     pub(super) fn open(&mut self, id: u32) {
-        if let Some(i) = self.store.items.iter().find(|i| i.id == id)
-            && !i.aumid.is_empty()
-        {
+        let aumid = self.store.items.iter().chain(self.history.items.iter()).find(|i| i.id == id).map(|i| i.aumid.clone());
+        if let Some(a) = aumid.filter(|s| !s.is_empty()) {
             // Checked and opened as a shell item, never as an explorer.exe command line.
-            crate::taskbar::pins::launch_app(&i.aumid);
+            crate::taskbar::pins::launch_app(&a);
         }
-        self.dismiss(id);
+        if self.tab == NotifTab::Live {
+            self.dismiss(id);
+        }
     }
 
     pub(super) fn dismiss(&mut self, id: u32) {
@@ -130,7 +151,7 @@ impl NotifPanel {
     }
 
     pub(super) fn mute(&self, id: u32, ctx: &Ctx) -> bool {
-        let Some(app) = self.store.items.iter().find(|i| i.id == id).map(|i| i.app.clone()) else {
+        let Some(app) = self.store.items.iter().chain(self.history.items.iter()).find(|i| i.id == id).map(|i| i.app.clone()) else {
             return false;
         };
         let list = muted_with(&ctx.cfg.notifications.muted_apps, &app);
@@ -159,6 +180,10 @@ impl NotifPanel {
             return;
         }
         self.clear_armed = None;
+        if self.tab == NotifTab::History {
+            self.history.clear();
+            return;
+        }
         self.store.clear();
         if let Some(l) = &self.listener {
             l.dismiss_all();

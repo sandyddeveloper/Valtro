@@ -100,7 +100,6 @@ Pause in games, video & calls	Oyun, video ve aramalarda duraklat
 Paused while in fullscreen / call	Tam ekran / aramada duraklatıldı
 Paused · Turn on in Settings → Sidebar & Live	Duraklatıldı · Ayarlar → Kenar Çubuğu'ndan açın
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Kapalı hapta kompakt döviz, kripto, hisse veya skor göster
-Pinned Todo ({})	Sabitlenen Görevler ({})
 Pinned note on pill	Hapta sabitlenmiş not
 Popup and chime when plugged in and reaching 80% or 100%	Şarjda %80 veya %100'e ulaşınca uyarı ve ses
 Press Refresh or add tickers in [markets]	Yenile'ye basın veya [markets] ekleyin
@@ -144,3 +143,66 @@ Wi-Fi reconnected	Wi-Fi yeniden bağlandı
 Widget wheel	Araç çarkı
 Windows didn't reconnect Wi-Fi	Windows Wi-Fi'a yeniden bağlanamadı
 {} words · {} lines	{} kelime · {} satır
+Dismiss	Kapat
+Floating glass toasts	Yüzen cam bildirimler
+Hide native Win 10/11 banners and restore them when turned off	Yerel Win 10/11 başlıklarını gizler ve kapatıldığında geri yükler
+History	Geçmiş
+History items to keep	Saklanacak geçmiş öğeleri
+How many glass cards show at once in the bottom-right corner	Sağ altta aynı anda gösterilecek kart sayısı
+Keep notification history	Bildirim geçmişini sakla
+Max stacked toasts	En fazla üst üste bildirim
+No notification history	Bildirim geçmişi yok
+Oldest items are pruned automatically beyond this count	Bu sayıyı aşan en eski öğeler otomatik silinir
+Past notifications stay saved here until cleared	Geçmiş bildirimler temizlenene kadar burada saklanır
+Pause in fullscreen	Tam ekranda duraklat
+Replace Windows banners	Windows başlıklarını değiştir
+Save arrived notifications locally so you can review or clear them	Gelen bildirimleri incelemek veya temizlemek için yerel kaydeder
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	Gizlenmeden önce saniye (0 açık kalır; üzerine gelince durur)
+Show Valtro's Option B corner glass cards instead of pill popups	Hap açılır pencere yerine köşede cam kartları gösterir
+Suppress transient toast cards while gaming or watching fullscreen video	Oyun veya tam ekran videoda geçici kartları gizler
+Toast visible duration	Bildirim görünürlük süresi
+Amavasai & Pournami	Amavasai ve Pournami
+Australia	Avustralya
+Auto uses your Windows country; pick a region for government holidays	Otomatik Windows ülkenizi kullanır; tatiller için bölge seçin
+Canada	Kanada
+Highlight Sundays and regional public holidays in red	Pazar günlerini ve resmi tatilleri kırmızıyla vurgular
+Holiday region	Tatil bölgesi
+India	Hindistan
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	Yeniay (Amavasai) ve dolunay (Pournami) günlerini işaretler
+Show Valentine's Day, Women's Day, Mother's Day and regional days	Sevgililer Günü, Kadınlar Günü, Anneler Günü ve özel günleri gösterir
+Singapore	Singapur
+Special & observance days	Özel günler ve anma günleri
+Sunday · Holiday	Pazar · Tatil
+Sundays & government holidays	Pazar ve resmi tatiller
+UK	Birleşik Krallık
+United States	Amerika Birleşik Devletleri
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

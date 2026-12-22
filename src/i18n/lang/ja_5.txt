@@ -100,7 +100,6 @@ Pause in games, video & calls	ゲーム・動画・通話中に一時停止
 Paused while in fullscreen / call	フルスクリーン/通話中のため停止中
 Paused · Turn on in Settings → Sidebar & Live	停止中 · 設定 → サイドバーとライブ で有効化
 Pin a compact FX, crypto, stock or score chip on the closed top pill	為替・株・仮想通貨・スコアを閉じたピルに表示
-Pinned Todo ({})	固定タスク ({})
 Pinned note on pill	ピルに固定メモを表示
 Popup and chime when plugged in and reaching 80% or 100%	充電中に80%または100%に達したら通知
 Press Refresh or add tickers in [markets]	更新を押すか [markets] に銘柄を追加
@@ -144,3 +143,66 @@ Wi-Fi reconnected	Wi-Fiに再接続しました
 Widget wheel	ウィジェットホイール
 Windows didn't reconnect Wi-Fi	WindowsがWi-Fiに再接続できませんでした
 {} words · {} lines	{} 語 · {} 行
+Dismiss	閉じる
+Floating glass toasts	フローティングガラス通知
+Hide native Win 10/11 banners and restore them when turned off	Win 10/11 標準バナーを非表示にし、オフ時に復元します
+History	履歴
+History items to keep	履歴の保持件数
+How many glass cards show at once in the bottom-right corner	右下に同時表示するカード数
+Keep notification history	通知履歴を保存
+Max stacked toasts	最大表示カード数
+No notification history	通知履歴はありません
+Oldest items are pruned automatically beyond this count	この件数を超えると古い通知から削除されます
+Past notifications stay saved here until cleared	消去するまで過去の通知がここに保存されます
+Pause in fullscreen	全画面表示時は一時停止
+Replace Windows banners	Windows バナーを置き換え
+Save arrived notifications locally so you can review or clear them	受信した通知をローカルに保存して確認・消去できます
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)	自動で閉じる秒数 (0で維持、ホバーで一時停止)
+Show Valtro's Option B corner glass cards instead of pill popups	ピルポップアップの代わりに右下にガラスカードを表示
+Suppress transient toast cards while gaming or watching fullscreen video	ゲームや全画面動画中は一時カードを表示しません
+Toast visible duration	通知の表示時間
+Amavasai & Pournami	アマヴァサイ・プールナミ
+Australia	オーストラリア
+Auto uses your Windows country; pick a region for government holidays	自動は Windows の国を使用します。祝日用の地域を選択できます
+Canada	カナダ
+Highlight Sundays and regional public holidays in red	日曜日と地域の祝日を赤色で強調表示します
+Holiday region	祝日の地域
+India	インド
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates	新月 (Amavasai) と満月 (Pournami) を表示します
+Show Valentine's Day, Women's Day, Mother's Day and regional days	バレンタイン、国際女性デー、母の日や地域の記念日を表示します
+Singapore	シンガポール
+Special & observance days	記念日・特別な日
+Sunday · Holiday	日曜日 · 休日
+Sundays & government holidays	日曜日と祝日
+UK	イギリス
+United States	アメリカ
+Add yearly birthday name	Add yearly birthday name
+Add yearly festival name	Add yearly festival name
+Amavasai	Amavasai
+Audio output	Audio output
+Birthday	Birthday
+Brown Noise	Brown Noise
+Checklist	Checklist
+Drop to move	Drop to move
+Ekadashi	Ekadashi
+Festival	Festival
+Holiday	Holiday
+Lo-Fi Hum	Lo-Fi Hum
+Mark Read	Mark Read
+Open URL	Open URL
+Pinned Todo	Pinned Todo
+Pinned {} / {}	Pinned {} / {}
+Pournami	Pournami
+Pradosham	Pradosham
+Reply	Reply
+Sankatahara Chaturthi	Sankatahara Chaturthi
+Snap	Snap
+Snooze	Snooze
+Soundscape	Soundscape
+Special	Special
+Tithi	Tithi
+Untitled task	Untitled task
+Wind	Wind
+Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
+{} / {} done	{} / {} done
+{}'s Birthday	{}'s Birthday

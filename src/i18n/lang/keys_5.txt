@@ -16,7 +16,6 @@ No saved notes in this folder
 Notes & Folders
 Once
 Overdue
-Pinned Todo ({})
 Rename
 Restore
 Search saved notes…
@@ -131,3 +130,66 @@ under 1 min
 {}d
 {}h
 {}m
+Dismiss
+Floating glass toasts
+Hide native Win 10/11 banners and restore them when turned off
+History
+History items to keep
+How many glass cards show at once in the bottom-right corner
+Keep notification history
+Max stacked toasts
+No notification history
+Oldest items are pruned automatically beyond this count
+Past notifications stay saved here until cleared
+Pause in fullscreen
+Replace Windows banners
+Save arrived notifications locally so you can review or clear them
+Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)
+Show Valtro's Option B corner glass cards instead of pill popups
+Suppress transient toast cards while gaming or watching fullscreen video
+Toast visible duration
+Amavasai & Pournami
+Australia
+Auto uses your Windows country; pick a region for government holidays
+Canada
+Highlight Sundays and regional public holidays in red
+Holiday region
+India
+Mark New Moon (Amavasai) and Full Moon (Pournami) dates
+Show Valentine's Day, Women's Day, Mother's Day and regional days
+Singapore
+Special & observance days
+Sunday · Holiday
+Sundays & government holidays
+UK
+United States
+Add yearly birthday name
+Add yearly festival name
+Amavasai
+Audio output
+Birthday
+Brown Noise
+Checklist
+Drop to move
+Ekadashi
+Festival
+Holiday
+Lo-Fi Hum
+Mark Read
+Open URL
+Pinned Todo
+Pinned {} / {}
+Pournami
+Pradosham
+Reply
+Sankatahara Chaturthi
+Snap
+Snooze
+Soundscape
+Special
+Tithi
+Untitled task
+Wind
+Yearly on {}  ·  Enter
+{} / {} done
+{}'s Birthday
