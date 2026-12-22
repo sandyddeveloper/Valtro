@@ -4,417 +4,603 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Valtro — Dynamic Island, Widget Wheel, Glass Dock &amp; Phone Sync for Windows 10 &amp; 11</title>
+  <meta name="theme-color" content="#101011" />
+  <meta name="description" content="Valtro — Dynamic Island, Radial Widget Wheel, Notes & Sticky Todo, Smart Glass Dock, and encrypted Wi-Fi Phone Sync for Windows 10 & 11." />
+  <title>Valtro — Native Desktop Showcase for Windows 10 &amp; 11</title>
   <link rel="icon" href="assets/valtro.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles/studio.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/showcase.css" />
 </head>
 
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/valtro.svg" alt="Valtro" />
-        <span>Valtro</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#showcase">Features</a>
-        <a href="#how-it-works">How to Use</a>
-        <a href="docs.html">Docs</a>
-        <a href="docs.html#settings-taskbar">Settings</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-light" href="https://github.com/sponsors/sandyddeveloper" target="_blank" rel="noopener"><svg
-            class="ic" style="stroke:#e11d48" viewBox="0 0 24 24">
-            <path
-              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-          </svg>Sponsor</a>
-        <a class="btn btn-dark" href="#download">Download v1.3.5</a>
+  <a class="skip" href="#main">Jump to main content</a>
+
+  <header class="site-header">
+    <a class="brand-link" href="#overview" aria-label="Valtro home">
+      <img src="assets/valtro.svg" alt="Valtro" />
+      <span>Valtro</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary sections">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#design">Design</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#download">Editions</a>
+    </nav>
+    <div class="header-right">
+      <a class="action" href="#download">Download v1.3.5</a>
+      <div class="menu-wrap">
+        <button id="menuToggle" type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDropdown">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+        <div id="navDropdown" class="nav-dropdown">
+          <div class="drop-primary">
+            <a href="#overview">Overview</a>
+            <a href="#design">Design</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#download">Editions</a>
+            <div class="drop-sep"></div>
+          </div>
+          <a href="#studio">Surface Studio <span>→</span></a>
+          <a href="#performance">Performance &amp; Advisor <span>→</span></a>
+          <a href="#specifications">Specifications <span>→</span></a>
+          <a href="docs.html">Documentation <span>→</span></a>
+          <a href="docs.html#phone">Phone Sync Guide <span>→</span></a>
+          <div class="drop-sep"></div>
+          <a href="https://github.com/sandyddeveloper/Valtro" target="_blank" rel="noopener">GitHub Repository <span>↗</span></a>
+          <a href="https://github.com/sponsors/sandyddeveloper" target="_blank" rel="noopener">Sponsor Valtro <span>↗</span></a>
+        </div>
       </div>
     </div>
   </header>
-  <main>
-    <section class="hero">
-      <div class="container">
-        <span class="pill-badge">v1.3.5 · Pure Rust &amp; Direct2D for Windows 10 &amp; 11</span>
-        <h1>A Smarter Notch, Wheel &amp; Dock <span class="grad-text">for Windows 10 &amp; 11</span></h1>
-        <p>Versatile Assistant for Live Tools, Reminders &amp; Operations. Dynamic Island with live auto-resizing, a
-          centered Radial Widget Wheel with paper-fold animations, Smart Glass Dock, System Vitals, and Wi-Fi phone sync.</p>
-        <div class="hero-cta">
-          <a class="btn btn-dark" href="#download">Download Free</a>
-          <a class="btn btn-light" href="docs.html">Explore Documentation →</a>
-        </div>
 
-        <div class="stage-tabs" role="tablist">
-          <button class="stage-tab active" data-stage="island" type="button">Dynamic Island</button>
-          <button class="stage-tab" data-stage="wheel" type="button">Widget Wheel</button>
-          <button class="stage-tab" data-stage="autohide" type="button">Smart Auto-Hide</button>
-          <button class="stage-tab" data-stage="vertical" type="button">Right Vertical Dock</button>
-          <button class="stage-tab" data-stage="phone" type="button">Phone &amp; Browser QR</button>
-        </div>
-
-        <div class="desktop-stage">
-          <div id="stageIsland" class="stage-island">
-            <span><span class="stage-dot"></span>Now Playing · Midnight Synth</span>
-            <span>23:00 · 84%</span>
+  <main id="main" tabindex="-1">
+    <!-- 00 · OPENING HERO CARD -->
+    <section id="overview" class="home-card opening" aria-label="Valtro interactive showcase">
+      <div class="hero-grid">
+        <div class="hero-title">
+          <span class="eyebrow"><i></i>v1.3.5 · Windows 10 &amp; 11</span>
+          <h1>Valtro</h1>
+          <p class="hero-sub">Dynamic Island, Radial Widget Wheel, Notes &amp; Sticky Todo, Smart Glass Dock, and encrypted Wi-Fi Phone Sync — in a single 5.9 MB native Rust binary.</p>
+          <div class="hero-ctas">
+            <a class="action white" href="#download">Download Free</a>
+            <a class="action line" href="docs.html">Documentation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
           </div>
-          <div class="stage-middle">
-            <div class="stage-card">
-              <h3 id="stageTitle">Dynamic Island Hub</h3>
-              <p id="stageDesc">Live music &amp; lyrics, Calendar reminders, Clipboard history, CPU/Memory, and File
-                Converter — one hover away at the top of your screen.</p>
+          <span id="sceneLabel" class="scene-label">01 / Dynamic Island</span>
+        </div>
+
+        <div id="heroStage" class="hero-stage" aria-label="Interactive 3D preview stage">
+          <div id="tiltRig" class="tilt-rig">
+          <div class="desktop-slab">
+            <!-- Slide 1: Dynamic Island -->
+            <div class="stage-slide active" aria-hidden="false">
+              <div class="mock-pill">
+                <span class="mock-dot cam"></span>
+                <span class="mock-dot mic"></span>
+                <span>15:35 · Midnight Synth</span>
+                <span style="color:#ff591a;font-family:var(--mono);font-size:11px">25:00</span>
+              </div>
+              <div class="mock-pill expanded">
+                <div class="mock-tabs">
+                  <svg class="lit" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+                  <div>
+                    <strong style="display:block;font-size:14px">Auto-Resizing Command Hub</strong>
+                    <span style="font-size:12px;color:#bcbcbf">Live lyrics · Privacy dots · 1-click mic mute · 8K Daily Wallpaper</span>
+                  </div>
+                  <span style="font:500 11px var(--mono);color:#ff591a;background:rgba(255,89,26,0.16);padding:5px 10px;border-radius:999px;white-space:nowrap">FOCUS ON</span>
+                </div>
+              </div>
+              <div class="mock-dock">
+                <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
+              </div>
             </div>
-            <div id="stageRight" class="stage-right-wrap" style="opacity:0.35">
-              <div class="stage-handle">&lt;</div>
-              <div class="stage-vdock">
-                <div class="vdock-ic"><svg class="ic" viewBox="0 0 24 24">
-                    <rect x="3" y="3" width="7" height="7" />
-                    <rect x="14" y="3" width="7" height="7" />
-                    <rect x="3" y="14" width="7" height="7" />
-                    <rect x="14" y="14" width="7" height="7" />
-                  </svg></div>
-                <div class="vdock-ic"><svg class="ic" viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3" />
-                  </svg></div>
-                <div class="vdock-ic"><svg class="ic" viewBox="0 0 24 24">
-                    <path d="M9 18V5l12-2v13" />
-                    <circle cx="6" cy="18" r="3" />
-                    <circle cx="18" cy="16" r="3" />
-                  </svg></div>
-                <div class="vdock-ic"><svg class="ic" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="3" />
-                    <path
-                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.74 0-1.25.4-1.51 1z" />
-                  </svg></div>
+
+            <!-- Slide 2: Radial Widget Wheel -->
+            <div class="stage-slide" aria-hidden="true">
+              <div style="font:500 10.5px var(--mono);letter-spacing:0.1em;color:#a1a1aa;text-transform:uppercase">Hover any node · Paper-fold merge to pill</div>
+              <div class="wheel-demo">
+                <div class="wheel-core">
+                  <strong>15:35</strong>
+                  <small id="wheelCoreLabel">Widgets</small>
+                </div>
+                <div class="wheel-node lit" style="--a:-90deg" data-label="Markets"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>
+                <div class="wheel-node" style="--a:-30deg" data-label="Vitals"><svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+                <div class="wheel-node" style="--a:30deg" data-label="Dev Ports"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                <div class="wheel-node" style="--a:90deg" data-label="Eye Care"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <div class="wheel-node" style="--a:150deg" data-label="Bluetooth"><svg viewBox="0 0 24 24"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg></div>
+                <div class="wheel-node" style="--a:210deg" data-label="Network"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+              </div>
+              <div style="font-size:12px;color:#bcbcbf">Markets · FPS &amp; Thermals · Network Speed &amp; IP · Bluetooth · 20-20-20 · Local Ports</div>
+            </div>
+
+            <!-- Slide 3: Notes & Sticky Todo -->
+            <div class="stage-slide" aria-hidden="true">
+              <div style="font:500 10.5px var(--mono);letter-spacing:0.1em;color:#a1a1aa;text-transform:uppercase">Direct Desktop Modal &amp; Pinned Paper Overlay</div>
+              <div class="notes-todo-stage">
+                <div class="mock-notes-modal">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><strong>Notes &amp; Folders</strong><span style="color:#a1a1aa;font-family:var(--mono);font-size:10px">DIRECT MODAL</span></div>
+                  <div class="mock-folders">
+                    <div class="mock-folder on">All · 8</div>
+                    <div class="mock-folder">Work · 3</div>
+                    <div class="mock-folder">Code · 4</div>
+                    <div class="mock-folder">Trash · 1</div>
+                  </div>
+                  <div class="mock-note-cards">
+                    <div class="mock-note-card">Release Checklist<small>Work · 2m ago</small></div>
+                    <div class="mock-note-card" style="border-left-color:#38bdf8">API Endpoints<small>Code · 1h ago</small></div>
+                  </div>
+                </div>
+                <div class="mock-sticky">
+                  <div>
+                    <span style="font:600 9.5px var(--mono);letter-spacing:0.08em;color:#ff591a;text-transform:uppercase">Pinned Todo Paper</span>
+                    <strong style="margin-top:6px">Ship v1.3.5 Build</strong>
+                    <span>Reminder · 16:00 exact</span>
+                  </div>
+                  <div class="mock-trophy">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2M6 4h12v6a6 6 0 0 1-12 0V4zM12 16v4M8 20h8"/></svg>
+                    Well done, Chief!
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:#bcbcbf">Tick off desktop paper tasks to morph into a vector trophy and fold back to the pill</div>
+            </div>
+
+            <!-- Slide 4: Smart Glass Dock & Phone QR -->
+            <div class="stage-slide" aria-hidden="true">
+              <div style="font:500 10.5px var(--mono);letter-spacing:0.1em;color:#a1a1aa;text-transform:uppercase">Zero-Cloud Wi-Fi Sync &amp; Adaptive Glass Taskbar</div>
+              <div class="dock-scene-mid">
+                <div class="mock-phone-card">
+                  <img src="assets/apk-qr.svg" alt="QR to download Valtro Android APK" />
+                  <div>
+                    <strong>Browser QR &amp; Companion APK</strong>
+                    <span>Encrypted AES-256-GCM LAN file transfer, notifications, calls, and folder browse over the same Wi-Fi.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-dock" style="padding:10px 18px;gap:12px">
+                <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M4.2 4.2l4.2 4.2m7.2 7.2 4.2 4.2"/></svg></span>
               </div>
             </div>
           </div>
-          <div id="stageDock" class="stage-dock">
-            <span class="dock-pill"><svg class="ic" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="7" height="7" />
-                <rect x="14" y="3" width="7" height="7" />
-                <rect x="3" y="14" width="7" height="7" />
-                <rect x="14" y="14" width="7" height="7" />
-              </svg>Start</span>
-            <span class="dock-pill"><svg class="ic" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>Search</span>
-            <span class="dock-pill"><svg class="ic" viewBox="0 0 24 24">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-              </svg>Files</span>
-            <span class="dock-pill"><svg class="ic" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M2 12h20" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>Edge</span>
-            <span>|</span>
-            <span style="display:inline-flex;align-items:center;gap:8px"><svg class="ic" viewBox="0 0 24 24">
-                <path d="m18 15-6-6-6 6" />
-              </svg><svg class="ic" viewBox="0 0 24 24">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              </svg><svg class="ic" viewBox="0 0 24 24">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              </svg>100%</span>
+          </div>
+          <span class="drag-hint">↔ Drag or hover to tilt · Click arrows to switch scenes</span>
+        </div>
+      </div>
+
+      <div class="dash">
+        <div class="figures">
+          <div>
+            <div class="fig-val"><span data-count="5.9" data-decimals="1">5.9</span><small>MB</small></div>
+            <span>Single native executable</span>
+          </div>
+          <div>
+            <div class="fig-val"><span data-count="10">10</span><small>+ 11</small></div>
+            <span>Windows adaptive support</span>
+          </div>
+          <div>
+            <div class="fig-val"><span data-count="256">256</span><small>bit</small></div>
+            <span>Encrypted LAN phone sync</span>
           </div>
         </div>
-
-        <div class="metrics">
-          <div class="metric"><strong>Windows 10 &amp; 11</strong><span>Single adaptive Direct2D native .exe</span></div>
-          <div class="metric"><strong>Radial Widget Wheel</strong><span>Paper-fold merge &amp; live telemetry</span></div>
-          <div class="metric"><strong>3 Glass Dock Styles</strong><span>Capsules, macOS Dock, Win11 Strip</span></div>
-          <div class="metric"><strong>AES-256-GCM LAN</strong><span>Encrypted Wi-Fi + Browser QR</span></div>
+        <div class="gallery-ctl">
+          <div class="rail">
+            <span id="railText">01 / 04</span>
+            <span class="rail-track"><i id="railFill"></i></span>
+          </div>
+          <div class="arrows">
+            <button id="prevSlide" type="button" class="circle" aria-label="Previous scene">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+            <button id="nextSlide" type="button" class="circle" aria-label="Next scene">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
-    <section id="showcase" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Designed Like a Native Windows Surface</h2>
-          <p>Every interaction is built for zero friction — hover to glance, click to act, or let it tuck quietly out of
-            your way.</p>
-        </div>
 
-        <div class="split">
+    <!-- 01 · DESIGN CHAPTER -->
+    <section id="design" class="card-stack">
+      <div class="home-card light pad">
+        <div class="chapter reveal">
           <div>
-            <span class="card-tag">01 · Dynamic Island</span>
-            <h2>Your Command Hub at the Top Edge</h2>
-            <p style="color:var(--muted)">Turn unused top-edge space into a calm live status pill that expands into a
-              multi-tab workspace.</p>
-            <ul class="feature-list">
-              <li>Auto-resizing live pill with Focus countdown ring &amp; Camera/Mic privacy dot (1-click mute)</li>
-              <li>Now Playing media controls, album tinting, synced lyrics &amp; AI quick-prompt bar</li>
-              <li>8K keyword Daily Wallpaper, 12h/24h Clock &amp; Geo-located Weather, plus seasonal Snow/Embers</li>
-              <li>ICS Calendar, Clipboard history, Drag-and-drop File Shelf &amp; Audio/Image/PDF converter</li>
-            </ul>
-            <a class="btn btn-light" href="docs.html#notch">Read Notch Docs →</a>
+            <span class="eyebrow"><i></i>01 · Design</span>
+            <h2 style="margin-top:12px">One continuous surface.</h2>
           </div>
-          <div class="split-panel">
-            <div class="dark-demo">
-              <div style="display:flex;justify-content:space-between;font-size:13px;opacity:0.85;margin-bottom:14px">
-                <span><svg class="ic" viewBox="0 0 24 24" style="margin-right:6px">
-                    <path d="M9 18V5l12-2v13" />
-                    <circle cx="6" cy="18" r="3" />
-                    <circle cx="18" cy="16" r="3" />
-                  </svg>Music · Calendar · Widgets · Phone</span>
-                <span>23:00</span>
+          <p>Every panel, modal, and overlay shares the same Direct2D glass language — unfolding from the top pill and folding cleanly away when you are done.</p>
+        </div>
+        <div class="pair">
+          <figure class="reveal">
+            <div class="pair-visual">
+              <span class="eyebrow">Live Pill · Closed State</span>
+              <div style="margin:auto;display:grid;gap:14px;justify-items:center">
+                <div class="mock-pill" style="padding:12px 22px;font-size:15px">
+                  <span class="mock-dot cam"></span>
+                  <span class="mock-dot mic"></span>
+                  <span>Chrome · 16:40</span>
+                  <span style="background:rgba(255,89,26,0.2);color:#ff7a3d;padding:4px 10px;border-radius:999px;font:500 12px var(--mono)">Mute</span>
+                </div>
+                <span style="font:400 12px var(--mono);color:#d4d4d8">Auto-resizes to fit lyrics, Focus ring, downloads &amp; privacy dots</span>
               </div>
-              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:14px;font-size:13.5px">
-                <strong>Upcoming · Design Review</strong>
-                <div style="color:#94a3b8;margin-top:4px">Starts in 8 minutes · Google Meet</div>
+              <div style="display:flex;justify-content:space-between;font:500 11px var(--mono);color:#c4c4cc">
+                <span>WIN 11 HOSTBACKDROP</span>
+                <span>WIN 10 ACRYLIC</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div class="split">
-          <div class="split-panel">
-            <div class="dark-demo">
-              <div style="font-size:12.5px;color:#38bdf8;margin-bottom:10px">Settings → Taskbar → Hide the dock</div>
-              <div style="display:grid;gap:8px;font-size:13px">
-                <div style="background:rgba(255,255,255,0.08);padding:10px 12px;border-radius:10px">When any app is open
-                  · <strong>Tuck &amp; Hover</strong></div>
-                <div
-                  style="background:rgba(6,182,212,0.18);border:1px solid rgba(34,211,238,0.4);padding:10px 12px;border-radius:10px">
-                  Right-side taskbar icon · <strong>Vertical Dock</strong></div>
+            <figcaption>
+              <h3>Calm at rest. Live when needed.</h3>
+              <p>Camera and microphone sensors wake the pill with a 1-click mute button. Pomodoro Focus displays a live countdown ring while shielding distracting popups.</p>
+            </figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="pair-visual warm">
+              <span class="eyebrow">Desktop Overlays</span>
+              <div style="display:grid;gap:14px;margin:auto 0">
+                <div class="mock-notes-modal">
+                  <strong style="font-size:13px">Notes &amp; Folders</strong>
+                  <div class="mock-folders" style="grid-template-columns:repeat(3,1fr)">
+                    <div class="mock-folder on">All</div>
+                    <div class="mock-folder">Work</div>
+                    <div class="mock-folder">Code</div>
+                  </div>
+                </div>
+                <div class="mock-sticky">
+                  <strong>Finish client deck</strong>
+                  <span>High priority · pinned paper · zero emojis</span>
+                </div>
               </div>
+              <span style="font:500 11px var(--mono);color:#c4c4cc">OPENS DIRECTLY · FOLDS TO PILL</span>
             </div>
-          </div>
-          <div>
-            <span class="card-tag">02 · Smart Glass Dock</span>
-            <h2>Fixed on Desktop. Hidden When You Work.</h2>
-            <p style="color:var(--muted)">Choose <strong>Frosted Capsules</strong>, <strong>macOS Dock</strong>, or
-              <strong>Win11 Strip</strong>. Keep it fixed on an empty desktop and auto-hide the moment any app opens.
-            </p>
-            <ul class="feature-list">
-              <li>Edge hover wakes the tucked bottom dock smoothly</li>
-              <li>Optional right-centre glass pill opens the taskbar vertically on the right</li>
-              <li>Full system tray overflow, volume wheel, net speed &amp; unread badges</li>
-            </ul>
-            <a class="btn btn-light" href="docs.html#taskbar">Explore Taskbar Docs →</a>
-          </div>
+            <figcaption>
+              <h3>Notes modal &amp; sticky paper.</h3>
+              <p>Clicking Notes opens the centered desktop folder modal immediately with Edit, Pin, Soft Trash, and Markdown export. Pinned tasks unfold as ruled sticky paper on your desktop.</p>
+            </figcaption>
+          </figure>
         </div>
+      </div>
 
-        <div class="split">
+      <!-- Interactive Surface Studio -->
+      <div id="studio" class="home-card dark pad">
+        <div class="studio-card reveal">
           <div>
-            <span class="card-tag">03 · Phone Companion</span>
-            <h2>Connect via App QR or Google Lens</h2>
-            <p style="color:var(--muted)">Pair over the same Wi-Fi without cloud accounts. Use Valtro Mobile APK for
-              full sync, or scan Browser QR with Google Lens for instant file sharing.</p>
-            <ul class="feature-list">
-              <li>Browser QR opens a token-protected local web share page in Chrome/Safari</li>
-              <li>Valtro Mobile APK mirrors notifications, calls, media &amp; remote files</li>
-              <li>Hybrid Bluetooth HFP call audio with encrypted LAN control signaling</li>
-            </ul>
-            <a class="btn btn-light" href="docs.html#phone">Read Phone Sync Guide →</a>
-          </div>
-          <div class="split-panel">
-            <div class="dark-demo">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-                <span style="font-size:13px;font-weight:600;color:#34d399">Phone Sync Ready · Same Wi-Fi</span>
-                <span style="font-size:12px;color:#94a3b8">No Cloud Required</span>
+            <span class="eyebrow"><i></i>Surface Studio</span>
+            <h2 style="margin-top:12px">Made to be tuned.</h2>
+            <p style="margin-top:18px">Preview Valtro's three glass dock styles, surface tones, seasonal weather particles, auto-hide, and right-edge vertical dock in real time.</p>
+            <div class="studio-controls">
+              <div class="ctrl-group">
+                <label>Dock style</label>
+                <div class="seg-row">
+                  <button type="button" class="seg-btn" data-dock-style="capsules" aria-pressed="true">Frosted Capsules</button>
+                  <button type="button" class="seg-btn" data-dock-style="macos" aria-pressed="false">macOS Dock</button>
+                  <button type="button" class="seg-btn" data-dock-style="win11" aria-pressed="false">Win11 Strip</button>
+                </div>
               </div>
-              <div
-                style="display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;background:rgba(255,255,255,0.07);padding:16px;border-radius:14px">
-                <img src="assets/apk-qr.svg" alt="Scan to download Valtro Companion APK"
-                  style="width:140px;height:140px;border-radius:12px;background:#fff;padding:4px;display:block" />
-                <div>
-                  <strong style="font-size:14px;display:block">Scan to Download Valtro Mobile APK</strong>
-                  <span style="font-size:12.5px;color:#cbd5e1">Point your phone camera or Google Lens to download the
-                    Android app directly.</span>
+              <div class="ctrl-group">
+                <label>Surface tone</label>
+                <div class="seg-row">
+                  <button type="button" class="swatch-btn" data-tone-pick="obsidian" aria-pressed="true" aria-label="Obsidian" style="background:#18181b"></button>
+                  <button type="button" class="swatch-btn" data-tone-pick="frost" aria-pressed="false" aria-label="Frost" style="background:#4b5563"></button>
+                  <button type="button" class="swatch-btn" data-tone-pick="titanium" aria-pressed="false" aria-label="Titanium" style="background:#78716c"></button>
+                  <button type="button" class="swatch-btn" data-tone-pick="ember" aria-pressed="false" aria-label="Burnt Orange" style="background:#c2410c"></button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <label>Ambient weather</label>
+                <div class="seg-row">
+                  <button type="button" class="seg-btn" data-fx-pick="snow" aria-pressed="true">Snowfall</button>
+                  <button type="button" class="seg-btn" data-fx-pick="blossom" aria-pressed="false">Blossoms</button>
+                  <button type="button" class="seg-btn" data-fx-pick="ember" aria-pressed="false">Embers</button>
+                  <button type="button" class="seg-btn" data-fx-pick="clear" aria-pressed="false">Clear</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <label>Behavior</label>
+                <div class="seg-row">
+                  <button id="toggleAutoHide" type="button" class="seg-btn" aria-pressed="false">Auto-hide dock</button>
+                  <button id="toggleVertical" type="button" class="seg-btn" aria-pressed="true">Right vertical pill</button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-    <section id="how-it-works" class="section" style="padding-top:10px">
-      <div class="container">
-        <div class="section-head">
-          <h2>How to Use Valtro in 3 Simple Steps</h2>
-          <p>No terminal or coding needed — install, customise visually, and connect your phone.</p>
-        </div>
-        <div class="dl-grid" style="grid-template-columns:repeat(3,1fr)">
-          <div class="dl-card">
-            <div>
-              <h4>Step 1</h4>
-              <p>Download <strong>Valtro-Setup.exe</strong> and run it. Allow the one-time Windows permission if you
-                want live notifications in the island.</p>
-            </div>
-          </div>
-          <div class="dl-card">
-            <div>
-              <h4>Step 2</h4>
-              <p>Right-click the dock or open <strong>Settings</strong> to pick your glass style, enable auto-hide when
-                apps open, and turn on the right-edge vertical dock.</p>
-            </div>
-          </div>
-          <div class="dl-card">
-            <div>
-              <h4>Step 3</h4>
-              <p>Open the <strong>Phone</strong> tab in the notch, scan <strong>Browser QR</strong> with Google Lens for
-                instant file sharing, or install <strong>Valtro Mobile APK</strong>.</p>
+          <div id="studioPreview" class="studio-preview show-vdock" data-tone="obsidian" data-fx="snow">
+            <div id="studioParticles" class="studio-particles" aria-hidden="true"></div>
+            <div class="mock-pill"><span class="mock-dot org"></span><span>Dynamic Island · Live Preview</span></div>
+            <div class="studio-vdock-pill" aria-hidden="true">&lt;</div>
+            <div id="studioDockWrap" class="studio-dock-wrap">
+              <div id="studioDock" class="mock-dock" data-style="capsules">
+                <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <section id="download" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Download Valtro v1.3.5</h2>
-          <p>One universal build for Windows 10 (2004+) &amp; Windows 11, plus Portable ZIP, Store MSIX, and Android Companion APK.</p>
+
+    <!-- 02 · ARCHITECTURE CUTAWAY -->
+    <section id="architecture" class="home-card dark tech pad">
+      <div class="chapter reveal">
+        <div>
+          <span class="eyebrow"><i></i>02 · Architecture</span>
+          <h2 style="margin-top:12px">Under the surface.</h2>
         </div>
-        <div class="dl-grid">
-          <div class="dl-card">
-            <div>
-              <h4>Windows Setup (Win 10 &amp; 11)</h4>
-              <p>Single universal installer with Start Menu shortcut &amp; auto-updater.</p>
-            </div>
-            <a class="btn btn-dark"
-              href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe">Valtro-Setup.exe</a>
+        <p>Slide between the rendered glass shell and the native Rust subsystems running underneath. Click any marker to inspect how Valtro stays fast and lightweight.</p>
+      </div>
+
+      <div id="cutawayStage" class="cutaway-stage" style="--shell: 48%">
+        <div class="cutaway-layer cutaway-core">
+          <div style="font:500 11px var(--mono);color:#ff591a;letter-spacing:0.1em;text-transform:uppercase">NATIVE SUBSYSTEM LAYER · RUST + DIRECT2D</div>
+          <div class="cutaway-blocks">
+            <div class="core-node"><b>Render</b><strong>Direct2D + DWrite</strong><span>GPU composited glass</span></div>
+            <div class="core-node"><b>Motion</b><strong>Fold &amp; Merge Engine</strong><span>Wheel, Notes &amp; Sticky</span></div>
+            <div class="core-node"><b>Platform</b><strong>Win 10/11 Adaptive</strong><span>Build 19041+ detection</span></div>
+            <div class="core-node"><b>Sync</b><strong>AES-256-GCM LAN</strong><span>QR + Android companion</span></div>
           </div>
-          <div class="dl-card">
-            <div>
-              <h4>Portable x64</h4>
-              <p>Zero installation. Keeps settings beside the executable.</p>
+          <div style="font:400 11px var(--mono);color:#8c8c92">WASAPI per-app audio · NVML/PDH thermals · ETW/Privacy sensor watch</div>
+        </div>
+        <div class="cutaway-layer cutaway-shell">
+          <div style="font:500 11px var(--mono);color:#d4d4d8;letter-spacing:0.1em;text-transform:uppercase">PRESENTED GLASS SURFACE</div>
+          <div style="margin:auto;display:grid;gap:18px;justify-items:center">
+            <div class="mock-pill" style="padding:12px 24px"><span class="mock-dot cam"></span><span>Valtro v1.3.5 · Active Desktop Shell</span></div>
+            <div class="mock-dock" style="padding:10px 18px">
+              <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
             </div>
-            <a class="btn btn-light"
-              href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-portable-x64.zip">Portable
-              ZIP</a>
           </div>
-          <div class="dl-card">
-            <div>
-              <h4>Store MSIX</h4>
-              <p>Sideloadable Windows 10 (2004+) &amp; 11 MSIX bundle with Store manifest.</p>
-            </div>
-            <a class="btn btn-light"
-              href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.5.msix">Download
-              MSIX</a>
+          <div style="font:400 11px var(--mono);color:#8c8c92">Zero Electron · Zero WebView2 bloat</div>
+        </div>
+        <div class="cutaway-divider" aria-hidden="true"></div>
+        <button type="button" class="hotspot" data-arch="0" aria-pressed="true" aria-label="Direct2D Engine" style="left:14%;top:79%">+</button>
+        <button type="button" class="hotspot" data-arch="1" aria-pressed="false" aria-label="Radial Wheel and Fold" style="left:38%;top:79%">+</button>
+        <button type="button" class="hotspot" data-arch="2" aria-pressed="false" aria-label="Adaptive Win 10 and 11" style="left:62%;top:79%">+</button>
+        <button type="button" class="hotspot" data-arch="3" aria-pressed="false" aria-label="Zero-Cloud Phone Sync" style="left:86%;top:79%">+</button>
+      </div>
+
+      <label class="scanner-bar">
+        <span>Core</span>
+        <input id="shellSlider" type="range" min="0" max="100" value="48" aria-label="Blend between core architecture and rendered surface" />
+        <span>Surface</span>
+      </label>
+
+      <div class="selector" role="group" aria-label="Architecture modules">
+        <button type="button" data-arch="0" aria-pressed="true">Direct2D Engine</button>
+        <button type="button" data-arch="1" aria-pressed="false">Radial Wheel &amp; Fold</button>
+        <button type="button" data-arch="2" aria-pressed="false">Adaptive Win 10/11</button>
+        <button type="button" data-arch="3" aria-pressed="false">Zero-Cloud Sync</button>
+      </div>
+
+      <div class="component-desc" aria-live="polite">
+        <h3 id="archTitle">Direct2D Engine</h3>
+        <p id="archText">Native Rust + GPU-accelerated Direct2D rendering with zero Electron or Chromium runtime overhead. Every pill, dock, wheel, and sticky card draws crisp at any monitor DPI.</p>
+      </div>
+    </section>
+
+    <!-- 03 · PERFORMANCE & SETUP ADVISOR -->
+    <section id="performance" class="home-card light pad charge">
+      <div class="reveal">
+        <span class="eyebrow"><i></i>03 · Efficiency</span>
+        <h2 style="margin-top:12px">Built to stay light.</h2>
+        <p style="margin-top:18px">No bundled browser engine. Event-driven timers sleep completely when idle so games, video playback, and battery life stay untouched.</p>
+        <svg viewBox="0 0 460 175" class="curve" role="img" aria-label="Frame pacing curve showing low idle overhead across desktop states">
+          <path d="M30 20V140H440M30 50H440M30 95H440M30 140H440" stroke="#c5c5c0" fill="none" stroke-dasharray="3 4" />
+          <path d="M30 130C120 128 190 122 250 100C300 82 355 52 440 44" stroke="#ff591a" stroke-width="2.4" fill="none" />
+          <circle cx="440" cy="44" r="5" fill="#ff591a" />
+          <text x="34" y="14" fill="#505052">144 Hz burst</text>
+          <text x="34" y="122" fill="#505052">Idle sleep (~0%)</text>
+          <text x="30" y="160" fill="#505052">At rest</text>
+          <text x="208" y="160" fill="#505052">Hover expand</text>
+          <text x="372" y="160" fill="#505052">Paper fold</text>
+        </svg>
+        <p class="note">Memory footprint estimates vary with enabled modules (wallpapers, phone server, system vitals polling).</p>
+      </div>
+
+      <div class="estimator reveal">
+        <h3>Setup advisor</h3>
+        <output id="estOutput" aria-live="polite">24 <small>MB RAM</small></output>
+        <div id="estSub" class="est-sub">Idle memory · 5.9 MB · Win 11</div>
+        <label>
+          Windows version
+          <select id="estOs">
+            <option value="win11">Windows 11 (HostBackdrop Glass)</option>
+            <option value="win10">Windows 10 2004+ (Acrylic Fallback)</option>
+          </select>
+        </label>
+        <label>
+          Preferred edition
+          <select id="estEdition">
+            <option value="setup">Valtro Setup (.exe installer + auto-update)</option>
+            <option value="portable">Valtro Portable (zero-install ZIP)</option>
+            <option value="msix">Store MSIX Bundle (1.3.5)</option>
+          </select>
+        </label>
+        <div class="check-row">
+          <label><input type="checkbox" data-ram="4" checked />Widget Wheel</label>
+          <label><input type="checkbox" data-ram="3" checked />Phone Sync LAN</label>
+          <label><input type="checkbox" data-ram="1" checked />Notes &amp; Sticky</label>
+        </div>
+        <a id="estBtn" class="action" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe">Download Valtro-Setup.exe</a>
+      </div>
+    </section>
+
+    <!-- 04 · EDITIONS & FULL SPECS -->
+    <section id="download" class="home-card light pad">
+      <div class="chapter reveal">
+        <div>
+          <span class="eyebrow"><i></i>04 · Editions</span>
+          <h2 style="margin-top:12px">Choose your Valtro.</h2>
+        </div>
+        <a class="action line" href="docs.html#install">Setup Guide <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      </div>
+
+      <div class="model-cards">
+        <article class="model-card reveal" style="--card-bg:#CED8E1;--card-muted:#36414B">
+          <div class="model-card-media">
+            <div class="mock-pill" style="padding:12px 18px"><span class="mock-dot org"></span><span>Valtro-Setup.exe</span></div>
+            <a class="card-launch" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe" aria-label="Download Valtro Setup">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
           </div>
-          <div class="dl-card">
-            <div>
-              <h4>Android Companion</h4>
-              <p>Notifications, media, calls &amp; file transfer over same Wi-Fi.</p>
+          <div class="model-card-body">
+            <h3>Valtro Setup</h3>
+            <div class="model-card-meta"><span>Windows 10 &amp; 11</span><span>·</span><span>Recommended</span></div>
+            <p>One universal installer with Start Menu shortcut, adaptive Win 10/11 glass, and built-in GitHub auto-updater.</p>
+            <dl class="model-card-specs">
+              <div class="model-card-row"><dt>5.9 MB</dt><dd>Single native binary</dd></div>
+              <div class="model-card-row"><dt>v1.3.5</dt><dd>Latest release</dd></div>
+              <div class="model-card-row"><dt>Auto</dt><dd>Real-time updater</dd></div>
+            </dl>
+            <div class="model-card-actions">
+              <a class="action" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe">Download Setup</a>
+              <a class="action line" href="docs.html#install">Guide</a>
             </div>
-            <a class="btn btn-light"
-              href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Companion.apk">Companion
-              APK</a>
+          </div>
+        </article>
+
+        <article class="model-card reveal" style="--card-bg:#DFD8CE;--card-muted:#4A443C">
+          <div class="model-card-media">
+            <div class="mock-dock">
+              <span><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+              <strong style="color:#fff;font-size:13px;padding-right:6px">Portable / MSIX</strong>
+            </div>
+            <a class="card-launch" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-portable-x64.zip" aria-label="Download Portable ZIP">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="model-card-body">
+            <h3>Portable &amp; MSIX</h3>
+            <div class="model-card-meta"><span>x64 Archive</span><span>·</span><span>Store Ready</span></div>
+            <p>Zero-install portable ZIP keeps config right beside the executable. Also available as a sideloadable Store MSIX bundle.</p>
+            <dl class="model-card-specs">
+              <div class="model-card-row"><dt>ZIP</dt><dd>No admin required</dd></div>
+              <div class="model-card-row"><dt>MSIX</dt><dd>Win 10 2004+ / 11</dd></div>
+              <div class="model-card-row"><dt>MIT</dt><dd>Open source build</dd></div>
+            </dl>
+            <div class="model-card-actions">
+              <a class="action" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-portable-x64.zip">Portable ZIP</a>
+              <a class="action line" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.5.msix">Store MSIX</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="model-card reveal" style="--card-bg:#E2CFC3;--card-muted:#4E3F37">
+          <div class="model-card-media">
+            <img class="qr-media" src="assets/apk-qr.svg" alt="Scan to download Valtro Companion APK" />
+            <a class="card-launch" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Companion.apk" aria-label="Download Android Companion APK">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="model-card-body">
+            <h3>Valtro Mobile</h3>
+            <div class="model-card-meta"><span>Android APK</span><span>·</span><span>Same Wi-Fi</span></div>
+            <p>Scan with your phone camera or Google Lens. Mirror notifications, calls, media, and browse shared folders locally.</p>
+            <dl class="model-card-specs">
+              <div class="model-card-row"><dt>AES-256</dt><dd>GCM LAN transport</dd></div>
+              <div class="model-card-row"><dt>QR</dt><dd>Browser instant share</dd></div>
+              <div class="model-card-row"><dt>Free</dt><dd>Zero cloud accounts</dd></div>
+            </dl>
+            <div class="model-card-actions">
+              <a class="action" href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Companion.apk">Download APK</a>
+              <a class="action line" href="docs.html#phone">Phone Guide</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section id="specifications">
+        <div class="specs-head">
+          <h3>Full specifications</h3>
+          <div class="selector" role="group" aria-label="Specification category">
+            <button type="button" data-spec-tab="desktop" aria-pressed="true">Desktop App</button>
+            <button type="button" data-spec-tab="phone" aria-pressed="false">Phone Sync</button>
+            <button type="button" data-spec-tab="security" aria-pressed="false">Security &amp; OS</button>
           </div>
         </div>
-        <div class="note-box">
-          <div class="note-left">
-            <img src="assets/apk-qr.svg" alt="Scan to download Valtro Companion APK"
-              style="width:176px;height:176px;border-radius:14px;border:1px solid var(--border);background:#fff;padding:6px;flex-shrink:0" />
-            <div class="note-text">
-              <strong>Scan to Download Valtro Mobile APK</strong>
-              <span>Point your phone camera or Google Lens at this QR code to download the Android companion
-                directly.</span>
-            </div>
-          </div>
-          <a class="btn btn-light"
-            href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Companion.apk">Direct
-            APK</a>
+        <div id="specAccordions"></div>
+        <p class="note">Self-packaged Windows release: if SmartScreen prompts once, select More info → Run anyway. MIT licensed open source.</p>
+      </section>
+    </section>
+
+    <!-- 05 · PHILOSOPHY -->
+    <section id="philosophy" class="home-card dark philosophy pad">
+      <div class="chapter reveal" style="width:100%">
+        <div>
+          <span class="eyebrow"><i></i>05 · Philosophy</span>
+          <h2 style="margin-top:12px">Built for hour six.</h2>
         </div>
-        <div class="note-box">
-          <div class="note-left">
-            <div class="note-ic" aria-hidden="true">
-              <svg class="ic" style="width:18px;height:18px" viewBox="0 0 24 24">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </div>
-            <div class="note-text">
-              <strong>Self-Packaged Windows Release</strong>
-              <span>If Windows SmartScreen prompts once , choose <em>More info → Run anyway</em>.</span>
-            </div>
+        <div>
+          <p>Zero Electron overhead. Zero cloud accounts. Zero tracking. Every animation, hover target, and glass surface is tuned for calm daily focus on Windows 10 and 11.</p>
+          <div class="actions-row">
+            <a class="action white" href="https://github.com/sponsors/sandyddeveloper" target="_blank" rel="noopener">Sponsor on GitHub</a>
+            <a class="action line" href="https://github.com/sandyddeveloper/Valtro" target="_blank" rel="noopener">View Source <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
           </div>
-          <a class="btn btn-light" href="docs.html#install">Setup Guide</a>
-        </div>
-        <div class="note-box">
-          <div class="note-left">
-            <div class="note-ic" style="background:#ffe4e6;color:#e11d48" aria-hidden="true"><svg class="ic"
-                style="width:18px;height:18px" viewBox="0 0 24 24">
-                <path
-                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-              </svg></div>
-            <div class="note-text"><strong>Support Valtro Development</strong><span>Valtro is free and MIT open source.
-                Sponsor to help fund code-signing &amp; new features.</span></div>
-          </div>
-          <a class="btn btn-dark" href="https://github.com/sponsors/sandyddeveloper" target="_blank"
-            rel="noopener">Sponsor on GitHub</a>
         </div>
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand" href="index.html"><img src="assets/valtro.svg" alt="Valtro" /><span>Valtro</span></a>
-          <p style="font-size:13.5px;color:var(--muted);margin-top:10px">Versatile Assistant for Live Tools, Reminders
-            &amp; Operations — built in Rust for Windows 10 &amp; 11.</p>
-        </div>
-        <div>
-          <h5>Product</h5>
-          <a href="#showcase">Dynamic Island</a>
-          <a href="#showcase">Smart Glass Dock</a>
-          <a href="#showcase">Phone Companion</a>
-          <a href="#download">Downloads</a>
-        </div>
-        <div>
-          <h5>Documentation</h5>
-          <a href="docs.html#install">Installation</a>
-          <a href="docs.html#taskbar">Taskbar &amp; Vertical Dock</a>
-          <a href="docs.html#settings-taskbar">Taskbar Settings</a>
-          <a href="docs.html#settings-phone-tools">Phone &amp; Tools Settings</a>
-        </div>
-        <div>
-          <h5>Project</h5>
-          <a href="https://github.com/sandyddeveloper/Valtro">GitHub Repository</a>
-          <a href="https://github.com/sandyddeveloper/Valtro/releases">Releases</a>
-          <a href="https://github.com/sandyddeveloper/Valtro/issues">Report an Issue</a>
-          <a href="https://github.com/sponsors/sandyddeveloper" target="_blank" rel="noopener">Sponsor Valtro</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Valtro · MIT License</span>
-        <div class="author-wrap">
-          <span>Built with pure Rust + Direct2D · Built by <strong>Santhosh Raj K</strong></span>
-          <div class="social-links" aria-label="Santhosh Raj K links">
-            <a class="social-ic" href="https://www.linkedin.com/in/santhoshraj-dev/" target="_blank" rel="noopener"
-              title="LinkedIn" aria-label="LinkedIn">
-              <svg class="ic" viewBox="0 0 24 24">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </a>
-            <a class="social-ic" href="https://github.com/sandyddeveloper" target="_blank" rel="noopener" title="GitHub"
-              aria-label="GitHub">
-              <svg class="ic" viewBox="0 0 24 24">
-                <path
-                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-            </a>
-            <a class="social-ic" href="https://santhoshraj.vercel.app/" target="_blank" rel="noopener" title="Portfolio"
-              aria-label="Portfolio">
-              <svg class="ic" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M2 12h20" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-            </a>
-          </div>
-        </div>
+
+  <footer class="home-card dark pad home-footer">
+    <div>
+      <a class="brand-link" href="#overview"><img src="assets/valtro.svg" alt="Valtro" /><span>Valtro</span></a>
+      <p style="font-size:14px;margin-top:14px;max-width:30ch">Versatile Assistant for Live Tools, Reminders &amp; Operations — built in pure Rust for Windows 10 &amp; 11.</p>
+    </div>
+    <nav aria-label="Product">
+      <h5>Product</h5>
+      <a href="#overview">Dynamic Island</a>
+      <a href="#studio">Surface Studio</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#download">Editions</a>
+    </nav>
+    <nav aria-label="Documentation">
+      <h5>Documentation</h5>
+      <a href="docs.html#install">Installation</a>
+      <a href="docs.html#taskbar">Taskbar &amp; Vertical Dock</a>
+      <a href="docs.html#settings-taskbar">Taskbar Settings</a>
+      <a href="docs.html#settings-phone-tools">Phone &amp; Tools</a>
+    </nav>
+    <nav aria-label="Project">
+      <h5>Project</h5>
+      <a href="https://github.com/sandyddeveloper/Valtro" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/sandyddeveloper/Valtro/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/sandyddeveloper/Valtro/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/sponsors/sandyddeveloper" target="_blank" rel="noopener">Sponsor</a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© 2026 Valtro · MIT License · Built by <strong style="color:#fff">Santhosh Raj K</strong></span>
+      <div class="social-links" aria-label="Santhosh Raj K links">
+        <a class="social-ic" href="https://www.linkedin.com/in/santhoshraj-dev/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="social-ic" href="https://github.com/sandyddeveloper" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="social-ic" href="https://santhoshraj.vercel.app/" target="_blank" rel="noopener" aria-label="Portfolio">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
       </div>
     </div>
   </footer>
-  <script src="scripts/landing.js"></script>
+
+  <script src="scripts/showcase.js"></script>
 </body>
 
 </html>

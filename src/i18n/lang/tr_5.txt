@@ -3,6 +3,8 @@
 20-20-20 break timer and hydration reminder controls	20-20-20 mola zamanlayıcı ve su hatırlatıcısı
 Active minutes between gentle water/stretch popups (0 = off)	Su/esneme uyarıları arasındaki aktif dakika (0 = kapalı)
 Add [dev].repos = ["owner/repo"] in config	Ayarlara [dev].repos = ["owner/repo"] ekleyin
+Add subtask + Enter	Alt görev + Enter
+Add task, e.g. Pay rent friday !high #home	Görev ekle, örn. Kira cuma !high #home
 Alt+S	Alt+S
 At 100%	%100'de
 At 80%	%80'de
@@ -16,12 +18,14 @@ Bluetooth batteries location	Bluetooth pillerinin konumu
 Both	İkisi de
 Break length	Mola süresi
 Break now	Şimdi mola
+Celebrate	Harika!
 Centered radial wheel with hover zoom icons	Üzerine gelince büyüyen simgeli orta radyal çark
 Centered radial wheel, widget locations, pill chips, charge and eye alerts	Radyal çark, araç konumları, pil ve göz molası uyarıları
 Check	Kontrol et
 Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	Diğer (•••) simgesinin araç çarkını mı üst çekmeceyi mi açacağını seçin
 Click outside wheel closes	Dışarı tıklayınca çarkı kapat
 Close the widget wheel when clicking outside the wheel and its modals	Çarkın ve panellerinin dışına tıklandığında widget çarkını kapatır
+Confirm?	Onayla?
 Connected Bluetooth peripherals and battery levels	Bağlı Bluetooth cihazları ve pil seviyeleri
 Connected · No battery sensor	Bağlı · Pil sensörü yok
 Copied {}	{} kopyalandı
@@ -37,16 +41,19 @@ Download watch on pill	Hap üzerinde indirme izleyici
 Drop	İptal
 Enable Eye Care in Settings → Sidebar & Live	Ayarlar → Kenar Çubuğu bölümünden Göz Koruması'nı açın
 Enable widgets in Settings → Sidebar & Live	Ayarlar → Kenar Çubuğu'ndan bileşenleri etkinleştirin
+Erase?	Silinsin mi?
 Eye Care	Göz Koruması
 Eye Care (20-20-20)	Göz Koruması (20-20-20)
 Eye Care (20-20-20) & breaks	Göz Koruması (20-20-20) ve molalar
 Eye Care status location	Göz Koruması konumu
 Eye Care timer on pill	Hap üzerinde göz molası sayacı
 Eyedropper	Damlalık
+Filter notes…	Notları filtrele…
 Flush DNS	DNS Temizle
 Formatted JSON copied	Biçimli JSON kopyalandı
 GitHub CI	GitHub CI
 GitHub CI badge on pill	Hap üzerinde GitHub CI rozeti
+High	Yüksek
 Hover + Click	Üzerine gel + Tıkla
 Hover edge	Kenara gelince
 Hover only	Sadece üzerine gel
@@ -64,34 +71,48 @@ Localhost ports, developer tools and GitHub CI status	Localhost portları, geli�
 Look 20 ft away for {} seconds	{} saniye uzağa bakın
 Look 20 ft away · {}s left	Uzağa bakın · {}sn kaldı
 Look-away interval	Mola aralığı
+Low	Düşük
 Markets	Piyasalar
 Markets & Sports	Piyasalar ve Spor
 Markets & Sports location	Piyasalar ve Spor konumu
 Markets ticker on pill	Hap üzerinde piyasa bandı
+Medium	Orta
 Minutes of active PC use between eye breaks	Göz molaları arasındaki aktif PC dakikası
+Monthly	Aylık
 More in pill opens	Haptaki Daha Fazla şunu açar
 Network & IP	Ağ ve IP
 Network & IP location	Ağ ve IP konumu
 Network Speed	Ağ Hızı
+New	Yeni
 Next break in {}m · Water {}m	Sonraki mola {}dk · Su {}dk
 No active Wi-Fi connection	Etkin Wi-Fi bağlantısı yok
 No listening ports	Dinlenen port yok
+No matching notes	Eşleşen not yok
 No saved Wi-Fi profile	Kayıtlı Wi-Fi profili yok
+No saved notes in this folder	Bu klasörde kayıtlı not yok
+Notes & Folders	Notlar ve Klasörler
+Once	Bir kez
 Open connected widget modals on hover, click, or both	Bağlı araç pencerelerini üzerine gelince, tıklayınca veya ikisiyle aç
 Open wheel on	Çarkı açma
 Opens or closes the centered widget wheel from any app	Herhangi bir uygulamadan orta araç çarkını açar veya kapatır
+Overdue	Gecikmiş
 Pause in games, video & calls	Oyun, video ve aramalarda duraklat
 Paused while in fullscreen / call	Tam ekran / aramada duraklatıldı
 Paused · Turn on in Settings → Sidebar & Live	Duraklatıldı · Ayarlar → Kenar Çubuğu'ndan açın
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Kapalı hapta kompakt döviz, kripto, hisse veya skor göster
+Pinned Todo ({})	Sabitlenen Görevler ({})
 Pinned note on pill	Hapta sabitlenmiş not
 Popup and chime when plugged in and reaching 80% or 100%	Şarjda %80 veya %100'e ulaşınca uyarı ve ses
 Press Refresh or add tickers in [markets]	Yenile'ye basın veya [markets] ekleyin
 Public IP	Genel IP
 Reconnecting…	Yeniden bağlanıyor…
 Refresh	Yenile
+Rename	Adlandır
 Reset	Sıfırla
 Rest the cursor on a screen edge, or press your shortcut / tray action	İmleci ekran kenarında bekletin veya kısayol / tepsi simgesini kullanın
+Restore	Geri Yükle
+Search saved notes…	Kayıtlı notlarda ara…
+Search tasks or #tag…	Görev veya #etiket ara…
 Seconds for each look-away break countdown	Her bakış molası geri sayım saniyesi
 Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	FPS, sıcaklık ve fan kontrollerini Üst Ada veya Çarkta göster
 Show active workflow runs on the closed top pill	Kapalı hapta etkin iş akışlarını göster
@@ -105,14 +126,21 @@ Stopped PID {}	PID {} durduruldu
 Sure?	Emin misiniz?
 Switched audio output	Ses çıkışı değiştirildi
 System Vitals location	Sistem Bilgisi konumu
+Task title	Görev başlığı
 Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	Hız grafiği, ping, Wi-Fi dBm, yerel ve genel IP
 Toggle sidebar	Kenar çubuğunu aç/kapat
 Top Island	Üst Ada
 Topbar drawer	Üst çekmece
+Trash	Çöp Kutusu
+Trash it?	Çöpe at?
 Unplug charger to protect battery health	Pil sağlığını korumak için şarjı çıkarın
+Weekdays	Hafta içi
+Weekly	Haftalık
+Well done, Chief!	Harika iş, Şef!
 Wheel key	Çark tuşu
 Wheel node interaction	Çark etkileşimi
 Wi-Fi is not available	Wi-Fi kullanılamıyor
 Wi-Fi reconnected	Wi-Fi yeniden bağlandı
 Widget wheel	Araç çarkı
 Windows didn't reconnect Wi-Fi	Windows Wi-Fi'a yeniden bağlanamadı
+{} words · {} lines	{} kelime · {} satır

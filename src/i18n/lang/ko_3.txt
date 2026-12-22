@@ -191,7 +191,6 @@ None. Use the button on a clipboard item to skip its app.	없음. 클립보드 �
 Ready to paste; each one is saved in your Screenshots folder too	바로 붙여넣기 가능, 스크린샷 폴더에도 저장됩니다
 Without it, right-click the island for Settings and Quit	없으면 아일랜드를 마우스 오른쪽 단추로 클릭해 설정과 종료
 AI apps on this PC, a website, or any program	이 PC의 AI 앱, 웹사이트 또는 모든 프로그램
-Add a task, e.g. Pay rent friday	할 일 추가 (예: 월세 내기 18:00)
 Add your own	직접 추가
 Apps show up here once they play something.	무언가를 재생하면 앱이 여기에 나타납니다.
 Assistants	어시스턴트

@@ -124,7 +124,6 @@ Data folder	Dossier de données
 Data usage	Utilisation des données
 Date and time	Date et heure
 Default apps	Applications par défaut
-Delete it?	Le supprimer ?
 Delete settings and history too	Supprimer aussi les paramètres et l'historique
 Disconnect	Se déconnecter
 Display	Écran

@@ -191,7 +191,6 @@ None. Use the button on a clipboard item to skip its app.	Nenhum. Para excluir u
 Ready to paste; each one is saved in your Screenshots folder too	Prontas para colar; cada uma também é salva na sua pasta Capturas de Tela
 Without it, right-click the island for Settings and Quit	Sem ele, clique com o botão direito na ilha para Configurações e Sair
 AI apps on this PC, a website, or any program	Apps de IA neste PC, um site ou qualquer programa
-Add a task, e.g. Pay rent friday	Adicione uma tarefa, ex.: Pagar o aluguel 18:00
 Add your own	Adicionar os seus
 Apps show up here once they play something.	Os apps aparecem aqui quando tocam algo.
 Assistants	Assistentes

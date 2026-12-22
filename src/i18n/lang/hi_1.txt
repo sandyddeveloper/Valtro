@@ -124,7 +124,6 @@ Data folder	डेटा फ़ोल्डर
 Data usage	डेटा उपयोग
 Date and time	दिनांक और समय
 Default apps	डिफ़ॉल्ट ऐप्स
-Delete it?	हटाएँ?
 Delete settings and history too	सेटिंग्स और इतिहास भी हटाएँ
 Disconnect	डिस्कनेक्ट करें
 Display	डिस्प्ले

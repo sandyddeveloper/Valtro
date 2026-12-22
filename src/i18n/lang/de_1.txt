@@ -124,7 +124,6 @@ Data folder	Datenordner
 Data usage	Datennutzung
 Date and time	Datum und Uhrzeit
 Default apps	Standard-Apps
-Delete it?	Löschen?
 Delete settings and history too	Auch Einstellungen und Verlauf löschen
 Disconnect	Trennen
 Display	Bildschirm

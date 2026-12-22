@@ -1,6 +1,6 @@
 //! Centered Half-Circle Radial Wheel with connected hover/click widget modals.
 
-mod fold;
+pub mod fold;
 mod host;
 mod modal;
 #[cfg(test)]

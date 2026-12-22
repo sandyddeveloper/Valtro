@@ -124,7 +124,6 @@ Data folder	データ フォルダー
 Data usage	データ使用状況
 Date and time	日付と時刻
 Default apps	既定のアプリ
-Delete it?	削除しますか？
 Delete settings and history too	設定と履歴も削除する
 Disconnect	切断
 Display	ディスプレイ

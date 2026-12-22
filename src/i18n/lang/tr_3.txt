@@ -189,7 +189,6 @@ Without it, right-click the island for Settings and Quit	Kapalıyken Ayarlar ve 
 Find an app	Uygulama bul
 No app matches	Eşleşen uygulama yok
 AI apps on this PC, a website, or any program	Bu bilgisayardaki yapay zekâ uygulamaları, bir web sitesi veya herhangi bir program
-Add a task, e.g. Pay rent friday	Görev ekleyin, ör. Kirayı öde 18:00
 Add your own	Kendininkini ekle
 Apps show up here once they play something.	Uygulamalar bir şey çaldığında burada görünür.
 Assistants	Asistanlar

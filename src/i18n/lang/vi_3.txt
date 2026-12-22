@@ -189,7 +189,6 @@ None. Use the button on a clipboard item to skip its app.	Chưa có. Để loạ
 Ready to paste; each one is saved in your Screenshots folder too	Sẵn sàng để dán; mỗi ảnh cũng được lưu vào thư mục Ảnh chụp màn hình
 Without it, right-click the island for Settings and Quit	Khi tắt, nhấp chuột phải vào đảo để mở Cài đặt và Thoát
 AI apps on this PC, a website, or any program	Ứng dụng AI trên máy này, một trang web hoặc bất kỳ chương trình nào
-Add a task, e.g. Pay rent friday	Thêm việc, ví dụ: Trả tiền nhà 18:00
 Add your own	Thêm của bạn
 Apps show up here once they play something.	Ứng dụng sẽ hiện ở đây khi phát gì đó.
 Assistants	Trợ lý

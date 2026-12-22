@@ -124,7 +124,6 @@ Data folder	Папка данных
 Data usage	Использование данных
 Date and time	Дата и время
 Default apps	Приложения по умолчанию
-Delete it?	Удалить?
 Delete settings and history too	Также удалить параметры и журнал
 Disconnect	Отключиться
 Display	Дисплей

@@ -1,5 +1,32 @@
+Add subtask + Enter
+Add task, e.g. Pay rent friday !high #home
+Celebrate
 Click outside wheel closes
 Close the widget wheel when clicking outside the wheel and its modals
+Confirm?
+Erase?
+Filter notes…
+High
+Low
+Medium
+Monthly
+New
+No matching notes
+No saved notes in this folder
+Notes & Folders
+Once
+Overdue
+Pinned Todo ({})
+Rename
+Restore
+Search saved notes…
+Search tasks or #tag…
+Task title
+Trash
+Trash it?
+Weekdays
+Weekly
+Well done, Chief!
 Where things are kept, and the version
 Which assistants the AI tab shows
 Which monitor shows the island
@@ -96,6 +123,7 @@ under 1 min
 {} sound files
 {} spreadsheets
 {} videos
+{} words · {} lines
 {} · {}
 {} — {} windows
 {}, feels like {}

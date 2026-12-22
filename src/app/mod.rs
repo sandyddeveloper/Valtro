@@ -208,6 +208,7 @@ impl App {
         app.apply_autostart();
         app.look_at_wallpaper(false);
         app.sync_ambient_weather();
+        crate::todo::remind::start(app.tx.clone());
         match update::finish() {
             Some(Finished::New) => app.note(GLYPH_UPDATE, crate::i18n::tr("Updated"), &crate::i18n::trf("This is Valtro {}", &[&env!("CARGO_PKG_VERSION")])),
             Some(Finished::Not(reason)) => app.push_popup(PopupKind::UpdateError(
@@ -255,6 +256,8 @@ impl Drop for App {
         crate::sound::stop_all();
         crate::phone::shutdown();
         crate::sidebar::shutdown();
+        crate::todo::sticky::shutdown();
+        crate::notes::desktop_modal::shutdown();
         taskbar::shutdown();
         tools::convert::end();
         foreground::stop();

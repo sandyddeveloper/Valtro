@@ -124,7 +124,6 @@ Data folder	数据文件夹
 Data usage	数据使用量
 Date and time	日期和时间
 Default apps	默认应用
-Delete it?	删除？
 Delete settings and history too	同时删除设置和历史记录
 Disconnect	断开连接
 Display	屏幕

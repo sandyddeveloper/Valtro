@@ -36,6 +36,8 @@ pub enum Target {
     Answer(String),
     Color(crate::config::Rgba, String),
     PhoneFile { id: String, name: String, size: u64 },
+    TodoItem(u64),
+    NoteItem(u64),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -150,7 +152,21 @@ fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<F
                 },
             ))
         });
-    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_files).chain(of_phone).collect();
+    let of_todos = crate::kept::load::<Vec<crate::todo::Todo>>(&crate::config::data_dir().join("todos.json"))
+        .into_iter()
+        .filter(|t| !t.done)
+        .filter_map(|t| {
+            let s = score(&t.text, query)?;
+            Some((s + PAGE_AFTER + 3, Found { name: t.text, detail: k!("Todo").into(), target: Target::TodoItem(t.id) }))
+        });
+    let of_notes = crate::kept::load::<Vec<crate::notes::Note>>(&crate::config::data_dir().join("notes.json"))
+        .into_iter()
+        .filter(|n| !n.is_blank() && !n.is_trashed())
+        .filter_map(|n| {
+            let s = score(n.title(), query)?;
+            Some((s + PAGE_AFTER + 3, Found { name: n.title().to_string(), detail: k!("Notes").into(), target: Target::NoteItem(n.id) }))
+        });
+    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_files).chain(of_phone).chain(of_todos).chain(of_notes).collect();
     all.sort_by_key(|(s, _)| *s);
     let web = Found { name: trf("Search the web for “{}”", &[&query]), detail: String::new(), target: Target::Web(query.into()) };
     let answer = convert::eval_smart(query)

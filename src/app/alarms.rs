@@ -115,6 +115,10 @@ impl App {
     pub(super) fn snooze_reminder_alarm(&mut self, what: &str, minutes: u32) {
         let ev = AppEvent::SnoozeReminder { what: what.to_string(), minutes };
         self.route_to_panels(&ev);
+        let file = crate::config::data_dir().join("todos.json");
+        if crate::todo::remind::snooze_matching(&file, what, i64::from(minutes), crate::calendar::remind::now()) {
+            self.on_event(AppEvent::TodoChanged);
+        }
         self.dismiss_reminder_alarm(what);
     }
 

@@ -20,7 +20,6 @@ Accent colour	צבע הדגשה
 Accessibility	נגישות
 Activation	הפעלה
 Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
-Add a task, e.g. Pay rent friday	הוסף משימה, לדוגמה Pay rent friday
 Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
 Add your own	הוסף משלך
 Airplane mode	מצב טיסה
@@ -132,7 +131,6 @@ Data folder	תיקיית הנתונים
 Data usage	שימוש בנתונים
 Date and time	תאריך ושעה
 Default apps	יישומי ברירת מחדל
-Delete it?	למחוק?
 Delete settings and history too	מחק גם הגדרות והיסטוריה
 Desktop PCs only	למחשבים שולחניים בלבד
 Disconnect	התנתק

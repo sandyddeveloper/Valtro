@@ -134,6 +134,24 @@ impl App {
                 self.route_to_panels(&e);
                 self.redraw();
             }
+            AppEvent::NotesChanged => {
+                self.route_to_panels(&e);
+                self.redraw();
+            }
+            AppEvent::TodoChanged => {
+                let cfg = &self.cfg.current;
+                crate::todo::sticky::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
+                self.route_to_panels(&e);
+                self.redraw();
+            }
+            AppEvent::TodoReminderDue => {
+                let file = config::data_dir().join("todos.json");
+                let due = crate::todo::remind::take_due_from(&file, crate::calendar::remind::now());
+                for (_, what, when) in due {
+                    self.push_popup(PopupKind::Reminder { what, when });
+                }
+                self.route_to_panels(&e);
+            }
             AppEvent::Volume { .. } | AppEvent::CapsLock(_) | AppEvent::Brightness(_)
             | AppEvent::BluetoothConnected { .. } | AppEvent::BluetoothDisconnected { .. } | AppEvent::WifiChanged { .. } | AppEvent::TrayChanged
             | AppEvent::DownloadHud(_) | AppEvent::NetPing(_) | AppEvent::PublicIp(_) | AppEvent::NetNotice(_)

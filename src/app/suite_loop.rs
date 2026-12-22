@@ -125,6 +125,8 @@ impl App {
         self.sync_more_panels();
         let cfg = &self.cfg.current;
         sidebar::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
+        crate::todo::sticky::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
+        crate::notes::desktop_modal::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         let dl_on = cfg.island.pill_downloads;
         if dl_on && self.suite.dl_watch.is_none() && let Some(dir) = downloads_dir() {
             self.suite.dl_watch = Some(DownloadWatch::start(dir, self.tx.clone()));
@@ -239,17 +241,10 @@ impl App {
                 self.route_to_panels(e);
                 true
             }
-            AppEvent::NetPing(_) | AppEvent::PublicIp(_) | AppEvent::NetNotice(_) | AppEvent::BtGrid(_) | AppEvent::BtGridNotice(_) | AppEvent::DevPorts(_) => {
-                self.route_to_panels(e);
-                true
-            }
+            AppEvent::NetPing(_) | AppEvent::PublicIp(_) | AppEvent::NetNotice(_) | AppEvent::BtGrid(_) | AppEvent::BtGridNotice(_) | AppEvent::DevPorts(_) => { self.route_to_panels(e); true }
             AppEvent::EyeAction(act) => {
                 let cfg = &self.cfg.current.eyecare;
-                match act {
-                    EyeAction::StartBreak => self.suite.eye.start_break_now(cfg),
-                    EyeAction::Snooze5m => self.suite.eye.snooze_5m(cfg),
-                    EyeAction::DismissBreak | EyeAction::Reset => self.suite.eye.reset(),
-                }
+                match act { EyeAction::StartBreak => self.suite.eye.start_break_now(cfg), EyeAction::Snooze5m => self.suite.eye.snooze_5m(cfg), EyeAction::DismissBreak | EyeAction::Reset => self.suite.eye.reset() }
                 self.sync_suite_sources();
                 self.on_eyecare_timer();
                 true
@@ -287,8 +282,7 @@ impl App {
             Action::Note(n) => {
                 let hwnd = self.tx.hwnd();
                 if let Some(pnl) = self.panels.iter_mut().find(|p| p.id() == crate::panels::PanelId::Notes) {
-                    let mut ctx = crate::panels::Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
-                    pnl.on_action(&Action::Note(n.clone()), &mut ctx);
+                    pnl.on_action(&Action::Note(n.clone()), &mut crate::panels::Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev });
                     self.redraw();
                     return true;
                 }

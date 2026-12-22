@@ -3,6 +3,8 @@
 20-20-20 break timer and hydration reminder controls	Hẹn giờ nghỉ mắt 20-20-20 và nhắc uống nước
 Active minutes between gentle water/stretch popups (0 = off)	Số phút hoạt động giữa các nhắc uống nước/giãn cơ (0 = tắt)
 Add [dev].repos = ["owner/repo"] in config	Thêm [dev].repos = ["owner/repo"] trong cấu hình
+Add subtask + Enter	Thêm việc phụ + Enter
+Add task, e.g. Pay rent friday !high #home	Thêm việc, vd Tiền nhà thứ sáu !high #home
 Alt+S	Alt+S
 At 100%	Ở mức 100%
 At 80%	Ở mức 80%
@@ -16,12 +18,14 @@ Bluetooth batteries location	Vị trí pin Bluetooth
 Both	Cả hai
 Break length	Thời lượng nghỉ
 Break now	Nghỉ ngay
+Celebrate	Tuyệt vời!
 Centered radial wheel with hover zoom icons	Bánh xe tròn giữa màn hình phóng to khi rê chuột
 Centered radial wheel, widget locations, pill chips, charge and eye alerts	Bánh xe tiện ích, vị trí hiển thị, thẻ pill, cảnh báo pin và mắt
 Check	Kiểm tra
 Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	Chọn nút Thêm (•••) mở bánh xe tiện ích hay ngăn kéo trên
 Click outside wheel closes	Nhấp ra ngoài để đóng vòng
 Close the widget wheel when clicking outside the wheel and its modals	Đóng vòng tiện ích khi nhấp ra ngoài vòng và các bảng của nó
+Confirm?	Xác nhận?
 Connected Bluetooth peripherals and battery levels	Thiết bị Bluetooth đã kết nối và mức pin
 Connected · No battery sensor	Đã kết nối · Không có cảm biến pin
 Copied {}	Đã chép {}
@@ -37,16 +41,19 @@ Download watch on pill	Theo dõi tải xuống trên thanh
 Drop	Hủy
 Enable Eye Care in Settings → Sidebar & Live	Bật Bảo vệ mắt trong Cài đặt → Thanh bên & Trực tiếp
 Enable widgets in Settings → Sidebar & Live	Bật tiện ích trong Cài đặt → Thanh bên & Trực tiếp
+Erase?	Xóa hẳn?
 Eye Care	Bảo vệ mắt
 Eye Care (20-20-20)	Bảo vệ mắt (20-20-20)
 Eye Care (20-20-20) & breaks	Bảo vệ mắt (20-20-20) & nghỉ ngơi
 Eye Care status location	Vị trí Bảo vệ mắt
 Eye Care timer on pill	Đồng hồ bảo vệ mắt trên thanh
 Eyedropper	Ống nhỏ giọt
+Filter notes…	Lọc ghi chú…
 Flush DNS	Xóa DNS
 Formatted JSON copied	Đã chép JSON đã định dạng
 GitHub CI	GitHub CI
 GitHub CI badge on pill	Huy hiệu GitHub CI trên thanh
+High	Cao
 Hover + Click	Rê chuột + Nhấp
 Hover edge	Di chuột vào cạnh
 Hover only	Chỉ rê chuột
@@ -64,34 +71,48 @@ Localhost ports, developer tools and GitHub CI status	Cổng localhost, công c�
 Look 20 ft away for {} seconds	Nhìn xa khoảng 6m trong {} giây
 Look 20 ft away · {}s left	Nhìn xa · còn {}s
 Look-away interval	Khoảng nghỉ mắt
+Low	Thấp
 Markets	Thị trường
 Markets & Sports	Thị trường & Thể thao
 Markets & Sports location	Vị trí Thị trường & Thể thao
 Markets ticker on pill	Mã thị trường trên thanh
+Medium	Trung bình
 Minutes of active PC use between eye breaks	Số phút dùng máy giữa các lần nghỉ mắt
+Monthly	Hàng tháng
 More in pill opens	Nút Thêm trên thanh mở
 Network & IP	Mạng & IP
 Network & IP location	Vị trí Mạng & IP
 Network Speed	Tốc độ mạng
+New	Mới
 Next break in {}m · Water {}m	Nghỉ sau {}p · Uống nước {}p
 No active Wi-Fi connection	Không có kết nối Wi-Fi
 No listening ports	Không có cổng đang mở
+No matching notes	Không có ghi chú phù hợp
 No saved Wi-Fi profile	Chưa lưu hồ sơ Wi-Fi
+No saved notes in this folder	Chưa có ghi chú trong thư mục này
+Notes & Folders	Ghi chú & Thư mục
+Once	Một lần
 Open connected widget modals on hover, click, or both	Mở khung tiện ích nối liền khi rê chuột, nhấp hoặc cả hai
 Open wheel on	Mở bánh xe bằng
 Opens or closes the centered widget wheel from any app	Mở hoặc đóng bánh xe tiện ích ở giữa màn hình từ mọi ứng dụng
+Overdue	Quá hạn
 Pause in games, video & calls	Tạm dừng khi chơi game, xem phim, gọi
 Paused while in fullscreen / call	Đang tạm dừng do toàn màn hình / gọi
 Paused · Turn on in Settings → Sidebar & Live	Tạm dừng · Bật trong Cài đặt → Thanh bên
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Ghim tỷ giá, cổ phiếu hoặc tỷ số lên thanh trên cùng
+Pinned Todo ({})	Việc đã ghim ({})
 Pinned note on pill	Ghi chú ghim trên thanh
 Popup and chime when plugged in and reaching 80% or 100%	Thông báo và chuông khi sạc đạt 80% hoặc 100%
 Press Refresh or add tickers in [markets]	Nhấn Làm mới hoặc thêm mã vào [markets]
 Public IP	IP công cộng
 Reconnecting…	Đang kết nối lại…
 Refresh	Làm mới
+Rename	Đổi tên
 Reset	Đặt lại
 Rest the cursor on a screen edge, or press your shortcut / tray action	Đặt con trỏ ở cạnh màn hình hoặc nhấn phím tắt / khay hệ thống
+Restore	Khôi phục
+Search saved notes…	Tìm ghi chú đã lưu…
+Search tasks or #tag…	Tìm việc hoặc #thẻ…
 Seconds for each look-away break countdown	Số giây đếm ngược mỗi lần nghỉ
 Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	Hiện FPS, nhiệt độ và quạt ở Đảo trên, Bánh xe hoặc cả hai
 Show active workflow runs on the closed top pill	Hiện tiến trình workflow đang chạy trên thanh
@@ -105,14 +126,21 @@ Stopped PID {}	Đã dừng PID {}
 Sure?	Chắc chứ?
 Switched audio output	Đã đổi đầu ra âm thanh
 System Vitals location	Vị trí Hệ thống
+Task title	Tiêu đề việc
 Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	Biểu đồ tốc độ, ping, Wi-Fi dBm, IP nội bộ & công cộng
 Toggle sidebar	Bật/tắt thanh bên
 Top Island	Thanh trên
 Topbar drawer	Ngăn thanh trên
+Trash	Thùng rác
+Trash it?	Chuyển vào rác?
 Unplug charger to protect battery health	Rút sạc để bảo vệ tuổi thọ pin
+Weekdays	Ngày thường
+Weekly	Hàng tuần
+Well done, Chief!	Làm tốt lắm, Sếp!
 Wheel key	Phím tắt bánh xe
 Wheel node interaction	Tương tác nút bánh xe
 Wi-Fi is not available	Wi-Fi không khả dụng
 Wi-Fi reconnected	Đã kết nối lại Wi-Fi
 Widget wheel	Bánh xe tiện ích
 Windows didn't reconnect Wi-Fi	Windows không kết nối lại được Wi-Fi
+{} words · {} lines	{} từ · {} dòng

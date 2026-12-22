@@ -59,6 +59,18 @@ impl SearchPanel {
                 crate::phone::pull_file(id.clone(), name.clone(), *size, true, ctx.cfg.phone.download_dir.clone(), ctx.tx.clone());
                 true
             }
+            Target::TodoItem(id) => {
+                let mut st = crate::todo::store::TodoStore::default();
+                st.load(crate::config::data_dir().join("todos.json"));
+                let done = st.toggle_by_id(*id, crate::calendar::remind::now()).unwrap_or(false);
+                if done { crate::todo::sticky::celebrate_completion(f.name.clone()); }
+                ctx.tx.send(AppEvent::TodoChanged);
+                true
+            }
+            Target::NoteItem(id) => {
+                crate::notes::desktop_modal::open_note(*id);
+                true
+            }
             t => open(t, &f.name),
         };
         self.selected = i;

@@ -22,7 +22,6 @@ Active minutes between gentle water/stretch popups (0 = off)
 Adapts accent and glass highlights to match your desktop wallpaper
 Add [dev].repos = ["owner/repo"] in config
 Add a reminder, e.g. Meeting 15:30
-Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
 Add your own
 Airplane mode
@@ -225,7 +224,6 @@ Date and time
 Decline
 Default apps
 Defer micro-breaks while fullscreen gaming, watching video or on calls
-Delete it?
 Delete settings and history too
 Desktop
 Desktop Apps & Folders

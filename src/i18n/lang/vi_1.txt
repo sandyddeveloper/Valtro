@@ -124,7 +124,6 @@ Data folder	Thư mục dữ liệu
 Data usage	Mức sử dụng dữ liệu
 Date and time	Ngày & giờ
 Default apps	Ứng dụng mặc định
-Delete it?	Xóa mục này?
 Delete settings and history too	Xóa cả cài đặt và lịch sử
 Disconnect	Ngắt kết nối
 Display	Hiển thị

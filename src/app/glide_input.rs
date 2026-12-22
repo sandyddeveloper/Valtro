@@ -129,6 +129,10 @@ impl App {
         let s = self.monitor.scale;
         let Some(hit) = hit_test(&self.hits, x_px as f32 / s, y_px as f32 / s).cloned() else { return };
         let redraw = match &hit.action {
+            Action::SelectTab(PanelId::Notes) => {
+                self.open_notes_modal();
+                false
+            }
             Action::SelectTab(id) => {
                 self.select_tab(*id);
                 *id == PanelId::Search && self.with_active(|p, ctx| p.on_action(&Action::Search(SearchAction::Focus), ctx))
@@ -162,5 +166,12 @@ impl App {
             self.redraw();
         }
         self.glide_request();
+    }
+
+    /// Never opens Notes inside the pill: collapses the pill and unfolds the Desktop Notes Folder Modal.
+    pub(super) fn open_notes_modal(&mut self) {
+        self.collapse();
+        crate::notes::desktop_modal::sync(&self.cfg.current, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
+        crate::notes::desktop_modal::open();
     }
 }

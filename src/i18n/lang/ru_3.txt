@@ -191,7 +191,6 @@ None. Use the button on a clipboard item to skip its app.	Нет. Чтобы и�
 Ready to paste; each one is saved in your Screenshots folder too	Готовы для вставки; каждый также сохраняется в папке «Снимки экрана»
 Without it, right-click the island for Settings and Quit	Без него щёлкните остров правой кнопкой для настроек и выхода
 AI apps on this PC, a website, or any program	ИИ-приложения на этом ПК, сайт или любая программа
-Add a task, e.g. Pay rent friday	Добавьте задачу, например: Оплатить аренду 18:00
 Add your own	Добавить свои
 Apps show up here once they play something.	Приложения появятся здесь, когда что-то воспроизведут.
 Assistants	Ассистенты

@@ -3,6 +3,8 @@
 20-20-20 break timer and hydration reminder controls	Таймер перерывов 20-20-20 и напоминания о воде
 Active minutes between gentle water/stretch popups (0 = off)	Активные минуты между напоминаниями о воде/разминке (0 = выкл.)
 Add [dev].repos = ["owner/repo"] in config	Добавьте [dev].repos = ["owner/repo"] в конфиг
+Add subtask + Enter	Подзадача + Enter
+Add task, e.g. Pay rent friday !high #home	Добавить задачу, напр. Аренда пятница !high #home
 Alt+S	Alt+S
 At 100%	На 100%
 At 80%	На 80%
@@ -16,12 +18,14 @@ Bluetooth batteries location	Положение заряда Bluetooth
 Both	Оба
 Break length	Длительность перерыва
 Break now	Перерыв сейчас
+Celebrate	Отлично!
 Centered radial wheel with hover zoom icons	Центральное радиальное колесо с увеличением иконок
 Centered radial wheel, widget locations, pill chips, charge and eye alerts	Радиальное колесо, размещение виджетов, чипы, заряд и защита глаз
 Check	Проверить
 Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	Выберите, что открывает Ещё (•••): колесо виджетов или верхнюю панель
 Click outside wheel closes	Закрывать колесо кликом снаружи
 Close the widget wheel when clicking outside the wheel and its modals	Закрывает колесо виджетов при клике вне колеса и его панелей
+Confirm?	Удалить?
 Connected Bluetooth peripherals and battery levels	Подключённые Bluetooth-устройства и заряд
 Connected · No battery sensor	Подключено · Нет датчика батареи
 Copied {}	Скопировано {}
@@ -37,16 +41,19 @@ Download watch on pill	Загрузки на панели
 Drop	Сброс
 Enable Eye Care in Settings → Sidebar & Live	Включите защиту глаз в Настройках → Боковая панель
 Enable widgets in Settings → Sidebar & Live	Включите виджеты в Настройках → Боковая панель
+Erase?	Стереть?
 Eye Care	Защита глаз
 Eye Care (20-20-20)	Защита глаз (20-20-20)
 Eye Care (20-20-20) & breaks	Защита глаз (20-20-20) и перерывы
 Eye Care status location	Положение Защиты глаз
 Eye Care timer on pill	Таймер глаз на панели
 Eyedropper	Пипетка
+Filter notes…	Фильтр заметок…
 Flush DNS	Сбросить DNS
 Formatted JSON copied	JSON отформатирован и скопирован
 GitHub CI	GitHub CI
 GitHub CI badge on pill	Статус GitHub CI на панели
+High	Высокий
 Hover + Click	Наведение + Клик
 Hover edge	Наведение на край
 Hover only	Только наведение
@@ -64,34 +71,48 @@ Localhost ports, developer tools and GitHub CI status	Локальные пор�
 Look 20 ft away for {} seconds	Посмотрите вдаль {} секунд
 Look 20 ft away · {}s left	Смотрите вдаль · осталось {}с
 Look-away interval	Интервал перерыва
+Low	Низкий
 Markets	Рынки
 Markets & Sports	Рынки и спорт
 Markets & Sports location	Положение Рынков и спорта
 Markets ticker on pill	Тикер рынков на панели
+Medium	Средний
 Minutes of active PC use between eye breaks	Активные минуты за ПК между перерывами
+Monthly	Ежемесячно
 More in pill opens	Кнопка «Ещё» открывает
 Network & IP	Сеть и IP
 Network & IP location	Положение Сеть и IP
 Network Speed	Скорость сети
+New	Новая
 Next break in {}m · Water {}m	Перерыв через {}м · Вода {}м
 No active Wi-Fi connection	Нет активного подключения Wi-Fi
 No listening ports	Нет открытых портов
+No matching notes	Нет подходящих заметок
 No saved Wi-Fi profile	Нет сохранённого профиля Wi-Fi
+No saved notes in this folder	В этой папке нет сохранённых заметок
+Notes & Folders	Заметки и папки
+Once	Один раз
 Open connected widget modals on hover, click, or both	Открывать связанные панели при наведении, клике или обоими способами
 Open wheel on	Открытие колеса
 Opens or closes the centered widget wheel from any app	Открывает или закрывает колесо виджетов из любого приложения
+Overdue	Просрочено
 Pause in games, video & calls	Пауза в играх, видео и звонках
 Paused while in fullscreen / call	Пауза во время полного экрана / звонка
 Paused · Turn on in Settings → Sidebar & Live	Пауза · Включите в Настройках → Боковая панель
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Компактные котировки или счёт на закрытой панели
+Pinned Todo ({})	Закреплённые задачи ({})
 Pinned note on pill	Закреплённая заметка на панели
 Popup and chime when plugged in and reaching 80% or 100%	Уведомление и звук при зарядке до 80% или 100%
 Press Refresh or add tickers in [markets]	Нажмите «Обновить» или добавьте тикеры в [markets]
 Public IP	Внешний IP
 Reconnecting…	Переподключение…
 Refresh	Обновить
+Rename	Переименовать
 Reset	Сбросить
 Rest the cursor on a screen edge, or press your shortcut / tray action	Удерживайте курсор у края экрана или используйте клавишу / трей
+Restore	Восстановить
+Search saved notes…	Поиск заметок…
+Search tasks or #tag…	Поиск задач или #тега…
 Seconds for each look-away break countdown	Секунды для каждого перерыва
 Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	Показывать FPS, нагрев и кулеры в Острове, Колесе или везде
 Show active workflow runs on the closed top pill	Показывать активные сборки на панели
@@ -105,14 +126,21 @@ Stopped PID {}	Остановлен PID {}
 Sure?	Точно?
 Switched audio output	Аудиовыход переключён
 System Vitals location	Положение Системы
+Task title	Название задачи
 Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	График скорости, пинг, Wi-Fi dBm, локальный и внешний IP
 Toggle sidebar	Боковая панель
 Top Island	Верхняя панель
 Topbar drawer	Верхняя выдвижная
+Trash	Корзина
+Trash it?	В корзину?
 Unplug charger to protect battery health	Отключите зарядку для сохранения ресурса батареи
+Weekdays	По будням
+Weekly	Еженедельно
+Well done, Chief!	Отличная работа, Шеф!
 Wheel key	Клавиша колеса
 Wheel node interaction	Режим узлов колеса
 Wi-Fi is not available	Wi-Fi недоступен
 Wi-Fi reconnected	Wi-Fi переподключён
 Widget wheel	Колесо виджетов
 Windows didn't reconnect Wi-Fi	Windows не удалось переподключить Wi-Fi
+{} words · {} lines	{} слов · {} строк

@@ -124,7 +124,6 @@ Data folder	Pasta de dados
 Data usage	Uso de dados
 Date and time	Data e hora
 Default apps	Aplicativos padrão
-Delete it?	Excluir?
 Delete settings and history too	Excluir também configurações e histórico
 Disconnect	Desconectar
 Display	Tela

@@ -96,6 +96,8 @@ impl App {
         self.pick_first_tab();
         let ids: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
         self.active = tab_on_open(self.popups.current(Self::now_ms()), &ids, self.active);
+        if self.panels.get(self.active).is_some_and(|p| p.id() == PanelId::Notes)
+            && let Some(idx) = self.panels.iter().position(|p| p.id() != PanelId::Notes) { self.active = idx; }
         self.expand();
     }
 
@@ -170,11 +172,17 @@ impl App {
     }
 
     pub(super) fn turn_tabs(&mut self, delta: i32) {
-        let to = step_tab(self.active, self.panels.len(), self.ptr.tab_wheel.turn(delta));
-        if to != self.active { self.select_tab(self.panels[to].id()); }
+        let (step, len) = (self.ptr.tab_wheel.turn(delta), self.panels.len());
+        let mut to = step_tab(self.active, len, step);
+        if step != 0 && self.panels.get(to).is_some_and(|p| p.id() == PanelId::Notes) {
+            let next = step_tab(to, len, step.signum());
+            if next != self.active { to = next; } else { return; }
+        }
+        if to != self.active && self.panels.get(to).is_some_and(|p| p.id() != PanelId::Notes) { self.select_tab(self.panels[to].id()); }
     }
 
     pub(super) fn select_tab(&mut self, id: PanelId) {
+        if id == PanelId::Notes { self.open_notes_modal(); return; }
         self.stood_in = false;
         let Some(idx) = self.panels.iter().position(|p| p.id() == id) else { return };
         if idx == self.active && !self.showing_more_top() { return; }
@@ -194,7 +202,7 @@ impl App {
         }
         self.ptr.tab_drag = Some((id, start, true));
         self.ptr.tab_slide = TabSlide::default();
-        if !moved {
+        if !moved && id != PanelId::Notes {
             self.select_tab(id);
         }
         let under = self.hits.iter().find_map(|h| match h.action {
@@ -232,6 +240,7 @@ impl App {
     }
 
     pub(super) fn show_tab(&mut self, id: PanelId) -> bool {
+        if id == PanelId::Notes { self.open_notes_modal(); return true; }
         if self.size == SizeClass::Expanded {
             self.select_tab(id);
         } else if let Some(idx) = self.panels.iter().position(|p| p.id() == id) {

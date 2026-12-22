@@ -3,6 +3,8 @@
 20-20-20 break timer and hydration reminder controls	20-20-20-Pausentimer und Trink-Erinnerungen
 Active minutes between gentle water/stretch popups (0 = off)	Aktive Minuten zwischen sanften Trink-/Dehnpausen (0 = aus)
 Add [dev].repos = ["owner/repo"] in config	Füge [dev].repos = ["owner/repo"] in der Konfiguration hinzu
+Add subtask + Enter	Teilschritt + Enter
+Add task, e.g. Pay rent friday !high #home	Aufgabe hinzufügen, z. B. Miete Freitag !high #home
 Alt+S	Alt+S
 At 100%	Bei 100 %
 At 80%	Bei 80 %
@@ -16,12 +18,14 @@ Bluetooth batteries location	Position Bluetooth-Akkus
 Both	Beide
 Break length	Pausenlänge
 Break now	Jetzt Pause
+Celebrate	Fertig!
 Centered radial wheel with hover zoom icons	Zentriertes Radialrad mit Hover-Zoom-Symbolen
 Centered radial wheel, widget locations, pill chips, charge and eye alerts	Zentriertes Radialrad, Widget-Orte, Pill-Chips, Lade- und Augenschutz
 Check	Prüfen
 Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	Wählen, ob Mehr (•••) das Widget-Rad oder die obere Schublade öffnet
 Click outside wheel closes	Klick außerhalb schließt Rad
 Close the widget wheel when clicking outside the wheel and its modals	Schließt das Widget-Rad beim Klicken außerhalb des Rads und seiner Modale
+Confirm?	Sicher?
 Connected Bluetooth peripherals and battery levels	Verbundene Bluetooth-Geräte und Akkustände
 Connected · No battery sensor	Verbunden · Kein Akkusensor
 Copied {}	{} kopiert
@@ -37,16 +41,19 @@ Download watch on pill	Download-Anzeige auf dem Balken
 Drop	Abbruch
 Enable Eye Care in Settings → Sidebar & Live	Augenschutz in Einstellungen → Seitenleiste aktivieren
 Enable widgets in Settings → Sidebar & Live	Widgets in Einstellungen → Seitenleiste aktivieren
+Erase?	Endgültig?
 Eye Care	Augenschutz
 Eye Care (20-20-20)	Augenschutz (20-20-20)
 Eye Care (20-20-20) & breaks	Augenschutz (20-20-20) & Pausen
 Eye Care status location	Position Augenschutz
 Eye Care timer on pill	Augentimer auf dem Balken
 Eyedropper	Pipette
+Filter notes…	Notizen filtern…
 Flush DNS	DNS leeren
 Formatted JSON copied	Formatiertes JSON kopiert
 GitHub CI	GitHub CI
 GitHub CI badge on pill	GitHub-CI-Abzeichen auf Balken
+High	Hoch
 Hover + Click	Schweben + Klick
 Hover edge	Bildschirmrand berühren
 Hover only	Nur Schweben
@@ -64,34 +71,48 @@ Localhost ports, developer tools and GitHub CI status	Lokale Ports, Entwicklerto
 Look 20 ft away for {} seconds	Blicke {} Sekunden in die Ferne
 Look 20 ft away · {}s left	In die Ferne blicken · {} s übrig
 Look-away interval	Pausenintervall
+Low	Niedrig
 Markets	Märkte
 Markets & Sports	Märkte & Sport
 Markets & Sports location	Position Märkte & Sport
 Markets ticker on pill	Kurs-Ticker auf Balken
+Medium	Mittel
 Minutes of active PC use between eye breaks	Aktive PC-Minuten zwischen Augenpausen
+Monthly	Monatlich
 More in pill opens	Mehr im Balken öffnet
 Network & IP	Netzwerk & IP
 Network & IP location	Position Netzwerk & IP
 Network Speed	Netzwerktempo
+New	Neu
 Next break in {}m · Water {}m	Nächste Pause {}m · Wasser {}m
 No active Wi-Fi connection	Keine aktive WLAN-Verbindung
 No listening ports	Keine lauschenden Ports
+No matching notes	Keine passenden Notizen
 No saved Wi-Fi profile	Kein gespeichertes WLAN-Profil
+No saved notes in this folder	Keine gespeicherten Notizen in diesem Ordner
+Notes & Folders	Notizen & Ordner
+Once	Einmalig
 Open connected widget modals on hover, click, or both	Verbundene Widget-Modale per Schweben, Klick oder beidem öffnen
 Open wheel on	Rad öffnen bei
 Opens or closes the centered widget wheel from any app	Öffnet oder schließt das zentrierte Widget-Rad aus jeder App
+Overdue	Überfällig
 Pause in games, video & calls	Bei Spielen, Videos & Anrufen pausieren
 Paused while in fullscreen / call	Pausiert im Vollbild / Anruf
 Paused · Turn on in Settings → Sidebar & Live	Pausiert · In Einstellungen → Seitenleiste aktivieren
 Pin a compact FX, crypto, stock or score chip on the closed top pill	Kurse, Aktien, Krypto oder Spielstände kompakt auf Balken
+Pinned Todo ({})	Angeheftete Aufgaben ({})
 Pinned note on pill	Angeheftete Notiz auf Balken
 Popup and chime when plugged in and reaching 80% or 100%	Popup & Signalton am Netzteil bei 80 % oder 100 %
 Press Refresh or add tickers in [markets]	Aktualisieren klicken oder Ticker in [markets] ergänzen
 Public IP	Öffentliche IP
 Reconnecting…	Verbinde neu…
 Refresh	Aktualisieren
+Rename	Umbenennen
 Reset	Zurücksetzen
 Rest the cursor on a screen edge, or press your shortcut / tray action	Cursor am Bildschirmrand halten oder Tastenkürzel / Tray nutzen
+Restore	Wiederherstellen
+Search saved notes…	Gespeicherte Notizen suchen…
+Search tasks or #tag…	Aufgaben oder #tag suchen…
 Seconds for each look-away break countdown	Sekunden pro Augenpausen-Countdown
 Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	FPS, Temperaturen und Lüfter in Top-Island, Widget-Rad oder beiden
 Show active workflow runs on the closed top pill	Aktive Workflows auf geschlossenem Balken zeigen
@@ -105,14 +126,21 @@ Stopped PID {}	PID {} beendet
 Sure?	Sicher?
 Switched audio output	Audioausgabe gewechselt
 System Vitals location	Position Systemwerte
+Task title	Aufgabentitel
 Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	Tempo-Verlauf, Ping, WLAN-dBm, lokale & öffentliche IP
 Toggle sidebar	Seitenleiste umschalten
 Top Island	Obere Insel
 Topbar drawer	Obere Schublade
+Trash	Papierkorb
+Trash it?	In Papierkorb?
 Unplug charger to protect battery health	Ladegerät abziehen, um den Akku zu schonen
+Weekdays	Werktags
+Weekly	Wöchentlich
+Well done, Chief!	Gut gemacht, Chef!
 Wheel key	Rad-Taste
 Wheel node interaction	Rad-Interaktion
 Wi-Fi is not available	WLAN nicht verfügbar
 Wi-Fi reconnected	WLAN wiederverbunden
 Widget wheel	Widget-Rad
 Windows didn't reconnect Wi-Fi	Windows konnte WLAN nicht wiederverbinden
+{} words · {} lines	{} Wörter · {} Zeilen

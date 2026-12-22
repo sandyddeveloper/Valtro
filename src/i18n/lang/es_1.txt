@@ -124,7 +124,6 @@ Data folder	Carpeta de datos
 Data usage	Uso de datos
 Date and time	Fecha y hora
 Default apps	Aplicaciones predeterminadas
-Delete it?	¿Eliminar?
 Delete settings and history too	Eliminar también la configuración y el historial
 Disconnect	Desconectar
 Display	Pantalla
