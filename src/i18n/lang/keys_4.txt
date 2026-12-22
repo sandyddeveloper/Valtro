@@ -214,7 +214,7 @@ Valtro is running
 Valtro is still in use: {}
 Valtro is still running and couldn't be closed: {}
 Valtro isn't in that folder any more
-Valtro needs Windows 11.
+Valtro needs Windows 10 (2004) or later.
 Valtro's controls on the island, or Windows' quick settings
 Valtro's own dock
 Version {}

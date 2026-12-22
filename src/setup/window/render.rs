@@ -14,8 +14,8 @@ pub(super) const W: f32 = 520.0;
 pub(super) const H: f32 = 372.0;
 const PAD: f32 = 28.0;
 const LINE: f32 = 18.0;
-/// The first Windows 11.
-const WINDOWS_11: u32 = 22000;
+/// The first Windows 10 build with full WinRT/Composition support (2004).
+const WINDOWS_10_2004: u32 = 19041;
 const WHITE: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
 const INK: Rgba = Rgba(0x10, 0x10, 0x12, 0xFF);
 
@@ -36,8 +36,8 @@ pub enum Page {
 
 impl Page {
     pub fn install() -> Page {
-        if build() < WINDOWS_11 {
-            return Page::Trouble(tr("Valtro needs Windows 11.").into());
+        if build() < WINDOWS_10_2004 {
+            return Page::Trouble(tr("Valtro needs Windows 10 (2004) or later.").into());
         }
         Page::Install { dir: install::default_dir(), notifications: true }
     }
@@ -98,6 +98,9 @@ pub(super) fn theme() -> Theme {
 }
 
 pub(super) fn draw(p: &mut Painter, page: &Page, hits: &mut Vec<(RectF, Hit)>) {
+    if !crate::render::GlassPolicy::host_backdrop_supported() {
+        p.round_rect(RectF { x: 0.0, y: 0.0, w: W, h: H }, 0.0, Rgba(0x18, 0x18, 0x1C, 0xFF));
+    }
     draw_head(p);
     let body = RectF { x: PAD, y: 100.0, w: W - 2.0 * PAD, h: H - 100.0 - 76.0 };
     match page {

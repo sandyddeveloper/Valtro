@@ -125,7 +125,7 @@ Valtro is running	Valtro가 실행 중입니다
 Valtro is still in use: {}	Valtro가 아직 사용 중입니다: {}
 Valtro is still running and couldn't be closed: {}	Valtro가 아직 실행 중이며 닫을 수 없습니다: {}
 Valtro isn't in that folder any more	Valtro가 더 이상 그 폴더에 없습니다
-Valtro needs Windows 11.	Valtro를 사용하려면 Windows 11이 필요합니다.
+Valtro needs Windows 10 (2004) or later.	Valtro를 사용하려면 Windows 10 (2004) 이상이 필요합니다.
 Valtro's controls on the island, or Windows' quick settings	아일랜드의 Valtro 컨트롤 또는 Windows 빠른 설정
 Valtro's own dock	Valtro 전용 독
 Popup time	팝업 표시 시간

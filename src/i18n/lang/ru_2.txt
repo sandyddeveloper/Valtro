@@ -125,7 +125,7 @@ Valtro is running	Valtro запущен
 Valtro is still in use: {}	Valtro все еще используется: {}
 Valtro is still running and couldn't be closed: {}	Valtro все еще работает, и его не удалось закрыть: {}
 Valtro isn't in that folder any more	Valtro больше нет в этой папке
-Valtro needs Windows 11.	Для Valtro нужна Windows 11.
+Valtro needs Windows 10 (2004) or later.	Для Valtro нужна Windows 10 (2004) или новее.
 Valtro's controls on the island, or Windows' quick settings	Элементы управления Valtro на острове или быстрые параметры Windows
 Valtro's own dock	Собственный док Valtro
 Popup time	Время показа окон

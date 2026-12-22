@@ -125,7 +125,7 @@ Valtro is running	Valtro は実行中です
 Valtro is still in use: {}	Valtro はまだ使用中です：{}
 Valtro is still running and couldn't be closed: {}	Valtro はまだ実行中で、閉じられませんでした：{}
 Valtro isn't in that folder any more	Valtro はそのフォルダーにありません
-Valtro needs Windows 11.	Valtro には Windows 11 が必要です。
+Valtro needs Windows 10 (2004) or later.	Valtro には Windows 10 (2004) 以降が必要です。
 Valtro's controls on the island, or Windows' quick settings	アイランドの Valtro コントロール、または Windows のクイック設定
 Valtro's own dock	Valtro 独自のドック
 Popup time	ポップアップの表示時間

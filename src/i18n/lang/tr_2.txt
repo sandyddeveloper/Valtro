@@ -143,7 +143,7 @@ Valtro is running	Valtro çalışıyor
 Valtro is still in use: {}	Valtro hâlâ kullanımda: {}
 Valtro is still running and couldn't be closed: {}	Valtro hâlâ çalışıyor ve kapatılamadı: {}
 Valtro isn't in that folder any more	Valtro artık o klasörde değil
-Valtro needs Windows 11.	Valtro için Windows 11 gerekir.
+Valtro needs Windows 10 (2004) or later.	Valtro için Windows 10 (2004) veya üzeri gerekir.
 Valtro's controls on the island, or Windows' quick settings	Adadaki Valtro denetimleri veya Windows hızlı ayarları
 Valtro's own dock	Valtro'ün kendi dock'u
 Popup time	Açılır pencere süresi

@@ -171,7 +171,7 @@ Valtro is running	Valtro פועל
 Valtro is still in use: {}	Valtro עדיין בשימוש: {}
 Valtro is still running and couldn't be closed: {}	Valtro עדיין פועל ולא ניתן היה לסגור אותו: {}
 Valtro isn't in that folder any more	Valtro כבר לא נמצא בתיקייה זו
-Valtro needs Windows 11.	Valtro דורש Windows 11.
+Valtro needs Windows 10 (2004) or later.	Valtro דורש Windows 10 (2004) ומעלה.
 Valtro's controls on the island, or Windows' quick settings	הפקדים של Valtro באי, או ההגדרות המהירות של Windows
 Valtro's own dock	תחנת העגינה של Valtro
 Player to follow	נגן למעקב

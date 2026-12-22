@@ -127,7 +127,7 @@ Valtro is running	Valtro đang chạy
 Valtro is still in use: {}	Valtro vẫn đang được sử dụng: {}
 Valtro is still running and couldn't be closed: {}	Valtro vẫn đang chạy và không thể đóng: {}
 Valtro isn't in that folder any more	Valtro không còn ở trong thư mục đó nữa
-Valtro needs Windows 11.	Valtro cần Windows 11.
+Valtro needs Windows 10 (2004) or later.	Valtro cần Windows 10 (2004) trở lên.
 Valtro's controls on the island, or Windows' quick settings	Các điều khiển của Valtro trên island, hoặc cài đặt nhanh của Windows
 Valtro's own dock	Dock riêng của Valtro
 Popup time	Thời gian hiện popup

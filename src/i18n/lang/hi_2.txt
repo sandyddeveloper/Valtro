@@ -125,7 +125,7 @@ Valtro is running	Valtro चल रहा है
 Valtro is still in use: {}	Valtro अभी भी उपयोग में है: {}
 Valtro is still running and couldn't be closed: {}	Valtro अभी भी चल रहा है और बंद नहीं हो सका: {}
 Valtro isn't in that folder any more	Valtro अब उस फ़ोल्डर में नहीं है
-Valtro needs Windows 11.	Valtro के लिए Windows 11 चाहिए।
+Valtro needs Windows 10 (2004) or later.	Valtro के लिए Windows 10 (2004) या नया चाहिए।
 Valtro's controls on the island, or Windows' quick settings	आइलैंड पर Valtro के नियंत्रण या Windows की त्वरित सेटिंग्स
 Valtro's own dock	Valtro का अपना डॉक
 Popup time	पॉपअप समय

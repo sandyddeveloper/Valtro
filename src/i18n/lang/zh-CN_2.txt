@@ -125,7 +125,7 @@ Valtro is running	Valtro 正在运行
 Valtro is still in use: {}	Valtro 仍在使用中：{}
 Valtro is still running and couldn't be closed: {}	Valtro 仍在运行，无法关闭：{}
 Valtro isn't in that folder any more	Valtro 已不在该文件夹中
-Valtro needs Windows 11.	Valtro 需要 Windows 11。
+Valtro needs Windows 10 (2004) or later.	Valtro 需要 Windows 10 (2004) 或更高版本。
 Valtro's controls on the island, or Windows' quick settings	灵动岛上的 Valtro 控件，或 Windows 快速设置
 Valtro's own dock	Valtro 自己的程序坞
 Popup time	弹窗时长
