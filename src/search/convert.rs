@@ -51,6 +51,9 @@ pub fn eval_smart(query: &str) -> Option<Found> {
             target: Target::Color(rgba, hex),
         });
     }
+    if let Some((copy, detail)) = crate::dev::toolbox::search_inline(query) {
+        return Some(Found { name: copy.clone(), detail, target: Target::Answer(copy) });
+    }
     let (display, copy) = eval_conversion(query)?;
     Some(Found {
         name: format!("= {display}"),

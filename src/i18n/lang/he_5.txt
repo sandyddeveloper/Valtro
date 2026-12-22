@@ -1,0 +1,118 @@
++5m	+5 דק׳
+20-20-20 Eye Break	הפסקת עיניים 20-20-20
+20-20-20 break timer and hydration reminder controls	טיימר הפסקות 20-20-20 ותזכורות שתייה
+Active minutes between gentle water/stretch popups (0 = off)	דקות פעילות בין תזכורות שתייה ומתיחה (0 = כבוי)
+Add [dev].repos = ["owner/repo"] in config	הוסף [dev].repos = ["owner/repo"] בהגדרות
+Alt+S	Alt+S
+At 100%	ב-100%
+At 80%	ב-80%
+At 80% & 100%	ב-80% ו-100%
+Base64 copied	Base64 הועתק
+Battery charge alert	התראת טעינת סוללה
+Battery reached {}%	הסוללה הגיעה ל-{}%
+Bluetooth & Peripherals	Bluetooth וציוד היקפי
+Bluetooth Grid	לוח Bluetooth
+Bluetooth batteries location	מיקום סוללות Bluetooth
+Both	שניהם
+Break length	אורך הפסקה
+Break now	הפסקה עכשיו
+Centered radial wheel with hover zoom icons	גלגל רדיאלי ממורכז עם זום לסמלים בריחוף
+Centered radial wheel, widget locations, pill chips, charge and eye alerts	גלגל רדיאלי, מיקום וידג'טים, שבבים, התראות טעינה ועיניים
+Check	בדוק
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	בחר אם עוד (•••) פותח את גלגל הווידג'טים או את מגירת הסרגל
+Click outside wheel closes	לחיצה מחוץ לגלגל סוגרת
+Close the widget wheel when clicking outside the wheel and its modals	סוגר את גלגל הווידג'טים בלחיצה מחוץ לגלגל ולחלוניות שלו
+Connected Bluetooth peripherals and battery levels	התקני Bluetooth מחוברים ורמות סוללה
+Connected · No battery sensor	מחובר · אין חיישן סוללה
+Copied {}	הועתק {}
+Ctrl+Shift+B	Ctrl+Shift+B
+DNS cache flushed	מטמון ה-DNS נוקה
+DNS flush failed	ניקוי ה-DNS נכשל
+Defer micro-breaks while fullscreen gaming, watching video or on calls	השהה הפסקות בזמן משחק, וידאו במסך מלא או שיחה
+Dev Hub	מרכז פיתוח
+Dev Hub location	מיקום מרכז הפיתוח
+Dev Toolbox & CI	ארגז כלים ו-CI
+Done	הסתיים
+Download watch on pill	מעקב הורדות בגלולה
+Drop	בטל
+Enable Eye Care in Settings → Sidebar & Live	הפעל שמירה על העיניים בהגדרות ← סרגל צד
+Enable widgets in Settings → Sidebar & Live	הפעל ווידג'טים בהגדרות ← סרגל צד
+Eye Care	שמירה על העיניים
+Eye Care (20-20-20)	שמירה על העיניים (20-20-20)
+Eye Care (20-20-20) & breaks	שמירה על העיניים (20-20-20) והפסקות
+Eye Care status location	מיקום שמירה על העיניים
+Eye Care timer on pill	טיימר עיניים בגלולה
+Eyedropper	דוגם צבע
+Flush DNS	נקה DNS
+Formatted JSON copied	JSON מעוצב הועתק
+GitHub CI	GitHub CI
+GitHub CI badge on pill	תג GitHub CI בגלולה
+Hover + Click	ריחוף + לחיצה
+Hover edge	מעבר על קצה המסך
+Hover only	ריחוף בלבד
+Hydration & Stretch	שתייה ומתיחה
+Hydration & stretch reminder	תזכורת שתייה ומתיחה
+Join	חבר
+Keep your pinned scratchpad line visible on the closed top pill	הצג פתק מוצמד בגלולה הסגורה
+Key or tray	מקש או מגש
+Kill	סיים
+Listening Ports	פורט מאזין
+Live currency, stock, crypto and scoreboard watch	מטבעות, מניות, קריפטו ותוצאות ספורט
+Loading quotes…	טוען שערים…
+Local IP	IP מקומי
+Localhost ports, developer tools and GitHub CI status	פורטים מקומיים, כלי פיתוח וסטטוס GitHub CI
+Look 20 ft away for {} seconds	הבט למרחק ל-{} שניות
+Look 20 ft away · {}s left	הבט למרחק · נותרו {} שנ׳
+Look-away interval	מרווח בין הפסקות
+Markets	שווקים
+Markets & Sports	שווקים וספורט
+Markets & Sports location	מיקום שווקים וספורט
+Markets ticker on pill	טיקר שווקים בגלולה
+Minutes of active PC use between eye breaks	דקות שימוש פעיל בין הפסקות עיניים
+More in pill opens	כפתור עוד בגלולה פותח
+Network & IP	רשת ו-IP
+Network & IP location	מיקום רשת ו-IP
+Network Speed	מהירות רשת
+Next break in {}m · Water {}m	הפסקה בעוד {} דק׳ · מים {} דק׳
+No active Wi-Fi connection	אין חיבור Wi-Fi פעיל
+No listening ports	אין פורטים מאזינים
+No saved Wi-Fi profile	אין פרופיל Wi-Fi שמור
+Open connected widget modals on hover, click, or both	פתח חלונות וידג'ט מחוברים בריחוף, לחיצה או שניהם
+Open wheel on	פתח גלגל בעת
+Opens or closes the centered widget wheel from any app	פותח או סוגר את גלגל הווידג'טים הממורכז מכל אפליקציה
+Pause in games, video & calls	השהה במשחקים, וידאו ושיחות
+Paused while in fullscreen / call	מושהה במסך מלא / שיחה
+Paused · Turn on in Settings → Sidebar & Live	מושהה · הפעל בהגדרות ← סרגל צד
+Pin a compact FX, crypto, stock or score chip on the closed top pill	הצמד מדד מטבע, מניה או תוצאה בגלולה הסגורה
+Pinned note on pill	פתק מוצמד בגלולה
+Popup and chime when plugged in and reaching 80% or 100%	חלון קופץ וצליל בהגעה ל-80% או 100% בטעינה
+Press Refresh or add tickers in [markets]	לחץ רענן או הוסף סימולים ב-[markets]
+Public IP	IP ציבורי
+Reconnecting…	מתחבר מחדש…
+Refresh	רענן
+Reset	אפס
+Rest the cursor on a screen edge, or press your shortcut / tray action	השהה את הסמן בקצה המסך או השתמש בקיצור / סמל המגש
+Seconds for each look-away break countdown	שניות לספירה לאחור של כל הפסקה
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	הצג FPS, טמפרטורות ומאווררים באי העליון, בגלגל או בשניהם
+Show active workflow runs on the closed top pill	הצג הרצות פעילות בגלולה הסגורה
+Show live MB/s progress on the closed top pill while downloading	הצג התקדמות MB/s בזמן אמת בהורדות
+Show subtle countdown ring on the closed pill before a break	הצג טבעת ספירה לאחור בגלולה לפני הפסקה
+Sidebar & Live	סרגל צד וחי
+Silently tracks active PC time for gentle look-away breaks	עוקב בשקט אחר זמן השימוש להפסקות עיניים
+Sip some water and roll your shoulders	שתה מעט מים ושחרר את הכתפיים
+Standby · Auto on input	המתנה · אוטומטי בהקלדה
+Stopped PID {}	נעצר PID {}
+Sure?	בטוח?
+Switched audio output	פלט השמע הוחלף
+System Vitals location	מיקום מדדי מערכת
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	גרף קצב, פינג, אות Wi-Fi וכתובות IP
+Toggle sidebar	החלף סרגל צד
+Top Island	גלולה עליונה
+Topbar drawer	מגירה עליונה
+Unplug charger to protect battery health	נתק את המטען לשמירה על חיי הסוללה
+Wheel key	מקש גלגל
+Wheel node interaction	אינטראקציה בגלגל
+Wi-Fi is not available	Wi-Fi אינו זמין
+Wi-Fi reconnected	ה-Wi-Fi התחבר מחדש
+Widget wheel	גלגל וידג'טים
+Windows didn't reconnect Wi-Fi	Windows לא חיבר מחדש את ה-Wi-Fi

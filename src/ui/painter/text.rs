@@ -8,18 +8,19 @@ use windows::Win32::Graphics::DirectWrite::{
     DWRITE_PARAGRAPH_ALIGNMENT_NEAR, DWRITE_READING_DIRECTION_RIGHT_TO_LEFT,
     DWRITE_TEXT_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_TEXT_ALIGNMENT_TRAILING,
     DWRITE_TRIMMING, DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_WORD_WRAPPING_NO_WRAP,
-    DWRITE_WORD_WRAPPING_WRAP, IDWriteTextFormat, IDWriteTextLayout,
+    DWRITE_WORD_WRAPPING_WRAP, IDWriteFactory, IDWriteTextFormat, IDWriteTextLayout,
 };
 use windows::core::{HSTRING, w};
 
-use super::{Align, Family, Painter, TextStyle, d2d_rect};
+use super::{Align, Family, Painter, TextCache, TextStyle, d2d_rect};
 use crate::config::Rgba;
 use crate::i18n::Lang;
 use crate::layout::RectF;
 
-impl Painter<'_> {
+impl TextCache {
     pub(crate) fn format(
         &self,
+        dwrite: &IDWriteFactory,
         size: f32,
         weight: u16,
         fam: Family,
@@ -29,7 +30,7 @@ impl Painter<'_> {
     ) -> Option<IDWriteTextFormat> {
         let lang = crate::i18n::current();
         let key = ((size * 10.0) as u32, weight, fam, align, single, lang, rtl);
-        if let Some(f) = self.cache.formats.borrow().get(&key) {
+        if let Some(f) = self.formats.borrow().get(&key) {
             return Some(f.clone());
         }
         let family = match fam {
@@ -38,8 +39,7 @@ impl Painter<'_> {
             Family::Mono => w!("Consolas"),
         };
         unsafe {
-            let f = self
-                .dwrite
+            let f = dwrite
                 .CreateTextFormat(
                     family,
                     None,
@@ -61,34 +61,29 @@ impl Painter<'_> {
             let _ = f.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
             if single {
                 let _ = f.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-                if let Ok(sign) = self.dwrite.CreateEllipsisTrimmingSign(&f) {
+                if let Ok(sign) = dwrite.CreateEllipsisTrimmingSign(&f) {
                     let trim = DWRITE_TRIMMING { granularity: DWRITE_TRIMMING_GRANULARITY_CHARACTER, ..Default::default() };
                     let _ = f.SetTrimming(&trim, &sign);
                 }
             } else {
                 let _ = f.SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
             }
-            self.cache.formats.borrow_mut().insert(key, f.clone());
+            self.formats.borrow_mut().insert(key, f.clone());
             Some(f)
         }
     }
 
-    pub fn text(&mut self, s: &str, r: RectF, st: &TextStyle) {
-        let fam = if st.mono { Family::Mono } else { Family::Text };
-        self.draw_string(s, r, st.size, st.weight, fam, st.align, st.ellipsis, st.color);
-    }
-
-    pub fn text_width(&self, s: &str, st: &TextStyle) -> f32 {
+    pub fn text_width(&self, dwrite: &IDWriteFactory, s: &str, st: &TextStyle) -> f32 {
         if s.is_empty() {
             return 0.0;
         }
         let fam = if st.mono { Family::Mono } else { Family::Text };
-        let Some(f) = self.format(st.size, st.weight, fam, Align::Left, true, false) else {
+        let Some(f) = self.format(dwrite, st.size, st.weight, fam, Align::Left, true, false) else {
             return 0.0;
         };
         let wide: Vec<u16> = s.encode_utf16().collect();
         unsafe {
-            let Ok(layout) = self.dwrite.CreateTextLayout(&wide, &f, f32::MAX, st.size * 2.0) else {
+            let Ok(layout) = dwrite.CreateTextLayout(&wide, &f, f32::MAX, st.size * 2.0) else {
                 return 0.0;
             };
             let mut m = windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_METRICS::default();
@@ -97,6 +92,29 @@ impl Painter<'_> {
                 Err(_) => 0.0,
             }
         }
+    }
+}
+
+impl Painter<'_> {
+    pub(crate) fn format(
+        &self,
+        size: f32,
+        weight: u16,
+        fam: Family,
+        align: Align,
+        single: bool,
+        rtl: bool,
+    ) -> Option<IDWriteTextFormat> {
+        self.cache.format(&self.dwrite, size, weight, fam, align, single, rtl)
+    }
+
+    pub fn text(&mut self, s: &str, r: RectF, st: &TextStyle) {
+        let fam = if st.mono { Family::Mono } else { Family::Text };
+        self.draw_string(s, r, st.size, st.weight, fam, st.align, st.ellipsis, st.color);
+    }
+
+    pub fn text_width(&self, s: &str, st: &TextStyle) -> f32 {
+        self.cache.text_width(&self.dwrite, s, st)
     }
 
     pub fn lines(&self, s: &str, w: f32, st: &TextStyle) -> Option<IDWriteTextLayout> {

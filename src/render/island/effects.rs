@@ -169,4 +169,103 @@ impl IslandVisual {
         a.SetDelayTime(TimeSpan { duration: delay_ms * 10_000 })?;
         self.content.StartAnimation(&HSTRING::from("Opacity"), &a)
     }
+
+    /// Clears any root paper-fold transform/animations so the subtree sits cleanly at origin.
+    pub fn reset_root_transform(&self) -> Result<()> {
+        for prop in ["Offset", "Scale", "Opacity"] {
+            let _ = self.root.StopAnimation(&HSTRING::from(prop));
+        }
+        self.root.SetOffset(Vector3::default())?;
+        self.root.SetScale(Vector3 { x: 1.0, y: 1.0, z: 1.0 })?;
+        self.root.SetOpacity(1.0)
+    }
+
+    /// Unfolds the wheel subtree out of the Top Pill cleanly on GPU compositor (~165ms).
+    pub fn unfold_from_pill(&self, hub_px: Vector2, start_off: Vector2, target_off: Vector2, start_scale: Vector2, ms: i64) -> Result<()> {
+        let c = &self.dev_compositor;
+        let dur = TimeSpan { duration: ms.max(80) * 10_000 };
+        let ease = c.CreateCubicBezierEasingFunction(Vector2 { x: 0.16, y: 0.92 }, Vector2 { x: 0.24, y: 1.0 })?;
+        self.root.SetCenterPoint(Vector3 { x: hub_px.x, y: hub_px.y, z: 0.0 })?;
+        self.root.SetOffset(Vector3 { x: start_off.x, y: start_off.y, z: 0.0 })?;
+        self.root.SetScale(Vector3 { x: start_scale.x, y: start_scale.y, z: 1.0 })?;
+        self.root.SetOpacity(0.0)?;
+
+        let off = c.CreateVector3KeyFrameAnimation()?;
+        off.InsertKeyFrameWithEasingFunction(0.0, Vector3 { x: start_off.x, y: start_off.y, z: 0.0 }, &ease)?;
+        off.InsertKeyFrameWithEasingFunction(1.0, Vector3 { x: target_off.x, y: target_off.y, z: 0.0 }, &ease)?;
+        off.SetDuration(dur)?;
+
+        let sc = c.CreateVector3KeyFrameAnimation()?;
+        sc.InsertKeyFrameWithEasingFunction(0.0, Vector3 { x: start_scale.x, y: start_scale.y, z: 1.0 }, &ease)?;
+        sc.InsertKeyFrameWithEasingFunction(0.45, Vector3 { x: 0.84, y: 0.56, z: 1.0 }, &ease)?;
+        sc.InsertKeyFrameWithEasingFunction(1.0, Vector3 { x: 1.0, y: 1.0, z: 1.0 }, &ease)?;
+        sc.SetDuration(dur)?;
+
+        let op = c.CreateScalarKeyFrameAnimation()?;
+        op.InsertKeyFrame(0.0, 0.0)?;
+        op.InsertKeyFrame(0.28, 0.90)?;
+        op.InsertKeyFrame(1.0, 1.0)?;
+        op.SetDuration(dur)?;
+
+        let batch = Anim::begin_batch(c)?;
+        self.root.StartAnimation(&HSTRING::from("Offset"), &off)?;
+        self.root.StartAnimation(&HSTRING::from("Scale"), &sc)?;
+        self.root.StartAnimation(&HSTRING::from("Opacity"), &op)?;
+        batch.End()?;
+        Anim::notify_batch_done(&batch, self.hwnd)
+    }
+
+    /// Paper-folds the wheel & active modal vertically and glides straight into the Pill (~185ms).
+    pub fn fold_into_pill(&self, hub_px: Vector2, start_off: Vector2, end_off: Vector2, end_scale: Vector2, ms: i64) -> Result<()> {
+        let c = &self.dev_compositor;
+        let dur = TimeSpan { duration: ms.max(80) * 10_000 };
+        let ease_in = c.CreateCubicBezierEasingFunction(Vector2 { x: 0.42, y: 0.0 }, Vector2 { x: 0.20, y: 1.0 })?;
+        self.root.SetCenterPoint(Vector3 { x: hub_px.x, y: hub_px.y, z: 0.0 })?;
+        self.root.SetOffset(Vector3 { x: start_off.x, y: start_off.y, z: 0.0 })?;
+        self.root.SetScale(Vector3 { x: 1.0, y: 1.0, z: 1.0 })?;
+        self.root.SetOpacity(1.0)?;
+
+        let dx = end_off.x - start_off.x;
+        let dy = end_off.y - start_off.y;
+        let off = c.CreateVector3KeyFrameAnimation()?;
+        off.InsertKeyFrame(0.0, Vector3 { x: start_off.x, y: start_off.y, z: 0.0 })?;
+        off.InsertKeyFrameWithEasingFunction(0.28, Vector3 { x: start_off.x + dx * 0.20, y: start_off.y + dy * 0.20, z: 0.0 }, &ease_in)?;
+        off.InsertKeyFrameWithEasingFunction(0.86, Vector3 { x: end_off.x, y: end_off.y, z: 0.0 }, &ease_in)?;
+        off.InsertKeyFrame(1.0, Vector3 { x: end_off.x, y: end_off.y, z: 0.0 })?;
+        off.SetDuration(dur)?;
+
+        let sc = c.CreateVector3KeyFrameAnimation()?;
+        sc.InsertKeyFrame(0.0, Vector3 { x: 1.0, y: 1.0, z: 1.0 })?;
+        // Crease fast on Y like paper folding shut before gliding up as a compact pill sliver.
+        sc.InsertKeyFrameWithEasingFunction(0.35, Vector3 { x: 0.74, y: 0.34, z: 1.0 }, &ease_in)?;
+        sc.InsertKeyFrameWithEasingFunction(0.76, Vector3 { x: (end_scale.x * 1.18).min(0.40), y: (end_scale.y * 1.45).min(0.16), z: 1.0 }, &ease_in)?;
+        sc.InsertKeyFrame(1.0, Vector3 { x: end_scale.x, y: end_scale.y, z: 1.0 })?;
+        sc.SetDuration(dur)?;
+
+        let op = c.CreateScalarKeyFrameAnimation()?;
+        op.InsertKeyFrame(0.0, 1.0)?;
+        op.InsertKeyFrame(0.66, 0.90)?;
+        op.InsertKeyFrame(0.88, 0.42)?;
+        op.InsertKeyFrame(1.0, 0.0)?;
+        op.SetDuration(dur)?;
+
+        let batch = Anim::begin_batch(c)?;
+        self.root.StartAnimation(&HSTRING::from("Offset"), &off)?;
+        self.root.StartAnimation(&HSTRING::from("Scale"), &sc)?;
+        self.root.StartAnimation(&HSTRING::from("Opacity"), &op)?;
+        batch.End()?;
+        Anim::notify_batch_done(&batch, self.hwnd)
+    }
+
+    /// Subtle elastic merge pulse on the Top Pill when the folded wheel lands inside it.
+    pub fn pulse_merge(&self, size_px: Vector2) -> Result<()> {
+        let c = &self.dev_compositor;
+        self.root.SetCenterPoint(Vector3 { x: size_px.x * 0.5, y: size_px.y * 0.5, z: 0.0 })?;
+        let sc = c.CreateVector3KeyFrameAnimation()?;
+        sc.InsertKeyFrame(0.0, Vector3 { x: 1.0, y: 1.0, z: 1.0 })?;
+        sc.InsertKeyFrame(0.35, Vector3 { x: 1.06, y: 1.09, z: 1.0 })?;
+        sc.InsertKeyFrame(1.0, Vector3 { x: 1.0, y: 1.0, z: 1.0 })?;
+        sc.SetDuration(TimeSpan { duration: 145 * 10_000 })?;
+        self.root.StartAnimation(&HSTRING::from("Scale"), &sc)
+    }
 }

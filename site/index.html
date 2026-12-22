@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Valtro — Dynamic Island, Smart Glass Dock &amp; Phone Companion for Windows 11</title>
+  <title>Valtro — Dynamic Island, Widget Wheel, Glass Dock &amp; Phone Sync for Windows 10 &amp; 11</title>
   <link rel="icon" href="assets/valtro.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles/studio.css" />
 </head>
@@ -28,17 +28,17 @@
             <path
               d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
           </svg>Sponsor</a>
-        <a class="btn btn-dark" href="#download">Download v1.3.0</a>
+        <a class="btn btn-dark" href="#download">Download v1.3.5</a>
       </div>
     </div>
   </header>
   <main>
     <section class="hero">
       <div class="container">
-        <span class="pill-badge">v1.3.0 · Pure Rust &amp; Direct2D for Windows 11</span>
-        <h1>A Smarter Notch &amp; Dock <span class="grad-text">for Windows 11</span></h1>
-        <p>Versatile Assistant for Live Tools, Reminders &amp; Operations. Everything from music, timers, and clipboard
-          history to app-aware auto-hide docks and Wi-Fi phone sync.</p>
+        <span class="pill-badge">v1.3.5 · Pure Rust &amp; Direct2D for Windows 10 &amp; 11</span>
+        <h1>A Smarter Notch, Wheel &amp; Dock <span class="grad-text">for Windows 10 &amp; 11</span></h1>
+        <p>Versatile Assistant for Live Tools, Reminders &amp; Operations. Dynamic Island with live auto-resizing, a
+          centered Radial Widget Wheel with paper-fold animations, Smart Glass Dock, System Vitals, and Wi-Fi phone sync.</p>
         <div class="hero-cta">
           <a class="btn btn-dark" href="#download">Download Free</a>
           <a class="btn btn-light" href="docs.html">Explore Documentation →</a>
@@ -46,6 +46,7 @@
 
         <div class="stage-tabs" role="tablist">
           <button class="stage-tab active" data-stage="island" type="button">Dynamic Island</button>
+          <button class="stage-tab" data-stage="wheel" type="button">Widget Wheel</button>
           <button class="stage-tab" data-stage="autohide" type="button">Smart Auto-Hide</button>
           <button class="stage-tab" data-stage="vertical" type="button">Right Vertical Dock</button>
           <button class="stage-tab" data-stage="phone" type="button">Phone &amp; Browser QR</button>
@@ -121,10 +122,10 @@
         </div>
 
         <div class="metrics">
-          <div class="metric"><strong>Direct2D Native</strong><span>Zero Electron or WebView overhead</span></div>
+          <div class="metric"><strong>Windows 10 &amp; 11</strong><span>Single adaptive Direct2D native .exe</span></div>
+          <div class="metric"><strong>Radial Widget Wheel</strong><span>Paper-fold merge &amp; live telemetry</span></div>
           <div class="metric"><strong>3 Glass Dock Styles</strong><span>Capsules, macOS Dock, Win11 Strip</span></div>
           <div class="metric"><strong>AES-256-GCM LAN</strong><span>Encrypted Wi-Fi + Browser QR</span></div>
-          <div class="metric"><strong>13 Languages</strong><span>Full UI &amp; Settings localisation</span></div>
         </div>
       </div>
     </section>
@@ -143,10 +144,10 @@
             <p style="color:var(--muted)">Turn unused top-edge space into a calm live status pill that expands into a
               multi-tab workspace.</p>
             <ul class="feature-list">
-              <li>Now Playing media controls, album tinting &amp; live synced lyrics</li>
-              <li>ICS Calendar agenda &amp; 10-minute pre-meeting reminder popups</li>
-              <li>Searchable Clipboard history, Weather, Drive rings &amp; Task Manager</li>
-              <li>Drag-and-drop File Shelf, Audio/Image/PDF converter &amp; Screenshot picker</li>
+              <li>Auto-resizing live pill with Focus countdown ring &amp; Camera/Mic privacy dot (1-click mute)</li>
+              <li>Now Playing media controls, album tinting, synced lyrics &amp; AI quick-prompt bar</li>
+              <li>8K keyword Daily Wallpaper, 12h/24h Clock &amp; Geo-located Weather, plus seasonal Snow/Embers</li>
+              <li>ICS Calendar, Clipboard history, Drag-and-drop File Shelf &amp; Audio/Image/PDF converter</li>
             </ul>
             <a class="btn btn-light" href="docs.html#notch">Read Notch Docs →</a>
           </div>
@@ -264,14 +265,14 @@
     <section id="download" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Download Valtro v1.3.0</h2>
-          <p>Get the Windows installer, portable archive, Store MSIX, or Android Companion APK.</p>
+          <h2>Download Valtro v1.3.5</h2>
+          <p>One universal build for Windows 10 (2004+) &amp; Windows 11, plus Portable ZIP, Store MSIX, and Android Companion APK.</p>
         </div>
         <div class="dl-grid">
           <div class="dl-card">
             <div>
-              <h4>Windows Setup</h4>
-              <p>Single-file installer with Start Menu shortcut &amp; auto-updater.</p>
+              <h4>Windows Setup (Win 10 &amp; 11)</h4>
+              <p>Single universal installer with Start Menu shortcut &amp; auto-updater.</p>
             </div>
             <a class="btn btn-dark"
               href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe">Valtro-Setup.exe</a>
@@ -288,10 +289,10 @@
           <div class="dl-card">
             <div>
               <h4>Store MSIX</h4>
-              <p>Sideloadable Windows 11 MSIX bundle with Store manifest.</p>
+              <p>Sideloadable Windows 10 (2004+) &amp; 11 MSIX bundle with Store manifest.</p>
             </div>
             <a class="btn btn-light"
-              href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.0.msix">Download
+              href="https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.5.msix">Download
               MSIX</a>
           </div>
           <div class="dl-card">
@@ -355,7 +356,7 @@
         <div>
           <a class="brand" href="index.html"><img src="assets/valtro.svg" alt="Valtro" /><span>Valtro</span></a>
           <p style="font-size:13.5px;color:var(--muted);margin-top:10px">Versatile Assistant for Live Tools, Reminders
-            &amp; Operations — built in Rust for Windows 11.</p>
+            &amp; Operations — built in Rust for Windows 10 &amp; 11.</p>
         </div>
         <div>
           <h5>Product</h5>

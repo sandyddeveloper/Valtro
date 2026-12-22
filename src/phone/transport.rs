@@ -8,7 +8,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use super::PhoneNews;
 use super::crypto::{AesGcm, NONCE_LEN, ct_eq, hex_decode, hex_encode, hmac_sha256, random_bytes};
-use super::protocol::{PhoneCaps, WireMsg};
+use super::protocol::WireMsg;
 use super::store::{PairSession, PairedDevice, PhoneStore};
 use crate::events::{AppEvent, EventSender};
 use crate::log;
@@ -21,7 +21,6 @@ const AAD: &[u8] = b"PERCH1";
 #[derive(Clone)]
 pub struct ActiveSession {
     pub device: PairedDevice,
-    pub caps: PhoneCaps,
     pub ip: String,
     pub file_port: u16,
     pub writer: Arc<Mutex<TcpStream>>,
@@ -139,7 +138,6 @@ fn handle_peer(
     let Ok(writer_stream) = stream.try_clone() else { return };
     let session = ActiveSession {
         device: device.clone(),
-        caps: device.caps,
         ip,
         file_port: phone_file_port,
         writer: Arc::new(Mutex::new(writer_stream)),

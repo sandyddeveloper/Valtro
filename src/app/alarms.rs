@@ -50,8 +50,18 @@ impl App {
                 self.snooze_reminder_alarm(&what, 5);
                 alarm_handled = true;
             }
+            PopupClick::Dismiss => {}
         }
         (close_now, alarm_handled)
+    }
+
+    pub(super) fn check_charge_alert(&mut self) {
+        let bat = crate::controls::system::battery();
+        if let Some(pct) = self.sources.charge_alert.check(self.cfg.current.popups.charge_alert, bat) {
+            let s = &self.cfg.current.sounds;
+            sound::play_once(&s.reminder_tone, &s.reminder_custom, s.volume);
+            self.push_popup(PopupKind::ChargeLimit { pct });
+        }
     }
 
     pub(super) fn has_active_alarm(&self) -> bool {

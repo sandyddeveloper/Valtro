@@ -63,9 +63,20 @@ fn deleting_asks_first_and_opens_the_next() {
 }
 
 #[test]
+fn pin_toggle_pins_single_note_and_unpins_cleanly() {
+    let mut n = panel("notes-pin");
+    write(&mut n, "OTP: 482910\nvalid 5m");
+    n.store.toggle_pin_open();
+    assert_eq!(n.pinned_note().map(|(s, _)| s), Some("OTP: 482910".into()));
+    n.store.unpin_all();
+    assert_eq!(n.pinned_note(), None);
+    let _ = std::fs::remove_file(kept::test_file("notes-pin"));
+}
+
+#[test]
 #[ignore = "a picture for the README"]
 fn picture_notes() {
-    let ago = |text: &str, m: i64| Note { text: text.into(), at_ms: now_unix_ms() - m * 60_000 };
+    let ago = |text: &str, m: i64| Note { text: text.into(), at_ms: now_unix_ms() - m * 60_000, pinned: false };
     let mut n = NotesPanel::new();
     n.store.notes = vec![
         ago("Trip to the hills\n\nTickets: coach B, seats 14 and 15\nTake: torch, rain jacket, charger\n\nAsk Mira about the guest house", 2),

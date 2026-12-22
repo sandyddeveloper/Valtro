@@ -1,0 +1,118 @@
++5m	+5분
+20-20-20 Eye Break	20-20-20 눈 휴식
+20-20-20 break timer and hydration reminder controls	20-20-20 휴식 타이머 및 수분 알림 제어
+Active minutes between gentle water/stretch popups (0 = off)	수분/스트레칭 알림 사이의 활성 분 (0 = 끔)
+Add [dev].repos = ["owner/repo"] in config	설정에 [dev].repos = ["owner/repo"] 추가
+Alt+S	Alt+S
+At 100%	100% 도달 시
+At 80%	80% 도달 시
+At 80% & 100%	80% 및 100%
+Base64 copied	Base64 복사됨
+Battery charge alert	배터리 충전 알림
+Battery reached {}%	배터리 {}% 도달
+Bluetooth & Peripherals	Bluetooth 및 주변기기
+Bluetooth Grid	Bluetooth 그리드
+Bluetooth batteries location	Bluetooth 배터리 위치
+Both	둘 다
+Break length	휴식 시간
+Break now	지금 휴식
+Centered radial wheel with hover zoom icons	호버 줌 아이콘이 있는 중앙 방사형 휠
+Centered radial wheel, widget locations, pill chips, charge and eye alerts	방사형 휠, 위젯 위치, 알약 칩, 충전 및 눈 보호 알림
+Check	확인
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	더보기(•••) 클릭 시 위젯 휠 또는 상단 서랍 열기 선택
+Click outside wheel closes	휠 바깥쪽 클릭 시 닫기
+Close the widget wheel when clicking outside the wheel and its modals	휠과 모달 바깥쪽을 클릭하면 위젯 휠을 닫습니다
+Connected Bluetooth peripherals and battery levels	연결된 Bluetooth 기기 및 배터리 잔량
+Connected · No battery sensor	연결됨 · 배터리 센서 없음
+Copied {}	{} 복사됨
+Ctrl+Shift+B	Ctrl+Shift+B
+DNS cache flushed	DNS 캐시 초기화됨
+DNS flush failed	DNS 캐시 초기화 실패
+Defer micro-breaks while fullscreen gaming, watching video or on calls	전체 화면 게임, 영상 또는 통화 중 휴식 일시정지
+Dev Hub	개발 허브
+Dev Hub location	개발 허브 위치
+Dev Toolbox & CI	개발 도구 및 CI
+Done	완료
+Download watch on pill	알약에 다운로드 표시
+Drop	취소
+Enable Eye Care in Settings → Sidebar & Live	설정 → 사이드바 및 라이브에서 눈 보호 켜기
+Enable widgets in Settings → Sidebar & Live	설정 → 사이드바 및 라이브에서 위젯 켜기
+Eye Care	눈 보호
+Eye Care (20-20-20)	눈 보호 (20-20-20)
+Eye Care (20-20-20) & breaks	눈 보호 (20-20-20) 및 휴식
+Eye Care status location	눈 보호 위치
+Eye Care timer on pill	알약에 눈 보호 타이머
+Eyedropper	스포이드
+Flush DNS	DNS 초기화
+Formatted JSON copied	포맷된 JSON 복사됨
+GitHub CI	GitHub CI
+GitHub CI badge on pill	알약에 GitHub CI 배지
+Hover + Click	호버 + 클릭
+Hover edge	화면 가장자리 호버
+Hover only	호버만
+Hydration & Stretch	수분 섭취 및 스트레칭
+Hydration & stretch reminder	수분 섭취 및 스트레칭 알림
+Join	연결
+Keep your pinned scratchpad line visible on the closed top pill	닫힌 알약에 고정 메모 표시
+Key or tray	단축키 또는 트레이
+Kill	종료
+Listening Ports	수신 대기 포트
+Live currency, stock, crypto and scoreboard watch	실시간 환율, 주식, 암호화폐 및 경기 점수
+Loading quotes…	시세 불러오는 중…
+Local IP	로컬 IP
+Localhost ports, developer tools and GitHub CI status	로컬 포트, 개발자 도구 및 GitHub CI 상태
+Look 20 ft away for {} seconds	{}초간 먼 곳을 바라보세요
+Look 20 ft away · {}s left	먼 곳 보기 · {}초 남음
+Look-away interval	휴식 간격
+Markets	시장
+Markets & Sports	시장 및 스포츠
+Markets & Sports location	시장 및 스포츠 위치
+Markets ticker on pill	알약에 시세 표시
+Minutes of active PC use between eye breaks	눈 휴식 사이의 활성 PC 사용 시간(분)
+More in pill opens	알약 더보기 열기 대상
+Network & IP	네트워크 및 IP
+Network & IP location	네트워크 및 IP 위치
+Network Speed	네트워크 속도
+Next break in {}m · Water {}m	다음 휴식 {}분 · 수분 {}분
+No active Wi-Fi connection	활성 Wi-Fi 연결 없음
+No listening ports	열린 수신 포트 없음
+No saved Wi-Fi profile	저장된 Wi-Fi 프로필 없음
+Open connected widget modals on hover, click, or both	연결된 위젯 창을 호버, 클릭 또는 둘 다로 열기
+Open wheel on	휠 열기 방식
+Opens or closes the centered widget wheel from any app	모든 앱에서 중앙 위젯 휠을 열거나 닫습니다
+Pause in games, video & calls	게임, 영상 및 통화 중 일시중지
+Paused while in fullscreen / call	전체 화면/통화 중 일시중지됨
+Paused · Turn on in Settings → Sidebar & Live	일시중지 · 설정 → 사이드바에서 켜기
+Pin a compact FX, crypto, stock or score chip on the closed top pill	닫힌 알약에 환율/주식/점수 칩 고정
+Pinned note on pill	알약에 고정 메모
+Popup and chime when plugged in and reaching 80% or 100%	충전 중 80% 또는 100% 도달 시 알림
+Press Refresh or add tickers in [markets]	새로고침하거나 [markets]에 종목 추가
+Public IP	공인 IP
+Reconnecting…	다시 연결 중…
+Refresh	새로고침
+Reset	초기화
+Rest the cursor on a screen edge, or press your shortcut / tray action	화면 가장자리에 커서를 두거나 단축키/트레이로 열기
+Seconds for each look-away break countdown	각 눈 휴식 카운트다운 초
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	FPS, 온도 및 팬 제어를 상단 아일랜드 또는 휠에 표시
+Show active workflow runs on the closed top pill	닫힌 알약에 활성 워크플로 표시
+Show live MB/s progress on the closed top pill while downloading	다운로드 중 알약에 실시간 MB/s 표시
+Show subtle countdown ring on the closed pill before a break	휴식 전 닫힌 알약에 작은 카운트다운 링 표시
+Sidebar & Live	사이드바 및 라이브
+Silently tracks active PC time for gentle look-away breaks	눈 휴식을 위해 활성 PC 사용 시간을 조용히 추적
+Sip some water and roll your shoulders	물을 한 모금 마시고 어깨를 돌려보세요
+Standby · Auto on input	대기 · 입력 시 자동
+Stopped PID {}	PID {} 종료됨
+Sure?	확인?
+Switched audio output	오디오 출력 전환됨
+System Vitals location	시스템 상태 위치
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	실시간 속도 그래프, 핑, Wi-Fi dBm, 로컬/공인 IP
+Toggle sidebar	사이드바 전환
+Top Island	상단 아일랜드
+Topbar drawer	상단 서랍
+Unplug charger to protect battery health	배터리 수명 보호를 위해 충전기를 분리하세요
+Wheel key	휠 단축키
+Wheel node interaction	휠 노드 동작
+Wi-Fi is not available	Wi-Fi를 사용할 수 없음
+Wi-Fi reconnected	Wi-Fi 다시 연결됨
+Widget wheel	위젯 휠
+Windows didn't reconnect Wi-Fi	Windows가 Wi-Fi에 다시 연결하지 못함

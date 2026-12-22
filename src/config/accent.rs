@@ -127,7 +127,6 @@ fn mix_tint(a: Rgba, b: Rgba, t: f32) -> Rgba {
 
 pub fn set(now: Option<Rgba>) -> bool { AccentAdapter::set(now) }
 pub fn read() -> Option<Rgba> { AccentAdapter::read() }
-pub fn named_in(text: &str) -> (BTreeSet<String>, BTreeSet<String>) { AccentAdapter::named_in(text) }
 pub fn apply(cfg: &mut Config, text: &str) { AccentAdapter::apply(cfg, text); }
 pub fn readable_on(accent: Rgba, bg: Rgba) -> Rgba { AccentAdapter::readable_on(accent, bg) }
 

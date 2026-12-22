@@ -1,11 +1,205 @@
+Seconds for each look-away break countdown
+Secured
+Select all
+Send
+Send Shelf
+Send Shelf to phone
+Send to Phone
+Sending to Phone
+Sending to phone…
+Sending {} file(s) to phone…
+Sent {} file(s) to phone
+Set up
+Setting up
+Settings
+Settings and clipboard history live here
+Settings error
+Shape
+Share QR
+Share via Browser QR
+Shelf
+Show Desktop items in a grid modal or a vertical list
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both
+Show Windows taskbar
+Show Windows' taskbar
+Show active workflow runs on the closed top pill
+Show compact FPS and temperature readout on the closed island pill
+Show desktop
+Show hidden icons
+Show incoming call pill with Answer, Decline, and BT audio status
+Show it
+Show live MB/s progress on the closed top pill while downloading
+Show notch
+Show notifications
+Show phone alerts in the Phone tab and reply inline
+Show subtle countdown ring on the closed pill before a break
+Show the current line on the closed island while playing
+Show tray icon
+Showers
+Shown when you have more than one; a click switches
+Shows when it's muted or in use; a click opens its settings
+Shrink to a thin line so it never covers tabs
+Side
+Sidebar & Live
+Sign-in options
+Silently tracks active PC time for gentle look-away breaks
+Sip some water and roll your shoulders
+Size
+Snap window
+Snow
+Snow, blizzard, rain, frost, embers, blossoms, or live weather sync
+Snowfall
+Solid when closed
+Some files are still in use: {}
+Song title on the closed island
+Sound
+Sound on the dock
+Sound output
+Sounds
+Space
+Space between an island dock and the screen edge
+Speakers
+Standby · Auto on input
+Start
+Start at the top and add below, or centred along the side
+Start button
+Start on the dock
+Start settings
+Start with Windows
+Startup apps
+Startup, updates and where the island shows
+Sticky keys
+Sticky keys aren't available
+Stop Cooldown automatically once system temperature cools below this target
+Stop preview
+Stopped PID {}
+Stopped; the rest wasn't converted
+Storage
+Sunset
+Support Valtro
+Sure?
+Switched audio output
+Synced lyrics
+System Vitals
+System Vitals location
+System heat
+Tabs
+Tap BT for call audio
+Task Manager
+Task Manager order
+Task Manager rows
+Taskbar
+Taskbar settings
+Tasks
+Temperature
+Test
+Text
+Text size
+That PDF can't be read
+That calendar is here already.
+That device can only be connected from Windows' Bluetooth settings
+That didn't work
+That file can't be read
+That file has a password
+That file has no name
+That folder can't be written to
+That isn't a calendar link: copy the link first, then press Paste link.
+That kind of file can't be converted
+That link gives a web page, not a calendar: copy the secret (iCal) address.
+That picture couldn't be written
+That time is over
+The AI tab is full: hide one to add another.
+The Windows logo in your accent colour, or in Windows' blue
+The clipboard has no link or program path.
+The closed island stays a thin line; hover it to see the music
+The dock sits in the middle of this edge
+The last ones show here
+The link didn't answer: check the internet connection, or copy it again.
+The notch already shows the time when nothing is playing
+The one playing
+The picture service didn't answer
+The shelf is full
+The update couldn't be put in place. Nothing has changed.
+The update is being fetched again
+The weather service didn't answer
+The window couldn't be opened.
+Their copies stay out of the history
+Theme
+Theme, shape and size of the island
+Themes
+Themes without an accent of their own use it, and follow when it changes
+Then go to another folder or app and drag them out again
+There is no room for the pictures
+There is no room to work in
+There is no update
+There is no wallpaper of your own to go back to
+Thermal throttling active!
+Thermal zone
+These never pop up
+Thin line
+Thin line thickness
+Thin line while music plays
+This file can't be made into that format
+This file can't be read: {}
+This file couldn't be converted
+This file isn't whole ({} names)
+This is Valtro {}
+This is the newest
+This needs Microsoft Office or LibreOffice
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP
+Thunderstorm
+Time format
+Time's up
+Timer sound
+To drag out again anywhere
+To {}  ·  {}%
+Today
+Today {} to {}
+Today's
+Todo
+Toggle sidebar
+Tomorrow
+Tools
+Top
+Top Island
+Top L
+Top R
+Topbar drawer
+Topic
+Touchpad
+Town or city
+Transfer & Files
+Transfer cancelled
+Tray icons
+Troubleshoot
+Try again
+Try another word, or another tab
+Turn auto-hide off
+Turn auto-hide on
+Turn off
+Turn off alarm
+Turn off an app's banners in Windows to see it only here
+Turn on Phone Companion in Settings first
+Turn on location for desktop apps to see networks
+Turn on the color filter shortcut in Settings once
+Type a prompt, then pick an AI…
+Type a topic (e.g. avengers)…
+Type a topic above (e.g. avengers) for 8K wallpapers
+Type reply…
+Type your town to see it here
+Typing
+Under the record: the apps' icons, without their names
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
 Unknown title
 Unpin from taskbar
+Unplug charger to protect battery health
 Unread badges
 Until {}
 Untitled window
 Up
 Up to 8 calendars can be followed.
 Update
+Update failed
 Update ready
 Updated
 Updates
@@ -35,7 +229,9 @@ Volume per app
 Volume with the wheel
 Volume, Wi-Fi and more in one click
 Wait for this one first
+Waiting for {} on Wi-Fi…
 Wallpaper
+Wallpaper resolution
 Wallpapers
 Weather
 Weather effect
@@ -44,182 +240,11 @@ What drops down from the island
 What the closed island shows
 What you copy, kept for later
 Whatever you start shows up here
+Wheel key
+Wheel node interaction
 When a network connects or disconnects
 When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right
 When any app is open
 When nothing is playing
 When several apps have music, the island shows this one
 Where Valtro goes
-Where things are kept, and the version
-Which assistants the AI tab shows
-Which monitor shows the island
-Which tabs the open island has, and their keys
-While something plays
-Wi-Fi
-Wi-Fi is off
-Wi-Fi or cable; a click shows how fast it is
-Wider while music plays, with the title and artist beside the cover
-Widgets
-Win11 Strip
-Windows
-Windows Security
-Windows Update
-Windows accent colour
-Windows asks for your permission once
-Windows asks once; Valtro then restarts
-Windows behind don't show through; music colours still do
-Windows blue
-Windows can't read that picture
-Windows couldn't join {}
-Windows couldn't list Wi-Fi networks
-Windows couldn't switch the display mode
-Windows didn't allow it just now
-Windows didn't change the mobile hotspot
-Windows didn't take the certificate
-Windows didn't take the picture
-Windows didn't turn {} on
-Windows go under the dock
-Windows has no support for this file's format
-Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.
-Windows kept {} on
-Windows notifications in the island
-Windows refused the change
-Windows refused the change ({})
-Windows' folder wasn't found
-Windows' picture support is missing
-Windows' search isn't running, so files are left out
-Wired
-With Auto-hide off: maximised windows fill the screen
-With Auto-hide on
-With more than one screen
-Without it, right-click the island for Settings and Quit
-Without it, the strip lights up only under the pointer
-Working on it…
-Works in Safari or Chrome on same Wi-Fi
-Workspaces
-Workspaces & Window Snap
-Write something down…
-W{}
-Yesterday
-You're all caught up
-Your calendars
-Your info
-Your {} minute timer
-Yours
-admin
-macOS Dock
-min
-not on this PC yet
-now
-permission wasn't given
-there is no app to update
-under 1 min
-{} PDFs
-{} a day
-{} bytes
-{} days ago
-{} documents
-{} done
-{} events
-{} file(s)
-{} files saved
-{} free
-{} h
-{} h {} min
-{} is out of range
-{} is ready
-{} is taken by another app. Pick other keys in Settings.
-{} min
-{} more, scroll here
-{} on the shelf
-{} paired device(s) saved
-{} pictures
-{} presentations
-{} sound files
-{} spreadsheets
-{} videos
-{} · {}
-{} — {} windows
-{}, feels like {}
-{}: open the island and click Update
-{}d
-{}h
-{}m
-Auto-update
-Checked at {}
-Download and install new releases automatically
-Downloading {}
-Downloading {} ({}%)
-12-hour
-12-hour or 24-hour clock format
-24-hour
-Time format
-Automatic weather location
-Detect your current city automatically for the weather
-Alarm tones and custom sounds for timers and reminders
-Alert volume
-Audio files
-Bell
-Break started ({} min)
-Chime
-Chime before calendar events
-Choose alert sound
-Choose file…
-Custom
-Custom file: {}
-Focus complete
-Gentle
-Keep ringing until turned off
-No custom file selected (.wav, .mp3, .m4a, .flac)
-Play a reminder chime 10 minutes before followed calendar events
-Playback volume for timer, reminder, and custom sounds
-Plays when a countdown timer or focus session finishes
-Plays when a scheduled reminder or calendar event is due
-Pulse
-Radar
-Reminder sound
-Repeat timer and reminder alarms until you dismiss or snooze them
-Sounds
-Stop preview
-Test
-Timer sound
-Turn off
-Turn off alarm
-Best up to 8K
-Find
-No wallpapers matched this topic
-Save up to 8K resolution when available, or fit your screen size
-Screen size
-Topic
-Type a topic (e.g. avengers)…
-Type a topic above (e.g. avengers) for 8K wallpapers
-Wallpaper resolution
-BT Audio
-Browse Files
-Browse Shared Folder
-Connect BT
-Connect your phone
-Instant Safari / Chrome Wi-Fi link
-Pair App QR
-Phone Link
-Pull photos, docs & downloads from phone
-Push staged files or drag onto Dock
-Remote & Ring
-Same Wi-Fi
-Send Shelf
-Send Shelf to phone
-Share via Browser QR
-Transfer & Files
-Wireless Phone Hub
-{} indexed in Search & Files
-Bluetooth Audio
-Link on Wi-Fi or share via browser
-Media, Vol & Ring
-Open Valtro Mobile to scan QR
-Phone Shared Folder
-Push staged files
-Waiting for {} on Wi-Fi…
-Windows BT settings
-Update failed
-Release {} matches this app already.
-Release {} still reports version {}.

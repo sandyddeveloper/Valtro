@@ -1,7 +1,88 @@
+Downloading {} file(s)…
+Downloads
+Drag all
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
+Drive {}
+Drives
+Drizzle
+Drop
+Drop files here
+Drop pictures, videos or documents here
+Drop to File Shelf
+Duplicate
+Dynamic Island and dock
+Effect density
+Effect wind
+Embers
+Empty pill
+Enable Eye Care in Settings → Sidebar & Live
+Enable Power Cooldown
+Enable widgets in Settings → Sidebar & Live
+End
+End task
+Energy saver
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
+Events from the calendars you use
+Every screen
+Extend
+Eye Care
+Eye Care (20-20-20)
+Eye Care (20-20-20) & breaks
+Eye Care status location
+Eye Care timer on pill
+Eyedropper
+FPS
+Fan & Cooldown
+Fetched from LRCLIB using only the song title and artist
+File shelf
+Files
+Filter files…
+Filter {}…
+Find
+Find an app
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Fit
+Fitted to its apps, or along the whole edge like Windows' taskbar
+Floating
+Floating shape only
+Flush DNS
+Focus
+Focus 25/5
+Focus complete
+Focus: {}
+Fog
+Folder
+Folder with 1 item
+Folder with 10,000 items or more
+Folder with {} items
+Folders
+Follow mouse
+Fonts
+For the weather in the Widgets tab
+Force end
+Forest
+Formatted JSON copied
+Found 1 event in {} ✓
+Found {} events in {} ✓
+Frequent
+From the section you switch "Daily" on for in the Wallpapers tab
+From the top
+Frost
+Frosted Capsules
+Full over maximised windows
+Full width
+GPU
+Game Mode
+Games and videos get the whole screen
+Gap from edge
+Gap from top
 General
+Gentle
 Get LibreOffice
 Getting today's pictures…
 Ghibli
+GitHub CI
+GitHub CI badge on pill
 GitHub couldn't be reached
 Glass
 Glowing camera/mic indicators and quick mute chip on the closed pill
@@ -23,6 +104,9 @@ Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
 Hold it down and drag
 Horizontal drift velocity for falling particles
 Hover
+Hover + Click
+Hover edge
+Hover only
 How fast the dock moves
 How large the app icons are
 How long the pointer rests before it opens
@@ -30,6 +114,8 @@ How long volume, caps lock… popups stay
 How quickly the island opens and closes
 How thick the dock is
 How thick the line is over maximised windows
+Hydration & Stretch
+Hydration & stretch reminder
 Icon size
 Icon zoom
 Icons grow under the pointer
@@ -45,6 +131,7 @@ Install update
 Installed apps
 Installing. Windows asks for your permission for notifications…
 Installing…
+Instant Safari / Chrome Wi-Fi link
 Into Word it needs Office or LibreOffice
 Into another format
 Island
@@ -60,14 +147,19 @@ Items to keep
 Its level; a click opens the volume, the wheel over it turns it
 Its settings and history are gone too.
 Its settings are kept for the next time.
+Join
 Keep on the shelf
 Keep password copies
 Keep pill
+Keep ringing until turned off
 Keep room for the island
 Keep what you copy
+Keep your pinned scratchpad line visible on the closed top pill
 Keeps the clock pill visible even when a fullscreen app is open
 Kept in the Tools tab
+Key or tray
 Keyboard language
+Kill
 Language
 Language and region
 Last: {}
@@ -83,14 +175,23 @@ LibreOffice isn't there any more
 LibreOffice took too long
 Light
 Line on Show desktop
+Link on Wi-Fi or share via browser
 Links
 List
+Listening Ports
 Live
 Live captions
+Live currency, stock, crypto and scoreboard watch
 Loading controls…
+Loading quotes…
+Local IP
+Localhost ports, developer tools and GitHub CI status
 Location
 Lock screen
+Look 20 ft away for {} seconds
+Look 20 ft away · {}s left
 Look for updates
+Look-away interval
 Looking for apps on this PC…
 Looking outside…
 Looking…
@@ -102,10 +203,17 @@ Magnifier
 Main screen
 Make it…
 Make them… (one PDF for all)
+Manual control not exposed by model
+Manual {}%
+Markets
+Markets & Sports
+Markets & Sports location
+Markets ticker on pill
 Max
 Maximised and snapped windows stop below it
 Measuring…
 Media
+Media, Vol & Ring
 Memory
 Mic
 Microphone
@@ -115,6 +223,7 @@ Microphone mute
 Microphone on the dock
 Mid 1/3
 Minimal
+Minutes of active PC use between eye breaks
 Mirror Windows notifications in the island
 Mixer
 Mobile hotspot
@@ -128,6 +237,7 @@ More accessibility settings
 More apps
 More display settings
 More files
+More in pill opens
 Mostly clear
 Mouse
 Move
@@ -135,113 +245,6 @@ Multitasking
 Music
 Muted
 Muted apps
+N/A
 NET
 Narrator
-Nature
-Nearby sharing
-Needs Office or LibreOffice (free)
-Needs a password: opening Windows' Wi-Fi list
-Network and internet
-Network on the dock
-Network speed always shown
-Never
-New QR
-New note
-New notifications drop down from the island
-New notifications from your apps show up here
-New wallpaper every day
-Next
-Next to the original, which is unchanged
-Next: {}
-Night light
-Night light can't be changed on this Windows build
-No AI apps found on this PC.
-No Wi-Fi adapter
-No active window
-No app is playing sound
-No app matches
-No files on Shelf to send
-No lyrics for this track
-No matches
-No matching Desktop items
-No more fit
-No networks found
-No output device
-No paired devices
-No phone connected on Wi-Fi
-No phone files listed yet
-No phones paired yet — open the Phone tab in the island to scan QR
-No place by that name
-No screenshot
-No sound device
-No wireless displays found
-None. Use the bell-off button on a notification to mute its app.
-None. Use the button on a clipboard item to skip its app.
-Normal
-Not adjustable on this screen
-Not all converted
-Not available
-Not connected
-Not converted
-Not converted: {}
-Not converted: {} and {} more
-Not read yet
-Not set up
-Not supported on this Windows build
-Not there now
-Notch
-Notes
-Nothing came out of that file
-Nothing copied yet
-Nothing counted here yet
-Nothing on this day
-Nothing playing
-Nothing to do
-Notification access is off
-Notifications
-Notifications aren't set up: {}. You can do it later in the Notifications tab.
-Notifications couldn't be set up: {}
-Notifications in the island
-Notifications need your permission
-Notifications: not set up yet: see the Notifications tab
-Notifications: set up
-Ocean
-Of the words in the island, the dock and Settings
-Off
-Off: nothing is counted. It never leaves your PC.
-Off: the Windows key still opens Start
-Office couldn't be started
-Office couldn't convert that file
-Office took too long
-On
-Checks GitHub automatically in real time
-On call · BT voice
-On the closed island, between the cover and the bars
-On the island, 10 minutes before each one starts
-On the left, under “Settings for my calendars”, pick a calendar.
-One moment
-Only icons on the buttons
-Only read: Valtro never changes your calendar.
-Only that screen's
-Opacity
-Open
-Open Google Calendar's settings with the button below.
-Open Outlook's shared calendar settings with the button below.
-Open Todoist's integration settings with the button below.
-Open Valtro when you sign in
-Open after hovering
-Open config file
-Open corners
-Open data folder
-Open files pushed from your phone automatically after saving
-Open height
-Open island
-Open island key
-Open network
-Open width
-Open {}
-Opening {}…
-Opens Windows' search
-Opens or closes the island from any app
-Opens the Search tab from any app
-Or copy a website's link or a program's path, then press Paste link.

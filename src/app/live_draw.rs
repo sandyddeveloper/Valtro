@@ -47,16 +47,28 @@ pub(super) fn closed_lyric_delay(size: SizeClass, paused: bool, presence: Presen
     live.filter(|l| l.playing)?.next_lyric_ms
 }
 
+pub(super) fn live_title_styles(theme: &Theme) -> (TextStyle, TextStyle) {
+    (
+        TextStyle { size: 12.0, weight: 600, color: theme.text, ..TextStyle::default() },
+        TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() },
+    )
+}
+
+pub(super) fn live_title_need(measure: impl Fn(&str, &TextStyle) -> f32, l: &Live, theme: &Theme) -> f32 {
+    let (title, artist) = live_title_styles(theme);
+    let sub = live_subtitle(l);
+    measure(&l.title, &title).ceil().max(measure(sub, &artist).ceil())
+}
+
 pub(super) fn draw_live_title(p: &mut Painter, area: RectF, l: &Live, theme: &Theme) {
     let mid = area.y + area.h / 2.0;
-    let title = TextStyle { size: 12.0, weight: 600, color: theme.text, ..TextStyle::default() };
+    let (title, artist) = live_title_styles(theme);
     let sub = live_subtitle(l);
     if sub.is_empty() {
         p.text(&l.title, RectF { y: mid - 8.0, h: 16.0, ..area }, &title);
         return;
     }
     p.text(&l.title, RectF { y: mid - 15.0, h: 15.0, ..area }, &title);
-    let artist = TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() };
     p.text(sub, RectF { y: mid, h: 14.0, ..area }, &artist);
 }
 
@@ -69,11 +81,15 @@ fn strip_badge_style() -> TextStyle {
     TextStyle { size: STRIP_BADGE_TEXT, weight: 700, color: STRIP_BADGE_INK, align: Align::Center, ..TextStyle::default() }
 }
 
-pub(super) fn indicator_width(p: &mut Painter, ind: &StripIndicator, glyph_w: f32) -> f32 {
+pub(super) fn strip_indicator_w(measure: impl Fn(&str, &TextStyle) -> f32, ind: &StripIndicator, glyph_w: f32) -> f32 {
     match &ind.badge {
-        Some(n) => strip_badge_rect(0.0, 0.0, p.text_width(n, &strip_badge_style()).ceil()).w,
+        Some(n) => strip_badge_rect(0.0, 0.0, measure(n, &strip_badge_style()).ceil()).w,
         None => glyph_w,
     }
+}
+
+pub(super) fn indicator_width(p: &mut Painter, ind: &StripIndicator, glyph_w: f32) -> f32 {
+    strip_indicator_w(|s, st| p.text_width(s, st), ind, glyph_w)
 }
 
 pub(super) fn draw_indicator(p: &mut Painter, ind: &StripIndicator, slot: RectF, size: f32, accent: Rgba) {
@@ -88,13 +104,24 @@ pub(super) fn draw_indicator(p: &mut Painter, ind: &StripIndicator, slot: RectF,
     }
 }
 
+pub(super) fn idle_styles(theme: &Theme, custom_soft: bool, scale: f32) -> (TextStyle, TextStyle) {
+    let base = IDLE_TEXT * scale;
+    let soft_c = if custom_soft { theme.accent } else { theme.subtext };
+    (TextStyle { size: base, weight: 600, color: theme.text, ..TextStyle::default() }, TextStyle { size: base, color: soft_c, ..TextStyle::default() })
+}
+
+pub(super) fn idle_content_w(measure: impl Fn(&str, &TextStyle) -> f32, theme: &Theme, dot: Option<&StripIndicator>, label: Option<&str>, scale: f32) -> f32 {
+    let (time, day) = (clock::clock_text().0, label.map(str::to_owned).unwrap_or_else(clock::day_text));
+    let (bold, soft) = idle_styles(theme, label.is_some(), scale);
+    let mark = dot.map_or(0.0, |d| strip_indicator_w(&measure, d, 12.0 * scale) + 2.0);
+    2.0 * IDLE_PAD * scale + (measure(&time, &bold).ceil() + 1.0) + IDLE_GAP * scale + (measure(&day, &soft).ceil() + 1.0) + mark + 2.0
+}
+
 pub(super) fn draw_idle(p: &mut Painter, area: RectF, theme: &Theme, dot: Option<StripIndicator>, countdown: Option<String>, scale: f32) {
     let time = clock::clock_text().0;
-    let soft_color = if countdown.is_some() { theme.accent } else { theme.subtext };
+    let (bold, soft) = idle_styles(theme, countdown.is_some(), scale);
     let day = countdown.unwrap_or_else(clock::day_text);
     let (base_text, base_gap, base_pad) = (IDLE_TEXT * scale, IDLE_GAP * scale, IDLE_PAD * scale);
-    let bold = TextStyle { size: base_text, weight: 600, color: theme.text, ..TextStyle::default() };
-    let soft = TextStyle { size: base_text, color: soft_color, ..TextStyle::default() };
     let mark = match &dot {
         Some(d) => indicator_width(p, d, 12.0 * scale) + 2.0,
         None => 0.0,

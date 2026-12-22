@@ -2,25 +2,28 @@
 
 use serde::Deserialize;
 
+use super::suite::ChargeAlert;
+
 use super::types::SortBy;
 use crate::wallpaper::sources::Section;
 use crate::window::hotkeys::Hotkey;
 
 /// Default tab order shown in the expanded island.
-pub const PANELS: [&str; 16] = [
-    "music", "search", "ai", "phone", "calendar", "todo", "notes", "widgets", "wallpapers",
+pub const PANELS: [&str; 17] = [
+    "music", "search", "ai", "phone", "calendar", "todo", "notes", "widgets", "vitals", "wallpapers",
     "tools", "shelf", "taskmgr", "screentime", "clipboard", "notifications", "controls",
 ];
 
 /// Version marker for automatic migration of newly introduced tabs.
-pub const PANELS_VERSION: u32 = 3;
+pub const PANELS_VERSION: u32 = 4;
 
-pub const LATER_PANELS: [(&str, u32); 5] = [
+pub const LATER_PANELS: [(&str, u32); 6] = [
     ("notes", 1),
     ("shelf", 1),
     ("screentime", 1),
     ("todo", 2),
     ("phone", 3),
+    ("vitals", 4),
 ];
 
 /// Inserts `name` into a custom `panels` list at its canonical relative position.
@@ -48,6 +51,7 @@ pub struct PopupsCfg {
     pub notifications: bool,
     pub phone: bool,
     pub wifi: bool,
+    pub charge_alert: ChargeAlert,
     pub duration_ms: u32,
 }
 
@@ -89,6 +93,7 @@ impl Default for PopupsCfg {
             notifications: true,
             phone: true,
             wifi: false,
+            charge_alert: ChargeAlert::Off,
             duration_ms: 1500,
         }
     }

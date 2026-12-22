@@ -1,0 +1,118 @@
++5m	+5分钟
+20-20-20 Eye Break	20-20-20 护眼休息
+20-20-20 break timer and hydration reminder controls	20-20-20 护眼计时与喝水提醒控制
+Active minutes between gentle water/stretch popups (0 = off)	两次轻度喝水/拉伸提示之间的活跃分钟数 (0 = 关闭)
+Add [dev].repos = ["owner/repo"] in config	在配置中添加 [dev].repos = ["owner/repo"]
+Alt+S	Alt+S
+At 100%	充至 100%
+At 80%	充至 80%
+At 80% & 100%	80% 与 100%
+Base64 copied	Base64 已复制
+Battery charge alert	电池充电提醒
+Battery reached {}%	电量已达 {}%
+Bluetooth & Peripherals	蓝牙与外设
+Bluetooth Grid	蓝牙网格
+Bluetooth batteries location	蓝牙电量组件位置
+Both	两者都
+Break length	休息时长
+Break now	立即休息
+Centered radial wheel with hover zoom icons	居中环形组件轮，支持悬停放大图标
+Centered radial wheel, widget locations, pill chips, charge and eye alerts	居中组件轮、组件位置、胶囊标签、充电与护眼提醒
+Check	检查
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	选择胶囊中的更多 (•••) 打开组件轮还是顶部抽屉
+Click outside wheel closes	点击轮盘外部关闭
+Close the widget wheel when clicking outside the wheel and its modals	点击轮盘及其弹窗外部时关闭小组件轮盘
+Connected Bluetooth peripherals and battery levels	已连接的蓝牙外设与电量
+Connected · No battery sensor	已连接 · 无电量传感器
+Copied {}	已复制 {}
+Ctrl+Shift+B	Ctrl+Shift+B
+DNS cache flushed	DNS 缓存已刷新
+DNS flush failed	刷新 DNS 缓存失败
+Defer micro-breaks while fullscreen gaming, watching video or on calls	全屏游戏、看视频或通话时推迟护眼休息
+Dev Hub	开发中心
+Dev Hub location	开发中心组件位置
+Dev Toolbox & CI	开发工具与 CI
+Done	完成
+Download watch on pill	胶囊显示下载进度
+Drop	取消
+Enable Eye Care in Settings → Sidebar & Live	在 设置 → 侧边栏与实时 中开启护眼模式
+Enable widgets in Settings → Sidebar & Live	请在 设置 → 侧边栏与实时 中启用小组件
+Eye Care	护眼模式
+Eye Care (20-20-20)	护眼休息 (20-20-20)
+Eye Care (20-20-20) & breaks	护眼休息 (20-20-20) 与喝水提醒
+Eye Care status location	护眼状态组件位置
+Eye Care timer on pill	胶囊显示护眼倒计时
+Eyedropper	屏幕取色器
+Flush DNS	刷新 DNS
+Formatted JSON copied	已复制格式化 JSON
+GitHub CI	GitHub CI
+GitHub CI badge on pill	胶囊显示 GitHub CI 状态
+Hover + Click	悬停 + 点击
+Hover edge	鼠标悬停边缘
+Hover only	仅悬停
+Hydration & Stretch	喝水与拉伸
+Hydration & stretch reminder	喝水与拉伸提醒
+Join	连接
+Keep your pinned scratchpad line visible on the closed top pill	在收起的胶囊上保留置顶便签
+Key or tray	快捷键或托盘
+Kill	结束
+Listening Ports	监听端口
+Live currency, stock, crypto and scoreboard watch	实时汇率、股票、加密货币与赛事比分
+Loading quotes…	正在加载行情…
+Local IP	本地 IP
+Localhost ports, developer tools and GitHub CI status	本地端口、开发工具与 GitHub CI 状态
+Look 20 ft away for {} seconds	向远处眺望 20 英尺外 {} 秒
+Look 20 ft away · {}s left	向远处眺望 · 剩余 {}秒
+Look-away interval	远眺间隔
+Markets	市场行情
+Markets & Sports	行情与体育
+Markets & Sports location	行情与体育组件位置
+Markets ticker on pill	胶囊显示行情简报
+Minutes of active PC use between eye breaks	两次护眼休息之间的电脑活跃分钟数
+More in pill opens	胶囊中的“更多”打开
+Network & IP	网络与 IP
+Network & IP location	网络与 IP 组件位置
+Network Speed	网络速率
+Next break in {}m · Water {}m	下次休息 {}分后 · 喝水 {}分后
+No active Wi-Fi connection	没有活动的 Wi-Fi 连接
+No listening ports	无监听端口
+No saved Wi-Fi profile	无已保存的 Wi-Fi 配置文件
+Open connected widget modals on hover, click, or both	设置悬停、点击或两者皆可打开连接的组件弹窗
+Open wheel on	组件轮打开方式
+Opens or closes the centered widget wheel from any app	在任意应用中打开或关闭居中组件轮
+Pause in games, video & calls	游戏、视频与通话时暂停
+Paused while in fullscreen / call	全屏/通话时已暂停
+Paused · Turn on in Settings → Sidebar & Live	已暂停 · 请在 设置 → 侧边栏与实时 开启
+Pin a compact FX, crypto, stock or score chip on the closed top pill	在收起的胶囊上显示精简汇率、股票、加密货币或比分
+Pinned note on pill	胶囊显示置顶便签
+Popup and chime when plugged in and reaching 80% or 100%	接通电源充至 80% 或 100% 时弹窗并提示
+Press Refresh or add tickers in [markets]	点击刷新或在 [markets] 添加代码
+Public IP	公网 IP
+Reconnecting…	正在重新连接…
+Refresh	刷新
+Reset	重置
+Rest the cursor on a screen edge, or press your shortcut / tray action	鼠标停靠屏幕边缘，或使用快捷键 / 托盘图标打开
+Seconds for each look-away break countdown	每次远眺休息倒计时的秒数
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	在顶部灵动岛、组件轮或两者中显示帧率、温度和风扇控制
+Show active workflow runs on the closed top pill	在收起的胶囊上显示正在运行的工作流
+Show live MB/s progress on the closed top pill while downloading	下载时在收起的胶囊上实时显示 MB/s 进度
+Show subtle countdown ring on the closed pill before a break	休息前在收起的胶囊上显示提示圆环
+Sidebar & Live	侧边栏与实时
+Silently tracks active PC time for gentle look-away breaks	静默统计电脑活跃时间以提醒轻度护眼休息
+Sip some water and roll your shoulders	喝一口水，放松活动一下肩膀
+Standby · Auto on input	待命 · 输入时自动识别
+Stopped PID {}	已停止 PID {}
+Sure?	确定?
+Switched audio output	已切换音频输出
+System Vitals location	系统状态组件位置
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	实时网速折线图、Ping、Wi-Fi 信号、本地与公网 IP
+Toggle sidebar	切换侧边栏
+Top Island	顶部灵动岛
+Topbar drawer	顶部抽屉
+Unplug charger to protect battery health	拔掉充电器以保护电池健康
+Wheel key	组件轮快捷键
+Wheel node interaction	轮盘节点交互
+Wi-Fi is not available	Wi-Fi 不可用
+Wi-Fi reconnected	Wi-Fi 已重新连接
+Widget wheel	组件轮
+Windows didn't reconnect Wi-Fi	Windows 未能重新连接 Wi-Fi

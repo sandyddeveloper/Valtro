@@ -20,6 +20,12 @@ pub enum PanelId {
     Todo,
     Notes,
     Widgets,
+    Vitals,
+    Network,
+    Markets,
+    Dev,
+    BtGrid,
+    EyeCare,
     Wallpapers,
     Search,
     Tools,
@@ -41,6 +47,12 @@ impl PanelId {
             PanelId::Todo => "todo",
             PanelId::Notes => "notes",
             PanelId::Widgets => "widgets",
+            PanelId::Vitals => "vitals",
+            PanelId::Network => "network",
+            PanelId::Markets => "markets",
+            PanelId::Dev => "dev",
+            PanelId::BtGrid => "bluetooth",
+            PanelId::EyeCare => "eyecare",
             PanelId::Wallpapers => "wallpapers",
             PanelId::Search => "search",
             PanelId::Tools => "tools",
@@ -62,6 +74,12 @@ impl PanelId {
             "todo" => Some(PanelId::Todo),
             "notes" => Some(PanelId::Notes),
             "widgets" => Some(PanelId::Widgets),
+            "vitals" => Some(PanelId::Vitals),
+            "network" => Some(PanelId::Network),
+            "markets" => Some(PanelId::Markets),
+            "dev" => Some(PanelId::Dev),
+            "bluetooth" => Some(PanelId::BtGrid),
+            "eyecare" => Some(PanelId::EyeCare),
             "wallpapers" => Some(PanelId::Wallpapers),
             "search" => Some(PanelId::Search),
             "tools" => Some(PanelId::Tools),
@@ -84,6 +102,12 @@ impl PanelId {
             PanelId::Todo => k!("Todo"),
             PanelId::Notes => k!("Notes"),
             PanelId::Widgets => k!("Widgets"),
+            PanelId::Vitals => k!("System Vitals"),
+            PanelId::Network => k!("Network & IP"),
+            PanelId::Markets => k!("Markets & Sports"),
+            PanelId::Dev => k!("Dev Hub"),
+            PanelId::BtGrid => k!("Bluetooth Grid"),
+            PanelId::EyeCare => k!("Eye Care"),
             PanelId::Wallpapers => k!("Wallpapers"),
             PanelId::Search => k!("Search"),
             PanelId::Tools => k!("Tools"),
@@ -105,6 +129,12 @@ impl PanelId {
             PanelId::Todo => '\u{E73A}',
             PanelId::Notes => '\u{E70B}',
             PanelId::Widgets => '\u{ECA5}',
+            PanelId::Vitals => '\u{EC4A}',
+            PanelId::Network => '\u{EC27}',
+            PanelId::Markets => '\u{E9D2}',
+            PanelId::Dev => '\u{E943}',
+            PanelId::BtGrid => '\u{E702}',
+            PanelId::EyeCare => '\u{E7B3}',
             PanelId::Wallpapers => '\u{E91B}',
             PanelId::Search => '\u{E721}',
             PanelId::Tools => '\u{E90F}',
@@ -168,6 +198,24 @@ pub struct CountdownView {
     pub done: bool,
 }
 
+/// Compact closed-pill HUD readout for live FPS, temperature, and active Cooldown state.
+#[derive(Clone, Debug, PartialEq)]
+pub struct VitalsHud {
+    pub fps: u32,
+    pub temp_c: Option<f32>,
+    pub cooling: bool,
+    pub target_c: u32,
+    pub fan_rpm: Option<u32>,
+}
+
+/// Live summary shown on each Radial Wheel sector when Sidebar opens.
+#[derive(Clone, Debug, PartialEq)]
+pub struct WheelSummary {
+    pub value: String,
+    pub detail: String,
+    pub accent: Rgba,
+}
+
 /// Live activity snapshot rendered on the collapsed island.
 pub struct Live {
     pub art: Option<windows::Win32::Graphics::Direct2D::ID2D1Bitmap1>,
@@ -204,6 +252,9 @@ pub trait Panel {
     fn take_popups(&mut self) -> Vec<crate::popups::PopupKind> { Vec::new() }
     fn countdown(&self) -> Option<String> { None }
     fn countdown_view(&self) -> Option<CountdownView> { None }
+    fn pinned_note(&self) -> Option<(String, bool)> { None }
+    fn vitals_hud(&self) -> Option<VitalsHud> { None }
+    fn wheel_summary(&self) -> Option<WheelSummary> { None }
     fn blocks_distractions(&self) -> bool { false }
     fn live(&self) -> Option<Live> { None }
 }

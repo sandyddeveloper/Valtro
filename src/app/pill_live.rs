@@ -71,13 +71,15 @@ pub(super) fn draw_sensor_dots(p: &mut Painter, snap: &PrivacySnapshot, mut x: f
     x
 }
 
-/// Draws the clickable 1-tap mic mute pill button and records its `HitRegion`.
+/// Draws the clickable 1-tap mic mute pill button and records a generous `HitRegion`.
 pub(super) fn draw_mute_chip(p: &mut Painter, r: RectF, snap: &PrivacySnapshot, theme: &Theme, hits: &mut Vec<HitRegion>) {
     let col = if snap.mic_muted { MIC_MUTED } else { MIC_AMBER };
-    let bg = if snap.mic_muted { faint(MIC_MUTED, 0x30) } else { faint(theme.text, 0x1E) };
+    let bg = if snap.mic_muted { faint(MIC_MUTED, 0x34) } else { faint(theme.text, 0x20) };
     p.round_rect(r, r.h / 2.0, bg);
+    p.light_as(r, r.h / 2.0);
     p.icon(if snap.mic_muted { GLYPH_MIC_OFF } else { GLYPH_MIC }, r, 10.5, col);
-    hits.push(HitRegion { rect: r, action: Action::QuickMicMute, drag: false });
+    let hit = RectF { x: r.x - 4.0, y: 0.0, w: r.w + 8.0, h: (r.y + r.h + 8.0).max(30.0) };
+    hits.push(HitRegion { rect: hit, action: Action::QuickMicMute, drag: false });
 }
 
 /// Renders the closed `Idle` / notification-strip state with optional Privacy & Focus live controls.
@@ -114,7 +116,7 @@ pub(super) fn draw_idle_pill(
         draw_mute_chip(p, mute_r, snap, theme, hits);
         let dots_w = (if snap.cam_active() { 10.0 } else { 0.0 }) + (if snap.mic_active() { 10.0 } else { 0.0 });
         draw_sensor_dots(p, snap, mute_r.x - dots_w + 2.0, cy);
-        right_end = mute_r.x - dots_w - 2.0;
+        right_end = mute_r.x - dots_w - 6.0;
         area.w = (right_end - area.x).max(0.0);
     }
     let label = cv.map(|c| c.label.clone()).or_else(|| privacy.filter(|s| s.any_active()).and_then(|s| s.active_app().map(str::to_string)));
@@ -144,7 +146,7 @@ pub(super) fn draw_collapsed_pill(
         draw_mute_chip(p, mute_r, snap, theme, hits);
         let dots_w = (if snap.cam_active() { 10.0 } else { 0.0 }) + (if snap.mic_active() { 10.0 } else { 0.0 });
         draw_sensor_dots(p, snap, mute_r.x - dots_w + 2.0, cy);
-        right_edge = mute_r.x - dots_w - 4.0;
+        right_edge = mute_r.x - dots_w - 6.0;
     }
     let widths: Vec<f32> = indicators.iter().map(|i| indicator_width(p, i, 16.0).max(16.0)).collect();
     let ind_w: f32 = widths.iter().sum();
@@ -223,6 +225,8 @@ impl App {
 
     pub(super) fn focus_active(&self) -> bool {
         self.panels.iter().any(|p| p.countdown_view().is_some())
+            || self.eyecare_countdown().is_some()
+            || (self.cfg.current.island.pill_downloads && !self.suite.dl_dismissed && self.suite.download.is_some())
     }
 
     pub(super) fn has_closed_controls(&self) -> bool {
@@ -236,15 +240,17 @@ impl App {
         };
         match action {
             Action::QuickMicMute => {
-                let next = !self.privacy.mic_muted;
-                if let Ok(a) = Audio::new()
-                    && a.set_mic_mute(next).is_ok()
-                {
-                    self.privacy.mic_muted = next;
-                    let ev = AppEvent::MicMuted(next);
-                    taskbar::on_event(&ev);
-                    self.route_to_panels(&ev);
-                    self.redraw();
+                if let Ok(a) = Audio::new() {
+                    let cur = a.mic_muted().unwrap_or(self.privacy.mic_muted);
+                    let next = !cur;
+                    if a.set_mic_mute(next).is_ok() {
+                        let actual = a.mic_muted().unwrap_or(next);
+                        self.privacy.mic_muted = actual;
+                        let ev = AppEvent::MicMuted(actual);
+                        taskbar::on_event(&ev);
+                        self.route_to_panels(&ev);
+                        self.redraw();
+                    }
                 }
                 true
             }
@@ -252,21 +258,16 @@ impl App {
                 self.stop_all_alarms();
                 true
             }
-            Action::Widget(w) => {
-                let stop_hit = matches!(w, WidgetAction::Stop);
+            Action::Widget(_) | Action::Vitals(_) => {
+                let pid = if matches!(action, Action::Widget(_)) { PanelId::Widgets } else { PanelId::Vitals };
+                let stop_hit = matches!(action, Action::Widget(WidgetAction::Stop));
                 let hwnd = self.tx.hwnd();
-                if let Some(p) = self.panels.iter_mut().find(|p| p.id() == PanelId::Widgets) {
-                    let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
-                    p.on_action(&Action::Widget(w), &mut ctx);
-                    if stop_hit {
-                        self.on_widget_stop();
-                    } else {
-                        self.redraw();
-                    }
-                    return true;
-                }
-                false
+                let Some(p) = self.panels.iter_mut().find(|p| p.id() == pid) else { return false };
+                p.on_action(&action, &mut Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev });
+                if stop_hit { self.on_widget_stop(); } else { self.redraw(); }
+                true
             }
+            Action::DownloadOpen(_) | Action::DownloadDismiss | Action::Note(_) => self.handle_suite_pill_click(&action),
             _ => false,
         }
     }

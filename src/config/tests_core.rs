@@ -61,11 +61,12 @@ fn empty_text_gives_defaults() {
 #[test]
 fn new_tabs_join_an_older_list_once() {
     let panels = |text: &str| parse(text).unwrap().panels;
-    assert_eq!(panels("panels = [\"controls\", \"calendar\", \"clipboard\"]"), ["phone", "controls", "calendar", "todo", "notes", "shelf", "screentime", "clipboard"]);
-    assert_eq!(panels("panels = [\"music\", \"tools\"]"), ["music", "phone", "todo", "notes", "tools", "shelf", "screentime"]);
-    assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 1"), ["music", "phone", "todo", "tools"]);
-    assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 2"), ["music", "phone", "tools"]);
-    assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 3"), ["music", "tools"]);
+    assert_eq!(panels("panels = [\"controls\", \"calendar\", \"clipboard\"]"), ["phone", "controls", "calendar", "todo", "notes", "vitals", "shelf", "screentime", "clipboard"]);
+    assert_eq!(panels("panels = [\"music\", \"tools\"]"), ["music", "phone", "todo", "notes", "vitals", "tools", "shelf", "screentime"]);
+    assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 1"), ["music", "phone", "todo", "vitals", "tools"]);
+    assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 2"), ["music", "phone", "vitals", "tools"]);
+    assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 3"), ["music", "vitals", "tools"]);
+    assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 4"), ["music", "tools"]);
 }
 
 #[test]
@@ -192,4 +193,11 @@ fn chameleon_and_rain_auto_ambient_presets_parse_cleanly() {
     let wp = parse("[wallpapers]\ndaily = true\nfrom = \"keyword\"\nkeyword = \"avengers\"\nquality = \"native\"\n").unwrap();
     assert_eq!(wp.wallpapers.section(), Some(crate::wallpaper::sources::Section::Keyword));
     assert_eq!((wp.wallpapers.keyword.as_str(), wp.wallpapers.quality), ("avengers", WallpaperQuality::Native));
+
+    assert!(!def.vitals.closed_hud);
+    assert!(!def.vitals.power_cooldown);
+    assert_eq!((def.vitals.target_c(), def.vitals.clamped_manual_pct(), def.vitals.is_manual()), (55, 80, false));
+    let vit = parse("[vitals]\nclosed_hud = true\npower_cooldown = true\ncooldown_target_c = 50\nfan_mode = \"manual\"\nmanual_fan_pct = 90\n").unwrap();
+    assert!((vit.vitals.closed_hud && vit.vitals.power_cooldown && vit.vitals.is_manual()));
+    assert_eq!((vit.vitals.target_c(), vit.vitals.clamped_manual_pct()), (50, 90));
 }

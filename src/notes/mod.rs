@@ -15,6 +15,9 @@ pub struct Note {
     pub text: String,
     /// When it was last written in (ms since 1970).
     pub at_ms: i64,
+    /// Pinned onto the compact closed-pill scratchpad chip.
+    #[serde(default)]
+    pub pinned: bool,
 }
 
 impl Note {
@@ -26,6 +29,11 @@ impl Note {
     pub fn title(&self) -> &str {
         self.text.lines().map(str::trim).find(|l| !l.is_empty()).unwrap_or(crate::i18n::tr("New note"))
     }
+}
+
+/// First non-blank pinned note title & full text for the closed-pill chip.
+pub fn pinned_info(notes: &[Note]) -> Option<(&str, &str)> {
+    notes.iter().find(|n| n.pinned && !n.is_blank()).map(|n| (n.title(), n.text.as_str()))
 }
 
 /// Without the blank ones, the last written in first.
@@ -40,7 +48,7 @@ mod tests {
     use super::*;
 
     fn note(text: &str, at_ms: i64) -> Note {
-        Note { text: text.into(), at_ms }
+        Note { text: text.into(), at_ms, pinned: false }
     }
 
     #[test]

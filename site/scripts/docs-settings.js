@@ -27,9 +27,22 @@ window.VALTRO_SETTINGS = [
       ["battery", "enum", "island", "Clicking battery opens Valtro controls (island) or Windows quick settings."],
       ["wheel_volume", "bool", "false", "Scroll the mouse wheel anywhere over the dock to adjust volume."],
       ["desktop / desktop_line", "bool", "false / true", "Adds a thin Show Desktop strip at the end of the dock."],
+      ["clean_desktop / desktop_apps_icon", "bool", "false / false", "Hides Windows desktop icons cleanly and adds an Apps & Folders modal launcher on the dock."],
       ["zoom", "bool", "true", "Magnifies dock icons smoothly under the cursor."],
       ["speed", "enum", "normal", "Dock animation pace: calm, normal, or quick."],
       ["height / icons / gap", "number", "48 / 100 / 8", "Dock thickness (32-72 DIP), icon scale (100-150%), and edge gap (0-24 DIP)."]
+    ]
+  },
+  {
+    id: "settings-sidebar",
+    category: "Settings Reference",
+    title: "Sidebar & Widget Wheel ([sidebar])",
+    lead: "Controls for the Radial Widget Wheel, connected modals, and routing.",
+    rows: [
+      ["enabled", "bool", "true", "Enables the centered Half-Circle Widget Wheel and live pill widgets."],
+      ["trigger", "enum", "hover", "Wedge node trigger: hover (hover only), click, or both."],
+      ["click_outside_close", "bool", "true", "Closes the wheel with a paper-fold merge into the Pill when clicking outside."],
+      ["vitals / network / markets / bluetooth / eyecare / dev", "enum", "sidebar", "Show each live panel in top (Island), sidebar (Widget Wheel), both, or off."]
     ]
   },
   {

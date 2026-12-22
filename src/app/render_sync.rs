@@ -3,7 +3,7 @@
 use windows::Win32::UI::WindowsAndMessaging::{KillTimer, SetTimer};
 
 use crate::config::{Rgba, Theme};
-use crate::layout::{RectF, SizeClass, island_size_dip, shoulder_dip};
+use crate::layout::{RectF, SizeClass, shoulder_dip};
 use crate::log;
 use crate::panels::PanelId;
 use crate::popups as popup;
@@ -11,7 +11,7 @@ use crate::presence::Presence;
 use crate::render::snow::{SnowSpec, WinterSnow};
 use crate::taskbar::clock;
 use crate::ui::painter::draw_on;
-use crate::ui::tabs::{draw_alarm_stop, draw_tabs, draw_update};
+use crate::ui::tabs::{draw_alarm_stop, draw_more_bar, draw_tabs, draw_update};
 use crate::update::{self, Status};
 
 use super::App;
@@ -33,17 +33,14 @@ impl App {
 
     fn redraw_core(&mut self, reset_timers: bool) {
         let theme = self.cfg.current.active_theme().clone();
-        let (cw, ch) = island_size_dip(&self.cfg.current.island, self.size);
-        let sh = shoulder_dip(&self.cfg.current.island, self.size);
-        let full = RectF { x: sh, y: 0.0, w: cw - 2.0 * sh, h: ch };
         let size = self.size;
+        let (cw, ch) = if reset_timers { self.sync_closed_fit(size) } else { self.current_size_dip() };
+        let sh = shoulder_dip(&self.cfg.current.island, size);
+        let full = RectF { x: sh, y: 0.0, w: cw - 2.0 * sh, h: ch };
         let island_cfg = &self.cfg.current.island;
         let snow_on = island_cfg.snow && size != SizeClass::Slim;
         let snow_now = if snow_on { WinterSnow::now_ms() } else { 0 };
-        let outer_cap = snow_on
-            && island_cfg.shape == crate::config::Shape::Floating
-            && island_cfg.top_offset >= 4.0
-            && island_cfg.effect != crate::config::AmbientEffect::Embers;
+        let outer_cap = snow_on && island_cfg.shape == crate::config::Shape::Floating && island_cfg.top_offset >= 4.0 && island_cfg.effect != crate::config::AmbientEffect::Embers;
         let snow_spec = SnowSpec {
             cap_h: if size == SizeClass::Expanded { 6.6 } else { 4.8 },
             corner_r: crate::layout::corner_radius(island_cfg, size, 1.0),
@@ -63,13 +60,16 @@ impl App {
         let live = self.panels.iter().find_map(|p| p.live());
         let glow = slim_glow(live.as_ref().map(|l| l.color), self.cfg.current.music.tint);
         self.follow_music_colour(live.as_ref().filter(|l| l.art.is_some()).map(|l| l.color));
-        let clock_on = self.cfg.current.music.clock;
-        let clock_scale = self.cfg.current.island.clock_scale();
-        let was_closed_hits = self.has_closed_controls();
-        let privacy_opt = self.cfg.current.island.privacy_bar.then_some(&self.privacy);
-        let alarm_active = self.has_active_alarm();
+        let (clock_on, clock_scale, was_closed_hits) = (self.cfg.current.music.clock, self.cfg.current.island.clock_scale(), self.has_closed_controls());
+        let (privacy_opt, alarm_active, eye_cv) = (self.cfg.current.island.privacy_bar.then_some(&self.privacy), self.has_active_alarm(), self.eyecare_countdown());
+        let (suite_in, island_copy) = (self.suite_pill_input(), self.cfg.current.island.clone());
+        let (show_more, more_lit, more_top) = (self.cfg.current.sidebar.has_more_widgets(), self.more_lit(), self.showing_more_top());
+        let more_ids: Vec<PanelId> = self.suite.more_panels.iter().map(|p| p.id()).collect();
+        let more_active = self.suite.more_active;
         let panels = &mut self.panels;
-        let cv = panels.iter().find_map(|p| p.countdown_view());
+        let more_panels = &mut self.suite.more_panels;
+        let cv = panels.iter().find_map(|p| p.countdown_view()).or(eye_cv);
+        let vitals_hud = panels.iter().find_map(|p| p.vitals_hud());
         let mut hits = Vec::new();
         let mut shapes = Vec::new();
         let res = draw_on(self.visual.content_surface(), &self.dev.dwrite, &self.text, &theme, self.monitor.scale, |p| {
@@ -79,13 +79,18 @@ impl App {
             match size {
                 SizeClass::Expanded => {
                     p.keep_shapes();
-                    let area = draw_tabs(p, full, &order, order[active], marker, &mut hits);
+                    let (area, tabs_n) = (draw_tabs(p, full, &order, order[active], marker, show_more.then_some(more_lit), &mut hits), order.len() + usize::from(show_more));
                     if alarm_active {
-                        draw_alarm_stop(p, full, order.len(), &mut hits);
+                        draw_alarm_stop(p, full, tabs_n, &mut hits);
                     } else if matches!(update::status(), Status::Ready(_)) {
-                        draw_update(p, full, order.len(), &mut hits);
+                        draw_update(p, full, tabs_n, &mut hits);
                     }
-                    panels[active].draw(p, area, &mut hits);
+                    if more_top {
+                        let body = draw_more_bar(p, area, &more_ids, more_panels[more_active].id(), &mut hits);
+                        more_panels[more_active].draw(p, body, &mut hits);
+                    } else {
+                        panels[active].draw(p, area, &mut hits);
+                    }
                     shapes = p.take_shapes();
                 }
                 SizeClass::Slim => {
@@ -94,8 +99,12 @@ impl App {
                     }
                 }
                 SizeClass::Idle => {
+                    p.keep_shapes();
                     let dot = panels.iter().find_map(|p| p.strip_indicator());
-                    super::pill_live::draw_idle_pill(p, full, &theme, dot, cv.as_ref(), privacy_opt, alarm_active, clock_scale, &mut hits);
+                    let busy = alarm_active || cv.is_some() || privacy_opt.is_some_and(|pr| pr.any_active());
+                    let area = super::pill_suite::draw_closed_extras(p, full, size, &theme, vitals_hud.as_ref(), &island_copy, &suite_in, busy, &mut hits);
+                    super::pill_live::draw_idle_pill(p, area, &theme, dot, cv.as_ref(), privacy_opt, alarm_active, clock_scale, &mut hits);
+                    shapes = p.take_shapes();
                 }
                 SizeClass::Level | SizeClass::Popup if popup_kind.is_some() => {
                     if let Some(k) = &popup_kind {
@@ -104,14 +113,20 @@ impl App {
                 }
                 SizeClass::Collapsed | SizeClass::Music if live.is_some() => {
                     if let Some(l) = &live {
+                        p.keep_shapes();
                         let dot = panels.iter().find_map(|p| p.strip_indicator());
                         super::pill_live::draw_music_pill(p, full, &theme, l, size, clock_on, dot, cv.as_ref(), privacy_opt, alarm_active, &mut hits);
+                        shapes = p.take_shapes();
                     }
                 }
                 SizeClass::Level | SizeClass::Popup => {}
                 SizeClass::Collapsed | SizeClass::Music => {
+                    p.keep_shapes();
                     let indicators: Vec<_> = panels.iter().filter_map(|p| p.strip_indicator()).collect();
-                    super::pill_live::draw_collapsed_pill(p, full, &theme, &indicators, cv.as_ref(), privacy_opt, alarm_active, &mut hits);
+                    let busy = alarm_active || cv.is_some() || privacy_opt.is_some_and(|pr| pr.any_active());
+                    let area = super::pill_suite::draw_closed_extras(p, full, size, &theme, vitals_hud.as_ref(), &island_copy, &suite_in, busy, &mut hits);
+                    super::pill_live::draw_collapsed_pill(p, area, &theme, &indicators, cv.as_ref(), privacy_opt, alarm_active, &mut hits);
+                    shapes = p.take_shapes();
                 }
             }
             if snow_on {
@@ -122,15 +137,7 @@ impl App {
             log::debug(&format!("redraw failed: {e}"));
         }
         let frost_spec = if snow_on && self.visual.is_seen() { Some(snow_spec) } else { None };
-        if let Err(e) = self.visual.paint_frost(
-            &self.dev,
-            self.monitor.scale,
-            ((cw - 2.0 * sh) * self.monitor.scale).round(),
-            &theme,
-            &self.text,
-            frost_spec,
-            snow_now,
-        ) {
+        if let Err(e) = self.visual.paint_frost(&self.dev, self.monitor.scale, ((cw - 2.0 * sh) * self.monitor.scale).round(), &theme, &self.text, frost_spec, snow_now) {
             log::debug(&format!("frost cap failed: {e}"));
         }
         let seen = crate::ui::scroll::take();
@@ -176,10 +183,10 @@ impl App {
     }
 
     pub(super) fn apply_hover(&mut self) {
-        if self.size != SizeClass::Expanded {
+        if self.size == SizeClass::Slim || self.size.is_popup() {
             self.ptr.hover.set_pointer(None);
         }
-        let (cw, ch) = island_size_dip(&self.cfg.current.island, self.size);
+        let (cw, ch) = self.current_size_dip();
         self.ptr.hover.set_area(RectF { x: 0.0, y: 0.0, w: cw, h: ch });
         if !self.ptr.hover.sync(&self.hits) {
             return;
@@ -207,7 +214,7 @@ impl App {
             }
         }
         let want = if self.size == SizeClass::Expanded {
-            let panel = self.panels[self.active].tick_ms();
+            let panel = self.active_panel().tick_ms();
             if self.ptr.tab_slide.running() { Some(panel.unwrap_or(16).min(16)) } else { panel }
         } else {
             None
@@ -248,7 +255,7 @@ impl App {
         let show = matches!(self.size, SizeClass::Collapsed | SizeClass::Music) && super::presence_loop::allows_island_action(self.paused, self.presence);
         let place = match (show, live) {
             (true, Some(l)) => {
-                let (w, h) = island_size_dip(&self.cfg.current.island, self.size);
+                let (w, h) = self.current_size_dip();
                 let sh = shoulder_dip(&self.cfg.current.island, self.size);
                 let s = self.monitor.scale;
                 Some(((w - sh - LIVE_PAD - 4.0 - LIVE_BARS_W) * s, (h - LIVE_BARS_H) / 2.0 * s, LIVE_BARS_H * s, s, l.color))
@@ -261,28 +268,18 @@ impl App {
     }
 
     pub(super) fn set_island_theme(&mut self) {
-        if let Err(e) = self.visual.set_theme(&self.island_theme()) {
-            log::debug(&format!("theme failed: {e}"));
-        }
+        if let Err(e) = self.visual.set_theme(&self.island_theme()) { log::debug(&format!("theme failed: {e}")); }
     }
 
     fn island_theme(&self) -> Theme {
         let theme = self.cfg.current.active_theme().clone();
-        let theme = match self.tinted {
-            Some(c) => Theme { tint: crate::render::music_tint(theme.tint, c), ..theme },
-            None => theme,
-        };
+        let theme = match self.tinted { Some(c) => Theme { tint: crate::render::music_tint(theme.tint, c), ..theme }, None => theme };
         if self.solid_now { solid_of(theme) } else { theme }
     }
 
     fn follow_music_colour(&mut self, live: Option<Rgba>) {
-        let want = music_colour(live, self.cfg.current.music.tint, self.size);
-        let solid = solid_closed(self.cfg.current.island.solid, self.size);
-        if want != self.tinted || solid != self.solid_now {
-            self.tinted = want;
-            self.solid_now = solid;
-            self.set_island_theme();
-        }
+        let (want, solid) = (music_colour(live, self.cfg.current.music.tint, self.size), solid_closed(self.cfg.current.island.solid, self.size));
+        if want != self.tinted || solid != self.solid_now { (self.tinted, self.solid_now) = (want, solid); self.set_island_theme(); }
     }
 
     pub(super) fn wake_scrollbar_if_due(&mut self, x: f32, y: f32) {

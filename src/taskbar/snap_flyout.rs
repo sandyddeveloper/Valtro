@@ -4,7 +4,6 @@ use std::sync::Once;
 
 use windows::Foundation::Numerics::Vector2;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
-use windows::Win32::Graphics::Dwm::{DWMWA_USE_HOSTBACKDROPBRUSH, DwmSetWindowAttribute};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Input::KeyboardAndMouse::{TME_LEAVE, VK_ESCAPE};
 use windows::Win32::UI::WindowsAndMessaging::{
@@ -13,7 +12,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WA_INACTIVE, WM_ACTIVATE, WM_CLOSE, WM_KEYDOWN, WM_LBUTTONUP, WM_MOUSEMOVE,
     WNDCLASSEXW, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
 };
-use windows::core::{BOOL, PCWSTR, Result, w};
+use windows::core::{PCWSTR, Result, w};
 
 use super::bar::BarHit;
 use super::buttons::now_ms;
@@ -110,8 +109,7 @@ impl SnapModal {
         let hwnd = unsafe {
             CreateWindowExW(ex, CLASS, w!("Workspaces & Snap"), WS_POPUP, x, y, pw, ph, None, None, Some(GetModuleHandleW(None)?.into()), None)?
         };
-        let yes = BOOL(1);
-        unsafe { let _ = DwmSetWindowAttribute(hwnd, DWMWA_USE_HOSTBACKDROPBRUSH, (&yes as *const BOOL).cast(), size_of::<BOOL>() as u32); }
+        crate::render::enable_host_backdrop(hwnd);
         let mut visual = IslandVisual::new(dev, hwnd)?;
         visual.set_pace(super::pace());
         visual.resize_content(dev, pw as f32, ph as f32)?;

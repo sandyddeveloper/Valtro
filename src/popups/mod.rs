@@ -13,7 +13,7 @@ use std::mem::discriminant;
 use crate::i18n::{tr, trf};
 use crate::layout::SizeClass;
 
-pub use render::{PopupClick, draw, hit_popup};
+pub use render::{PopupClick, draw, fit_width, hit_popup};
 #[cfg(test)]
 pub use render::{call_buttons, reminder_buttons, timer_button};
 
@@ -35,6 +35,7 @@ pub enum PopupKind {
     MobileCall { caller: String, number: String, active: bool, hfp_ready: bool },
     MobileNotif { app: String, title: String, body: String },
     MobileFile { name: String, path: String },
+    ChargeLimit { pct: u8 },
     Note { glyph: char, title: String, detail: String },
 }
 
@@ -49,7 +50,7 @@ impl PopupKind {
         match self {
             PopupKind::Error(_) | PopupKind::UpdateError(_) => ERROR_MS,
             PopupKind::Timer { .. } => TIMER_MS,
-            PopupKind::Reminder { .. } => REMINDER_MS,
+            PopupKind::Reminder { .. } | PopupKind::ChargeLimit { .. } => REMINDER_MS,
             PopupKind::MobileCall { active: false, .. } => CALL_MS,
             PopupKind::MobileCall { active: true, .. }
             | PopupKind::MobileNotif { .. }
@@ -143,10 +144,6 @@ impl PopupQueue {
         }
         self.waiting.retain(|(k, _)| !pred(k));
     }
-
-    pub fn dismiss_current(&mut self, now_ms: u64) {
-        self.showing = self.waiting.pop_front().map(|(k, d)| (k, now_ms + d));
-    }
 }
 
 /// Resolved presentation attributes for rendering any `PopupKind`.
@@ -214,6 +211,7 @@ pub fn popup_content(k: &PopupKind) -> PopupContent {
             ('\u{E8EA}', app.clone(), line, None)
         }
         PopupKind::MobileFile { name, .. } => ('\u{E8E5}', tr("Received from phone").into(), format!("{name} · {}", tr("Open")), None),
+        PopupKind::ChargeLimit { pct } => ('\u{EBAA}', trf("Battery reached {}%", &[pct]), tr("Unplug charger to protect battery health").into(), None),
         PopupKind::Note { glyph, title, detail } => (*glyph, title.clone(), detail.clone(), None),
     };
     let muted = matches!(k, PopupKind::Volume { muted: true, .. });

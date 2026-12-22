@@ -34,11 +34,6 @@ impl<T: Serialize + DeserializeOwned + Default> JsonRepository<T> {
     pub fn save(&self, entity: &T) -> io::Result<()> {
         save(&self.path, entity)
     }
-
-    /// Returns the underlying file path.
-    pub fn path(&self) -> &Path {
-        &self.path
-    }
 }
 
 /// Atomically writes `bytes` to `file`, sealing with DPAPI when `STORE` is enabled.

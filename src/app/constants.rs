@@ -45,6 +45,8 @@ pub const TIMER_LYRIC: usize = 16;
 /// Repeating 30fps timer for the island snowfall animation.
 pub const TIMER_SNOW: usize = 17;
 pub const SNOW_MS: u32 = 33;
+pub const TIMER_EYECARE: usize = 18;
+pub const TIMER_SUITE: usize = 19;
 
 /// The pointer moving over a scrolling tab wakes its bar this often at most (ms).
 pub const BAR_WAKE_MS: u64 = 500;

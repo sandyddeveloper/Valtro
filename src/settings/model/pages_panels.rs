@@ -75,6 +75,21 @@ fn tabs_page() -> Page {
                         get: |c| c.widgets.units.name(),
                     },
                 ),
+                row(
+                    k!("Closed-pill FPS & Heat HUD"),
+                    k!("Show compact FPS and temperature readout on the closed island pill"),
+                    toggle("vitals", "closed_hud", |c| c.vitals.closed_hud),
+                ).apart(),
+                row(
+                    k!("Power Cooldown fallback"),
+                    k!("On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown"),
+                    toggle("vitals", "power_cooldown", |c| c.vitals.power_cooldown),
+                ),
+                row(
+                    k!("Cooldown target"),
+                    k!("Stop Cooldown automatically once system temperature cools below this target"),
+                    slider("vitals", "cooldown_target_c", 40.0, 80.0, 5.0, "°C", |c| c.vitals.target_c() as f32),
+                ),
                 row(k!("Task Manager rows"), k!("Apps listed in the Task Manager tab"), slider("taskmgr", "rows", 4.0, 12.0, 1.0, "", |c| c.taskmgr.rows as f32)).apart(),
                 row(
                     k!("Task Manager order"),
@@ -187,7 +202,6 @@ fn phone_page() -> Page {
             row(k!("Mobile notifications"), k!("Show phone alerts in the Phone tab and reply inline"), toggle("phone", "notifications", |c| c.phone.notifications)),
             row(k!("Call alerts in island"), k!("Show incoming call pill with Answer, Decline, and BT audio status"), toggle("phone", "call_popups", |c| c.phone.call_popups)),
             row(k!("Popup banners"), k!("Pop the closed island open for mobile notifications and received files"), toggle("popups", "phone", |c| c.popups.phone)),
-            row(k!("Clipboard sync"), k!("Allow paired phones to update your Windows clipboard over LAN"), toggle("phone", "clipboard_sync", |c| c.phone.clipboard_sync)),
             row(k!("Auto-open received files"), k!("Open files pushed from your phone automatically after saving"), toggle("phone", "auto_open_files", |c| c.phone.auto_open_files)),
             row(k!("Pairing & Bluetooth voice"), k!("Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice"), Control::PhoneBridge),
         ],
@@ -202,7 +216,6 @@ fn data_about_page() -> Page {
         colour: Rgba(0xA0, 0x71, 0x4F, 0xFF),
         rows: vec![
             row(k!("Data folder"), k!("Settings and clipboard history live here"), Control::DataFolder),
-            row(k!("Auto-update"), k!("Download and install new releases automatically"), toggle("general", "auto_update", |c| c.general.auto_update)).apart(),
             row(k!("Updates"), "", Control::Updates),
         ],
     }

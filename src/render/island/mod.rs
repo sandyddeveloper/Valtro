@@ -24,6 +24,40 @@ use crate::render::device::RenderDevice;
 use self::frost::FrostCap;
 use crate::render::shoulder::Shoulders;
 
+struct GlassBox {
+    layer: ContainerVisual,
+    back: SpriteVisual,
+    tint: SpriteVisual,
+    geo: CompositionRoundedRectangleGeometry,
+}
+
+impl GlassBox {
+    fn new(c: &Compositor) -> Result<Self> {
+        let full = Vector2 { x: 1.0, y: 1.0 };
+        let layer = c.CreateContainerVisual()?;
+        layer.SetIsVisible(false)?;
+        let geo = c.CreateRoundedRectangleGeometry()?;
+        layer.SetClip(&c.CreateGeometricClipWithGeometry(&geo)?)?;
+        let back = c.CreateSpriteVisual()?;
+        back.SetRelativeSizeAdjustment(full)?;
+        let tint = c.CreateSpriteVisual()?;
+        tint.SetRelativeSizeAdjustment(full)?;
+        layer.Children()?.InsertAtTop(&back)?;
+        layer.Children()?.InsertAtTop(&tint)?;
+        Ok(Self { layer, back, tint, geo })
+    }
+
+    fn set(&self, card: Option<(crate::layout::RectF, f32, f32)>) -> Result<()> {
+        let Some((r, rad, opacity)) = card else { return self.layer.SetIsVisible(false); };
+        self.layer.SetIsVisible(true)?;
+        self.layer.SetOffset(Vector3 { x: r.x, y: r.y, z: 0.0 })?;
+        self.layer.SetSize(Vector2 { x: r.w, y: r.h })?;
+        self.layer.SetOpacity(opacity.clamp(0.0, 1.0))?;
+        self.geo.SetSize(Vector2 { x: r.w, y: r.h })?;
+        self.geo.SetCornerRadius(Vector2 { x: rad, y: rad })
+    }
+}
+
 /// Encapsulates the Windows.UI.Composition tree, spring animations, glass brushes, and surface.
 pub struct IslandVisual {
     _target: DesktopWindowTarget,
@@ -32,6 +66,8 @@ pub struct IslandVisual {
     pub(super) geometry: CompositionRoundedRectangleGeometry,
     backdrop: SpriteVisual,
     tint: SpriteVisual,
+    modal_glass: GlassBox,
+    ctrl_glass: GlassBox,
     pub(super) content: SpriteVisual,
     pub(super) hl: SpriteVisual,
     pub(super) hl_geo: CompositionRoundedRectangleGeometry,
@@ -80,6 +116,8 @@ impl IslandVisual {
         backdrop.SetRelativeSizeAdjustment(full)?;
         let tint = c.CreateSpriteVisual()?;
         tint.SetRelativeSizeAdjustment(full)?;
+        let modal_glass = GlassBox::new(c)?;
+        let ctrl_glass = GlassBox::new(c)?;
         let content = c.CreateSpriteVisual()?;
         let (hl_layer, hl, hl_geo) = Self::clipped_overlay(c, "hl")?;
         let (bar_layer, bar, bar_geo) = Self::clipped_overlay(c, "bar")?;
@@ -88,6 +126,8 @@ impl IslandVisual {
         let kids = island.Children()?;
         kids.InsertAtTop(&backdrop)?;
         kids.InsertAtTop(&tint)?;
+        kids.InsertAtTop(&ctrl_glass.layer)?;
+        kids.InsertAtTop(&modal_glass.layer)?;
         kids.InsertAtTop(&hl_layer)?;
         kids.InsertAtTop(&content)?;
         kids.InsertAtTop(equalizer.visual())?;
@@ -114,6 +154,8 @@ impl IslandVisual {
             geometry,
             backdrop,
             tint,
+            modal_glass,
+            ctrl_glass,
             content,
             hl,
             hl_geo,
@@ -161,6 +203,9 @@ impl IslandVisual {
     pub fn snap_content_next_shape(&mut self) { self.snap_content = true; }
     pub fn set_pace(&mut self, pace: f32) { self.pace = pace.clamp(0.25, 4.0); }
     pub fn set_visible(&self, visible: bool) -> Result<()> { self.root.SetIsVisible(visible) }
+    pub fn set_backdrop_visible(&self, visible: bool) -> Result<()> { self.backdrop.SetIsVisible(visible)?; self.tint.SetIsVisible(visible) }
+    pub fn set_modal_glass(&self, card: Option<(crate::layout::RectF, f32, f32)>) -> Result<()> { self.modal_glass.set(card) }
+    pub fn set_ctrl_glass(&self, card: Option<(crate::layout::RectF, f32, f32)>) -> Result<()> { self.ctrl_glass.set(card) }
     pub fn is_seen(&self) -> bool { self.seen }
     pub fn content_surface(&self) -> &CompositionDrawingSurface { &self.surface }
 
@@ -189,23 +234,29 @@ impl IslandVisual {
     pub fn set_theme(&mut self, t: &Theme) -> Result<()> {
         let c = &self.dev_compositor;
         match t.backdrop {
-            Backdrop::Glass if !super::transparency_enabled() => {
+            Backdrop::Glass => {
+                if super::transparency_enabled()
+                    && super::host_backdrop_supported()
+                    && let Ok(brush) = c.CreateHostBackdropBrush()
+                    && let Ok(back) = brush.cast::<CompositionBrush>()
+                {
+                    let tint: CompositionBrush = c.CreateColorBrushWithColor(Anim::color(t.tint))?.cast()?;
+                    self.backdrop.SetBrush(&back)?;
+                    self.tint.SetBrush(&tint)?;
+                    for g in [&self.modal_glass, &self.ctrl_glass] { g.back.SetBrush(&back)?; g.tint.SetBrush(&tint)?; }
+                    return self.shoulders.set_brushes(&back, Some(&tint));
+                }
                 let tint: CompositionBrush = c.CreateColorBrushWithColor(Anim::color(super::glass_tint(t.tint, t.chosen)))?.cast()?;
                 self.backdrop.SetBrush(None::<&CompositionBrush>)?;
                 self.tint.SetBrush(&tint)?;
+                for g in [&self.modal_glass, &self.ctrl_glass] { g.back.SetBrush(None::<&CompositionBrush>)?; g.tint.SetBrush(&tint)?; }
                 self.shoulders.set_brushes(&tint, None)
-            }
-            Backdrop::Glass => {
-                let back: CompositionBrush = c.CreateHostBackdropBrush()?.cast()?;
-                let tint: CompositionBrush = c.CreateColorBrushWithColor(Anim::color(t.tint))?.cast()?;
-                self.backdrop.SetBrush(&back)?;
-                self.tint.SetBrush(&tint)?;
-                self.shoulders.set_brushes(&back, Some(&tint))
             }
             Backdrop::Solid => {
                 let back: CompositionBrush = c.CreateColorBrushWithColor(Anim::color(t.tint))?.cast()?;
                 self.backdrop.SetBrush(&back)?;
                 self.tint.SetBrush(None::<&CompositionBrush>)?;
+                for g in [&self.modal_glass, &self.ctrl_glass] { g.back.SetBrush(&back)?; g.tint.SetBrush(None::<&CompositionBrush>)?; }
                 self.shoulders.set_brushes(&back, None)
             }
         }

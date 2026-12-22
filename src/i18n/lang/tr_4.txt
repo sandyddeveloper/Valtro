@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	Android ve iPhone cihazların yerel Wi-Fi üzerinden bağlanmasına izin ver
-Allow paired phones to update your Windows clipboard over LAN	Eşleşen telefonların Windows panosunu güncellemesine izin ver
 Already linked — generate a fresh QR to pair another phone	Zaten bağlı — başka bir telefon eşleştirmek için yeni QR oluşturun
 Android & iOS over same Wi-Fi and Bluetooth	Aynı Wi-Fi ve Bluetooth üzerinden Android ve iOS
 Answer	Yanıtla
@@ -9,8 +8,6 @@ Bluetooth settings	Bluetooth ayarları
 Bluetooth voice ready	Bluetooth ses hazır
 Call active on phone	Telefonda aktif arama
 Call alerts in island	Adada arama bildirimleri
-Clipboard sync	Pano eşitleme
-Clipboard updated from phone	Pano telefondan güncellendi
 Connect on same Wi-Fi	Aynı Wi-Fi üzerinde bağlan
 Connected to {}	{} cihazına bağlandı
 Connected: {} ({})	Bağlı: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Windows BT ayarları
 Update failed	Güncelleme başarısız
 Release {} matches this app already.	Sürüm {} zaten bu uygulamayla eşleşiyor.
 Release {} still reports version {}.	Sürüm {} hâlâ {} sürümünü bildiriyor.
+1% low	%1 düşük
+Avg	Ort.
+Closed-pill FPS & Heat HUD	Kapalı kapsülde FPS ve sıcaklık HUD
+Cool down	Soğut
+Cooldown target	Soğutma hedefi
+Cooling active	Soğutma etkin
+Cooling to {}°C…	{}°C’ye soğutuluyor…
+Enable Power Cooldown	Güç Soğutmasını Etkinleştir
+FPS	FPS
+Fan & Cooldown	Fan ve Soğutma
+Manual control not exposed by model	Bu model manuel kontrol sunmuyor
+Manual {}%	Manuel %{}
+N/A	Yok
+No RAM sensor	RAM sensörü yok
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	OEM fan kontrolü olmayan dizüstülerde Windows etkin soğutma ve CPU sınırı kullan
+Power Cooldown	Güç Soğutma
+Power Cooldown fallback	Güç Soğutma yedeği
+RAM heat	RAM ısısı
+Resolve sensors	Sensörleri çöz
+Sampling display frames…	Kare hızı ölçülüyor…
+Show compact FPS and temperature readout on the closed island pill	Kapalı kapsülde kompakt FPS ve sıcaklık değerini göster
+Stop Cooldown automatically once system temperature cools below this target	Sıcaklık bu hedefin altına düştüğünde soğutmayı otomatik durdur
+System Vitals	Sistem Durumu
+System heat	Sistem ısısı
+Thermal throttling active!	Termal kısma etkin!
+Thermal zone	Termal bölge
+Your laptop model ({}) doesn't have fan features — not applicable.	Dizüstü bilgisayar modeliniz ({}) fan özelliklerine sahip değil — uygulanamaz.

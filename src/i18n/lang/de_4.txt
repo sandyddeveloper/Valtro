@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	Android- und iPhone-Begleiter im lokalen WLAN verbinden lassen
-Allow paired phones to update your Windows clipboard over LAN	Gekoppelte Telefone dürfen die Windows-Zwischenablage im WLAN aktualisieren
 Already linked — generate a fresh QR to pair another phone	Bereits verbunden — neuen QR-Code für weiteres Telefon erstellen
 Android & iOS over same Wi-Fi and Bluetooth	Android & iOS über dasselbe WLAN und Bluetooth
 Answer	Annehmen
@@ -9,8 +8,6 @@ Bluetooth settings	Bluetooth-Einstellungen
 Bluetooth voice ready	Bluetooth-Sprache bereit
 Call active on phone	Aktiver Anruf auf dem Telefon
 Call alerts in island	Anrufhinweise in der Insel
-Clipboard sync	Zwischenablage-Sync
-Clipboard updated from phone	Zwischenablage vom Telefon aktualisiert
 Connect on same Wi-Fi	Im selben WLAN verbinden
 Connected to {}	Verbunden mit {}
 Connected: {} ({})	Verbunden: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Windows-BT-Einstellungen
 Update failed	Update fehlgeschlagen
 Release {} matches this app already.	Version {} entspricht bereits dieser App.
 Release {} still reports version {}.	Version {} meldet weiterhin Version {}.
+1% low	1% Low
+Avg	Ø
+Closed-pill FPS & Heat HUD	FPS- & Temperaturanzeige auf geschlossener Pill
+Cool down	Abkühlen
+Cooldown target	Zieltemperatur für Abkühlung
+Cooling active	Kühlung aktiv
+Cooling to {}°C…	Kühle auf {} °C…
+Enable Power Cooldown	Energie-Abkühlung aktivieren
+FPS	FPS
+Fan & Cooldown	Lüfter & Kühlung
+Manual control not exposed by model	Manuelle Steuerung wird vom Modell nicht unterstützt
+Manual {}%	Manuell {}%
+N/A	k. A.
+No RAM sensor	Kein RAM-Sensor
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	Auf Laptops ohne OEM-Lüftersteuerung Windows-Aktivkühlung und CPU-Begrenzung nutzen
+Power Cooldown	Energie-Abkühlung
+Power Cooldown fallback	Energie-Abkühlung (Fallback)
+RAM heat	RAM-Temp.
+Resolve sensors	Sensoren prüfen
+Sampling display frames…	Erfasse Bildrate…
+Show compact FPS and temperature readout on the closed island pill	Kompakte FPS- und Temperaturanzeige auf der geschlossenen Pill einblenden
+Stop Cooldown automatically once system temperature cools below this target	Abkühlung automatisch beenden, sobald diese Temperatur unterschritten wird
+System Vitals	System-Werte
+System heat	Systemtemp.
+Thermal throttling active!	Thermische Drosselung aktiv!
+Thermal zone	Temperaturzone
+Your laptop model ({}) doesn't have fan features — not applicable.	Ihr Laptop-Modell ({}) bietet keine Lüftersteuerung — nicht anwendbar.

@@ -1,5 +1,5 @@
 #![windows_subsystem = "windows"]
-#![allow(dead_code)]
+#![cfg_attr(not(test), allow(dead_code))]
 
 #[macro_use]
 mod i18n;
@@ -9,8 +9,10 @@ mod autostart;
 mod calendar;
 mod clipboard;
 mod controls;
+mod dev;
 mod notes;
 mod notifications;
+mod network;
 mod config;
 mod events;
 mod kept;
@@ -25,6 +27,7 @@ mod phone;
 mod settings;
 mod shelf;
 mod setup;
+mod sidebar;
 mod store;
 mod support;
 mod taskbar;
@@ -40,6 +43,7 @@ mod todo;
 mod tools;
 mod ui;
 mod update;
+mod vitals;
 mod wallpaper;
 mod widgets;
 mod window;

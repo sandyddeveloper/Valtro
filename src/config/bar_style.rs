@@ -12,22 +12,11 @@ pub enum AppsLayout {
 }
 
 impl AppsLayout {
-    /// Selectable layouts for the Desktop Apps & Folders popup.
-    pub const ALL: [AppsLayout; 2] = [AppsLayout::Modal, AppsLayout::Vertical];
-
     /// Serialized TOML value for this layout.
     pub fn as_str(self) -> &'static str {
         match self {
             AppsLayout::Modal => "modal",
             AppsLayout::Vertical => "vertical",
-        }
-    }
-
-    /// Translation key for the Settings selector.
-    pub fn label_key(self) -> &'static str {
-        match self {
-            AppsLayout::Modal => k!("Grid modal"),
-            AppsLayout::Vertical => k!("Vertical"),
         }
     }
 }

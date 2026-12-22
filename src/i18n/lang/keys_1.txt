@@ -1,7 +1,14 @@
++5m
 +{} background
 +{} more
 0 min
 1 event
+1% low
+12-hour
+12-hour or 24-hour clock format
+20-20-20 Eye Break
+20-20-20 break timer and hydration reminder controls
+24-hour
 7 days
 A note before events
 A thin strip at the end of the dock
@@ -11,19 +18,23 @@ About this PC
 Accent colour
 Accessibility
 Activation
+Active minutes between gentle water/stretch popups (0 = off)
 Adapts accent and glass highlights to match your desktop wallpaper
+Add [dev].repos = ["owner/repo"] in config
 Add a reminder, e.g. Meeting 15:30
 Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
 Add your own
 Airplane mode
+Alarm tones and custom sounds for timers and reminders
+Alert volume
 All
 All apps
 All day
 Allow Android and iPhone companions to link on local Wi-Fi
 Allow it in Windows Settings › Privacy & security › Notifications
-Allow paired phones to update your Windows clipboard over LAN
 Already linked — generate a fresh QR to pair another phone
+Alt+S
 Alt+Space
 Alt+`
 Always
@@ -46,19 +57,36 @@ Apps show up here once they play something.
 Apps, Windows settings and your files, by name
 Area
 Assistants
+At 100%
+At 80%
+At 80% & 100%
+Audio files
 Auto
 Auto-hide
 Auto-open received files
+Auto-update
 Automatic
+Automatic weather location
+Avg
 BT
+BT Audio
 Background
+Base64 copied
+Battery charge alert
 Battery opens
+Battery reached {}%
 Behaviour
+Bell
+Best up to 8K
 Black
 Blizzard
 Blossoms
 Bluetooth
+Bluetooth & Peripherals
+Bluetooth Audio
+Bluetooth Grid
 Bluetooth and devices
+Bluetooth batteries location
 Bluetooth devices
 Bluetooth devices disconnecting
 Bluetooth is off
@@ -66,10 +94,16 @@ Bluetooth settings
 Bluetooth voice ready
 Bot L
 Bot R
+Both
 Bottom
 Break
+Break length
+Break now
+Break started ({} min)
 Brightness
 Brightness can't be changed on this screen
+Browse Files
+Browse Shared Folder
 Browser QR
 Browser Share: {}:{} · No app needed
 Browser share link copied
@@ -88,14 +122,24 @@ Cancel
 Caps Lock
 Cast
 Center
+Centered radial wheel with hover zoom icons
+Centered radial wheel, widget locations, pill chips, charge and eye alerts
 Centred
 Chameleon wallpaper accent
 Change
 Changing…
+Check
 Check for updates
+Checked at {}
 Checking the link…
+Checks GitHub automatically in real time
+Chime
+Chime before calendar events
+Choose alert sound
 Choose files
+Choose file…
 Choose how the bottom glass dock looks
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer
 City
 Clean
 Clean desktop
@@ -113,8 +157,6 @@ Clipboard
 Clipboard history
 Clipboard history, screenshots and wallpapers
 Clipboard settings
-Clipboard sync
-Clipboard updated from phone
 Clock
 Clock on the dock
 Clock size
@@ -126,20 +168,30 @@ Close window
 Closed corners
 Closed height
 Closed width
+Closed-pill FPS & Heat HUD
 Closing…
 Cloudy
 Color filters
 Colors
 Colours of the island
 Connect
+Connect BT
 Connect on same Wi-Fi
+Connect your phone
 Connected
+Connected Bluetooth peripherals and battery levels
 Connected to {}
+Connected · No battery sensor
 Connected, secured
 Connected: {} ({})
 Convert
 Convert files
 Converted
+Cool down
+Cooldown target
+Cooling active
+Cooling to {}°C…
+Copied {}
 Copied, and kept in the Tools tab
 Copy
 Copy Link
@@ -155,11 +207,16 @@ Couldn't save the picture
 Couldn't save the picture: {}
 Counts an app's new notifications on its icon
 Ctrl+Print Screen
+Ctrl+Shift+B
 Ctrl+Shift+S
 Ctrl+Shift+Space
 Ctrl+Space
+Custom
+Custom file: {}
 DISK
 DND
+DNS cache flushed
+DNS flush failed
 Daily
 Data & about
 Data folder
@@ -167,6 +224,7 @@ Data usage
 Date and time
 Decline
 Default apps
+Defer micro-breaks while fullscreen gaming, watching video or on calls
 Delete it?
 Delete settings and history too
 Desktop
@@ -175,71 +233,18 @@ Desktop PCs only
 Desktop apps & files
 Desktop is empty
 Desktop {}
+Detect your current city automatically for the weather
+Dev Hub
+Dev Hub location
+Dev Toolbox & CI
 Disconnect
 Disconnected
 Display
 Dock style
 Docs
+Done
 Down and up beside the icon, every second
-Downloading {} file(s)…
-Downloads
-Drag all
-Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
-Drive {}
-Drives
-Drizzle
-Drop files here
-Drop pictures, videos or documents here
-Drop to File Shelf
-Duplicate
-Dynamic Island and dock
-Effect density
-Effect wind
-Embers
-Empty pill
-End
-End task
-Energy saver
-Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
-Events from the calendars you use
-Every screen
-Extend
-Fetched from LRCLIB using only the song title and artist
-File shelf
-Files
-Filter files…
-Filter {}…
-Find an app
-Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
-Fit
-Fitted to its apps, or along the whole edge like Windows' taskbar
-Floating
-Floating shape only
-Focus
-Focus 25/5
-Focus: {}
-Fog
-Folder
-Folder with 1 item
-Folder with 10,000 items or more
-Folder with {} items
-Folders
-Follow mouse
-Fonts
-For the weather in the Widgets tab
-Force end
-Forest
-Found 1 event in {} ✓
-Found {} events in {} ✓
-Frequent
-From the section you switch "Daily" on for in the Wallpapers tab
-From the top
-Frost
-Frosted Capsules
-Full over maximised windows
-Full width
-GPU
-Game Mode
-Games and videos get the whole screen
-Gap from edge
-Gap from top
+Download and install new releases automatically
+Download watch on pill
+Downloading {}
+Downloading {} ({}%)

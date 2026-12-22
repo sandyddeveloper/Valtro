@@ -17,7 +17,7 @@ use crate::sound::{self, AlertSource};
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
-pub(super) const GAP: f32 = 8.0;
+pub(crate) const GAP: f32 = 8.0;
 /// The tab's width, as asked in #55: half for the weather, about a third for
 /// the drives, and the rest for the timer's compact list.
 const WEATHER_SHARE: f32 = 0.50;
@@ -25,7 +25,7 @@ const DRIVES_SHARE: f32 = 0.31;
 const PAD: f32 = 14.0;
 const RADIUS: f32 = 16.0;
 const TILE_ALPHA: u8 = 0x12;
-pub(super) const BUTTON_ALPHA: u8 = 0x1C;
+pub(crate) const BUTTON_ALPHA: u8 = 0x1C;
 const TICK_MS: u32 = 1000;
 
 /// User actions emitted by interactive controls in the Widgets tab.
@@ -54,11 +54,11 @@ pub struct WidgetsPanel {
     popups: Vec<PopupKind>,
 }
 
-pub(super) fn faint(c: Rgba, a: u8) -> Rgba {
+pub(crate) fn faint(c: Rgba, a: u8) -> Rgba {
     Rgba(c.0, c.1, c.2, a)
 }
 
-pub(super) fn text_style(size: f32, weight: u16, color: Rgba) -> TextStyle {
+pub(crate) fn text_style(size: f32, weight: u16, color: Rgba) -> TextStyle {
     TextStyle { size, weight, color, ..TextStyle::default() }
 }
 
@@ -66,7 +66,7 @@ pub(super) fn centered_style(size: f32, weight: u16, color: Rgba) -> TextStyle {
     TextStyle { align: Align::Center, ..text_style(size, weight, color) }
 }
 
-pub(super) fn draw_tile_surface(p: &mut Painter, r: RectF) -> RectF {
+pub(crate) fn draw_tile_surface(p: &mut Painter, r: RectF) -> RectF {
     let tint = faint(p.theme.text, TILE_ALPHA);
     p.round_rect(r, RADIUS, tint);
     r.inset(PAD)

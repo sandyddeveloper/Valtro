@@ -4,10 +4,10 @@
 
 use windows::Win32::Foundation::{ERROR_ACCESS_DENIED, HANDLE};
 use windows::Win32::NetworkManagement::WiFi::{
-    DOT11_BSS_TYPE, WLAN_AVAILABLE_NETWORK, WLAN_AVAILABLE_NETWORK_CONNECTED, WLAN_AVAILABLE_NETWORK_HAS_PROFILE, WLAN_AVAILABLE_NETWORK_LIST,
+    DOT11_BSS_TYPE, WLAN_ASSOCIATION_ATTRIBUTES, WLAN_AVAILABLE_NETWORK, WLAN_AVAILABLE_NETWORK_CONNECTED, WLAN_AVAILABLE_NETWORK_HAS_PROFILE, WLAN_AVAILABLE_NETWORK_LIST,
     WLAN_CONNECTION_ATTRIBUTES, WLAN_CONNECTION_PARAMETERS, WLAN_INTERFACE_INFO_LIST, WLAN_INTERFACE_STATE, WLAN_INTF_OPCODE, WlanCloseHandle,
     WlanConnect, WlanDisconnect, WlanEnumInterfaces, WlanFreeMemory, WlanGetAvailableNetworkList, WlanOpenHandle, WlanQueryInterface, WlanScan,
-    wlan_connection_mode_profile, wlan_interface_state_connected, wlan_intf_opcode_current_connection, wlan_intf_opcode_interface_state,
+    wlan_connection_mode_profile, wlan_interface_state_connected, wlan_intf_opcode_current_connection, wlan_intf_opcode_interface_state, wlan_intf_opcode_rssi,
 };
 use windows::core::{GUID, PCWSTR};
 
@@ -201,13 +201,52 @@ impl Wifi {
         .filter(|s| !s.is_empty())
     }
 
+    /// Current connected Wi-Fi `(ssid, profile, signal_pct, rssi_dbm, rx_kbps, bss)`.
+    pub fn signal_info(&self) -> Option<(String, String, u8, i32, u32, DOT11_BSS_TYPE)> {
+        let (ssid, profile, quality, rx_kbps, bss) = self.query(wlan_intf_opcode_current_connection, |p| unsafe {
+            let a = &*p.cast::<WLAN_CONNECTION_ATTRIBUTES>();
+            let attr: &WLAN_ASSOCIATION_ATTRIBUTES = &a.wlanAssociationAttributes;
+            let len = a.strProfileName.iter().position(|c| *c == 0).unwrap_or(a.strProfileName.len());
+            let prof = String::from_utf16_lossy(&a.strProfileName[..len]);
+            (ssid_text(attr.dot11Ssid.uSSIDLength, &attr.dot11Ssid.ucSSID), prof, attr.wlanSignalQuality.min(100) as u8, attr.ulRxRate, attr.dot11BssType)
+        })?;
+        if ssid.is_empty() {
+            return None;
+        }
+        let rssi = self.query(wlan_intf_opcode_rssi, |p| unsafe { *p.cast::<i32>() })
+            .unwrap_or_else(|| (quality as i32 / 2) - 100);
+        Some((ssid, profile, quality, rssi, rx_kbps, bss))
+    }
+
+    /// Reconnects the currently active Wi-Fi profile cleanly.
+    pub fn reconnect_current(&self) -> Result<(), String> {
+        let (_, profile, _, _, _, bss) = self.signal_info().ok_or_else(|| k!("No active Wi-Fi connection").to_string())?;
+        if profile.is_empty() {
+            return Err(k!("No saved Wi-Fi profile").into());
+        }
+        self.disconnect();
+        std::thread::sleep(std::time::Duration::from_millis(350));
+        let mut wide: Vec<u16> = profile.encode_utf16().collect();
+        wide.push(0);
+        let params = WLAN_CONNECTION_PARAMETERS {
+            wlanConnectionMode: wlan_connection_mode_profile,
+            strProfile: PCWSTR(wide.as_ptr()),
+            pDot11Ssid: std::ptr::null_mut(),
+            pDesiredBssidList: std::ptr::null_mut(),
+            dot11BssType: bss,
+            dwFlags: 0,
+        };
+        match unsafe { WlanConnect(self.handle, &self.iface, &params, None) } {
+            0 => Ok(()),
+            _ => Err(k!("Windows didn't reconnect Wi-Fi").into()),
+        }
+    }
+
     /// One answer about the adapter, read by `read` before Windows' copy is freed.
     fn query<T>(&self, what: WLAN_INTF_OPCODE, read: impl FnOnce(*const core::ffi::c_void) -> T) -> Option<T> {
         let (mut size, mut data) = (0u32, std::ptr::null_mut());
         let r = unsafe { WlanQueryInterface(self.handle, &self.iface, what, None, &mut size, &mut data, None) };
-        if r != 0 || data.is_null() {
-            return None;
-        }
+        if r != 0 || data.is_null() { return None; }
         let out = read(data.cast_const());
         unsafe { WlanFreeMemory(data) };
         Some(out)

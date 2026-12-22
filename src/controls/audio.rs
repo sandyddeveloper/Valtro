@@ -123,18 +123,26 @@ impl Audio {
         read().unwrap_or_default()
     }
 
-    /// Mutes the default microphone and, when it is another device, the one
-    /// Windows gives calls: with a headset the two can differ, and muting
-    /// only the first lets the call still hear.
+    /// Mutes the default microphone, communications mic, and any active capture endpoints
+    /// so calls/browsers on a secondary headset mic mute/unmute reliably together.
     pub fn set_mic_mute(&self, on: bool) -> Result<()> {
         let mute = |d: &IMMDevice| unsafe { d.Activate::<IAudioEndpointVolume>(CLSCTX_ALL, None)?.SetMute(on, std::ptr::null()) };
         let main = unsafe { self.enumerator.GetDefaultAudioEndpoint(eCapture, eConsole)? };
         mute(&main)?;
         let calls = unsafe { self.enumerator.GetDefaultAudioEndpoint(eCapture, eCommunications) }.ok();
-        if let Some(calls) = calls.filter(|c| calls_mic_is_other(device_id(&main).as_deref(), device_id(c).as_deref())) {
-            // The default one is muted already and shown so: don't report it as failed.
-            if let Err(e) = mute(&calls) {
-                crate::log::debug(&format!("mute of the microphone for calls failed: {e}"));
+        if let Some(calls) = calls.filter(|c| calls_mic_is_other(device_id(&main).as_deref(), device_id(c).as_deref()))
+            && let Err(e) = mute(&calls)
+        {
+            crate::log::debug(&format!("mute of the microphone for calls failed: {e}"));
+        }
+        if let Ok(list) = unsafe { self.enumerator.EnumAudioEndpoints(eCapture, DEVICE_STATE_ACTIVE) }
+            && let Ok(n) = unsafe { list.GetCount() }
+        {
+            let main_id = device_id(&main);
+            for i in 0..n {
+                if let Ok(d) = unsafe { list.Item(i) } && device_id(&d) != main_id {
+                    let _ = mute(&d);
+                }
             }
         }
         Ok(())
@@ -147,25 +155,16 @@ impl Audio {
 
     /// Sets every session of the program `key` to `v` (0..=1).
     pub fn set_app_volume(&self, key: &str, v: f32) -> Result<()> {
-        for (s, vol) in self.sessions() {
-            if s.key.eq_ignore_ascii_case(key) {
-                unsafe {
-                    vol.SetMasterVolume(v.clamp(0.0, 1.0), std::ptr::null())?;
-                    if v > 0.0 && s.muted {
-                        vol.SetMute(false, std::ptr::null())?;
-                    }
-                }
-            }
+        for (s, vol) in self.sessions().into_iter().filter(|(s, _)| s.key.eq_ignore_ascii_case(key)) {
+            unsafe { vol.SetMasterVolume(v.clamp(0.0, 1.0), std::ptr::null())?; if v > 0.0 && s.muted { vol.SetMute(false, std::ptr::null())?; } }
         }
         Ok(())
     }
 
     /// Mutes or unmutes every session of the program `key`.
     pub fn set_app_mute(&self, key: &str, on: bool) -> Result<()> {
-        for (s, vol) in self.sessions() {
-            if s.key.eq_ignore_ascii_case(key) {
-                unsafe { vol.SetMute(on, std::ptr::null())? };
-            }
+        for (_, vol) in self.sessions().into_iter().filter(|(s, _)| s.key.eq_ignore_ascii_case(key)) {
+            unsafe { vol.SetMute(on, std::ptr::null())? };
         }
         Ok(())
     }

@@ -1,0 +1,118 @@
++5m	+5分
+20-20-20 Eye Break	20-20-20 アイブレイク
+20-20-20 break timer and hydration reminder controls	20-20-20休憩タイマーと水分補給リマインダー
+Active minutes between gentle water/stretch popups (0 = off)	水分補給・ストレッチ通知の間隔（使用時間・分、0=オフ）
+Add [dev].repos = ["owner/repo"] in config	設定に [dev].repos = ["owner/repo"] を追加
+Alt+S	Alt+S
+At 100%	100%で
+At 80%	80%で
+At 80% & 100%	80%と100%
+Base64 copied	Base64をコピーしました
+Battery charge alert	バッテリー充電アラート
+Battery reached {}%	バッテリーが {}% に達しました
+Bluetooth & Peripherals	Bluetoothと周辺機器
+Bluetooth Grid	Bluetoothグリッド
+Bluetooth batteries location	Bluetoothバッテリー表示位置
+Both	両方
+Break length	休憩時間
+Break now	今すぐ休憩
+Centered radial wheel with hover zoom icons	ホバーズーム付きの中央ラジアルホイール
+Centered radial wheel, widget locations, pill chips, charge and eye alerts	ラジアルホイール、ウィジェット配置、ピル表示、充電・目の休憩通知
+Check	確認
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	More (•••) でウィジェットホイールか上部ドロワーを開くか選択
+Click outside wheel closes	ホイール外のクリックで閉じる
+Close the widget wheel when clicking outside the wheel and its modals	ホイールやモーダルの外側をクリックしたときにウィジェットホイールを閉じます
+Connected Bluetooth peripherals and battery levels	接続済みBluetooth機器とバッテリー残量
+Connected · No battery sensor	接続済み・バッテリー情報なし
+Copied {}	{} をコピーしました
+Ctrl+Shift+B	Ctrl+Shift+B
+DNS cache flushed	DNSキャッシュをクリアしました
+DNS flush failed	DNSクリアに失敗しました
+Defer micro-breaks while fullscreen gaming, watching video or on calls	フルスクリーンゲーム・動画・通話中は休憩を延期
+Dev Hub	Devハブ
+Dev Hub location	Devハブの表示位置
+Dev Toolbox & CI	開発ツールとCI
+Done	完了
+Download watch on pill	ピルにダウンロード状況を表示
+Drop	キャンセル
+Enable Eye Care in Settings → Sidebar & Live	設定 → サイドバーとライブ でアイケアを有効化
+Enable widgets in Settings → Sidebar & Live	設定 → サイドバーとライブ でウィジェットを有効化
+Eye Care	アイケア
+Eye Care (20-20-20)	アイケア (20-20-20)
+Eye Care (20-20-20) & breaks	アイケア (20-20-20) と休憩
+Eye Care status location	アイケア表示位置
+Eye Care timer on pill	ピルにアイケアタイマーを表示
+Eyedropper	スポイト
+Flush DNS	DNSクリア
+Formatted JSON copied	整形済みJSONをコピーしました
+GitHub CI	GitHub CI
+GitHub CI badge on pill	ピルにGitHub CIバッジを表示
+Hover + Click	ホバー + クリック
+Hover edge	画面端にカーソル
+Hover only	ホバーのみ
+Hydration & Stretch	水分補給とストレッチ
+Hydration & stretch reminder	水分補給・ストレッチのリマインダー
+Join	接続
+Keep your pinned scratchpad line visible on the closed top pill	閉じたピルにピン留めメモを表示
+Key or tray	キーまたはトレイ
+Kill	強制終了
+Listening Ports	リッスン中のポート
+Live currency, stock, crypto and scoreboard watch	為替・株価・仮想通貨・試合スコアをリアルタイム表示
+Loading quotes…	レート読込中…
+Local IP	ローカルIP
+Localhost ports, developer tools and GitHub CI status	ローカルポート、開発ツール、GitHub CI状態
+Look 20 ft away for {} seconds	20フィート先を {} 秒見つめてください
+Look 20 ft away · {}s left	遠くを見つめてください · 残り{}秒
+Look-away interval	休憩間隔
+Markets	マーケット
+Markets & Sports	マーケットとスポーツ
+Markets & Sports location	マーケット・スポーツ表示位置
+Markets ticker on pill	ピルにマーケットティッカー
+Minutes of active PC use between eye breaks	休憩までのPC稼働時間（分）
+More in pill opens	ピルの「その他」で開く先
+Network & IP	ネットワークとIP
+Network & IP location	ネットワークとIP表示位置
+Network Speed	ネットワーク速度
+Next break in {}m · Water {}m	次の休憩まで{}分 · 水分{}分
+No active Wi-Fi connection	アクティブなWi-Fi接続がありません
+No listening ports	リッスン中のポートはありません
+No saved Wi-Fi profile	保存済みWi-Fiプロファイルなし
+Open connected widget modals on hover, click, or both	接続ウィジェットをホバー・クリック・両方のどれで開くか
+Open wheel on	ホイールの開き方
+Opens or closes the centered widget wheel from any app	どのアプリからでも中央のウィジェットホイールを開閉
+Pause in games, video & calls	ゲーム・動画・通話中に一時停止
+Paused while in fullscreen / call	フルスクリーン/通話中のため停止中
+Paused · Turn on in Settings → Sidebar & Live	停止中 · 設定 → サイドバーとライブ で有効化
+Pin a compact FX, crypto, stock or score chip on the closed top pill	為替・株・仮想通貨・スコアを閉じたピルに表示
+Pinned note on pill	ピルに固定メモを表示
+Popup and chime when plugged in and reaching 80% or 100%	充電中に80%または100%に達したら通知
+Press Refresh or add tickers in [markets]	更新を押すか [markets] に銘柄を追加
+Public IP	グローバルIP
+Reconnecting…	再接続中…
+Refresh	更新
+Reset	リセット
+Rest the cursor on a screen edge, or press your shortcut / tray action	画面端にカーソルを置くか、ショートカット/トレイで開く
+Seconds for each look-away break countdown	1回の休憩カウントダウン秒数
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	FPS・温度・ファン制御をトップアイランドやホイールに表示
+Show active workflow runs on the closed top pill	閉じたピルに実行中のワークフローを表示
+Show live MB/s progress on the closed top pill while downloading	ダウンロード中にピルへライブ速度(MB/s)を表示
+Show subtle countdown ring on the closed pill before a break	休憩前に閉じたピルへ控えめなリングを表示
+Sidebar & Live	サイドバーとライブ
+Silently tracks active PC time for gentle look-away breaks	稼働時間を静かに記録して優しい休憩をお知らせ
+Sip some water and roll your shoulders	水を一口飲んで肩を回しましょう
+Standby · Auto on input	待機 · 入力で自動解析
+Stopped PID {}	PID {} を停止
+Sure?	確認?
+Switched audio output	音声出力を切り替えました
+System Vitals location	システム詳細の表示位置
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	速度グラフ、Ping、Wi-Fi dBm、ローカル/グローバルIP
+Toggle sidebar	サイドバー切替
+Top Island	トップアイランド
+Topbar drawer	上部ドロワー
+Unplug charger to protect battery health	バッテリー保護のため充電器を抜いてください
+Wheel key	ホイールキー
+Wheel node interaction	ホイール操作モード
+Wi-Fi is not available	Wi-Fiは利用できません
+Wi-Fi reconnected	Wi-Fiに再接続しました
+Widget wheel	ウィジェットホイール
+Windows didn't reconnect Wi-Fi	WindowsがWi-Fiに再接続できませんでした

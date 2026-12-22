@@ -6,14 +6,13 @@ use std::sync::Once;
 
 use windows::Foundation::Numerics::Vector2;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
-use windows::Win32::Graphics::Dwm::{DWMWA_USE_HOSTBACKDROPBRUSH, DwmSetWindowAttribute};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, HTTRANSPARENT, HWND_TOPMOST, RegisterClassExW, SWP_NOACTIVATE, SWP_SHOWWINDOW,
     SetWindowPos, WM_NCHITTEST, WNDCLASSEXW, WS_EX_NOACTIVATE, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
     WS_EX_TRANSPARENT, WS_POPUP,
 };
-use windows::core::{BOOL, PCWSTR, Result, w};
+use windows::core::{PCWSTR, Result, w};
 
 use super::flyout::pop_origin;
 use super::geometry::{self, Side};
@@ -146,10 +145,7 @@ impl TipWindow {
             CreateWindowExW(ex, CLASS, w!("Valtro tip"), WS_POPUP, 0, 0, max_w, h, None, None, Some(GetModuleHandleW(None)?.into()), None)?
         };
         let built = (|| {
-            let on = BOOL(1);
-            unsafe {
-                let _ = DwmSetWindowAttribute(hwnd, DWMWA_USE_HOSTBACKDROPBRUSH, (&on as *const BOOL).cast(), size_of::<BOOL>() as u32);
-            }
+            crate::render::enable_host_backdrop(hwnd);
             let mut visual = IslandVisual::new(dev, hwnd)?;
             visual.set_pace(super::pace());
             visual.set_theme(theme)?;

@@ -16,7 +16,6 @@ use crate::layout::RectF;
 use crate::ui::painter::Painter;
 use crate::widgets::sky::Sky;
 
-pub const SNOW_CAP: Rgba = Rgba(0xF5, 0xFA, 0xFF, 0xF8);
 const WEATHER_STALE: Duration = Duration::from_secs(20 * 60);
 
 static LIVE_WEATHER: Mutex<Option<(AmbientEffect, Instant)>> = Mutex::new(None);

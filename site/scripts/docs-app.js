@@ -148,7 +148,7 @@
   }
 
   function buildAiPrompt(sec) {
-    return `You are helping a user with Valtro (Windows 11 Dynamic Island, Smart Glass Dock & Phone Companion).\nSource: ${location.href}\n\nRead this documentation section and answer questions or help configure it:\n\n${toMarkdown(sec)}`;
+    return `You are helping a user with Valtro (Windows 10 & 11 Dynamic Island, Radial Widget Wheel, Smart Glass Dock & Phone Companion).\nSource: ${location.href}\n\nRead this documentation section and answer questions or help configure it:\n\n${toMarkdown(sec)}`;
   }
 
   document.getElementById("btnCopyMd").onclick = async () => {

@@ -10,8 +10,8 @@ use crate::taskbar;
 
 use super::App;
 use super::constants::{
-    TIMER_ACCENT, TIMER_AREA, TIMER_CLIP, TIMER_COLLAPSE, TIMER_DAILY, TIMER_IDLE, TIMER_KEYS, TIMER_LYRIC, TIMER_POLL, TIMER_POPUP, TIMER_PREVIEW,
-    TIMER_RECHECK, TIMER_SETTLE, TIMER_SHOT, TIMER_SNOW, TIMER_TICK,
+    TIMER_ACCENT, TIMER_AREA, TIMER_CLIP, TIMER_COLLAPSE, TIMER_DAILY, TIMER_EYECARE, TIMER_IDLE, TIMER_KEYS, TIMER_LYRIC, TIMER_POLL, TIMER_POPUP, TIMER_PREVIEW,
+    TIMER_RECHECK, TIMER_SETTLE, TIMER_SHOT, TIMER_SNOW, TIMER_SUITE, TIMER_TICK,
 };
 use super::presence_loop::held_open;
 
@@ -58,6 +58,14 @@ impl App {
                 self.route_to_panels(&AppEvent::DailyWallpaper);
                 Some(LRESULT(0))
             }
+            TIMER_EYECARE => {
+                self.on_eyecare_timer();
+                Some(LRESULT(0))
+            }
+            TIMER_SUITE => {
+                self.on_suite_timer();
+                Some(LRESULT(0))
+            }
             TIMER_CLIP => {
                 unsafe { let _ = KillTimer(Some(self.hwnd()), TIMER_CLIP); }
                 self.route_to_panels(&AppEvent::ClipboardChanged);
@@ -85,7 +93,7 @@ impl App {
                     && self.scroll_ctl.bar_drag.is_none()
                     && !self.cursor_inside()
                     && !held_open(self.held_until, Self::now_ms())
-                    && !self.panels[self.active].holds_open()
+                    && !self.active_panel().holds_open()
                 {
                     self.collapse();
                 }

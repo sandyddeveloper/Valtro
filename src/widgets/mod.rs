@@ -2,6 +2,8 @@
 
 pub mod drives;
 mod drives_card;
+pub mod eyecare;
+pub mod eyecare_panel;
 pub mod focus;
 mod locate;
 pub mod panel;

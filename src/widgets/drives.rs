@@ -31,11 +31,6 @@ impl Drive {
         let used = total.saturating_sub(free);
         Self { letter, free: size_text(free), value: used as f32 / total.max(1) as f32 }
     }
-
-    /// What File Explorer opens to show this drive.
-    pub fn explorer_root(&self) -> String {
-        root(self.letter)
-    }
 }
 
 /// Encapsulates fixed-drive enumeration and tile cell geometry.

@@ -10,7 +10,6 @@ use super::bt_bridge::{BtPhoneStatus, open_local_file, status_for};
 use super::protocol::{BrowseScope, CallActionCmd, CallPhase, DeviceCmd, MobileCall, MobileNotif, PhoneCaps, RemoteEntry, WireMsg};
 use super::store::{PairSession, PairedDevice};
 use super::{PhoneNews, TransferView, begin_pairing, connected_device, send_files, set_cached_entries};
-use crate::clipboard::watch::{self, Payload};
 use crate::config::{Rgba, data_dir};
 use crate::events::AppEvent;
 use crate::i18n::{tr, trf};
@@ -127,10 +126,6 @@ impl PhonePanel {
                         hfp_ready: self.bt.connected && self.bt.hfp_audio,
                     });
                 }
-            }
-            WireMsg::ClipboardPush { text } if ctx.cfg.phone.clipboard_sync && !text.is_empty() => {
-                let _ = watch::write(ctx.hwnd, Payload::Text(text));
-                self.status = Some(tr("Clipboard updated from phone").into());
             }
             WireMsg::BrowseResp { scope, folder_id, path_label, entries } => {
                 self.scope = *scope;

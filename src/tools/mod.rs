@@ -15,6 +15,7 @@ pub mod pdf;
 pub mod picker;
 #[cfg(test)]
 mod picker_tests;
+pub mod transfers;
 
 use capture::{Saved, Thumb};
 

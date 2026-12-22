@@ -74,7 +74,7 @@ impl App {
         let hwnd = self.tx.hwnd();
         let before = self.panels.iter().find_map(|p| p.live()).map(|l| l.color);
         let mut changed = false;
-        for p in self.panels.iter_mut() {
+        for p in self.panels.iter_mut().chain(self.suite.more_panels.iter_mut()) {
             let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
             changed |= p.on_event(e, &mut ctx);
         }
@@ -86,7 +86,7 @@ impl App {
             self.update_bars();
         }
         self.refresh_rest();
-        let popups: Vec<PopupKind> = self.panels.iter_mut().flat_map(|p| p.take_popups()).collect();
+        let popups: Vec<PopupKind> = self.panels.iter_mut().chain(self.suite.more_panels.iter_mut()).flat_map(|p| p.take_popups()).collect();
         for k in popups {
             self.push_popup(k);
         }
@@ -123,30 +123,29 @@ impl App {
     pub(super) fn collapse(&mut self) {
         self.collapse_pending = false;
         self.held_until = None;
-        if self.size != SizeClass::Expanded {
-            return;
-        }
+        if self.size != SizeClass::Expanded { return; }
         self.dwell.block_until_leave();
         self.end_tab_drag();
         self.ptr.reset_on_collapse();
         self.scroll_ctl.reset_on_collapse();
         unsafe {
-            if GetCapture() == self.hwnd() {
-                let _ = ReleaseCapture();
-            }
+            if GetCapture() == self.hwnd() { let _ = ReleaseCapture(); }
             let _ = KillTimer(Some(self.hwnd()), TIMER_TICK);
         }
         let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
         self.with_active(|p, ctx| p.on_close(ctx));
-        if let Err(e) = self.place(self.rest_size(), true) {
-            log::debug(&format!("collapse failed: {e}"));
-        }
+        self.suite.more_open = false;
+        if let Err(e) = self.place(self.rest_size(), true) { log::debug(&format!("collapse failed: {e}")); }
     }
 
     pub(super) fn with_active<R>(&mut self, f: impl FnOnce(&mut dyn Panel, &mut Ctx) -> R) -> R {
         let hwnd = self.tx.hwnd();
         let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
-        f(self.panels[self.active].as_mut(), &mut ctx)
+        if self.suite.more_open && !self.suite.more_panels.is_empty() {
+            f(self.suite.more_panels[self.suite.more_active].as_mut(), &mut ctx)
+        } else {
+            f(self.panels[self.active].as_mut(), &mut ctx)
+        }
     }
 
     pub(super) fn open_controls(&mut self) {
@@ -154,44 +153,35 @@ impl App {
         let can = tab.is_some() && allows_island_action(self.paused, self.presence);
         let open = self.size == SizeClass::Expanded;
         match (controls_action(can), tab) {
-            (ControlsAction::Notch, Some(idx)) if open && self.active == idx => self.collapse(),
+            (ControlsAction::Notch, Some(idx)) if open && !self.showing_more_top() && self.active == idx => self.collapse(),
             (ControlsAction::Notch, Some(_)) if open => self.select_tab(PanelId::Controls),
             (ControlsAction::Notch, Some(idx)) => {
-                self.active = idx;
+                (self.suite.more_open, self.active) = (false, idx);
                 self.expand();
-                if self.size == SizeClass::Expanded {
-                    self.held_until = Some(unsafe { GetTickCount64() } + DOCK_HOLD_MS);
-                }
+                if self.size == SizeClass::Expanded { self.held_until = Some(unsafe { GetTickCount64() } + DOCK_HOLD_MS); }
             }
             _ => crate::controls::system::send_keys(&[VK_LWIN.0, u16::from(b'A')]),
         }
     }
 
     fn pick_first_tab(&mut self) {
-        let at = |id| self.panels.iter().position(|p| p.id() == id);
-        let playing = self.panels.iter().any(|p| p.live().is_some());
+        let (at, playing) = (|id| self.panels.iter().position(|p| p.id() == id), self.panels.iter().any(|p| p.live().is_some()));
         (self.active, self.stood_in) = first_tab(self.active, at(PanelId::Music), at(PanelId::Calendar), playing, self.stood_in);
     }
 
     pub(super) fn turn_tabs(&mut self, delta: i32) {
-        let step = self.ptr.tab_wheel.turn(delta);
-        let to = step_tab(self.active, self.panels.len(), step);
-        if to != self.active {
-            self.select_tab(self.panels[to].id());
-        }
+        let to = step_tab(self.active, self.panels.len(), self.ptr.tab_wheel.turn(delta));
+        if to != self.active { self.select_tab(self.panels[to].id()); }
     }
 
     pub(super) fn select_tab(&mut self, id: PanelId) {
         self.stood_in = false;
         let Some(idx) = self.panels.iter().position(|p| p.id() == id) else { return };
-        if idx == self.active {
-            return;
-        }
+        if idx == self.active && !self.showing_more_top() { return; }
         self.with_active(|p, ctx| p.on_close(ctx));
+        self.suite.more_open = false;
         self.scroll_ctl.reset_on_tab_change();
-        if !matches!(self.ptr.tab_drag, Some((_, _, true))) {
-            self.ptr.tab_slide.start(self.active, idx, Self::now_ms());
-        }
+        if !matches!(self.ptr.tab_drag, Some((_, _, true))) { self.ptr.tab_slide.start(self.active, idx, Self::now_ms()); }
         self.active = idx;
         self.with_active(|p, ctx| p.on_open(ctx));
         self.redraw();

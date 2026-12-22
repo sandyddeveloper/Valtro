@@ -90,11 +90,6 @@ pub struct Picture {
 pub struct WallpaperSourceClient;
 
 impl WallpaperSourceClient {
-    /// Fetches day-indexed pictures for `section` sized to at least `size`.
-    pub fn fetch(net: &Net, section: Section, day: i64, size: (u32, u32)) -> windows::core::Result<Vec<Picture>> {
-        Self::fetch_for(net, section, "", crate::config::WallpaperQuality::Best8K, day, size)
-    }
-
     /// Fetches pictures for `section`, using custom keyword + 8K->4K tiers for `Section::Keyword`.
     pub fn fetch_for(
         net: &Net,
@@ -248,10 +243,6 @@ pub(crate) fn wallhaven_search(kind: &str, query: &str, page: i64, size: (u32, u
 pub(super) fn wallhaven_query(kind: &str, query: &str, page: i64, (w, h): (u32, u32), shape: &str) -> String {
     let q = url_encode(query);
     format!("{WALLHAVEN}?q={q}&categories={kind}&purity=100&sorting=favorites&atleast={w}x{h}&ratios={shape}&page={page}")
-}
-
-pub fn fetch(net: &Net, section: Section, day: i64, size: (u32, u32)) -> windows::core::Result<Vec<Picture>> {
-    WallpaperSourceClient::fetch(net, section, day, size)
 }
 
 pub fn fetch_for(

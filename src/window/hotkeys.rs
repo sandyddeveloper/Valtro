@@ -15,9 +15,10 @@ pub enum Job {
     Search = 1,
     Screenshot = 2,
     ToggleIsland = 3,
+    ToggleSidebar = 4,
 }
 
-pub const JOBS: [Job; 3] = [Job::Search, Job::Screenshot, Job::ToggleIsland];
+pub const JOBS: [Job; 4] = [Job::Search, Job::Screenshot, Job::ToggleIsland, Job::ToggleSidebar];
 
 impl Job {
     /// Resolves a Windows hotkey ID back to its `Job`.
@@ -115,11 +116,6 @@ impl<'de> Deserialize<'de> for Hotkey {
 pub struct Hotkeys([Hotkey; JOBS.len()]);
 
 impl Hotkeys {
-    /// Creates an empty hotkey registry.
-    pub fn new() -> Self {
-        Self::default()
-    }
-
     /// Registers `key` for `job`, replacing any previous registration.
     pub fn set(&mut self, hwnd: HWND, job: Job, key: Hotkey) -> bool {
         let slot = &mut self.0[job as usize - 1];

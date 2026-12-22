@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	אפשר לחבר מכשירי Android ו-iPhone באותו Wi-Fi
-Allow paired phones to update your Windows clipboard over LAN	אפשר לטלפונים מחוברים לעדכן את הלוח של Windows
 Already linked — generate a fresh QR to pair another phone	כבר מחובר — צור QR חדש לחיבור טלפון נוסף
 Android & iOS over same Wi-Fi and Bluetooth	Android ו-iOS על אותו Wi-Fi ו-Bluetooth
 Answer	ענה
@@ -9,8 +8,6 @@ Bluetooth settings	הגדרות Bluetooth
 Bluetooth voice ready	שמע Bluetooth מוכן
 Call active on phone	שיחה פעילה בטלפון
 Call alerts in island	התראות שיחה באי
-Clipboard sync	סנכרון לוח
-Clipboard updated from phone	הלוח עודכן מהטלפון
 Connect on same Wi-Fi	חבר באותו Wi-Fi
 Connected to {}	מחובר אל {}
 Connected: {} ({})	מחובר: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	הגדרות Bluetooth של Windows
 Update failed	העדכון נכשל
 Release {} matches this app already.	גרסה {} כבר תואמת ליישום זה.
 Release {} still reports version {}.	גרסה {} עדיין מדווחת על גרסה {}.
+1% low	1% נמוך
+Avg	ממוצע
+Closed-pill FPS & Heat HUD	תצוגת FPS וחום על הגלולה הסגורה
+Cool down	קרר
+Cooldown target	טמפרטורת יעד לקירור
+Cooling active	קירור פעיל
+Cooling to {}°C…	מקרר ל-{}°C…
+Enable Power Cooldown	הפעל קירור צריכת חשמל
+FPS	FPS
+Fan & Cooldown	מאוורר וקירור
+Manual control not exposed by model	שליטה ידנית אינה זמינה בדגם זה
+Manual {}%	ידני {}%
+N/A	לא זמין
+No RAM sensor	אין חיישן זיכרון
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	במחשבים ניידים ללא בקרת מאוורר OEM, השתמש בקירור פעיל של Windows והגבלת מעבד
+Power Cooldown	קירור חשמל
+Power Cooldown fallback	קירור חשמל חלופי
+RAM heat	חום RAM
+Resolve sensors	אבחן חיישנים
+Sampling display frames…	מודד קצב פריימים…
+Show compact FPS and temperature readout on the closed island pill	הצג נתוני FPS וטמפרטורה מקוצרים על הגלולה הסגורה
+Stop Cooldown automatically once system temperature cools below this target	עצור קירור אוטומטית כשהטמפרטורה יורדת מתחת ליעד זה
+System Vitals	מדדי מערכת
+System heat	חום מערכת
+Thermal throttling active!	האטה תרמית פעילה!
+Thermal zone	אזור תרמי
+Your laptop model ({}) doesn't have fan features — not applicable.	לדגם המחשב ({}) אין תכונות מאוורר — לא רלוונטי.

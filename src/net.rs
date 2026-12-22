@@ -1,5 +1,6 @@
 //! Privacy-preserving WinRT HTTP client with bounded streaming and zero caching.
 
+use windows::Foundation::Collections::IMap;
 use windows::Foundation::Uri;
 use windows::Storage::Streams::{DataReader, InputStreamOptions};
 use windows::Web::Http::Filters::{
@@ -7,7 +8,7 @@ use windows::Web::Http::Filters::{
 };
 use windows::Web::Http::{HttpClient, HttpCompletionOption, HttpMethod, HttpRequestMessage, HttpResponseMessage};
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
-use windows::core::{HSTRING, Result};
+use windows::core::{HSTRING, Interface, Result};
 
 use crate::log;
 
@@ -67,6 +68,34 @@ impl Net {
     /// Fetches and parses a JSON payload from `url`.
     pub fn json(&self, url: &str) -> Result<Option<serde_json::Value>> {
         self.json_with_accept(url, None)
+    }
+
+    /// Fetches JSON with optional `If-None-Match` ETag and Bearer token, returning `(status, new_etag, json)`.
+    pub fn json_conditional(&self, url: &str, etag: Option<&str>, bearer: Option<&str>) -> Result<(u16, Option<String>, Option<serde_json::Value>)> {
+        let uri = Uri::CreateUri(&HSTRING::from(url))?;
+        let req = HttpRequestMessage::Create(&HttpMethod::Get()?, &uri)?;
+        let hdrs = req.Headers()?;
+        let _ = hdrs.Accept()?.TryParseAdd(&HSTRING::from("application/vnd.github+json"));
+        if let Some(et) = etag.filter(|s| !s.is_empty()) {
+            let _ = hdrs.TryAppendWithoutValidation(&HSTRING::from("If-None-Match"), &HSTRING::from(et));
+        }
+        if let Some(tok) = bearer.filter(|s| !s.is_empty()) {
+            let _ = hdrs.TryAppendWithoutValidation(&HSTRING::from("Authorization"), &HSTRING::from(format!("Bearer {tok}")));
+        }
+        let resp = self.client.SendRequestAsync(&req)?.join()?;
+        let code = resp.StatusCode()?.0 as u16;
+        let next_tag = resp
+            .Headers()?
+            .cast::<IMap<HSTRING, HSTRING>>()
+            .ok()
+            .and_then(|m| m.Lookup(&HSTRING::from("ETag")).ok())
+            .map(|s| s.to_string_lossy())
+            .filter(|s| !s.is_empty());
+        if !(200..300).contains(&code) {
+            return Ok((code, next_tag, None));
+        }
+        let body = resp.Content()?.ReadAsStringAsync()?.join()?;
+        Ok((code, next_tag, serde_json::from_str(&body.to_string_lossy()).ok()))
     }
 
     /// Fetches and parses a JSON payload with an optional `Accept` media type.

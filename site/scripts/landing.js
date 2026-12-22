@@ -1,10 +1,17 @@
 (function () {
   const modes = {
     island: {
-      island: '<span><span class="stage-dot"></span>Now Playing · Midnight Synth</span><span>23:00 · 84%</span>',
+      island: '<span><span class="stage-dot"></span>Now Playing · Midnight Synth</span><span>11:00 PM · 84%</span>',
       title: 'Dynamic Island Hub',
-      desc: 'Live music & lyrics, Calendar reminders, Clipboard history, CPU/Memory, and File Converter — one hover away at the top of your screen.',
+      desc: 'Auto-resizing live pill with music & lyrics, Camera/Mic privacy dot, Focus ring, AI quick-prompt bar, 8K daily wallpaper, and File Shelf — one hover away.',
       dock: '<span class="dock-pill"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Start</span><span class="dock-pill"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</span><span class="dock-pill"><svg class="ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Files</span><span class="dock-pill"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>Edge</span><span>|</span><span>100%</span>',
+      rightShow: false
+    },
+    wheel: {
+      island: '<span><span class="stage-dot"></span>Radial Widget Wheel · Lens Active</span><span>66 FPS · 65°C</span>',
+      title: 'Centered Half-Circle Widget Wheel',
+      desc: 'Hover screen edge or press your shortcut to open connected telemetry modals (FPS/Thermals, Network/Ping, Gold/Silver/Sensex/Nifty, Bluetooth Grid, Eye Care, Dev Ports) with paper-fold merge back into the Pill.',
+      dock: '<span class="dock-pill">Vitals</span><span class="dock-pill">Network</span><span class="dock-pill">Markets</span><span class="dock-pill">Bluetooth</span><span class="dock-pill">Eye Care</span><span class="dock-pill">Dev Ports</span>',
       rightShow: false
     },
     autohide: {

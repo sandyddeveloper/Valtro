@@ -22,6 +22,9 @@ use super::constants::{ACCENT_WAIT_MS, AREA_AGAIN_MS, CLIP_SETTLE_MS, SHOT_WAIT_
 impl App {
     pub fn on_event(&mut self, e: AppEvent) {
         taskbar::on_event(&e);
+        if self.handle_suite_event(&e) {
+            return;
+        }
         match &e {
             AppEvent::Privacy(snap) => self.privacy = snap.clone(),
             AppEvent::MicMuted(m) => self.privacy.mic_muted = *m,
@@ -73,7 +76,6 @@ impl App {
                 self.on_identity(how);
                 self.route_to_panels(&e);
             }
-            AppEvent::ShowRequested => self.set_paused(false),
             AppEvent::ConfigError(e) => {
                 log::debug(&format!("config.toml: {e}"));
                 self.push_popup(PopupKind::Error(e.to_string()));
@@ -119,7 +121,7 @@ impl App {
             }
             AppEvent::Media(_) | AppEvent::Lyrics { .. } | AppEvent::TimerEnded(_) | AppEvent::ReminderDue
             | AppEvent::SnoozeReminder { .. } | AppEvent::CalendarsChanged | AppEvent::EventSoon { .. } | AppEvent::DailyWallpaper | AppEvent::Search(_)
-            | AppEvent::TaskSample(_) | AppEvent::ClipboardChanged | AppEvent::Notifications(_) | AppEvent::NotificationAccess(_) | AppEvent::Controls(_) => {
+            | AppEvent::TaskSample(_) | AppEvent::VitalsSample(_) | AppEvent::ClipboardChanged | AppEvent::Notifications(_) | AppEvent::NotificationAccess(_) | AppEvent::Controls(_) => {
                 self.route_to_panels(&e);
             }
             AppEvent::Phone(ref news) => {
@@ -133,7 +135,10 @@ impl App {
                 self.redraw();
             }
             AppEvent::Volume { .. } | AppEvent::CapsLock(_) | AppEvent::Brightness(_)
-            | AppEvent::BluetoothConnected { .. } | AppEvent::BluetoothDisconnected { .. } | AppEvent::WifiChanged { .. } | AppEvent::TrayChanged => {}
+            | AppEvent::BluetoothConnected { .. } | AppEvent::BluetoothDisconnected { .. } | AppEvent::WifiChanged { .. } | AppEvent::TrayChanged
+            | AppEvent::DownloadHud(_) | AppEvent::NetPing(_) | AppEvent::PublicIp(_) | AppEvent::NetNotice(_)
+            | AppEvent::Markets(_) | AppEvent::BtGrid(_) | AppEvent::BtGridNotice(_) | AppEvent::DevPorts(_)
+            | AppEvent::GitHubCi(_) | AppEvent::PickedColor(..) | AppEvent::EyeView(_) | AppEvent::EyeAction(_) | AppEvent::SidebarMerged => {}
         }
     }
 
@@ -189,6 +194,7 @@ impl App {
                     Some(Job::Search) if self.picker.is_none() => self.toggle_search(),
                     Some(Job::Screenshot) => self.take_shot(false),
                     Some(Job::ToggleIsland) if self.picker.is_none() => self.toggle_island(),
+                    Some(Job::ToggleSidebar) if self.picker.is_none() => crate::sidebar::toggle(),
                     _ => {}
                 }
                 Some(LRESULT(0))
@@ -200,7 +206,9 @@ impl App {
                 None
             }
             WM_POWERBROADCAST => {
-                if let Some(b) = sources::brightness_from_broadcast(wparam, lparam) {
+                if wparam.0 == 10 {
+                    self.check_charge_alert();
+                } else if let Some(b) = sources::brightness_from_broadcast(wparam, lparam) {
                     if self.sources.brightness_primed {
                         self.on_event(AppEvent::Brightness(b));
                     }

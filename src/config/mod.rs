@@ -4,9 +4,11 @@ pub mod accent;
 pub mod bar_style;
 pub mod phone;
 pub mod sections;
+pub mod suite;
 pub mod taskbar;
 pub mod theme;
 pub mod types;
+pub mod vitals;
 pub mod watch;
 
 #[cfg(test)]
@@ -26,6 +28,10 @@ pub use sections::{
     WallpaperQuality, WallpapersCfg, WidgetsCfg, with_panel,
 };
 pub use phone::PhoneCfg;
+pub use suite::{ChargeAlert, DevCfg, EyeCareCfg, MarketsCfg, MoreTarget, SidebarCfg, WidgetPlace};
+#[cfg(test)]
+pub use suite::WheelTrigger;
+pub use vitals::VitalsCfg;
 pub use bar_style::{AppsLayout, BarStyle, BarStyleSpec};
 pub use taskbar::{
     BarApps, BarEdge, BarHide, BarMonitors, BarShape, BarSpeed, BarWidth, BatteryOpens,
@@ -60,11 +66,16 @@ pub struct Config {
     pub taskbar: TaskbarCfg,
     pub phone: PhoneCfg,
     pub widgets: WidgetsCfg,
+    pub vitals: VitalsCfg,
     pub wallpapers: WallpapersCfg,
     pub search: SearchCfg,
     pub preview: PreviewCfg,
     pub screenshots: ScreenshotsCfg,
     pub ai: AiCfg,
+    pub sidebar: SidebarCfg,
+    pub eyecare: EyeCareCfg,
+    pub markets: MarketsCfg,
+    pub dev: DevCfg,
 }
 
 impl Default for Config {
@@ -86,11 +97,16 @@ impl Default for Config {
             taskbar: TaskbarCfg::default(),
             phone: PhoneCfg::default(),
             widgets: WidgetsCfg::default(),
+            vitals: VitalsCfg::default(),
             wallpapers: WallpapersCfg::default(),
             search: SearchCfg::default(),
             preview: PreviewCfg::default(),
             screenshots: ScreenshotsCfg::default(),
             ai: AiCfg::default(),
+            sidebar: SidebarCfg::default(),
+            eyecare: EyeCareCfg::default(),
+            markets: MarketsCfg::default(),
+            dev: DevCfg::default(),
         };
         cfg.add_builtin_themes();
         cfg
@@ -187,10 +203,6 @@ pub struct ConfigHolder {
 }
 
 impl ConfigHolder {
-    pub fn new(current: Config) -> Self {
-        Self { current }
-    }
-
     /// Parses `text` and replaces `current` only if parsing succeeds.
     pub fn reload(&mut self, text: &str) -> Result<(), ConfigError> {
         self.current = parse(text)?;

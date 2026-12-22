@@ -76,7 +76,7 @@ pub fn tab_as(name: &str, id: PanelId, f: impl FnOnce(&mut Painter, RectF, &mut 
     clear(name, w as u32, 260, |p| {
         let mut hits = Vec::new();
         let full = RectF { x: 0.0, y: 0.0, w, h: 260.0 };
-        let area = crate::ui::tabs::draw_tabs(p, full, &order, id, None, &mut hits);
+        let area = crate::ui::tabs::draw_tabs(p, full, &order, id, None, None, &mut hits);
         f(p, area, &mut hits);
     });
 }

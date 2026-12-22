@@ -7,6 +7,8 @@ use crate::panels::PanelId;
 #[derive(Clone, Debug, PartialEq)]
 pub enum Action {
     SelectTab(PanelId),
+    ToggleMore,
+    SelectMore(PanelId),
     Update,
     Music(crate::music::MusicAction),
     SeekPreview(f32),
@@ -19,6 +21,14 @@ pub enum Action {
     Todo(crate::todo::panel::TodoAction),
     Note(crate::notes::panel::NoteAction),
     Widget(crate::widgets::panel::WidgetAction),
+    Vitals(crate::vitals::actions::VitalsAction),
+    Net(crate::network::panel::NetAction),
+    Markets(crate::network::markets_panel::MarketAction),
+    Dev(crate::dev::panel::DevAction),
+    BtGrid(crate::controls::bt_panel::BtGridAction),
+    Eye(crate::widgets::eyecare::EyeAction),
+    DownloadOpen(String),
+    DownloadDismiss,
     Wall(crate::wallpaper::panel::WallAction),
     Search(crate::search::panel::SearchAction),
     Tool(crate::tools::panel::ToolAction),
@@ -45,9 +55,11 @@ pub struct HitRegion {
 /// Maps a drag fraction `f` (`0..=1`) along a slider/seek region to its live or final action.
 pub fn drag_action(base: &Action, f: f32, done: bool) -> Action {
     use crate::controls::panel::CtlAction;
+    use crate::vitals::actions::VitalsAction;
     match base {
         Action::VolumeBar => Action::SetVolume(f),
         Action::Ctl(CtlAction::Slider(s)) => Action::Ctl(CtlAction::Slide(*s, f, done)),
+        Action::Vitals(VitalsAction::FanSlider) => Action::Vitals(VitalsAction::SlideFan(f, done)),
         _ if done => Action::Music(crate::music::MusicAction::Seek(f)),
         _ => Action::SeekPreview(f),
     }

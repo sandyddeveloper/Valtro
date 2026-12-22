@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	로컬 Wi-Fi에서 Android 및 iPhone 연결 허용
-Allow paired phones to update your Windows clipboard over LAN	페어링된 휴대폰이 Windows 클립보드를 업데이트하도록 허용
 Already linked — generate a fresh QR to pair another phone	이미 연결됨 — 다른 휴대폰을 연결하려면 새 QR을 생성하세요
 Android & iOS over same Wi-Fi and Bluetooth	동일 Wi-Fi 및 Bluetooth로 Android · iOS 연결
 Answer	받기
@@ -9,8 +8,6 @@ Bluetooth settings	Bluetooth 설정
 Bluetooth voice ready	Bluetooth 통화 오디오 준비됨
 Call active on phone	휴대폰에서 통화 중
 Call alerts in island	아일랜드에 통화 알림 표시
-Clipboard sync	클립보드 동기화
-Clipboard updated from phone	휴대폰에서 클립보드가 업데이트됨
 Connect on same Wi-Fi	같은 Wi-Fi에서 연결
 Connected to {}	{}에 연결됨
 Connected: {} ({})	연결됨: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Windows BT 설정
 Update failed	업데이트 실패
 Release {} matches this app already.	릴리스 {}은(는) 이미 이 앱과 일치합니다.
 Release {} still reports version {}.	릴리스 {}이(가) 여전히 버전 {}을(를) 보고합니다.
+1% low	1% 하위
+Avg	평균
+Closed-pill FPS & Heat HUD	닫힌 알약에 FPS 및 온도 HUD
+Cool down	쿨다운
+Cooldown target	쿨다운 목표 온도
+Cooling active	냉각 활성화됨
+Cooling to {}°C…	{}°C까지 냉각 중…
+Enable Power Cooldown	전원 쿨다운 켜기
+FPS	FPS
+Fan & Cooldown	팬 및 쿨다운
+Manual control not exposed by model	이 모델은 수동 제어를 지원하지 않습니다
+Manual {}%	수동 {}%
+N/A	해당 없음
+No RAM sensor	RAM 센서 없음
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	OEM 팬 제어가 없는 노트북에서는 Windows 능동 냉각 및 CPU 제한 사용
+Power Cooldown	전원 쿨다운
+Power Cooldown fallback	전원 쿨다운 대체 모드
+RAM heat	RAM 온도
+Resolve sensors	센서 진단
+Sampling display frames…	프레임 측정 중…
+Show compact FPS and temperature readout on the closed island pill	닫힌 아일랜드 알약에 간단한 FPS 및 온도 표시
+Stop Cooldown automatically once system temperature cools below this target	시스템 온도가 이 목표 아래로 내려가면 쿨다운 자동 중지
+System Vitals	시스템 상태
+System heat	시스템 온도
+Thermal throttling active!	발열 스로틀링 작동 중!
+Thermal zone	열 구역
+Your laptop model ({}) doesn't have fan features — not applicable.	사용 중인 노트북 모델({})에는 팬 기능이 없습니다 — 해당 없음.

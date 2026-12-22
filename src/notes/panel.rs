@@ -26,11 +26,15 @@ const DANGER: Rgba = Rgba(0xFF, 0x6B, 0x62, 0xFF);
 
 const GLYPH_NEW: char = '\u{E710}';
 const GLYPH_DELETE: char = '\u{E74D}';
+const GLYPH_PIN: char = '\u{E718}';
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum NoteAction {
     New,
     Open(usize),
+    Pin,
+    CopyPinned,
+    UnpinPinned,
     /// The open one; only the second click does it.
     Delete,
 }
@@ -40,6 +44,7 @@ pub struct NotesPanel {
     pub(super) store: NotesStore,
     pub(super) text: TextBox,
     scroll: f32,
+    copied_until: u64,
     /// The list as drawn last, to know what the wheel is over.
     list: RectF,
     over_list: bool,
@@ -132,9 +137,12 @@ impl NotesPanel {
         let small = TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() };
         let now = now_unix_ms();
         let words = if now - n.at_ms < 60_000 { tr("Saved just now").to_string() } else { trf("Saved {} ago", &[&relative_time(now, n.at_ms)]) };
-        p.text(if self.store.dirty { "…" } else { &words }, RectF { w: foot.w - 110.0, ..foot }, &small);
+        p.text(if self.store.dirty { "…" } else { &words }, RectF { w: foot.w - 134.0, ..foot }, &small);
+        let pin_r = RectF { x: foot.x + foot.w - 48.0, w: 24.0, ..foot };
+        p.icon(GLYPH_PIN, pin_r, 11.5, if n.pinned { theme.accent } else { theme.subtext });
+        hits.push(HitRegion { rect: pin_r, action: Action::Note(NoteAction::Pin), drag: false });
         let bin = if clear_confirmed(self.store.delete_armed, tick_ms()) {
-            let b = RectF { x: foot.x + foot.w - 96.0, w: 100.0, ..foot };
+            let b = RectF { x: foot.x + foot.w - 100.0, w: 100.0, ..foot };
             p.round_rect(b, b.h / 2.0, faint(DANGER, 0x33));
             p.text(tr("Delete it?"), b, &TextStyle { weight: 600, color: DANGER, align: Align::Center, ..small });
             b
@@ -183,13 +191,29 @@ impl Panel for NotesPanel {
                 self.text.keys.focus(ctx.hwnd);
             }
             NoteAction::Open(i) => self.open_note(*i),
+            NoteAction::Pin => self.store.toggle_pin_open(),
+            NoteAction::CopyPinned => {
+                if let Some((_, full)) = super::pinned_info(&self.store.notes) {
+                    let _ = crate::clipboard::watch::write(ctx.hwnd, crate::clipboard::watch::Payload::Text(full));
+                    self.copied_until = tick_ms() + 1800;
+                }
+            }
+            NoteAction::UnpinPinned => self.store.unpin_all(),
             NoteAction::Delete => self.delete(),
         }
         true
     }
 
-    fn on_event(&mut self, _e: &AppEvent, _ctx: &mut Ctx) -> bool {
+    fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
+        if matches!(e, AppEvent::ConfigChanged) && self.store.file.is_none() {
+            self.load(data_dir().join("notes.json"));
+            return true;
+        }
         false
+    }
+
+    fn pinned_note(&self) -> Option<(String, bool)> {
+        super::pinned_info(&self.store.notes).map(|(title, _)| (title.to_string(), tick_ms() < self.copied_until))
     }
 
     fn tick_ms(&self) -> Option<u32> {

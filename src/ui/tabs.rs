@@ -105,19 +105,21 @@ impl TabSlide {
     }
 }
 
-/// Draws the centered tab strip and returns the content area rectangle below it.
-pub fn draw_tabs(p: &mut Painter, full: RectF, order: &[PanelId], active: PanelId, marker: Option<Marker>, hits: &mut Vec<HitRegion>) -> RectF {
-    let (mut x, step) = row(full, order.len());
+/// Draws the centered tab strip (and optional trailing `More` toggle) and returns the content area rectangle below it.
+pub fn draw_tabs(p: &mut Painter, full: RectF, order: &[PanelId], active: PanelId, marker: Option<Marker>, more: Option<bool>, hits: &mut Vec<HitRegion>) -> RectF {
+    let has_more = more.is_some();
+    let more_lit = more.unwrap_or(false);
+    let (mut x, step) = row(full, order.len() + usize::from(has_more));
     let y = full.y + (TAB_ROW_HEIGHT - TAB_SIZE) / 2.0 + 4.0;
     let theme = p.theme.clone();
     let left = x;
     for (index, &id) in order.iter().enumerate() {
         let r = RectF { x, y, w: step, h: TAB_SIZE };
-        let color = if id == active { theme.text } else { theme.subtext };
+        let color = if id == active && !more_lit { theme.text } else { theme.subtext };
         let icon = RectF { h: TAB_SIZE - 6.0, ..r };
         p.icon(id.glyph(), icon, 15.0, color);
         p.light_as(RectF { x: icon.x + 1.0, w: icon.w - 2.0, ..icon }, TAB_LIGHT_R);
-        if id == active {
+        if id == active && !more_lit {
             let dot = marker.unwrap_or_else(|| Marker::resting(index));
             let center = left + (dot.slot + 0.5) * step;
             let w = 4.0 + 10.0 * dot.stretch;
@@ -127,12 +129,50 @@ pub fn draw_tabs(p: &mut Painter, full: RectF, order: &[PanelId], active: PanelI
         hits.push(HitRegion { rect: r, action: Action::SelectTab(id), drag: false });
         x += step;
     }
+    if has_more {
+        let div = RectF { x: x - 1.0, y: y + 6.0, w: 1.0, h: TAB_SIZE - 16.0 };
+        p.round_rect(div, 0.5, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x26));
+        let r = RectF { x, y, w: step, h: TAB_SIZE };
+        let icon = RectF { h: TAB_SIZE - 6.0, ..r };
+        let col = if more_lit { theme.accent } else { theme.subtext };
+        p.icon('\u{E712}', icon, 15.0, col);
+        p.light_as(RectF { x: icon.x + 1.0, w: icon.w - 2.0, ..icon }, TAB_LIGHT_R);
+        if more_lit {
+            p.round_rect(RectF { x: x + step / 2.0 - 5.0, y: r.y + TAB_SIZE - 6.0, w: 10.0, h: 4.0 }, 2.0, theme.accent);
+        }
+        hits.push(HitRegion { rect: r, action: Action::ToggleMore, drag: false });
+    }
     RectF {
         x: full.x + PANEL_INSET,
         y: full.y + TAB_ROW_HEIGHT + 6.0,
         w: full.w - 2.0 * PANEL_INSET,
         h: full.h - TAB_ROW_HEIGHT - 6.0 - PANEL_INSET,
     }
+}
+
+/// Draws the compact Topbar Extra Widgets selector strip inside `area` and returns the body rectangle below it.
+pub fn draw_more_bar(p: &mut Painter, area: RectF, ids: &[PanelId], active: PanelId, hits: &mut Vec<HitRegion>) -> RectF {
+    let theme = p.theme.clone();
+    let chip_h = 22.0;
+    let gap = 6.0;
+    let mut x = area.x;
+    let max_x = area.x + area.w;
+    for &id in ids {
+        let on = id == active;
+        let lbl = tr(id.title());
+        let st = TextStyle { size: 10.5, weight: if on { 700 } else { 500 }, color: if on { INK } else { theme.text }, align: Align::Center, ..TextStyle::default() };
+        let cw = (p.text_width(lbl, &st).ceil() + 26.0).min(118.0);
+        if x + cw > max_x { break; }
+        let r = RectF { x, y: area.y, w: cw, h: chip_h };
+        let bg = if on { theme.accent } else { Rgba(theme.text.0, theme.text.1, theme.text.2, 0x18) };
+        p.round_rect(r, chip_h / 2.0, bg);
+        p.light_as(r, chip_h / 2.0);
+        p.icon(id.glyph(), RectF { x: r.x + 6.0, y: r.y, w: 14.0, h: chip_h }, 10.5, if on { INK } else { theme.subtext });
+        p.text(lbl, RectF { x: r.x + 20.0, y: r.y, w: cw - 24.0, h: chip_h }, &st);
+        hits.push(HitRegion { rect: r, action: Action::SelectMore(id), drag: false });
+        x += cw + gap;
+    }
+    RectF { x: area.x, y: area.y + chip_h + 8.0, w: area.w, h: (area.h - chip_h - 8.0).max(40.0) }
 }
 
 /// Accumulates scroll-wheel deltas into discrete tab steps.

@@ -22,7 +22,7 @@ use windows::core::{Interface, Result};
 /// Encapsulates Direct3D11, Direct2D, DirectWrite, and Composition graphics factories.
 #[derive(Clone)]
 pub struct RenderDevice {
-    pub d3d: ID3D11Device,
+    pub _d3d: ID3D11Device,
     pub d2d_factory: ID2D1Factory1,
     pub d2d: ID2D1Device,
     pub dwrite: IDWriteFactory,
@@ -59,7 +59,7 @@ impl RenderDevice {
             let compositor = Compositor::new()?;
             let interop: ICompositorInterop = compositor.cast()?;
             let graphics = interop.CreateGraphicsDevice(&d2d)?;
-            Ok(Self { d3d, d2d_factory, d2d, dwrite, compositor, graphics })
+            Ok(Self { _d3d: d3d, d2d_factory, d2d, dwrite, compositor, graphics })
         }
     }
 

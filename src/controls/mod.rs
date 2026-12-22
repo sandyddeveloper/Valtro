@@ -3,6 +3,8 @@
 pub mod access;
 pub mod audio;
 pub mod bluetooth;
+pub mod bt_grid;
+pub mod bt_panel;
 mod camera_sensor;
 pub mod display;
 pub mod network;

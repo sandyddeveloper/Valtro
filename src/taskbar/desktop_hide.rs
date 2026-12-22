@@ -113,13 +113,6 @@ pub fn restore_if_marked() {
     clear_marker();
 }
 
-/// Returns whether the live desktop icons view is currently visible.
-pub fn icons_visible_live() -> Option<bool> {
-    find_desktop_views()
-        .first()
-        .map(|&(_defview, list)| unsafe { IsWindowVisible(list).as_bool() })
-}
-
 fn apply_explorer(want_hide: bool) {
     for (defview, list) in find_desktop_views() {
         let currently_visible = unsafe { IsWindowVisible(list).as_bool() };

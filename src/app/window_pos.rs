@@ -6,7 +6,7 @@ use windows::Win32::UI::WindowsAndMessaging::{GetCursorPos, HWND_TOPMOST, SWP_NO
 use windows::core::Result;
 
 use crate::config::{Config, FollowMode, IslandCfg, Shape};
-use crate::layout::{RectI, SizeClass, corner_radius, frame_rect, island_rect, island_size_dip, shoulder_dip};
+use crate::layout::{RectI, SizeClass, corner_radius, frame_rect, island_rect_for, island_size_dip, shoulder_dip};
 use crate::log;
 use crate::monitors::{self, MonitorInfo};
 use crate::presence::{Presence, catch_zone, closed_click_through, hover_zone};
@@ -30,10 +30,12 @@ impl App {
     /// Moves/resizes the island to `size` on the current monitor.
     pub fn place(&mut self, size: SizeClass, animate: bool) -> Result<()> {
         let seen = self.rest_is_seen(size);
-        let island = &self.cfg.current.island;
+        let prev_size = self.size;
+        let (w_dip, h_dip) = self.fitted_size_dip(size);
         let scale = self.monitor.scale;
         let area = self.island_area();
-        let target = island_rect(area, scale, island, size);
+        let island = &self.cfg.current.island;
+        let target = island_rect_for(area, scale, island, size, w_dip, h_dip);
         let (radius, hang, shoulder) = shape_of(island, size, scale);
         let tsize = Vector2 { x: target.width() as f32, y: target.height() as f32 };
         let frame = frame_rect(area, scale, island);
@@ -45,17 +47,21 @@ impl App {
         }
         let offset = Vector2 { x: (target.left - frame.left) as f32, y: (target.top - frame.top) as f32 };
         let animate = animate && !moved;
+        if prev_size == size && size != SizeClass::Expanded && target.width() < self.target_rect.width() {
+            self.visual.snap_content_next_shape();
+        }
         self.visual.set_shape(tsize, offset, radius, hang, shoulder, animate)?;
         if animate {
             self.shape_animations += 1;
         }
         self.visual.set_seen(seen, animate)?;
-        // Clipping to the smaller target would cut the spring short.
+        // Clipping to the smaller target would cut the spring short (except minor same-class auto-fit).
         self.shrinking = animate
             && size != SizeClass::Expanded
-            && (self.shrinking || target.width() < self.target_rect.width() || target.height() < self.target_rect.height());
+            && (self.shrinking || ((prev_size == SizeClass::Expanded || prev_size.is_popup()) && (target.width() < self.target_rect.width() || target.height() < self.target_rect.height())));
         self.size = size;
         self.target_rect = target;
+        crate::sidebar::set_pill_rect(target);
         self.area = area;
         self.sync_closed_input(!self.shrinking);
         self.raise_above_cover();
@@ -198,6 +204,18 @@ impl App {
     pub(super) fn cursor_inside(&self) -> bool {
         let mut pt = POINT::default();
         unsafe { GetCursorPos(&mut pt).is_ok() && self.hot_zone().contains(pt.x, pt.y) }
+    }
+
+    pub(super) fn closed_hit_under(&self, pt_x: i32, pt_y: i32) -> bool {
+        if self.size == SizeClass::Expanded || self.size == SizeClass::Slim || self.size.is_popup() {
+            return false;
+        }
+        let s = self.monitor.scale;
+        if s <= 0.0 || !self.target_rect.contains(pt_x, pt_y) {
+            return false;
+        }
+        let (x, y) = ((pt_x - self.target_rect.left) as f32 / s, (pt_y - self.target_rect.top) as f32 / s);
+        crate::ui::hit::hit_test(&self.hits, x, y).is_some()
     }
 }
 

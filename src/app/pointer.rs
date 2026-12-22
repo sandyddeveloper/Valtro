@@ -50,7 +50,7 @@ impl App {
                 Some(LRESULT(0))
             }
             WM_LBUTTONUP if self.size != SizeClass::Expanded => {
-                if !self.idle_hidden() && !self.shrinking && self.handle_closed_click(lparam) {
+                if !self.idle_hidden() && self.handle_closed_click(lparam) {
                     return Some(LRESULT(0));
                 }
                 let (x, y) = self.island_px(lparam);
@@ -126,8 +126,8 @@ impl App {
             let (x, y) = self.dip_from_lparam(lparam);
             let notches = self.ptr.touch.as_mut().map_or(0, |t| t.move_to(x, y));
             if notches != 0 && y >= TAB_ROW_HEIGHT {
-                self.panels[self.active].on_hover(x, y);
-                if self.panels[self.active].on_wheel(notches) {
+                self.active_panel_mut().on_hover(x, y);
+                if self.active_panel_mut().on_wheel(notches) {
                     self.redraw();
                 }
             }
@@ -147,7 +147,7 @@ impl App {
         }
         if self.ptr.pressed_in {
             let (x, y) = self.dip_from_lparam(lparam);
-            self.panels[self.active].on_press_move(x, y);
+            self.active_panel_mut().on_press_move(x, y);
             self.redraw();
             return Some(LRESULT(0));
         }
@@ -162,10 +162,12 @@ impl App {
         if !touch::from_finger() {
             let (x, y) = self.dip_from_lparam(lparam);
             self.hover_x = Some(x);
-            if self.size == SizeClass::Expanded {
+            if self.size == SizeClass::Expanded || (!self.hits.is_empty() && self.size != SizeClass::Slim && !self.size.is_popup()) {
                 self.ptr.hover.set_pointer(Some((x, y)));
                 self.apply_hover();
-                self.wake_scrollbar_if_due(x, y);
+                if self.size == SizeClass::Expanded {
+                    self.wake_scrollbar_if_due(x, y);
+                }
             }
         }
         Some(LRESULT(0))
@@ -187,7 +189,7 @@ impl App {
     fn on_popup_click(&mut self, lparam: LPARAM) {
         let (x, y) = self.dip_from_lparam(lparam);
         let sh = crate::layout::shoulder_dip(&self.cfg.current.island, self.size);
-        let (cw, ch) = crate::layout::island_size_dip(&self.cfg.current.island, self.size);
+        let (cw, ch) = self.current_size_dip();
         let area = crate::layout::RectF { x: sh, y: 0.0, w: cw - 2.0 * sh, h: ch };
         let Some(click) = self.popups.current(Self::now_ms()).and_then(|k| hit_popup(area, k, x, y)) else {
             return;

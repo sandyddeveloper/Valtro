@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	Cho phép kết nối Android và iPhone qua cùng Wi-Fi
-Allow paired phones to update your Windows clipboard over LAN	Cho phép điện thoại cập nhật khay nhớ tạm Windows qua LAN
 Already linked — generate a fresh QR to pair another phone	Đã kết nối — tạo mã QR mới để ghép đôi điện thoại khác
 Android & iOS over same Wi-Fi and Bluetooth	Android & iOS qua cùng Wi-Fi và Bluetooth
 Answer	Trả lời
@@ -9,8 +8,6 @@ Bluetooth settings	Cài đặt Bluetooth
 Bluetooth voice ready	Âm thanh Bluetooth sẵn sàng
 Call active on phone	Cuộc gọi đang diễn ra trên điện thoại
 Call alerts in island	Thông báo cuộc gọi trên đảo
-Clipboard sync	Đồng bộ khay nhớ tạm
-Clipboard updated from phone	Đã cập nhật khay nhớ tạm từ điện thoại
 Connect on same Wi-Fi	Kết nối trên cùng Wi-Fi
 Connected to {}	Đã kết nối với {}
 Connected: {} ({})	Đã kết nối: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Cài đặt BT Windows
 Update failed	Cập nhật thất bại
 Release {} matches this app already.	Bản phát hành {} đã khớp với ứng dụng này.
 Release {} still reports version {}.	Bản phát hành {} vẫn báo phiên bản {}.
+1% low	1% thấp
+Avg	TB
+Closed-pill FPS & Heat HUD	HUD FPS & nhiệt trên thanh thu gọn
+Cool down	Làm mát
+Cooldown target	Mức nhiệt mục tiêu
+Cooling active	Đang làm mát
+Cooling to {}°C…	Đang hạ xuống {}°C…
+Enable Power Cooldown	Bật làm mát qua nguồn
+FPS	FPS
+Fan & Cooldown	Quạt & Làm mát
+Manual control not exposed by model	Mẫu máy không hỗ trợ chỉnh quạt thủ công
+Manual {}%	Thủ công {}%
+N/A	Không áp dụng
+No RAM sensor	Không có cảm biến RAM
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	Trên laptop không có chỉnh quạt OEM, dùng làm mát chủ động Windows và giới hạn CPU
+Power Cooldown	Làm mát nguồn
+Power Cooldown fallback	Làm mát dự phòng qua nguồn
+RAM heat	Nhiệt RAM
+Resolve sensors	Kiểm tra cảm biến
+Sampling display frames…	Đang đo khung hình…
+Show compact FPS and temperature readout on the closed island pill	Hiển thị nhanh FPS và nhiệt độ trên thanh thu gọn
+Stop Cooldown automatically once system temperature cools below this target	Tự dừng làm mát khi nhiệt độ giảm dưới ngưỡng này
+System Vitals	Thông số máy
+System heat	Nhiệt hệ thống
+Thermal throttling active!	Đang giảm xung do quá nhiệt!
+Thermal zone	Vùng nhiệt
+Your laptop model ({}) doesn't have fan features — not applicable.	Mẫu laptop ({}) không hỗ trợ tính năng quạt — không áp dụng.

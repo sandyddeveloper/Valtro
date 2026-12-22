@@ -167,13 +167,6 @@ impl Painter<'_> {
         unsafe { self.ctx.FillRectangle(&d2d_rect(r), &self.brush) }
     }
 
-    pub fn fill_ellipse(&mut self, r: RectF, c: Rgba) {
-        self.set(c);
-        let (rx, ry) = (r.w / 2.0, r.h / 2.0);
-        let e = D2D1_ELLIPSE { point: Vector2 { x: r.x + rx, y: r.y + ry }, radiusX: rx, radiusY: ry };
-        unsafe { self.ctx.FillEllipse(&e, &self.brush) }
-    }
-
     pub fn line(&mut self, from: Vector2, to: Vector2, width: f32, c: Rgba) {
         self.stroke(&[from, to], width, c);
     }

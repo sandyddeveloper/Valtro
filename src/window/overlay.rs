@@ -59,13 +59,7 @@ impl OverlayWindow {
                 None,
             )?;
             SetLayeredWindowAttributes(hwnd, COLORREF(0), 255, LWA_ALPHA)?;
-            let on = windows::core::BOOL(1);
-            let _ = windows::Win32::Graphics::Dwm::DwmSetWindowAttribute(
-                hwnd,
-                windows::Win32::Graphics::Dwm::DWMWA_USE_HOSTBACKDROPBRUSH,
-                (&on as *const windows::core::BOOL).cast(),
-                size_of::<windows::core::BOOL>() as u32,
-            );
+            crate::render::enable_host_backdrop(hwnd);
             Ok(hwnd)
         }
     }

@@ -135,8 +135,7 @@ impl IslandLayout {
         }
     }
 
-    pub fn rect(monitor: RectI, scale: f32, cfg: &IslandCfg, size: SizeClass) -> RectI {
-        let (w_dip, h_dip) = Self::size_dip(cfg, size);
+    pub fn rect_for(monitor: RectI, scale: f32, cfg: &IslandCfg, size: SizeClass, w_dip: f32, h_dip: f32) -> RectI {
         let w = (w_dip * scale).round() as i32;
         let h = (h_dip * scale).round() as i32;
         let top = match (cfg.shape, size) {
@@ -145,6 +144,11 @@ impl IslandLayout {
         };
         let left = monitor.left + (monitor.width() - w) / 2;
         RectI { left, top, right: left + w, bottom: top + h }
+    }
+
+    pub fn rect(monitor: RectI, scale: f32, cfg: &IslandCfg, size: SizeClass) -> RectI {
+        let (w_dip, h_dip) = Self::size_dip(cfg, size);
+        Self::rect_for(monitor, scale, cfg, size, w_dip, h_dip)
     }
 
     pub fn below_top_bar(screen: RectI, work: RectI, clear: i32) -> RectI {
@@ -195,6 +199,7 @@ impl IslandLayout {
 
 pub fn island_size_dip(cfg: &IslandCfg, size: SizeClass) -> (f32, f32) { IslandLayout::size_dip(cfg, size) }
 pub fn island_rect(monitor: RectI, scale: f32, cfg: &IslandCfg, size: SizeClass) -> RectI { IslandLayout::rect(monitor, scale, cfg, size) }
+pub fn island_rect_for(monitor: RectI, scale: f32, cfg: &IslandCfg, size: SizeClass, w_dip: f32, h_dip: f32) -> RectI { IslandLayout::rect_for(monitor, scale, cfg, size, w_dip, h_dip) }
 pub fn below_top_bar(screen: RectI, work: RectI, clear: i32) -> RectI { IslandLayout::below_top_bar(screen, work, clear) }
 pub fn reserved_strip(monitor: RectI, scale: f32, cfg: &IslandCfg) -> RectI { IslandLayout::reserved_strip(monitor, scale, cfg) }
 pub fn island_space(screen: RectI, work: Option<RectI>, clear: i32, keeping_room: bool) -> RectI { IslandLayout::island_space(screen, work, clear, keeping_room) }

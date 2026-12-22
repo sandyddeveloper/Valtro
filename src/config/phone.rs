@@ -8,12 +8,11 @@ pub const DEFAULT_DISC_PORT: u16 = 41820;
 
 /// Configuration for same-Wi-Fi mobile sync, notifications, calling, and file sharing.
 #[derive(Clone, Debug, PartialEq, Deserialize)]
-#[serde(default, deny_unknown_fields)]
+#[serde(default)]
 pub struct PhoneCfg {
     pub enabled: bool,
     pub notifications: bool,
     pub call_popups: bool,
-    pub clipboard_sync: bool,
     pub auto_accept_files: bool,
     pub auto_open_files: bool,
     pub discovery: bool,
@@ -29,7 +28,6 @@ impl Default for PhoneCfg {
             enabled: true,
             notifications: true,
             call_popups: true,
-            clipboard_sync: false,
             auto_accept_files: true,
             auto_open_files: false,
             discovery: true,

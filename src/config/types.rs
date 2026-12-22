@@ -228,6 +228,11 @@ pub struct IslandCfg {
     pub snow_wind: f32,
     pub snow_density: f32,
     pub privacy_bar: bool,
+    pub pill_downloads: bool,
+    pub pill_note: bool,
+    pub pill_markets: bool,
+    pub pill_ci: bool,
+    pub pill_eyecare: bool,
 }
 
 impl IslandCfg {
@@ -269,6 +274,11 @@ impl Default for IslandCfg {
             snow_wind: 0.0,
             snow_density: 1.0,
             privacy_bar: true,
+            pill_downloads: true,
+            pill_note: true,
+            pill_markets: false,
+            pill_ci: false,
+            pill_eyecare: false,
         }
     }
 }

@@ -28,7 +28,7 @@ impl NotesStore {
 
     pub fn select(&mut self, i: usize) -> String {
         if self.notes.is_empty() {
-            self.notes.push(Note { text: String::new(), at_ms: now_unix_ms() });
+            self.notes.push(Note { text: String::new(), at_ms: now_unix_ms(), pinned: false });
         }
         self.open = i.min(self.notes.len() - 1);
         self.delete_armed = None;
@@ -37,8 +37,9 @@ impl NotesStore {
 
     pub fn update_open_text(&mut self, text: &str) {
         let Some(n) = self.notes.get_mut(self.open) else { return };
+        let was_pinned = n.pinned;
         if n.text != text {
-            *n = Note { text: text.to_string(), at_ms: now_unix_ms() };
+            *n = Note { text: text.to_string(), at_ms: now_unix_ms(), pinned: was_pinned };
             self.dirty = true;
         }
     }
@@ -64,8 +65,28 @@ impl NotesStore {
             return None;
         }
         self.notes.retain(|n| !n.is_blank());
-        self.notes.insert(0, Note { text: String::new(), at_ms: now_unix_ms() });
+        self.notes.insert(0, Note { text: String::new(), at_ms: now_unix_ms(), pinned: false });
         Some(self.select(0))
+    }
+
+    pub fn toggle_pin_open(&mut self) {
+        let idx = self.open;
+        let next = self.notes.get(idx).is_some_and(|n| !n.pinned && !n.is_blank());
+        for (i, n) in self.notes.iter_mut().enumerate() {
+            n.pinned = next && i == idx;
+        }
+        self.dirty = true;
+        self.save(true);
+    }
+
+    pub fn unpin_all(&mut self) {
+        for n in &mut self.notes {
+            if n.pinned {
+                n.pinned = false;
+                self.dirty = true;
+            }
+        }
+        self.save(true);
     }
 
     pub fn delete_open(&mut self) -> Option<String> {

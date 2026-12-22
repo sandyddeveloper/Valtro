@@ -26,7 +26,7 @@ use offer::{Found, Offer};
 
 pub const PAGE: &str = "https://github.com/sandyddeveloper/Valtro";
 /// Where people can support the project with a coffee or a monthly amount.
-pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
+pub const SPONSOR: &str = "https://github.com/sandyddeveloper";
 /// Optional custom feed URL override set at build time for signed local feeds.
 const CUSTOM_FEED: Option<&str> = option_env!("VALTRO_FEED");
 const SETUP: &str = "Valtro-Setup.exe";

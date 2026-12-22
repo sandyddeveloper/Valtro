@@ -181,10 +181,6 @@ fn handle_incoming(
     Some((dest.to_string_lossy().into_owned(), name, hdr.auto_open || auto_open_cfg()))
 }
 
-pub fn push_file_to_phone(ip: &str, file_port: u16, device_id: &str, secret: &[u8; 32], path: &Path, auto_open: bool) -> Result<String, String> {
-    push_file_with_progress(ip, file_port, device_id, secret, path, auto_open, |_, _, _| {})
-}
-
 pub fn push_file_with_progress(
     ip: &str, file_port: u16, device_id: &str, secret: &[u8; 32], path: &Path, auto_open: bool, mut on_progress: impl FnMut(&str, u64, u64),
 ) -> Result<String, String> {
@@ -206,11 +202,6 @@ pub fn push_file_with_progress(
     let mut ack = [0u8; 8];
     let _ = stream.read(&mut ack);
     Ok(name)
-}
-
-#[allow(clippy::too_many_arguments)]
-pub fn pull_file_from_phone(ip: &str, file_port: u16, device_id: &str, secret: &[u8; 32], remote_id: &str, name: &str, size: u64, dest_dir: &Path) -> Result<String, String> {
-    pull_file_with_progress(ip, file_port, device_id, secret, remote_id, name, size, dest_dir, |_, _, _| {})
 }
 
 #[allow(clippy::too_many_arguments)]

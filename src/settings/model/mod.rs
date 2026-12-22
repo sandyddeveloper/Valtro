@@ -3,6 +3,7 @@
 
 mod pages_island;
 mod pages_panels;
+mod pages_sidebar;
 mod pages_taskbar;
 
 #[cfg(test)]
@@ -10,7 +11,7 @@ mod tests;
 
 use std::ops::Range;
 
-use crate::config::{Backdrop, Config, Rgba, with_panel};
+use crate::config::{Config, Rgba, with_panel};
 use crate::i18n::Lang;
 
 pub enum Control {
@@ -168,6 +169,7 @@ pub fn cards(rows: &[Row]) -> Vec<Range<usize>> {
 pub fn pages() -> Vec<Page> {
     let mut all = pages_island::island_pages();
     all.push(pages_taskbar::taskbar_page());
+    all.push(pages_sidebar::sidebar_page());
     all.extend(pages_panels::panel_pages());
     all
 }
@@ -199,9 +201,4 @@ pub fn languages() -> Vec<(&'static str, &'static str)> {
 /// Which of `languages` is chosen: an unknown value follows Windows.
 pub fn chosen_language(value: &str) -> &'static str {
     Lang::from_code(value).map_or(crate::i18n::SYSTEM, Lang::code)
-}
-
-/// Is this theme a glass (see-through) one, for its preview card.
-pub fn is_glass(b: Backdrop) -> bool {
-    b == Backdrop::Glass
 }

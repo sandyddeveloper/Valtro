@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	Разрешить подключение Android и iPhone по локальному Wi-Fi
-Allow paired phones to update your Windows clipboard over LAN	Разрешить телефонам обновлять буфер обмена Windows по локальной сети
 Already linked — generate a fresh QR to pair another phone	Уже подключено — создайте новый QR-код для другого телефона
 Android & iOS over same Wi-Fi and Bluetooth	Android и iOS по общему Wi-Fi и Bluetooth
 Answer	Ответить
@@ -9,8 +8,6 @@ Bluetooth settings	Настройки Bluetooth
 Bluetooth voice ready	Голос по Bluetooth готов
 Call active on phone	Активный вызов на телефоне
 Call alerts in island	Оповещения о звонках на острове
-Clipboard sync	Синхронизация буфера обмена
-Clipboard updated from phone	Буфер обмена обновлён с телефона
 Connect on same Wi-Fi	Подключать по общему Wi-Fi
 Connected to {}	Подключено к {}
 Connected: {} ({})	Подключено: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Настройки BT Windows
 Update failed	Ошибка обновления
 Release {} matches this app already.	Выпуск {} уже совпадает с этим приложением.
 Release {} still reports version {}.	Выпуск {} по-прежнему сообщает версию {}.
+1% low	1% мин
+Avg	Сред.
+Closed-pill FPS & Heat HUD	Индикатор FPS и нагрева на закрытой капсуле
+Cool down	Охладить
+Cooldown target	Целевая температура
+Cooling active	Охлаждение активно
+Cooling to {}°C…	Охлаждение до {} °C…
+Enable Power Cooldown	Включить энергоохлаждение
+FPS	FPS
+Fan & Cooldown	Вентилятор и охлаждение
+Manual control not exposed by model	Эта модель не предоставляет ручное управление
+Manual {}%	Вручную {}%
+N/A	Н/Д
+No RAM sensor	Нет датчика ОЗУ
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	На ноутбуках без OEM-управления вентилятором использовать активное охлаждение Windows и лимит ЦП
+Power Cooldown	Энергоохлаждение
+Power Cooldown fallback	Резервное энергоохлаждение
+RAM heat	Нагрев ОЗУ
+Resolve sensors	Проверить датчики
+Sampling display frames…	Замер кадров…
+Show compact FPS and temperature readout on the closed island pill	Показывать компактный FPS и температуру на закрытой капсуле
+Stop Cooldown automatically once system temperature cools below this target	Автоматически остановить охлаждение при снижении ниже цели
+System Vitals	Показатели ПК
+System heat	Нагрев ПК
+Thermal throttling active!	Активен термотроттлинг!
+Thermal zone	Термозона
+Your laptop model ({}) doesn't have fan features — not applicable.	Ваша модель ноутбука ({}) не поддерживает управление вентилятором — неприменимо.

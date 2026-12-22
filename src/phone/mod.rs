@@ -248,14 +248,11 @@ pub fn send_wire(msg: WireMsg) -> bool {
 
 pub fn send_cmd(cmd: DeviceCmd) -> bool { send_wire(WireMsg::RemoteCmd { cmd }) }
 pub fn call_cmd(action: CallActionCmd, number: Option<String>) -> bool { send_wire(WireMsg::CallCmd { action, number }) }
-pub fn dial(number: &str) -> bool { send_wire(WireMsg::Dial { number: number.trim().to_string() }) }
 pub fn reply_notif(id: &str, text: &str) -> bool { send_wire(WireMsg::NotifReply { id: id.to_string(), text: text.to_string() }) }
 pub fn dismiss_notif(id: &str) -> bool { send_wire(WireMsg::NotifDismiss { id: id.to_string() }) }
 pub fn request_browse(scope: BrowseScope, folder_id: Option<String>) -> bool {
     send_wire(WireMsg::BrowseReq { scope, folder_id })
 }
-pub fn push_clipboard(text: &str) -> bool { send_wire(WireMsg::ClipboardPush { text: text.to_string() }) }
-pub fn open_url(url: &str) -> bool { send_wire(WireMsg::OpenUrl { url: url.trim().to_string() }) }
 
 fn active_session(tx: &EventSender) -> Option<(ActiveSession, [u8; 32])> {
     let snap = slot().lock().ok().and_then(|g| g.as_ref().and_then(|d| d.active.lock().ok()?.clone()));

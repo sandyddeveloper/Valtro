@@ -26,8 +26,8 @@ impl App {
             self.turn_tabs(-delta);
             return;
         }
-        self.panels[self.active].on_hover(x, y);
-        if let Some(info) = self.scroll_ctl.info.filter(|i| i.over(x, y)).filter(|_| self.panels[self.active].smooth_wheel() && crate::ui::hover::animations_on()) {
+        self.active_panel_mut().on_hover(x, y);
+        if let Some(info) = self.scroll_ctl.info.filter(|i| i.over(x, y)).filter(|_| self.active_panel().smooth_wheel() && crate::ui::hover::animations_on()) {
             if !self.scroll_ctl.glide.moving() {
                 self.scroll_ctl.glide.jump(info.offset);
             }
@@ -39,7 +39,7 @@ impl App {
             self.scroll_ctl.start_glide(self.hwnd(), WM_APP_FRAME);
             return;
         }
-        if self.panels[self.active].on_wheel(delta) {
+        if self.active_panel_mut().on_wheel(delta) {
             self.redraw();
         }
     }
@@ -60,7 +60,7 @@ impl App {
             return;
         }
         self.scroll_ctl.glide_drawn = at;
-        self.panels[self.active].set_scroll(at);
+        self.active_panel_mut().set_scroll(at);
         self.redraw();
         match &self.scroll_ctl.frames {
             Some(f) if self.scroll_ctl.glide.moving() => f.done(),
@@ -81,7 +81,7 @@ impl App {
     pub(super) fn drag_bar(&mut self, x: f32, y: f32) {
         let (Some(info), Some(into)) = (self.scroll_ctl.info, self.scroll_ctl.bar_drag) else { return };
         let to = info.offset_for(info.along(x, y) - into);
-        self.panels[self.active].set_scroll(to);
+        self.active_panel_mut().set_scroll(to);
         self.scroll_ctl.glide.jump(to);
         self.redraw();
     }
@@ -111,7 +111,7 @@ impl App {
     }
 
     fn glide_request(&mut self) {
-        match self.panels[self.active].glide_request() {
+        match self.active_panel_mut().glide_request() {
             Some(Request::By(by)) => {
                 let Some(info) = self.scroll_ctl.info else { return };
                 if !self.scroll_ctl.glide.moving() {
@@ -132,6 +132,14 @@ impl App {
             Action::SelectTab(id) => {
                 self.select_tab(*id);
                 *id == PanelId::Search && self.with_active(|p, ctx| p.on_action(&Action::Search(SearchAction::Focus), ctx))
+            }
+            Action::ToggleMore => {
+                self.toggle_more();
+                false
+            }
+            Action::SelectMore(id) => {
+                self.select_more(*id);
+                false
             }
             Action::Update => {
                 self.install_update();

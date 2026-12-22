@@ -85,7 +85,7 @@ fn rows_are_grouped_into_cards() {
     let behaviour = cards_of("Behaviour");
     assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..5));
     assert_eq!(cards_of("Sounds"), [0..3, 3..4, 4..5]);
-    assert_eq!(cards_of("Data & about"), [0..1, 1..2, 2..3]);
+    assert_eq!(cards_of("Data & about"), [0..1, 1..2]);
     let tabs = cards_of("Tabs");
     assert_eq!(tabs[0], 0..PANELS.len(), "tabs on and off share the first card");
 }

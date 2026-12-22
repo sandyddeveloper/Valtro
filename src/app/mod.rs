@@ -12,12 +12,16 @@ mod events;
 mod glide_input;
 mod keyboard;
 mod live_draw;
+mod pill_fit;
 mod pill_live;
+mod pill_suite;
+mod pill_vitals;
 mod pointer;
 mod popups_flow;
 mod presence_loop;
 mod render_sync;
 mod state;
+mod suite_loop;
 mod tabs_flow;
 #[cfg(test)]
 mod tests;
@@ -51,6 +55,7 @@ use crate::window::{foreground, tray::Tray};
 
 use constants::GLYPH_UPDATE;
 use state::{PointerController, ScrollController, SourceWatchers};
+use suite_loop::SuiteController;
 
 pub struct App {
     pub cfg: ConfigHolder,
@@ -110,6 +115,7 @@ pub struct App {
     stood_in: bool,
     tray: Tray,
     taskbar_created: u32,
+    suite: SuiteController,
     /// Single-instance mutex; released early on Restart.
     mutex: HANDLE,
 }
@@ -179,6 +185,7 @@ impl App {
             stood_in: false,
             tray,
             taskbar_created,
+            suite: SuiteController::default(),
             mutex,
         };
         crate::taskbar::clock::set_time_format(app.cfg.current.general.time_format);
@@ -191,6 +198,7 @@ impl App {
         app.redraw();
         app.apply_visibility();
         app.update_sources();
+        app.route_to_panels(&AppEvent::ConfigChanged);
         popup::osd::watch();
         app.tell_tabs();
         crate::shelf::drop::accept(hwnd, app.tx.clone());
@@ -246,6 +254,7 @@ impl Drop for App {
     fn drop(&mut self) {
         crate::sound::stop_all();
         crate::phone::shutdown();
+        crate::sidebar::shutdown();
         taskbar::shutdown();
         tools::convert::end();
         foreground::stop();

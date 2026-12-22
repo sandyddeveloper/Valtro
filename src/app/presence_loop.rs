@@ -27,6 +27,7 @@ impl App {
     pub(super) fn set_paused(&mut self, paused: bool) {
         self.paused = paused;
         taskbar::set_paused(paused);
+        crate::sidebar::set_paused(paused);
         if paused {
             self.collapse();
         }
@@ -44,7 +45,7 @@ impl App {
         }
         let follow = self.cfg.current.general.follow == FollowMode::Follow;
         self.set_polling(polls(show, self.paused, self.presence, follow, self.monitor_count));
-        for p in self.panels.iter_mut() {
+        for p in self.panels.iter_mut().chain(self.suite.more_panels.iter_mut()) {
             p.on_visibility(show);
         }
         self.update_tick();
@@ -137,6 +138,8 @@ impl App {
         if unsafe { GetCursorPos(&mut pt) }.is_err() {
             return;
         }
+        let now = unsafe { GetTickCount64() };
+        crate::sidebar::on_cursor(pt.x, pt.y, now, self.presence.blocks_island() || self.paused);
         if self.presence.blocks_island() {
             self.follow_cursor();
             return;
@@ -150,20 +153,23 @@ impl App {
             return;
         }
         let inside = self.hot_zone().contains(pt.x, pt.y);
-        let now = unsafe { GetTickCount64() };
         let delay = self.cfg.current.island.hover_delay_ms;
         if self.size == SizeClass::Expanded {
             self.dwell.update(inside, now, delay);
             if inside {
                 self.held_until = None;
             }
-            if !inside && !self.collapse_pending && !held_open(self.held_until, now) && !self.panels[self.active].holds_open() {
+            if !inside && !self.collapse_pending && !held_open(self.held_until, now) && !self.active_panel().holds_open() {
                 self.schedule_collapse();
             }
             return;
         }
         let hold_popup = self.size.is_popup() && super::popups_flow::popup_holds_buttons(self.popups.current(now));
-        if !hold_popup && opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
+        let hold_btn = self.closed_hit_under(pt.x, pt.y);
+        if hold_btn {
+            self.dwell = Default::default();
+        }
+        if !hold_popup && !hold_btn && opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
             self.open_from_closed();
             return;
         }
@@ -203,6 +209,7 @@ impl App {
             TrayCommand::Quit => self.quit(),
             TrayCommand::Update => self.install_update(),
             TrayCommand::StopAlarm => self.stop_all_alarms(),
+            TrayCommand::ToggleSidebar => crate::sidebar::toggle(),
             TrayCommand::ShowWindowsTaskbar => match crate::settings::edit::save_key("taskbar", "enabled", "false") {
                 Ok(cfg) => taskbar::sync(&cfg, &self.dev, &self.tx),
                 Err(e) => {

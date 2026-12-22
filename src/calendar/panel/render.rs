@@ -13,7 +13,6 @@ use crate::taskbar::clock::clock_text;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
-const HEAD_H: f32 = 26.0;
 pub(super) const NAMES_H: f32 = 18.0;
 const BUTTON: f32 = 26.0;
 /// The round mark on today and on the picked day.

@@ -1,8 +1,6 @@
 //! Panel construction, config reload/apply loops, system theme hooks, and source setup.
 
-use windows::Win32::UI::Shell::ShellExecuteW;
-use windows::Win32::UI::WindowsAndMessaging::{KillTimer, SW_SHOWNORMAL, SetTimer};
-use windows::core::{HSTRING, w};
+use windows::Win32::UI::WindowsAndMessaging::{KillTimer, SetTimer};
 
 use crate::config::{self, BatteryOpens, Config};
 use crate::events::{AppEvent, EventSender};
@@ -34,11 +32,7 @@ impl App {
         self.sources.ensure_privacy(self.cfg.current.island.privacy_bar, &self.tx);
         if !self.cfg.current.island.privacy_bar { self.privacy = Default::default(); }
         if p.caps_lock != self.sources.caps_registered {
-            if p.caps_lock {
-                self.sources.caps_registered = sources::register_caps_lock(hwnd).is_ok();
-            } else {
-                self.sources.stop_caps_lock();
-            }
+            self.sources.caps_registered = if p.caps_lock { sources::register_caps_lock(hwnd).is_ok() } else { self.sources.stop_caps_lock(); false };
         }
         if p.brightness && self.sources.brightness.is_none() {
             self.sources.brightness_primed = false;
@@ -46,31 +40,25 @@ impl App {
         } else if !p.brightness {
             self.sources.unregister_brightness_on_drop();
         }
-        if p.bluetooth || p.bluetooth_gone {
-            if self.sources.bluetooth.is_none() {
-                self.sources.bluetooth = BluetoothWatch::new(self.tx.clone())
-                    .inspect_err(|e| log::debug(&format!("bluetooth watch failed: {e}")))
-                    .ok();
-            }
-        } else {
+        if (p.bluetooth || p.bluetooth_gone) && self.sources.bluetooth.is_none() {
+            self.sources.bluetooth = BluetoothWatch::new(self.tx.clone()).inspect_err(|e| log::debug(&format!("bluetooth watch failed: {e}"))).ok();
+        } else if !(p.bluetooth || p.bluetooth_gone) {
             self.sources.bluetooth = None;
         }
-        if p.wifi {
-            if self.sources.wifi.is_none() {
-                self.sources.wifi = WifiWatch::new(self.tx.clone()).inspect_err(|e| log::debug(&format!("wifi watch failed: {e}"))).ok();
-            }
-        } else {
+        if p.wifi && self.sources.wifi.is_none() {
+            self.sources.wifi = WifiWatch::new(self.tx.clone()).inspect_err(|e| log::debug(&format!("wifi watch failed: {e}"))).ok();
+        } else if !p.wifi {
             self.sources.wifi = None;
         }
-        if p.volume {
-            if self.sources.volume_keys.is_none() {
-                self.sources.volume_keys = VolumeKeys::start().inspect_err(|e| log::debug(e)).ok();
-            }
-        } else {
+        if p.volume && self.sources.volume_keys.is_none() {
+            self.sources.volume_keys = VolumeKeys::start().inspect_err(|e| log::debug(e)).ok();
+        } else if !p.volume {
             self.sources.volume_keys = None;
         }
         self.update_volume_keys();
         self.update_daily();
+        self.check_charge_alert();
+        self.sync_suite_sources();
         update::sync(self.cfg.current.general.updates, &self.tx);
         self.try_auto_install();
         self.update_hotkeys();
@@ -91,6 +79,7 @@ impl App {
                 Job::Search if has(PanelId::Search) => self.cfg.current.search.key,
                 Job::Screenshot if has(PanelId::Tools) => self.cfg.current.screenshots.key,
                 Job::ToggleIsland => self.cfg.current.island.key,
+                Job::ToggleSidebar if self.cfg.current.sidebar.enabled => self.cfg.current.sidebar.key,
                 _ => Default::default(),
             };
             if !self.sources.hotkeys.set(hwnd, job, key) {
@@ -224,6 +213,7 @@ impl App {
             let mut ctx = Ctx { cfg: &self.cfg.current, tx: &self.tx, hwnd, dev: &self.dev };
             p.on_event(&AppEvent::ConfigChanged, &mut ctx);
         }
+        self.sync_more_config();
         self.presence = self.compute_presence();
         if self.size != SizeClass::Expanded && !self.size.is_popup() {
             self.size = self.rest_size();
@@ -245,24 +235,21 @@ impl App {
 
 pub(super) fn panel_ids(cfg: &Config) -> Vec<PanelId> {
     let windows_quick = cfg.taskbar.enabled && cfg.taskbar.battery == BatteryOpens::Windows;
-    let order: Vec<PanelId> = panel_order(&cfg.panels).into_iter().filter(|id| !(windows_quick && *id == PanelId::Controls)).collect();
+    let s = &cfg.sidebar;
+    let mut order: Vec<PanelId> = panel_order(&cfg.panels).into_iter().filter(|id| !((windows_quick && *id == PanelId::Controls) || (*id == PanelId::Vitals && !s.vitals.shows_top()))).collect();
+    for (show, id) in [(s.network.shows_top(), PanelId::Network), (s.markets.shows_top(), PanelId::Markets), (s.dev.shows_top(), PanelId::Dev), (s.bluetooth.shows_top(), PanelId::BtGrid), (s.eyecare.shows_top(), PanelId::EyeCare)] {
+        if show && !order.contains(&id) { order.push(id); }
+    }
     if order.is_empty() { vec![PanelId::Music] } else { order }
 }
 
-pub(super) fn tray_visible(cfg: &Config) -> bool {
-    cfg.general.show_tray_icon
-}
+pub(super) fn tray_visible(cfg: &Config) -> bool { cfg.general.show_tray_icon }
 
 pub(super) fn arrange_panels(ids: &[PanelId], mut old: Vec<Box<dyn Panel>>, tx: &EventSender) -> Vec<Box<dyn Panel>> {
-    ids.iter()
-        .map(|id| match old.iter().position(|p| p.id() == *id) {
-            Some(i) => old.swap_remove(i),
-            None => make_panel(*id, tx),
-        })
-        .collect()
+    ids.iter().map(|id| old.iter().position(|p| p.id() == *id).map_or_else(|| make_panel(*id, tx), |i| old.swap_remove(i))).collect()
 }
 
-fn make_panel(id: PanelId, tx: &EventSender) -> Box<dyn Panel> {
+pub(super) fn make_panel(id: PanelId, tx: &EventSender) -> Box<dyn Panel> {
     match id {
         PanelId::Music => Box::new(MusicPanel::new(tx.clone())),
         PanelId::Ai => Box::new(crate::ai::panel::AiPanel::default()),
@@ -273,6 +260,12 @@ fn make_panel(id: PanelId, tx: &EventSender) -> Box<dyn Panel> {
         PanelId::Shelf => Box::new(crate::shelf::panel::ShelfPanel::new()),
         PanelId::ScreenTime => Box::new(crate::screentime::panel::TimePanel::new()),
         PanelId::Widgets => Box::new(crate::widgets::panel::WidgetsPanel::new()),
+        PanelId::Vitals => Box::new(crate::vitals::panel::VitalsPanel::new()),
+        PanelId::Network => Box::new(crate::network::panel::NetworkPanel::new()),
+        PanelId::Markets => Box::new(crate::network::markets_panel::MarketsPanel::new()),
+        PanelId::Dev => Box::new(crate::dev::panel::DevPanel::new()),
+        PanelId::BtGrid => Box::new(crate::controls::bt_panel::BtGridPanel::new()),
+        PanelId::EyeCare => Box::new(crate::widgets::eyecare_panel::EyeCarePanel::new()),
         PanelId::Wallpapers => Box::new(crate::wallpaper::panel::WallPanel::new()),
         PanelId::Search => Box::new(crate::search::panel::SearchPanel::new()),
         PanelId::Tools => Box::new(ToolsPanel::new()),
@@ -280,16 +273,5 @@ fn make_panel(id: PanelId, tx: &EventSender) -> Box<dyn Panel> {
         PanelId::Clipboard => Box::new(crate::clipboard::panel::ClipPanel::new()),
         PanelId::Notifications => Box::new(crate::notifications::panel::NotifPanel::new(tx)),
         PanelId::Controls => Box::new(crate::controls::panel::ControlsPanel::new()),
-    }
-}
-
-/// Opens config.toml in the default editor, creating an empty one if missing.
-pub(super) fn open_settings_file() {
-    let path = config::config_path();
-    if !path.exists() {
-        let _ = std::fs::write(&path, "# Valtro settings. Empty = all defaults. See README for every option.\n");
-    }
-    unsafe {
-        ShellExecuteW(None, w!("open"), &HSTRING::from(path.as_os_str()), None, None, SW_SHOWNORMAL);
     }
 }

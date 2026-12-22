@@ -37,7 +37,7 @@ use crate::ui::painter::TextCache;
 
 pub(super) const CLASS: PCWSTR = w!("ValtroSettings");
 pub(super) const START_W: f32 = 940.0;
-pub(super) const START_H: f32 = 660.0;
+pub(super) const START_H: f32 = 680.0;
 pub(super) const MIN_W: f32 = 780.0;
 pub(super) const MIN_H: f32 = 520.0;
 pub(super) const SIDEBAR_W: f32 = 236.0;
@@ -55,9 +55,9 @@ pub(super) const CARD_GAP: f32 = 18.0;
 pub(super) const BOTTOM_ROOM: f32 = 28.0;
 pub(super) const WHEEL_STEP: f32 = 60.0;
 /// The sidebar's pages: where the first is, how far apart, how tall.
-pub(super) const NAV_TOP: f32 = 64.0;
-pub(super) const NAV_STEP: f32 = 35.0;
-pub(super) const NAV_H: f32 = 32.0;
+pub(super) const NAV_TOP: f32 = 60.0;
+pub(super) const NAV_STEP: f32 = 32.0;
+pub(super) const NAV_H: f32 = 30.0;
 /// From the window's side to a sidebar line.
 pub(super) const NAV_X: f32 = 8.0;
 /// A sidebar line's icon, and the accent bar of the chosen one.

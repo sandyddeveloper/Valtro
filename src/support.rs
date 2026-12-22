@@ -8,14 +8,6 @@ pub enum Support<T> {
 }
 
 impl<T> Support<T> {
-    /// Returns the inner value if the capability is available.
-    pub fn ok(self) -> Option<T> {
-        match self {
-            Support::Available(value) => Some(value),
-            Support::Unsupported(_) => None,
-        }
-    }
-
     /// Returns true if the capability is available.
     pub fn is_available(&self) -> bool {
         matches!(self, Support::Available(_))

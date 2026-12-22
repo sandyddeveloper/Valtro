@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	स्थानीय Wi-Fi पर Android और iPhone को लिंक करने दें
-Allow paired phones to update your Windows clipboard over LAN	पेयर किए गए फ़ोन को Windows क्लिपबोर्ड अपडेट करने दें
 Already linked — generate a fresh QR to pair another phone	पहले से जुड़ा है — दूसरा फ़ोन जोड़ने के लिए नया QR बनाएँ
 Android & iOS over same Wi-Fi and Bluetooth	एक ही Wi-Fi और Bluetooth पर Android व iOS
 Answer	उठाएँ
@@ -9,8 +8,6 @@ Bluetooth settings	Bluetooth सेटिंग्स
 Bluetooth voice ready	Bluetooth कॉल ऑडियो तैयार
 Call active on phone	फ़ोन पर कॉल चालू है
 Call alerts in island	आइलैंड में कॉल अलर्ट
-Clipboard sync	क्लिपबोर्ड सिंक
-Clipboard updated from phone	फ़ोन से क्लिपबोर्ड अपडेट हुआ
 Connect on same Wi-Fi	समान Wi-Fi पर कनेक्ट करें
 Connected to {}	{} से कनेक्टेड
 Connected: {} ({})	कनेक्टेड: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Windows BT सेटिंग्स
 Update failed	अपडेट विफल रहा
 Release {} matches this app already.	रिलीज़ {} पहले से इस ऐप से मेल खाती है।
 Release {} still reports version {}.	रिलीज़ {} अभी भी संस्करण {} दिखाती है।
+1% low	1% न्यूनतम
+Avg	औसत
+Closed-pill FPS & Heat HUD	बंद पिल पर FPS और तापमान HUD
+Cool down	कूल डाउन
+Cooldown target	कूलडाउन लक्ष्य तापमान
+Cooling active	कूलिंग सक्रिय
+Cooling to {}°C…	{}°C तक ठंडा हो रहा है…
+Enable Power Cooldown	पावर कूलडाउन सक्षम करें
+FPS	FPS
+Fan & Cooldown	फैन और कूलडाउन
+Manual control not exposed by model	इस मॉडल में मैन्युअल नियंत्रण उपलब्ध नहीं है
+Manual {}%	मैन्युअल {}%
+N/A	लागू नहीं
+No RAM sensor	RAM सेंसर नहीं
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	OEM फैन नियंत्रण के बिना लैपटॉप पर कूलडाउन के लिए Windows सक्रिय कूलिंग और CPU सीमा उपयोग करें
+Power Cooldown	पावर कूलडाउन
+Power Cooldown fallback	पावर कूलडाउन फ़ॉलबैक
+RAM heat	RAM तापमान
+Resolve sensors	सेंसर जांचें
+Sampling display frames…	फ़्रेम दर मापी जा रही है…
+Show compact FPS and temperature readout on the closed island pill	बंद आइलैंड पिल पर संक्षिप्त FPS और तापमान दिखाएं
+Stop Cooldown automatically once system temperature cools below this target	सिस्टम तापमान इस लक्ष्य से नीचे आने पर कूलडाउन स्वतः बंद करें
+System Vitals	सिस्टम वाइटल्स
+System heat	सिस्टम तापमान
+Thermal throttling active!	थर्मल थ्रॉटलिंग सक्रिय!
+Thermal zone	थर्मल ज़ोन
+Your laptop model ({}) doesn't have fan features — not applicable.	आपके लैपटॉप मॉडल ({}) में फैन सुविधा उपलब्ध नहीं है — लागू नहीं।

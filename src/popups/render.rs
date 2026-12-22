@@ -25,6 +25,7 @@ pub enum PopupClick {
     StopTimer,
     DismissReminder(String),
     SnoozeReminder(String),
+    Dismiss,
 }
 
 pub fn call_buttons(r: RectF) -> (RectF, RectF) {
@@ -64,6 +65,30 @@ fn draw_small(p: &mut Painter, r: RectF, c: &PopupContent) {
     }
 }
 
+fn tail_width(k: &PopupKind) -> f32 {
+    match k {
+        PopupKind::MobileCall { .. } => 72.0,
+        PopupKind::Timer { .. } => TIMER_BTN_W + 8.0,
+        PopupKind::Reminder { .. } => SNOOZE_BTN_W + REMINDER_OFF_W + 14.0,
+        _ => 0.0,
+    }
+}
+
+/// Natural inner width (DIP, excluding shoulders) needed so `k`'s popup text fits unclipped.
+pub fn fit_width(measure: impl Fn(&str, &TextStyle) -> f32, k: &PopupKind) -> f32 {
+    let c = popup_content(k);
+    if k.size() == SizeClass::Level {
+        let word = TextStyle { size: 12.5, weight: 600, align: Align::Right, ..TextStyle::default() };
+        let dw = measure(&c.detail, &word).ceil() + 2.0;
+        let mid = if c.level.is_some() { 96.0 } else { measure(&c.title, &TextStyle { align: Align::Left, ..word }).ceil() + 4.0 };
+        return (12.0 + 20.0 + 10.0 + mid + 8.0 + dw.max(46.0) + 16.0).ceil();
+    }
+    let title = TextStyle { size: 13.0, weight: 600, ellipsis: true, ..TextStyle::default() };
+    let sub = TextStyle { size: 12.0, weight: 400, ellipsis: true, ..TextStyle::default() };
+    let tw = measure(&c.title, &title).ceil().max(measure(&c.detail, &sub).ceil());
+    (64.0 + tw + tail_width(k) + 20.0).ceil()
+}
+
 pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
     let c = popup_content(k);
     if k.size() == SizeClass::Level {
@@ -71,7 +96,13 @@ pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
     }
     let theme = p.theme.clone();
     let is_alarm = matches!(k, PopupKind::Timer { .. } | PopupKind::Reminder { .. });
-    let accent = if matches!(k, PopupKind::Error(_) | PopupKind::UpdateError(_)) || is_alarm { Rgba(0xFF, 0x6B, 0x6B, 0xFF) } else { theme.accent };
+    let accent = if matches!(k, PopupKind::Error(_) | PopupKind::UpdateError(_)) || is_alarm {
+        Rgba(0xFF, 0x6B, 0x6B, 0xFF)
+    } else if matches!(k, PopupKind::ChargeLimit { .. }) {
+        Rgba(0x30, 0xD1, 0x58, 0xFF)
+    } else {
+        theme.accent
+    };
     let tile = RectF { x: r.x + 12.0, y: r.y + (r.h - 40.0) / 2.0, w: 40.0, h: 40.0 };
     let app = match k {
         PopupKind::Notification { aumid, .. } => crate::ui::app_icons::get(aumid),
@@ -85,12 +116,7 @@ pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
         }
     }
     let text_x = tile.x + tile.w + 12.0;
-    let tail_w = match k {
-        PopupKind::MobileCall { .. } => 72.0,
-        PopupKind::Timer { .. } => TIMER_BTN_W + 8.0,
-        PopupKind::Reminder { .. } => SNOOZE_BTN_W + REMINDER_OFF_W + 14.0,
-        _ => 0.0,
-    };
+    let tail_w = tail_width(k);
     let text_w = (r.x + r.w - 16.0 - tail_w - text_x).max(40.0);
     let title = TextStyle { size: 13.0, weight: 600, color: theme.text, ellipsis: true, ..TextStyle::default() };
     let sub = TextStyle { size: 12.0, weight: 400, color: theme.subtext, ellipsis: true, ..TextStyle::default() };
@@ -146,6 +172,7 @@ pub fn hit_popup(r: RectF, k: &PopupKind, x: f32, y: f32) -> Option<PopupClick> 
                 Some(PopupClick::OpenPhone)
             }
         }
+        PopupKind::ChargeLimit { .. } => Some(PopupClick::Dismiss),
         _ => None,
     }
 }

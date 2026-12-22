@@ -1,0 +1,118 @@
++5m	+5 min
+20-20-20 Eye Break	Pause oculaire 20-20-20
+20-20-20 break timer and hydration reminder controls	Minuteur 20-20-20 et rappels d'hydratation
+Active minutes between gentle water/stretch popups (0 = off)	Minutes actives entre deux rappels doux d'eau/étirement (0 = désactivé)
+Add [dev].repos = ["owner/repo"] in config	Ajoutez [dev].repos = ["owner/repo"] dans la configuration
+Alt+S	Alt+S
+At 100%	À 100 %
+At 80%	À 80 %
+At 80% & 100%	À 80 % et 100 %
+Base64 copied	Base64 copié
+Battery charge alert	Alerte de charge de batterie
+Battery reached {}%	Batterie à {} %
+Bluetooth & Peripherals	Bluetooth et périphériques
+Bluetooth Grid	Grille Bluetooth
+Bluetooth batteries location	Emplacement des batteries Bluetooth
+Both	Les deux
+Break length	Durée de la pause
+Break now	Pause maintenant
+Centered radial wheel with hover zoom icons	Roue radiale centrée avec icônes zoomées au survol
+Centered radial wheel, widget locations, pill chips, charge and eye alerts	Roue radiale, emplacements des widgets, puces, charge et yeux
+Check	Vérifier
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	Choisir si Plus (•••) ouvre la roue de widgets ou le tiroir du haut
+Click outside wheel closes	Fermer la roue au clic extérieur
+Close the widget wheel when clicking outside the wheel and its modals	Ferme la roue de widgets en cliquant en dehors de la roue et de ses panneaux
+Connected Bluetooth peripherals and battery levels	Périphériques Bluetooth connectés et niveaux de batterie
+Connected · No battery sensor	Connecté · Sans capteur de batterie
+Copied {}	Copié {}
+Ctrl+Shift+B	Ctrl+Shift+B
+DNS cache flushed	Cache DNS vidé
+DNS flush failed	Échec du vidage DNS
+Defer micro-breaks while fullscreen gaming, watching video or on calls	Reporter les micropauses en plein écran, vidéo ou appel
+Dev Hub	Espace Dev
+Dev Hub location	Emplacement Espace Dev
+Dev Toolbox & CI	Outils Dev et CI
+Done	Terminé
+Download watch on pill	Suivi des téléchargements sur la pilule
+Drop	Annuler
+Enable Eye Care in Settings → Sidebar & Live	Activez Soin des yeux dans Paramètres → Barre latérale
+Enable widgets in Settings → Sidebar & Live	Activez les widgets dans Paramètres → Barre latérale
+Eye Care	Soin des yeux
+Eye Care (20-20-20)	Soin des yeux (20-20-20)
+Eye Care (20-20-20) & breaks	Soin des yeux (20-20-20) et pauses
+Eye Care status location	Emplacement Soin des yeux
+Eye Care timer on pill	Minuteur oculaire sur la pilule
+Eyedropper	Pipette
+Flush DNS	Vider DNS
+Formatted JSON copied	JSON formaté copié
+GitHub CI	GitHub CI
+GitHub CI badge on pill	Badge GitHub CI sur la pilule
+Hover + Click	Survol + Clic
+Hover edge	Survol du bord
+Hover only	Survol seul
+Hydration & Stretch	Hydratation et étirement
+Hydration & stretch reminder	Rappel d'hydratation et d'étirement
+Join	Rejoindre
+Keep your pinned scratchpad line visible on the closed top pill	Garder la note épinglée visible sur la pilule
+Key or tray	Raccourci ou zone
+Kill	Arrêter
+Listening Ports	Ports en écoute
+Live currency, stock, crypto and scoreboard watch	Devises, bourse, crypto et scores en direct
+Loading quotes…	Chargement des cours…
+Local IP	IP locale
+Localhost ports, developer tools and GitHub CI status	Ports locaux, outils dev et statut GitHub CI
+Look 20 ft away for {} seconds	Regardez au loin pendant {} secondes
+Look 20 ft away · {}s left	Regardez au loin · {} s restantes
+Look-away interval	Intervalle de pause
+Markets	Marchés
+Markets & Sports	Marchés et Sports
+Markets & Sports location	Emplacement Marchés et Sports
+Markets ticker on pill	Cours boursiers sur la pilule
+Minutes of active PC use between eye breaks	Minutes d'utilisation active entre pauses oculaires
+More in pill opens	Plus dans la pilule ouvre
+Network & IP	Réseau et IP
+Network & IP location	Emplacement Réseau et IP
+Network Speed	Vitesse réseau
+Next break in {}m · Water {}m	Prochaine pause {}m · Eau {}m
+No active Wi-Fi connection	Aucune connexion Wi-Fi active
+No listening ports	Aucun port en écoute
+No saved Wi-Fi profile	Aucun profil Wi-Fi enregistré
+Open connected widget modals on hover, click, or both	Ouvrir les fenêtres connectées au survol, au clic ou les deux
+Open wheel on	Ouvrir la roue
+Opens or closes the centered widget wheel from any app	Ouvre ou ferme la roue de widgets centrée depuis toute application
+Pause in games, video & calls	Pause pendant jeux, vidéos et appels
+Paused while in fullscreen / call	En pause en plein écran / appel
+Paused · Turn on in Settings → Sidebar & Live	En pause · Activez dans Paramètres → Barre latérale
+Pin a compact FX, crypto, stock or score chip on the closed top pill	Épinglez cours ou scores sur la pilule fermée
+Pinned note on pill	Note épinglée sur la pilule
+Popup and chime when plugged in and reaching 80% or 100%	Notification sonore à 80 % ou 100 % sur secteur
+Press Refresh or add tickers in [markets]	Actualisez ou ajoutez des symboles dans [markets]
+Public IP	IP publique
+Reconnecting…	Reconnexion…
+Refresh	Actualiser
+Reset	Réinitialiser
+Rest the cursor on a screen edge, or press your shortcut / tray action	Placez le curseur sur un bord ou utilisez le raccourci / zone de notif.
+Seconds for each look-away break countdown	Secondes par compte à rebours de pause
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	Afficher FPS, températures et ventilateurs dans l'Îlot, la Roue ou les deux
+Show active workflow runs on the closed top pill	Afficher les exécutions actives sur la pilule
+Show live MB/s progress on the closed top pill while downloading	Afficher la progression en Mo/s pendant un téléchargement
+Show subtle countdown ring on the closed pill before a break	Afficher un anneau discret avant la pause sur la pilule
+Sidebar & Live	Barre latérale et Direct
+Silently tracks active PC time for gentle look-away breaks	Suit le temps actif discrètement pour les pauses oculaires
+Sip some water and roll your shoulders	Buvez un peu d'eau et détendez vos épaules
+Standby · Auto on input	En veille · Auto à la saisie
+Stopped PID {}	PID {} arrêté
+Sure?	Sûr ?
+Switched audio output	Sortie audio modifiée
+System Vitals location	Emplacement État système
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	Débits en direct, ping, Wi-Fi dBm et IP locale/publique
+Toggle sidebar	Basculer la barre latérale
+Top Island	Îlot supérieur
+Topbar drawer	Tiroir supérieur
+Unplug charger to protect battery health	Débranchez le chargeur pour préserver la batterie
+Wheel key	Touche de roue
+Wheel node interaction	Interaction de roue
+Wi-Fi is not available	Wi-Fi indisponible
+Wi-Fi reconnected	Wi-Fi reconnecté
+Widget wheel	Roue de widgets
+Windows didn't reconnect Wi-Fi	Windows n'a pas reconnecté le Wi-Fi

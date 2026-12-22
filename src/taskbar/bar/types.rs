@@ -29,7 +29,6 @@ pub(super) const LOGO_GAP: f32 = 1.5;
 pub(super) const HIGHLIGHT: f32 = 28.0;
 pub(super) const HIGHLIGHT_EDGE: f32 = 4.0;
 pub(super) const HIGHLIGHT_APART: f32 = 4.0;
-pub(super) const HIGHLIGHT_RADIUS: f32 = 7.0;
 /// The battery's and clock's highlight: this far inside their cell (DIP).
 pub(super) const WIDE_INSET: f32 = 3.0;
 pub(super) const HOVER_ALPHA: u8 = 0x1A;

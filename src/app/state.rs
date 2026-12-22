@@ -5,11 +5,11 @@ use std::time::Instant;
 use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Power::HPOWERNOTIFY;
 
-use crate::events::EventSender;
 use crate::controls::privacy::PrivacyWatch;
+use crate::events::EventSender;
 use crate::layout::RectF;
 use crate::panels::PanelId;
-use crate::popups::sources::{AudioWatch, BluetoothWatch, WifiWatch};
+use crate::popups::sources::{AudioWatch, BluetoothWatch, ChargeAlertWatch, WifiWatch};
 use crate::popups::volume_keys::VolumeKeys;
 use crate::ui::glide::{Frames, Glide};
 use crate::ui::hit::Action;
@@ -90,6 +90,7 @@ pub(super) struct SourceWatchers {
     pub privacy: Option<PrivacyWatch>,
     pub bluetooth: Option<BluetoothWatch>,
     pub wifi: Option<WifiWatch>,
+    pub charge_alert: ChargeAlertWatch,
     pub volume_keys: Option<VolumeKeys>,
     pub brightness: Option<HPOWERNOTIFY>,
     pub brightness_primed: bool,

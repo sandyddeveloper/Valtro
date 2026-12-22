@@ -34,7 +34,7 @@ const CERTIFICATE: &[u8] = include_bytes!("../../package/valtro.cer");
 /// As in package\content\AppxManifest.xml.
 const NAME: &str = "Valtro.Personal";
 const PUBLISHER: &str = "CN=Valtro Dev";
-const VERSION: (u16, u16, u16, u16) = (1, 0, 2, 0);
+const VERSION: (u16, u16, u16, u16) = (1, 0, 3, 0);
 /// Part of the certificate's subject.
 const SUBJECT: PCWSTR = w!("Valtro Dev");
 

@@ -3,15 +3,15 @@ window.VALTRO_GUIDES = [
     id: "install",
     category: "Getting Started",
     title: "Installation & Setup",
-    lead: "Install Valtro on Windows 11 in under a minute using Setup, Portable ZIP, or MSIX.",
+    lead: "Install the same universal Valtro binary on Windows 10 (build 19041 / 2004+) or Windows 11 in under a minute.",
     blocks: [
       {
         heading: "Download Options",
         items: [
-          "<strong>Valtro-Setup.exe</strong>: Installs into <code>%LOCALAPPDATA%\\Programs\\Valtro\\valtro.exe</code>, creates a Start Menu shortcut, registers auto-start, and supports silent updates.",
+          "<strong>Valtro-Setup.exe</strong>: Universal Windows 10 &amp; 11 installer — installs into <code>%LOCALAPPDATA%\\Programs\\Valtro\\valtro.exe</code>, registers auto-start, and includes real-time auto-updating. Automatically adapts glass backdrop on Windows 10.",
           "<strong>Valtro-portable-x64.zip</strong>: Extract anywhere and run <code>valtro.exe</code>. Settings stay in a local data folder beside the binary.",
-          "<strong>Valtro-Store-1.3.0.msix</strong>: Sideloadable Windows 11 MSIX package built with the <code>store</code> feature flag.",
-          "<strong>Valtro-Companion.apk</strong>: Optional Android companion app for same-Wi-Fi notifications, calls, and remote controls."
+          "<strong>Valtro-Store-1.3.5.msix</strong>: Sideloadable Windows 10 (2004+) &amp; 11 MSIX package built with the <code>store</code> feature flag.",
+          "<strong>Valtro-Companion.apk</strong>: Optional Android companion app for same-Wi-Fi notifications, shared folder browse/pull, and remote controls."
         ]
       },
       {
@@ -92,6 +92,31 @@ window.VALTRO_GUIDES = [
           "Install <strong>Valtro-Companion.apk</strong> on Android (or build <code>companion/ios</code> for iOS).",
           "Switch to <strong>App QR</strong>, scan with Valtro Mobile, and confirm the 6-digit PIN.",
           "Unlocks live phone notifications, quick replies, media/volume/ring controls, file browsing, and call signaling over AES-256-GCM Wi-Fi + Bluetooth HFP voice audio."
+        ]
+      }
+    ]
+  },
+  {
+    id: "wheel",
+    category: "Core Features",
+    title: "Radial Widget Wheel & Live Telemetry",
+    lead: "A centered half-circle widget wheel with Lens zoom, connected modals, and fast paper-fold merge into the Pill.",
+    blocks: [
+      {
+        heading: "How the Wheel Works",
+        items: [
+          "Wake from a screen edge or shortcut to unfold the wheel directly out of the Top Pill.",
+          "Hover (or click, configured in <strong>Settings → Sidebar &amp; Live</strong>) any wedge to pop open its connected modal card beside the wheel.",
+          "Use the left-side Pill capsule for <strong>Settings</strong> / <strong>Close (✕)</strong>, or click outside to smoothly paper-fold and merge straight back into the Pill."
+        ]
+      },
+      {
+        heading: "Included Live Widget Cards",
+        items: [
+          "<strong>System Vitals</strong>: Real-time FPS graph (Avg &amp; 1% low), CPU/GPU thermals, RAM bar, and fan / Power Cooldown controls on supported laptops.",
+          "<strong>Network &amp; Ping</strong>: Upload/download throughput sparkline, latency ping, Wi-Fi signal strength, and one-click Local/Public IP copy.",
+          "<strong>Markets</strong>: Live <strong>Gold</strong>, <strong>Silver</strong>, <strong>Sensex</strong>, <strong>Nifty 50</strong>, and <strong>USD/INR</strong> quotes.",
+          "<strong>Bluetooth Grid</strong>, <strong>Eye Care (20-20-20) &amp; Hydration</strong>, and <strong>Dev Ports &amp; GitHub CI</strong>."
         ]
       }
     ]

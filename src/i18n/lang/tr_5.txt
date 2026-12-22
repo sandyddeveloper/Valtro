@@ -1,0 +1,118 @@
++5m	+5dk
+20-20-20 Eye Break	20-20-20 Göz Molası
+20-20-20 break timer and hydration reminder controls	20-20-20 mola zamanlayıcı ve su hatırlatıcısı
+Active minutes between gentle water/stretch popups (0 = off)	Su/esneme uyarıları arasındaki aktif dakika (0 = kapalı)
+Add [dev].repos = ["owner/repo"] in config	Ayarlara [dev].repos = ["owner/repo"] ekleyin
+Alt+S	Alt+S
+At 100%	%100'de
+At 80%	%80'de
+At 80% & 100%	%80 ve %100
+Base64 copied	Base64 kopyalandı
+Battery charge alert	Pil şarj uyarısı
+Battery reached {}%	Pil %{} seviyesine ulaştı
+Bluetooth & Peripherals	Bluetooth ve Çevre Birimleri
+Bluetooth Grid	Bluetooth Izgarası
+Bluetooth batteries location	Bluetooth pillerinin konumu
+Both	İkisi de
+Break length	Mola süresi
+Break now	Şimdi mola
+Centered radial wheel with hover zoom icons	Üzerine gelince büyüyen simgeli orta radyal çark
+Centered radial wheel, widget locations, pill chips, charge and eye alerts	Radyal çark, araç konumları, pil ve göz molası uyarıları
+Check	Kontrol et
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	Diğer (•••) simgesinin araç çarkını mı üst çekmeceyi mi açacağını seçin
+Click outside wheel closes	Dışarı tıklayınca çarkı kapat
+Close the widget wheel when clicking outside the wheel and its modals	Çarkın ve panellerinin dışına tıklandığında widget çarkını kapatır
+Connected Bluetooth peripherals and battery levels	Bağlı Bluetooth cihazları ve pil seviyeleri
+Connected · No battery sensor	Bağlı · Pil sensörü yok
+Copied {}	{} kopyalandı
+Ctrl+Shift+B	Ctrl+Shift+B
+DNS cache flushed	DNS önbelleği temizlendi
+DNS flush failed	DNS temizleme başarısız
+Defer micro-breaks while fullscreen gaming, watching video or on calls	Tam ekran oyun, video veya aramalarda molayı ertele
+Dev Hub	Geliştirici Merkezi
+Dev Hub location	Dev Hub konumu
+Dev Toolbox & CI	Dev Araçları ve CI
+Done	Tamam
+Download watch on pill	Hap üzerinde indirme izleyici
+Drop	İptal
+Enable Eye Care in Settings → Sidebar & Live	Ayarlar → Kenar Çubuğu bölümünden Göz Koruması'nı açın
+Enable widgets in Settings → Sidebar & Live	Ayarlar → Kenar Çubuğu'ndan bileşenleri etkinleştirin
+Eye Care	Göz Koruması
+Eye Care (20-20-20)	Göz Koruması (20-20-20)
+Eye Care (20-20-20) & breaks	Göz Koruması (20-20-20) ve molalar
+Eye Care status location	Göz Koruması konumu
+Eye Care timer on pill	Hap üzerinde göz molası sayacı
+Eyedropper	Damlalık
+Flush DNS	DNS Temizle
+Formatted JSON copied	Biçimli JSON kopyalandı
+GitHub CI	GitHub CI
+GitHub CI badge on pill	Hap üzerinde GitHub CI rozeti
+Hover + Click	Üzerine gel + Tıkla
+Hover edge	Kenara gelince
+Hover only	Sadece üzerine gel
+Hydration & Stretch	Su ve Esneme
+Hydration & stretch reminder	Su ve esneme hatırlatıcısı
+Join	Bağlan
+Keep your pinned scratchpad line visible on the closed top pill	Sabitlenen notu kapalı hapta göster
+Key or tray	Tuş veya tepsi
+Kill	Sonlandır
+Listening Ports	Dinlenen Portlar
+Live currency, stock, crypto and scoreboard watch	Canlı döviz, hisse, kripto ve maç skorları
+Loading quotes…	Veriler yükleniyor…
+Local IP	Yerel IP
+Localhost ports, developer tools and GitHub CI status	Localhost portları, geliştirici araçları ve GitHub CI
+Look 20 ft away for {} seconds	{} saniye uzağa bakın
+Look 20 ft away · {}s left	Uzağa bakın · {}sn kaldı
+Look-away interval	Mola aralığı
+Markets	Piyasalar
+Markets & Sports	Piyasalar ve Spor
+Markets & Sports location	Piyasalar ve Spor konumu
+Markets ticker on pill	Hap üzerinde piyasa bandı
+Minutes of active PC use between eye breaks	Göz molaları arasındaki aktif PC dakikası
+More in pill opens	Haptaki Daha Fazla şunu açar
+Network & IP	Ağ ve IP
+Network & IP location	Ağ ve IP konumu
+Network Speed	Ağ Hızı
+Next break in {}m · Water {}m	Sonraki mola {}dk · Su {}dk
+No active Wi-Fi connection	Etkin Wi-Fi bağlantısı yok
+No listening ports	Dinlenen port yok
+No saved Wi-Fi profile	Kayıtlı Wi-Fi profili yok
+Open connected widget modals on hover, click, or both	Bağlı araç pencerelerini üzerine gelince, tıklayınca veya ikisiyle aç
+Open wheel on	Çarkı açma
+Opens or closes the centered widget wheel from any app	Herhangi bir uygulamadan orta araç çarkını açar veya kapatır
+Pause in games, video & calls	Oyun, video ve aramalarda duraklat
+Paused while in fullscreen / call	Tam ekran / aramada duraklatıldı
+Paused · Turn on in Settings → Sidebar & Live	Duraklatıldı · Ayarlar → Kenar Çubuğu'ndan açın
+Pin a compact FX, crypto, stock or score chip on the closed top pill	Kapalı hapta kompakt döviz, kripto, hisse veya skor göster
+Pinned note on pill	Hapta sabitlenmiş not
+Popup and chime when plugged in and reaching 80% or 100%	Şarjda %80 veya %100'e ulaşınca uyarı ve ses
+Press Refresh or add tickers in [markets]	Yenile'ye basın veya [markets] ekleyin
+Public IP	Genel IP
+Reconnecting…	Yeniden bağlanıyor…
+Refresh	Yenile
+Reset	Sıfırla
+Rest the cursor on a screen edge, or press your shortcut / tray action	İmleci ekran kenarında bekletin veya kısayol / tepsi simgesini kullanın
+Seconds for each look-away break countdown	Her bakış molası geri sayım saniyesi
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	FPS, sıcaklık ve fan kontrollerini Üst Ada veya Çarkta göster
+Show active workflow runs on the closed top pill	Kapalı hapta etkin iş akışlarını göster
+Show live MB/s progress on the closed top pill while downloading	İndirirken hapta canlı MB/sn ilerlemesi göster
+Show subtle countdown ring on the closed pill before a break	Moladan önce hapta zarif geri sayım halkası göster
+Sidebar & Live	Kenar Çubuğu ve Canlı
+Silently tracks active PC time for gentle look-away breaks	Göz molaları için aktif PC süresini sessizce izler
+Sip some water and roll your shoulders	Bir yudum su için ve omuzlarınızı gevşetin
+Standby · Auto on input	Hazır · Girişte otomatik
+Stopped PID {}	PID {} durduruldu
+Sure?	Emin misiniz?
+Switched audio output	Ses çıkışı değiştirildi
+System Vitals location	Sistem Bilgisi konumu
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	Hız grafiği, ping, Wi-Fi dBm, yerel ve genel IP
+Toggle sidebar	Kenar çubuğunu aç/kapat
+Top Island	Üst Ada
+Topbar drawer	Üst çekmece
+Unplug charger to protect battery health	Pil sağlığını korumak için şarjı çıkarın
+Wheel key	Çark tuşu
+Wheel node interaction	Çark etkileşimi
+Wi-Fi is not available	Wi-Fi kullanılamıyor
+Wi-Fi reconnected	Wi-Fi yeniden bağlandı
+Widget wheel	Araç çarkı
+Windows didn't reconnect Wi-Fi	Windows Wi-Fi'a yeniden bağlanamadı

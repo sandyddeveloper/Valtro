@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	允许同一 Wi-Fi 下的 Android 和 iPhone 配对连接
-Allow paired phones to update your Windows clipboard over LAN	允许已配对手机通过局域网更新 Windows 剪贴板
 Already linked — generate a fresh QR to pair another phone	已连接 — 生成新二维码以配对其他手机
 Android & iOS over same Wi-Fi and Bluetooth	通过同一 Wi-Fi 与蓝牙连接 Android 和 iOS
 Answer	接听
@@ -9,8 +8,6 @@ Bluetooth settings	蓝牙设置
 Bluetooth voice ready	蓝牙通话音频已就绪
 Call active on phone	手机正在通话
 Call alerts in island	在灵动岛显示来电提醒
-Clipboard sync	剪贴板同步
-Clipboard updated from phone	已从手机更新剪贴板
 Connect on same Wi-Fi	在同一 Wi-Fi 下连接
 Connected to {}	已连接到 {}
 Connected: {} ({})	已连接：{} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Windows 蓝牙设置
 Update failed	更新失败
 Release {} matches this app already.	版本 {} 已与此应用一致。
 Release {} still reports version {}.	版本 {} 仍报告版本号 {}。
+1% low	1% 低帧
+Avg	平均
+Closed-pill FPS & Heat HUD	在收起灵动岛显示 FPS 与温度
+Cool down	一键降温
+Cooldown target	降温目标温度
+Cooling active	正在降温
+Cooling to {}°C…	正在降温至 {}°C…
+Enable Power Cooldown	启用电源辅助降温
+FPS	FPS
+Fan & Cooldown	风扇与降温
+Manual control not exposed by model	该机型未开放手动风扇控制
+Manual {}%	手动 {}%
+N/A	不适用
+No RAM sensor	无内存温度传感器
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	在无厂商风扇控制的笔记本上使用 Windows 主动散热与 CPU 功耗限制
+Power Cooldown	电源降温
+Power Cooldown fallback	电源辅助降温回退
+RAM heat	内存温度
+Resolve sensors	诊断/启用传感器
+Sampling display frames…	正在采样帧率…
+Show compact FPS and temperature readout on the closed island pill	在收起的灵动岛胶囊显示精简 FPS 与温度
+Stop Cooldown automatically once system temperature cools below this target	当系统温度降至此目标以下时自动停止降温
+System Vitals	系统监控
+System heat	系统温度
+Thermal throttling active!	已触发高温降频！
+Thermal zone	温控区域
+Your laptop model ({}) doesn't have fan features — not applicable.	您的笔记本型号（{}）不支持风扇控制功能 — 不适用。

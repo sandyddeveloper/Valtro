@@ -1,0 +1,118 @@
++5m	+5 Min.
+20-20-20 Eye Break	20-20-20-Augenpause
+20-20-20 break timer and hydration reminder controls	20-20-20-Pausentimer und Trink-Erinnerungen
+Active minutes between gentle water/stretch popups (0 = off)	Aktive Minuten zwischen sanften Trink-/Dehnpausen (0 = aus)
+Add [dev].repos = ["owner/repo"] in config	Füge [dev].repos = ["owner/repo"] in der Konfiguration hinzu
+Alt+S	Alt+S
+At 100%	Bei 100 %
+At 80%	Bei 80 %
+At 80% & 100%	Bei 80 % & 100 %
+Base64 copied	Base64 kopiert
+Battery charge alert	Akkulade-Hinweis
+Battery reached {}%	Akku erreichte {} %
+Bluetooth & Peripherals	Bluetooth & Peripheriegeräte
+Bluetooth Grid	Bluetooth-Übersicht
+Bluetooth batteries location	Position Bluetooth-Akkus
+Both	Beide
+Break length	Pausenlänge
+Break now	Jetzt Pause
+Centered radial wheel with hover zoom icons	Zentriertes Radialrad mit Hover-Zoom-Symbolen
+Centered radial wheel, widget locations, pill chips, charge and eye alerts	Zentriertes Radialrad, Widget-Orte, Pill-Chips, Lade- und Augenschutz
+Check	Prüfen
+Choose whether More (•••) in the pill opens the Widget wheel or an inline Topbar drawer	Wählen, ob Mehr (•••) das Widget-Rad oder die obere Schublade öffnet
+Click outside wheel closes	Klick außerhalb schließt Rad
+Close the widget wheel when clicking outside the wheel and its modals	Schließt das Widget-Rad beim Klicken außerhalb des Rads und seiner Modale
+Connected Bluetooth peripherals and battery levels	Verbundene Bluetooth-Geräte und Akkustände
+Connected · No battery sensor	Verbunden · Kein Akkusensor
+Copied {}	{} kopiert
+Ctrl+Shift+B	Ctrl+Shift+B
+DNS cache flushed	DNS-Cache geleert
+DNS flush failed	DNS-Cache-Leerung fehlgeschlagen
+Defer micro-breaks while fullscreen gaming, watching video or on calls	Mikropausen bei Vollbild-Spielen, Videos oder Anrufen verschieben
+Dev Hub	Dev Hub
+Dev Hub location	Dev Hub-Position
+Dev Toolbox & CI	Dev-Toolbox & CI
+Done	Fertig
+Download watch on pill	Download-Anzeige auf dem Balken
+Drop	Abbruch
+Enable Eye Care in Settings → Sidebar & Live	Augenschutz in Einstellungen → Seitenleiste aktivieren
+Enable widgets in Settings → Sidebar & Live	Widgets in Einstellungen → Seitenleiste aktivieren
+Eye Care	Augenschutz
+Eye Care (20-20-20)	Augenschutz (20-20-20)
+Eye Care (20-20-20) & breaks	Augenschutz (20-20-20) & Pausen
+Eye Care status location	Position Augenschutz
+Eye Care timer on pill	Augentimer auf dem Balken
+Eyedropper	Pipette
+Flush DNS	DNS leeren
+Formatted JSON copied	Formatiertes JSON kopiert
+GitHub CI	GitHub CI
+GitHub CI badge on pill	GitHub-CI-Abzeichen auf Balken
+Hover + Click	Schweben + Klick
+Hover edge	Bildschirmrand berühren
+Hover only	Nur Schweben
+Hydration & Stretch	Trinken & Dehnen
+Hydration & stretch reminder	Trink- & Dehnerinnerung
+Join	Verbinden
+Keep your pinned scratchpad line visible on the closed top pill	Angeheftete Notiz auf geschlossenem Balken zeigen
+Key or tray	Taste oder Infobereich
+Kill	Beenden
+Listening Ports	Offene Ports
+Live currency, stock, crypto and scoreboard watch	Echtzeit-Kurse, Aktien, Krypto und Spielstände
+Loading quotes…	Lade Kurse…
+Local IP	Lokale IP
+Localhost ports, developer tools and GitHub CI status	Lokale Ports, Entwicklertools & GitHub CI
+Look 20 ft away for {} seconds	Blicke {} Sekunden in die Ferne
+Look 20 ft away · {}s left	In die Ferne blicken · {} s übrig
+Look-away interval	Pausenintervall
+Markets	Märkte
+Markets & Sports	Märkte & Sport
+Markets & Sports location	Position Märkte & Sport
+Markets ticker on pill	Kurs-Ticker auf Balken
+Minutes of active PC use between eye breaks	Aktive PC-Minuten zwischen Augenpausen
+More in pill opens	Mehr im Balken öffnet
+Network & IP	Netzwerk & IP
+Network & IP location	Position Netzwerk & IP
+Network Speed	Netzwerktempo
+Next break in {}m · Water {}m	Nächste Pause {}m · Wasser {}m
+No active Wi-Fi connection	Keine aktive WLAN-Verbindung
+No listening ports	Keine lauschenden Ports
+No saved Wi-Fi profile	Kein gespeichertes WLAN-Profil
+Open connected widget modals on hover, click, or both	Verbundene Widget-Modale per Schweben, Klick oder beidem öffnen
+Open wheel on	Rad öffnen bei
+Opens or closes the centered widget wheel from any app	Öffnet oder schließt das zentrierte Widget-Rad aus jeder App
+Pause in games, video & calls	Bei Spielen, Videos & Anrufen pausieren
+Paused while in fullscreen / call	Pausiert im Vollbild / Anruf
+Paused · Turn on in Settings → Sidebar & Live	Pausiert · In Einstellungen → Seitenleiste aktivieren
+Pin a compact FX, crypto, stock or score chip on the closed top pill	Kurse, Aktien, Krypto oder Spielstände kompakt auf Balken
+Pinned note on pill	Angeheftete Notiz auf Balken
+Popup and chime when plugged in and reaching 80% or 100%	Popup & Signalton am Netzteil bei 80 % oder 100 %
+Press Refresh or add tickers in [markets]	Aktualisieren klicken oder Ticker in [markets] ergänzen
+Public IP	Öffentliche IP
+Reconnecting…	Verbinde neu…
+Refresh	Aktualisieren
+Reset	Zurücksetzen
+Rest the cursor on a screen edge, or press your shortcut / tray action	Cursor am Bildschirmrand halten oder Tastenkürzel / Tray nutzen
+Seconds for each look-away break countdown	Sekunden pro Augenpausen-Countdown
+Show FPS, thermals and fan controls in Top Island, Widget wheel, or both	FPS, Temperaturen und Lüfter in Top-Island, Widget-Rad oder beiden
+Show active workflow runs on the closed top pill	Aktive Workflows auf geschlossenem Balken zeigen
+Show live MB/s progress on the closed top pill while downloading	MB/s-Fortschritt beim Download auf dem Balken zeigen
+Show subtle countdown ring on the closed pill before a break	Dezenten Countdown-Ring vor der Pause am Balken zeigen
+Sidebar & Live	Seitenleiste & Live
+Silently tracks active PC time for gentle look-away breaks	Erfasst aktive Zeit leise für sanfte Augenpausen
+Sip some water and roll your shoulders	Trinke etwas Wasser und lockere deine Schultern
+Standby · Auto on input	Bereit · Auto bei Eingabe
+Stopped PID {}	PID {} beendet
+Sure?	Sicher?
+Switched audio output	Audioausgabe gewechselt
+System Vitals location	Position Systemwerte
+Throughput sparklines, ping, Wi-Fi dBm, Local and Public IP	Tempo-Verlauf, Ping, WLAN-dBm, lokale & öffentliche IP
+Toggle sidebar	Seitenleiste umschalten
+Top Island	Obere Insel
+Topbar drawer	Obere Schublade
+Unplug charger to protect battery health	Ladegerät abziehen, um den Akku zu schonen
+Wheel key	Rad-Taste
+Wheel node interaction	Rad-Interaktion
+Wi-Fi is not available	WLAN nicht verfügbar
+Wi-Fi reconnected	WLAN wiederverbunden
+Widget wheel	Widget-Rad
+Windows didn't reconnect Wi-Fi	Windows konnte WLAN nicht wiederverbinden

@@ -193,16 +193,6 @@ pub(super) fn taskbar_page() -> Page {
                 },
             ),
             row(k!("Clock on the dock"), k!("The notch already shows the time when nothing is playing"), toggle("taskbar", "clock", |c| c.taskbar.clock)),
-            row(
-                k!("Time format"),
-                k!("12-hour or 24-hour clock format"),
-                Control::Choice {
-                    table: "general",
-                    key: "time_format",
-                    options: &[("system", k!("Same as Windows")), ("12h", k!("12-hour")), ("24h", k!("24-hour"))],
-                    get: |c| c.general.time_format.as_str(),
-                },
-            ),
             row(k!("Volume with the wheel"), k!("Scroll over the dock to turn the volume"), toggle("taskbar", "wheel_volume", |c| c.taskbar.wheel_volume)),
             row(k!("Show desktop"), k!("A thin strip at the end of the dock"), toggle("taskbar", "desktop", |c| c.taskbar.desktop)),
             row(k!("Line on Show desktop"), k!("Without it, the strip lights up only under the pointer"), toggle("taskbar", "desktop_line", |c| c.taskbar.desktop_line)),

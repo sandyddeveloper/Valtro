@@ -19,6 +19,7 @@ pub enum TrayCommand {
     Restart,
     Quit,
     ShowWindowsTaskbar,
+    ToggleSidebar,
     Update,
     StopAlarm,
 }
@@ -30,6 +31,7 @@ const ID_QUIT: u32 = 4;
 const ID_SHOW_TASKBAR: u32 = 5;
 const ID_UPDATE: u32 = 6;
 const ID_STOP_ALARM: u32 = 7;
+const ID_SIDEBAR: u32 = 8;
 const SEPARATOR: u32 = 0;
 
 pub fn menu_items(paused: bool, taskbar: bool, update: bool, alarm: bool) -> Vec<(u32, &'static str)> {
@@ -39,6 +41,7 @@ pub fn menu_items(paused: bool, taskbar: bool, update: bool, alarm: bool) -> Vec
     }
     items.extend([
         (ID_SETTINGS, tr("Settings")),
+        (ID_SIDEBAR, tr("Toggle sidebar")),
         (ID_PAUSE, if paused { tr("Show notch") } else { tr("Pause notch") }),
     ]);
     if taskbar {
@@ -115,6 +118,7 @@ impl Tray {
             let _ = DestroyMenu(menu);
             match cmd.0 as u32 {
                 ID_SETTINGS => Some(TrayCommand::OpenSettings),
+                ID_SIDEBAR => Some(TrayCommand::ToggleSidebar),
                 ID_PAUSE => Some(TrayCommand::TogglePause),
                 ID_RESTART => Some(TrayCommand::Restart),
                 ID_QUIT => Some(TrayCommand::Quit),

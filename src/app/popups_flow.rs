@@ -33,7 +33,7 @@ impl App {
 
     pub(super) fn toggle_search(&mut self) {
         let Some(idx) = self.panels.iter().position(|p| p.id() == PanelId::Search) else { return };
-        if self.size == SizeClass::Expanded && self.active == idx && self.panels[idx].holds_open() {
+        if self.size == SizeClass::Expanded && !self.showing_more_top() && self.active == idx && self.panels[idx].holds_open() {
             self.collapse();
             return;
         }
@@ -247,7 +247,7 @@ pub(super) fn popup_clickable(popup: Option<&PopupKind>) -> bool {
     app_of_popup(popup).is_some()
         || matches!(
             popup,
-            Some(PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::MobileCall { .. } | PopupKind::MobileNotif { .. } | PopupKind::MobileFile { .. })
+            Some(PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::MobileCall { .. } | PopupKind::MobileNotif { .. } | PopupKind::MobileFile { .. } | PopupKind::ChargeLimit { .. })
         )
 }
 

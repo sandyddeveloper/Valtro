@@ -1,5 +1,4 @@
 Allow Android and iPhone companions to link on local Wi-Fi	同じWi-Fi上のAndroidとiPhoneの接続を許可
-Allow paired phones to update your Windows clipboard over LAN	ペア済みスマホからWindowsクリップボードの更新を許可
 Already linked — generate a fresh QR to pair another phone	接続済み — 別の端末を追加するには新しいQRを作成してください
 Android & iOS over same Wi-Fi and Bluetooth	同一Wi-FiおよびBluetooth経由でAndroidとiOSを連携
 Answer	応答
@@ -9,8 +8,6 @@ Bluetooth settings	Bluetooth設定
 Bluetooth voice ready	Bluetooth通話音声の準備完了
 Call active on phone	スマホで通話中
 Call alerts in island	アイランドに着信通知を表示
-Clipboard sync	クリップボード同期
-Clipboard updated from phone	スマホからクリップボードを更新しました
 Connect on same Wi-Fi	同じWi-Fiで接続
 Connected to {}	{} に接続済み
 Connected: {} ({})	接続中: {} ({})
@@ -226,3 +223,30 @@ Windows BT settings	Windows BT 設定
 Update failed	更新に失敗しました
 Release {} matches this app already.	リリース {} はすでにこのアプリと一致しています。
 Release {} still reports version {}.	リリース {} は引き続きバージョン {} を報告しています。
+1% low	1% Low
+Avg	平均
+Closed-pill FPS & Heat HUD	閉じたピルにFPSと温度HUD
+Cool down	冷却
+Cooldown target	冷却目標温度
+Cooling active	冷却中
+Cooling to {}°C…	{}°Cまで冷却中…
+Enable Power Cooldown	電源冷却を有効化
+FPS	FPS
+Fan & Cooldown	ファンと冷却
+Manual control not exposed by model	この機種では手動制御が公開されていません
+Manual {}%	手動 {}%
+N/A	対象外
+No RAM sensor	RAMセンサーなし
+On laptops without OEM fan control, use Windows Active cooling and CPU cap for Cooldown	OEMファン制御がないノートPCではWindowsアクティブ冷却とCPU上限を使用
+Power Cooldown	電源冷却
+Power Cooldown fallback	電源冷却フォールバック
+RAM heat	RAM温度
+Resolve sensors	センサー診断
+Sampling display frames…	フレームレート計測中…
+Show compact FPS and temperature readout on the closed island pill	閉じたピルにコンパクトなFPSと温度を表示
+Stop Cooldown automatically once system temperature cools below this target	システム温度がこの目標を下回ったら自動で冷却を停止
+System Vitals	システム状態
+System heat	システム温度
+Thermal throttling active!	サーマルスロットリング発生中！
+Thermal zone	サーマルゾーン
+Your laptop model ({}) doesn't have fan features — not applicable.	お使いの機種（{}）はファン機能に対応していません — 対象外。

@@ -148,12 +148,12 @@ pub(super) fn present(idle: u32, playing: bool) -> bool {
     idle < AWAY_MS || playing
 }
 
-pub(super) fn idle_ms() -> u32 {
+pub(crate) fn idle_ms() -> u32 {
     let mut i = LASTINPUTINFO { cbSize: size_of::<LASTINPUTINFO>() as u32, dwTime: 0 };
     if unsafe { GetLastInputInfo(&mut i) }.as_bool() { unsafe { GetTickCount() }.wrapping_sub(i.dwTime) } else { 0 }
 }
 
-pub(super) fn playing() -> bool {
+pub(crate) fn playing() -> bool {
     let mut state = 0u32;
     let out = Some((&mut state as *mut u32).cast());
     let read = unsafe { CallNtPowerInformation(SystemExecutionState, None, 0, out, size_of::<u32>() as u32) };
