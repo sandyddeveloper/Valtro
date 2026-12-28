@@ -35,7 +35,7 @@ pub fn modal_size(id: PanelId) -> (f32, f32) {
         PanelId::Markets => (304.0, 252.0),
         PanelId::Network => (318.0, 300.0),
         PanelId::Dev => (318.0, 320.0),
-        PanelId::Vitals => (324.0, 422.0),
+        PanelId::Vitals => (308.0, 412.0),
         _ => (304.0, 232.0),
     }
 }
@@ -45,14 +45,13 @@ pub fn compute_modal_geometry(
     h_dip: f32,
     cx: f32,
     cy: f32,
-    r_out: f32,
+    card: RectF,
+    clear_r: f32,
     mid_deg: f32,
     id: PanelId,
 ) -> ModalGeometry {
     let (mw, mh) = modal_size(id);
-    let rad = mid_deg.to_radians();
-    let p_node = Vector2 { x: cx + (r_out + 2.0) * rad.cos(), y: cy + (r_out + 2.0) * rad.sin() };
-    let below_top = cy + r_out + 18.0;
+    let below_top = cy + clear_r + 22.0;
     let avail_below = (h_dip - below_top - 12.0).max(0.0);
 
     let dir = if (68.0..112.0).contains(&mid_deg) && mh <= avail_below {
@@ -63,31 +62,34 @@ pub fn compute_modal_geometry(
         SideDir::Right
     };
 
-    let (modal, p_anchor, p_ctrl1, p_ctrl2) = match dir {
+    let (p_node, modal, p_anchor, p_ctrl1, p_ctrl2) = match dir {
         SideDir::Left => {
-            let right_lim = (cx - r_out - 18.0).min(p_node.x - 16.0).max(mw + 12.0);
+            let p_node = Vector2 { x: card.x, y: card.y + card.h * 0.5 };
+            let right_lim = (cx - clear_r - 28.0).min(p_node.x - 28.0).max(mw + 12.0);
             let mx = (right_lim - mw).max(12.0);
             let my = (p_node.y - mh * 0.42).clamp(58.0, (h_dip - mh - 12.0).max(58.0));
             let modal = RectF { x: mx, y: my, w: mw, h: mh };
             let anchor = Vector2 { x: modal.x + modal.w, y: p_node.y.clamp(modal.y + 26.0, modal.y + modal.h - 26.0) };
             let dx = (p_node.x - anchor.x) * 0.55;
-            (modal, anchor, Vector2 { x: p_node.x - dx, y: p_node.y }, Vector2 { x: anchor.x + dx, y: anchor.y })
+            (p_node, modal, anchor, Vector2 { x: p_node.x - dx, y: p_node.y }, Vector2 { x: anchor.x + dx, y: anchor.y })
         }
         SideDir::Right => {
-            let mx = (cx + r_out + 18.0).max(p_node.x + 16.0).min((w_dip - mw - 12.0).max(12.0));
+            let p_node = Vector2 { x: card.x + card.w, y: card.y + card.h * 0.5 };
+            let mx = (cx + clear_r + 28.0).max(p_node.x + 28.0).min((w_dip - mw - 12.0).max(12.0));
             let my = (p_node.y - mh * 0.42).clamp(58.0, (h_dip - mh - 12.0).max(58.0));
             let modal = RectF { x: mx, y: my, w: mw, h: mh };
             let anchor = Vector2 { x: modal.x, y: p_node.y.clamp(modal.y + 26.0, modal.y + modal.h - 26.0) };
             let dx = (anchor.x - p_node.x) * 0.55;
-            (modal, anchor, Vector2 { x: p_node.x + dx, y: p_node.y }, Vector2 { x: anchor.x - dx, y: anchor.y })
+            (p_node, modal, anchor, Vector2 { x: p_node.x + dx, y: p_node.y }, Vector2 { x: anchor.x - dx, y: anchor.y })
         }
         SideDir::Bottom => {
+            let p_node = Vector2 { x: card.x + card.w * 0.5, y: card.y + card.h };
             let mx = (p_node.x - mw * 0.5).clamp(12.0, (w_dip - mw - 12.0).max(12.0));
             let my = below_top.min((h_dip - mh - 12.0).max(58.0));
             let modal = RectF { x: mx, y: my, w: mw, h: mh };
             let anchor = Vector2 { x: p_node.x.clamp(modal.x + 28.0, modal.x + modal.w - 28.0), y: modal.y };
             let dy = (anchor.y - p_node.y) * 0.55;
-            (modal, anchor, Vector2 { x: p_node.x, y: p_node.y + dy }, Vector2 { x: anchor.x, y: anchor.y - dy })
+            (p_node, modal, anchor, Vector2 { x: p_node.x, y: p_node.y + dy }, Vector2 { x: anchor.x, y: anchor.y - dy })
         }
     };
 

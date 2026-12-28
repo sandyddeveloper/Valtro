@@ -58,6 +58,9 @@ pub struct Config {
     pub themes: BTreeMap<String, Theme>,
     pub panels: Vec<String>,
     pub panels_version: u32,
+    pub config_version: u32,
+    pub active_tab_tag: String,
+    pub tab_tags: BTreeMap<String, Vec<String>>,
     pub popups: PopupsCfg,
     pub sounds: SoundsCfg,
     pub music: MusicCfg,
@@ -78,7 +81,14 @@ pub struct Config {
     pub eyecare: EyeCareCfg,
     pub markets: MarketsCfg,
     pub dev: DevCfg,
+    /// Ignored legacy `[guardian]` section so older `config.toml` files still parse.
+    #[serde(default)]
+    pub guardian: LegacyGuardian,
 }
+
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default)]
+pub struct LegacyGuardian {}
 
 impl Default for Config {
     fn default() -> Self {
@@ -89,6 +99,9 @@ impl Default for Config {
             themes: BTreeMap::new(),
             panels: PANELS.map(String::from).to_vec(),
             panels_version: 0,
+            config_version: 0,
+            active_tab_tag: String::new(),
+            tab_tags: BTreeMap::new(),
             popups: PopupsCfg::default(),
             sounds: SoundsCfg::default(),
             music: MusicCfg::default(),
@@ -109,6 +122,7 @@ impl Default for Config {
             eyecare: EyeCareCfg::default(),
             markets: MarketsCfg::default(),
             dev: DevCfg::default(),
+            guardian: LegacyGuardian {},
         };
         cfg.add_builtin_themes();
         cfg
@@ -197,6 +211,39 @@ pub fn data_dir() -> PathBuf {
 /// Returns the full path to `config.toml`.
 pub fn config_path() -> PathBuf {
     data_dir().join("config.toml")
+}
+
+pub const CONFIG_VERSION: u32 = 2;
+
+/// Migrates `path` to `CONFIG_VERSION`, keeping `snow = true` for existing configs without explicit keys.
+pub fn migrate_snow_at(path: &std::path::Path) {
+    let Ok(text) = std::fs::read_to_string(path) else { return };
+    let Ok(table) = text.parse::<toml::Table>() else { return };
+    if table.get("config_version").and_then(|v| v.as_integer()).unwrap_or(0) >= i64::from(CONFIG_VERSION) {
+        return;
+    }
+    let mut next = text.clone();
+    if !text.trim().is_empty() {
+        let has_snow = |sec: &str| table.get(sec).and_then(|v| v.as_table()).is_some_and(|t| t.contains_key("snow"));
+        if !has_snow("island") {
+            next = crate::settings::edit::set_value(&next, "island", "snow", "true");
+        }
+        if !has_snow("taskbar") {
+            next = crate::settings::edit::set_value(&next, "taskbar", "snow", "true");
+        }
+    }
+    next = crate::settings::edit::set_value(&next, "", "config_version", &CONFIG_VERSION.to_string());
+    let _ = std::fs::write(path, next);
+}
+
+/// Preserves `snow = true` for existing `config.toml` files created before snow defaulted to `false`.
+pub fn migrate_existing_snow_defaults() {
+    migrate_snow_at(&config_path());
+}
+
+/// Marks a brand-new install at `CONFIG_VERSION` so future launches keep `snow = false` by default.
+pub fn stamp_new_install_version() {
+    let _ = crate::settings::edit::save_key("", "config_version", &CONFIG_VERSION.to_string());
 }
 
 /// Holds the active `Config` and preserves the last valid configuration if a reload fails.

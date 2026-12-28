@@ -28,9 +28,7 @@ fn tabs_page() -> Page {
         glyph: '\u{E8A9}',
         subtitle: k!("Which tabs the open island has, and their keys"),
         colour: Rgba(0x13, 0xAF, 0xA8, 0xFF),
-        rows: PANELS
-            .iter()
-            .filter_map(|name| PanelId::from_config_name(name).map(|id| row(id.title(), panel_words(id), Control::Panel(name))))
+        rows: PANELS.iter().filter_map(|name| PanelId::from_config_name(name).map(|id| row(id.title(), panel_words(id), Control::Panel(name))))
             .chain([
                 row(
                     k!("Search key"),
@@ -89,7 +87,7 @@ fn tabs_page() -> Page {
                     k!("Cooldown target"),
                     k!("Stop Cooldown automatically once system temperature cools below this target"),
                     slider("vitals", "cooldown_target_c", 40.0, 80.0, 5.0, "°C", |c| c.vitals.target_c() as f32),
-                ),
+                ).dep(k!("Power Cooldown fallback"), |c| c.vitals.power_cooldown),
                 row(k!("Task Manager rows"), k!("Apps listed in the Task Manager tab"), slider("taskmgr", "rows", 4.0, 12.0, 1.0, "", |c| c.taskmgr.rows as f32)).apart(),
                 row(
                     k!("Task Manager order"),
@@ -135,7 +133,7 @@ fn music_page() -> Page {
                 k!("Lyrics on closed island"),
                 k!("Show the current line on the closed island while playing"),
                 toggle("music", "closed_lyrics", |c| c.music.closed_lyrics),
-            ),
+            ).dep(k!("Synced lyrics"), |c| c.music.lyrics),
             row(k!("Island in the music's colour"), k!("While something plays"), toggle("music", "tint", |c| c.music.tint)),
             row(k!("Clock while music plays"), k!("On the closed island, between the cover and the bars"), toggle("music", "clock", |c| c.music.clock)),
             row(k!("Only icons on the buttons"), k!("Under the record: the apps' icons, without their names"), toggle("music", "icons_only", |c| c.music.icons_only)),
@@ -192,10 +190,10 @@ fn clipboard_page() -> Page {
         colour: Rgba(0xE3, 0x9D, 0x12, 0xFF),
         rows: vec![
             row(k!("Clipboard history"), k!("Keep what you copy"), toggle("clipboard", "enabled", |c| c.clipboard.enabled)),
-            row(k!("Paste on click"), k!("Clicking an item also pastes it where you were typing"), toggle("clipboard", "paste_on_click", |c| c.clipboard.paste_on_click)),
-            row(k!("Keep password copies"), k!("Hidden on screen and encrypted for your Windows account"), toggle("clipboard", "capture_private", |c| c.clipboard.capture_private)),
-            row(k!("Items to keep"), k!("Pinned items are always kept"), slider("clipboard", "max_items", 20.0, 500.0, 10.0, "", |c| c.clipboard.max_items as f32)),
-            row(k!("Apps not kept"), k!("Their copies stay out of the history"), Control::Skipped),
+            row(k!("Paste on click"), k!("Clicking an item also pastes it where you were typing"), toggle("clipboard", "paste_on_click", |c| c.clipboard.paste_on_click)).dep(k!("Clipboard history"), |c| c.clipboard.enabled),
+            row(k!("Keep password copies"), k!("Hidden on screen and encrypted for your Windows account"), toggle("clipboard", "capture_private", |c| c.clipboard.capture_private)).dep(k!("Clipboard history"), |c| c.clipboard.enabled),
+            row(k!("Items to keep"), k!("Pinned items are always kept"), slider("clipboard", "max_items", 20.0, 500.0, 10.0, "", |c| c.clipboard.max_items as f32)).dep(k!("Clipboard history"), |c| c.clipboard.enabled),
+            row(k!("Apps not kept"), k!("Their copies stay out of the history"), Control::Skipped).dep(k!("Clipboard history"), |c| c.clipboard.enabled),
         ],
     }
 }
@@ -212,43 +210,43 @@ fn notifications_page() -> Page {
                 k!("Floating glass toasts"),
                 k!("Show Valtro's Option B corner glass cards instead of pill popups"),
                 toggle("notifications", "custom_toasts", |c| c.notifications.custom_toasts),
-            ),
+            ).dep(k!("Show notifications"), |c| c.notifications.enabled),
             row(
                 k!("Replace Windows banners"),
                 k!("Hide native Win 10/11 banners and restore them when turned off"),
                 toggle("notifications", "replace_windows_banners", |c| c.notifications.replace_windows_banners),
-            ),
+            ).dep(k!("Floating glass toasts"), |c| c.notifications.enabled && c.notifications.custom_toasts),
             row(
                 k!("Toast visible duration"),
                 k!("Seconds before auto-hide (0 keeps it until dismissed; pauses on hover)"),
                 slider("notifications", "duration_sec", 0.0, 30.0, 1.0, " s", |c| c.notifications.duration_sec as f32),
-            ),
+            ).dep(k!("Floating glass toasts"), |c| c.notifications.enabled && c.notifications.custom_toasts),
             row(
                 k!("Max stacked toasts"),
                 k!("How many glass cards show at once in the bottom-right corner"),
                 slider("notifications", "max_visible", 1.0, 4.0, 1.0, "", |c| c.notifications.max_visible as f32),
-            ),
+            ).dep(k!("Floating glass toasts"), |c| c.notifications.enabled && c.notifications.custom_toasts),
             row(
                 k!("Keep notification history"),
                 k!("Save arrived notifications locally so you can review or clear them"),
                 toggle("notifications", "keep_history", |c| c.notifications.keep_history),
-            ),
+            ).dep(k!("Show notifications"), |c| c.notifications.enabled),
             row(
                 k!("History items to keep"),
                 k!("Oldest items are pruned automatically beyond this count"),
                 slider("notifications", "max_history", 25.0, 300.0, 25.0, "", |c| c.notifications.max_history as f32),
-            ),
+            ).dep(k!("Keep notification history"), |c| c.notifications.enabled && c.notifications.keep_history),
             row(
                 k!("Pause in fullscreen"),
                 k!("Suppress transient toast cards while gaming or watching fullscreen video"),
                 toggle("notifications", "pause_in_fullscreen", |c| c.notifications.pause_in_fullscreen),
-            ),
+            ).dep(k!("Show notifications"), |c| c.notifications.enabled),
             row(
                 k!("Pop up when Windows' banners are off"),
                 k!("Turn off an app's banners in Windows to see it only here"),
                 toggle("notifications", "without_banners", |c| c.notifications.without_banners),
-            ),
-            row(k!("Muted apps"), k!("These never pop up"), Control::Muted),
+            ).dep(k!("Show notifications"), |c| c.notifications.enabled),
+            row(k!("Muted apps"), k!("These never pop up"), Control::Muted).dep(k!("Show notifications"), |c| c.notifications.enabled),
         ],
     }
 }
@@ -261,11 +259,11 @@ fn phone_page() -> Page {
         colour: Rgba(0x38, 0xBD, 0xF8, 0xFF),
         rows: vec![
             row(k!("Connect on same Wi-Fi"), k!("Allow Android and iPhone companions to link on local Wi-Fi"), toggle("phone", "enabled", |c| c.phone.enabled)),
-            row(k!("Mobile notifications"), k!("Show phone alerts in the Phone tab and reply inline"), toggle("phone", "notifications", |c| c.phone.notifications)),
-            row(k!("Call alerts in island"), k!("Show incoming call pill with Answer, Decline, and BT audio status"), toggle("phone", "call_popups", |c| c.phone.call_popups)),
-            row(k!("Popup banners"), k!("Pop the closed island open for mobile notifications and received files"), toggle("popups", "phone", |c| c.popups.phone)),
-            row(k!("Auto-open received files"), k!("Open files pushed from your phone automatically after saving"), toggle("phone", "auto_open_files", |c| c.phone.auto_open_files)),
-            row(k!("Pairing & Bluetooth voice"), k!("Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice"), Control::PhoneBridge),
+            row(k!("Mobile notifications"), k!("Show phone alerts in the Phone tab and reply inline"), toggle("phone", "notifications", |c| c.phone.notifications)).dep(k!("Connect on same Wi-Fi"), |c| c.phone.enabled),
+            row(k!("Call alerts in island"), k!("Show incoming call pill with Answer, Decline, and BT audio status"), toggle("phone", "call_popups", |c| c.phone.call_popups)).dep(k!("Connect on same Wi-Fi"), |c| c.phone.enabled),
+            row(k!("Popup banners"), k!("Pop the closed island open for mobile notifications and received files"), toggle("popups", "phone", |c| c.popups.phone)).dep(k!("Connect on same Wi-Fi"), |c| c.phone.enabled),
+            row(k!("Auto-open received files"), k!("Open files pushed from your phone automatically after saving"), toggle("phone", "auto_open_files", |c| c.phone.auto_open_files)).dep(k!("Connect on same Wi-Fi"), |c| c.phone.enabled),
+            row(k!("Pairing & Bluetooth voice"), k!("Use Phone tab in the island for QR pairing; pair Windows Bluetooth for call voice"), Control::PhoneBridge).dep(k!("Connect on same Wi-Fi"), |c| c.phone.enabled),
         ],
     }
 }
@@ -278,6 +276,7 @@ fn data_about_page() -> Page {
         colour: Rgba(0xA0, 0x71, 0x4F, 0xFF),
         rows: vec![
             row(k!("Data folder"), k!("Settings and clipboard history live here"), Control::DataFolder),
+            row(k!("Show What's New after updates"), k!("Open the release catalog once after upgrading to a newer version"), toggle("general", "show_whats_new", |c| c.general.show_whats_new)),
             row(k!("Updates"), "", Control::Updates),
         ],
     }

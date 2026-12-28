@@ -16,6 +16,8 @@ const KEYS: &str = concat!(
     include_str!("lang/keys_4.txt"),
     "\n",
     include_str!("lang/keys_5.txt"),
+    "\n",
+    include_str!("lang/keys_6.txt"),
 );
 
 const CHUNK_SIZE: usize = 250;

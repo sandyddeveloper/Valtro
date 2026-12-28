@@ -10,8 +10,10 @@ mod dock_styles;
 mod draw;
 mod host;
 mod rows;
+mod shortcuts;
 #[cfg(test)]
 mod tests;
+mod wheel_order;
 mod win;
 
 use std::time::Instant;
@@ -55,9 +57,9 @@ pub(super) const CARD_GAP: f32 = 18.0;
 pub(super) const BOTTOM_ROOM: f32 = 28.0;
 pub(super) const WHEEL_STEP: f32 = 60.0;
 /// The sidebar's pages: where the first is, how far apart, how tall.
-pub(super) const NAV_TOP: f32 = 60.0;
-pub(super) const NAV_STEP: f32 = 32.0;
-pub(super) const NAV_H: f32 = 30.0;
+pub(super) const NAV_TOP: f32 = 98.0;
+pub(super) const NAV_STEP: f32 = 29.0;
+pub(super) const NAV_H: f32 = 27.0;
 /// From the window's side to a sidebar line.
 pub(super) const NAV_X: f32 = 8.0;
 /// A sidebar line's icon, and the accent bar of the chosen one.
@@ -105,8 +107,22 @@ pub(super) enum Hit {
     OpenConfig,
     BluetoothAudio,
     OpenPhoneDownloads,
+    WheelToggle(String),
+    WheelMove(String, i32),
+    ShortcutDraftStep(i32),
+    ShortcutAdd,
+    ShortcutRecord(u32),
+    ShortcutCycle(u32),
+    ShortcutToggle(u32),
+    ShortcutDelete(u32),
+    ShortcutSearchFocus,
+    ShortcutSearchClear,
+    OpenSetupGuide,
+    FocusSearch,
+    ClearSearch,
     Project,
     Support,
+    WhatsNew,
     CheckUpdate,
     InstallUpdate,
     Cal(CalHit),
@@ -136,6 +152,13 @@ pub(super) struct View {
     pub(super) page: usize,
     pub(super) cfg: Config,
     pub(super) scroll: f32,
+    pub(super) search: String,
+    pub(super) search_focused: bool,
+    pub(super) recording_shortcut: Option<u32>,
+    pub(super) draft_action: crate::window::custom_hotkeys::ShortcutAction,
+    pub(super) shortcut_err: Option<String>,
+    pub(super) shortcut_query: String,
+    pub(super) shortcut_search_focused: bool,
     /// Slider being dragged: (row index, track, value shown).
     pub(super) drag: Option<(usize, RectF, f32)>,
     /// Whose steps "Your calendars" shows.

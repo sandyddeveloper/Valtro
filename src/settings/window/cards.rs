@@ -35,9 +35,13 @@ pub(super) fn themes_in_row(w: f32) -> usize {
 }
 
 pub(super) fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
-    match r.control {
+    let locked = r.disabled_by(cfg).is_some();
+    let base = match r.control {
         Control::DockStyles => STYLES_H,
         Control::PhoneBridge => 118.0,
+        Control::WheelOrder => super::wheel_order::WHEEL_ORDER_H,
+        Control::CustomShortcuts => super::shortcuts::shortcuts_height(),
+        Control::SetupGuide => 94.0,
         Control::Themes => 66.0 + cfg.themes.len().div_ceil(themes_in_row(w)) as f32 * SWATCH_STEP,
         Control::AiAssistants => apps::assistants_height(cfg, w),
         Control::AiAdd => apps::add_height(cfg, w),
@@ -51,9 +55,10 @@ pub(super) fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::Choice { options, .. } if options.len() > 4 => {
             if w < 540.0 { 132.0 } else { 98.0 }
         }
-        _ if r.desc.is_empty() => ROW_H,
+        _ if r.desc.is_empty() && !locked => ROW_H,
         _ => ROW_DESC_H,
-    }
+    };
+    if locked && !r.desc.is_empty() && !r.control.is_block() { base + 16.0 } else { base }
 }
 
 /// The words of a choice's options, in the current language.
@@ -95,6 +100,11 @@ pub(super) fn draw_phone_bridge(p: &mut Painter, ptr: &Pointer, r: RectF, cfg: &
         [(tr("Bluetooth settings"), Hit::BluetoothAudio), (tr("Received folder"), Hit::OpenPhoneDownloads)],
         hits,
     );
+}
+
+pub(super) fn draw_setup_guide(p: &mut Painter, ptr: &Pointer, r: RectF, hits: &mut Vec<(RectF, Hit)>) {
+    let b = widgets::button(p, ptr, r.x + INSET, r.y + 52.0, tr("Open setup guide"));
+    hits.push((b, Hit::OpenSetupGuide));
 }
 
 fn draw_buttons<const N: usize>(p: &mut Painter, ptr: &Pointer, mut x: f32, y: f32, all: [(&str, Hit); N], hits: &mut Vec<(RectF, Hit)>) {
@@ -140,7 +150,7 @@ pub(super) fn draw_updates(p: &mut Painter, ptr: &Pointer, r: RectF, status: &St
         let fill = (bw * pct.unwrap_or(20) as f32 / 100.0).max(8.0).min(bw);
         p.round_rect(RectF { w: fill, ..bar }, 2.0, crate::config::Rgba(0x38, 0xBD, 0xF8, 0xFF));
     }
-    draw_buttons(p, ptr, r.x + INSET, r.y + 68.0, [(label, hit), (tr("Project page"), Hit::Project), (tr("Support Valtro"), Hit::Support)], hits);
+    draw_buttons(p, ptr, r.x + INSET, r.y + 68.0, [(label, hit), (tr("What's New"), Hit::WhatsNew), (tr("Project page"), Hit::Project), (tr("Support Valtro"), Hit::Support)], hits);
 }
 
 /// What a theme card says: the built-in ones in the current language,

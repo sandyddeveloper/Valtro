@@ -1,0 +1,71 @@
+Apply & Start	लागू करें और शुरू करें
+Checking workflows…	वर्कफ़्लो जाँचे जा रहे हैं…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	साफ़ घड़ी, मौसम, कैलेंडर, टू-डू, नोट्स, नेत्र सुरक्षा और बैटरी अलर्ट
+Closed widget panel	विजेट पैनल बंद
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	देव हब पिन, 24-घंटे घड़ी, क्लिपबोर्ड इतिहास और सिस्टम वाइटल्स
+Developer	डेवलपर
+Everyday	रोज़मर्रा
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	पिल पर FPS व तापमान HUD, फुलस्क्रीन में छिपना, फ़ोकस ग्लो और शांत पॉपअप
+Gamer	गेमर
+Loading…	लोड हो रहा है…
+No matching settings found	कोई मिलती-जुलती सेटिंग नहीं मिली
+Offline	ऑफ़लाइन
+Open setup guide	सेटअप गाइड खोलें
+Pick a starting layout — you can change any setting later	शुरुआती लेआउट चुनें — बाद में कोई भी सेटिंग बदली जा सकती है
+Reveal fine-grained size, timing, and tuning controls	आकार, समय और बारीक नियंत्रण दिखाएँ
+Scale text across the island, wheel, and panels	आइलैंड, व्हील और पैनल में टेक्स्ट का आकार बदलें
+Scanning Bluetooth devices…	ब्लूटूथ डिवाइस खोजे जा रहे हैं…
+Scanning ports…	पोर्ट स्कैन किए जा रहे हैं…
+Search results	खोज परिणाम
+Search settings…	सेटिंग्स खोजें…
+Setup guide	सेटअप गाइड
+Show advanced settings	उन्नत सेटिंग्स दिखाएँ
+Skip	छोड़ें
+Switch between Everyday, Developer, or Gamer layouts	रोज़मर्रा, डेवलपर या गेमर लेआउट के बीच बदलें
+Welcome to Valtro	Valtro में आपका स्वागत है
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Valtro में आपका स्वागत है। रोज़मर्रा, डेवलपर या गेमर चुनें।
+{} matching setting(s)	{} मिलती-जुलती सेटिंग
+Island tabs ({} selected)	आइलैंड टैब ({} चयनित)
+Preset	प्रीसेट
+Select All	सभी चुनें
+Tab	टैब
+Requires “{}” to be enabled	इसके लिए “{}” चालू होना आवश्यक है
+Show or hide widgets on the wheel and reorder slots	व्हील पर विजेट दिखाएँ या छिपाएँ और क्रम बदलें
+Wheel widgets	व्हील विजेट
+Ambient effects	एम्बिएंट प्रभाव
+Animated particles and surface effects on the dock	डॉक पर एनिमेटेड कण और सतह प्रभाव
+Animated particles and surface effects on the island	आइलैंड पर एनिमेटेड कण और सतह प्रभाव
+0 paired	0 पेयर्ड
+{} devices	{} डिवाइस
+Dev	डेव
+Network	नेटवर्क
+Vitals	सिस्टम
++ Add Shortcut	+ शॉर्टकट जोड़ें
+Click to bind	बाइंड करने के लिए क्लिक करें
+Create your own global hotkeys for music, notes, focus, mic, and more	संगीत, नोट्स, फ़ोकस, माइक आदि के लिए अपने स्वयं के वैश्विक शॉर्टकट बनाएँ
+Custom shortcuts	कस्टम शॉर्टकट
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	किसी कुंजी के साथ Ctrl, Alt या Win शामिल करें (जैसे Ctrl+Alt+N)।
+Music: Next track	संगीत: अगला ट्रैक
+Music: Play / Pause	संगीत: चलाएँ / रोकें
+Music: Previous track	संगीत: पिछला ट्रैक
+Music: Stop	संगीत: बंद करें
+Mute / Unmute mic	माइक म्यूट / अनम्यूट करें
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	अभी कोई कस्टम शॉर्टकट नहीं है। ऊपर कोई क्रिया चुनें और + शॉर्टकट जोड़ें पर क्लिक करें।
+Open Calendar	कैलेंडर खोलें
+Open Clipboard	क्लिपबोर्ड खोलें
+Open Controls	नियंत्रण खोलें
+Open Notes	नोट्स खोलें
+Open Search	खोज खोलें
+Open System Vitals	सिस्टम वाइटल्स खोलें
+Open Todo	टू-डू खोलें
+Press keys…	कुंजियाँ दबाएँ…
+Start / Pause Focus	फ़ोकस शुरू / रोकें
+Take Screenshot	स्क्रीनशॉट लें
+Toggle Island	आइलैंड टॉगल करें
+Toggle Widget Wheel	विजेट व्हील टॉगल करें
+No matching action	कोई मेल खाने वाली क्रिया नहीं
+No saved shortcuts match your search.	खोज से मेल खाने वाला कोई सहेजा शॉर्टकट नहीं।
+Search actions (e.g. pause, notes)…	क्रियाएँ खोजें (जैसे pause, notes)…
+{} paired	{} युग्मित
+More apps…	और ऐप्स…
+Open with	इसके साथ खोलें

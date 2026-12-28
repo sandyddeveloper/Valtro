@@ -201,3 +201,52 @@ fn chameleon_and_rain_auto_ambient_presets_parse_cleanly() {
     assert!((vit.vitals.closed_hud && vit.vitals.power_cooldown && vit.vitals.is_manual()));
     assert_eq!((vit.vitals.target_c(), vit.vitals.clamped_manual_pct()), (50, 90));
 }
+
+#[test]
+fn snow_migration_respects_config_version_and_explicit_choices() {
+    let dir = std::env::temp_dir().join(format!("valtro_snow_mig_{}", std::process::id()));
+    let _ = std::fs::create_dir_all(&dir);
+    let read_cfg = |p: &std::path::Path| parse(&std::fs::read_to_string(p).unwrap_or_default()).unwrap();
+
+    // 1. New install (no config.toml): defaults off.
+    let p_new = dir.join("new.toml");
+    let _ = std::fs::remove_file(&p_new);
+    migrate_snow_at(&p_new);
+    let c_new = read_cfg(&p_new);
+    assert!(!c_new.island.snow && !c_new.taskbar.snow);
+
+    // 2. Second launch of new install (config_version = 2, no snow keys): stays off.
+    let p_second = dir.join("second.toml");
+    std::fs::write(&p_second, format!("config_version = {CONFIG_VERSION}\n[general]\nfirst_run_done = true\n")).unwrap();
+    migrate_snow_at(&p_second);
+    let c_second = read_cfg(&p_second);
+    assert!(!c_second.island.snow && !c_second.taskbar.snow);
+
+    // 3. Old config without first_run_done and without snow keys: keeps snow on.
+    let p_old_no_fr = dir.join("old_no_fr.toml");
+    std::fs::write(&p_old_no_fr, "[general]\nchameleon = true\n").unwrap();
+    migrate_snow_at(&p_old_no_fr);
+    let c_old_no_fr = read_cfg(&p_old_no_fr);
+    assert!(c_old_no_fr.island.snow && c_old_no_fr.taskbar.snow);
+    assert_eq!(c_old_no_fr.config_version, CONFIG_VERSION);
+
+    // 4. Old config WITH first_run_done = true and without config_version/snow: still keeps snow on.
+    let p_old_fr = dir.join("old_fr.toml");
+    std::fs::write(&p_old_fr, "[general]\nfirst_run_done = true\n").unwrap();
+    migrate_snow_at(&p_old_fr);
+    let c_old_fr = read_cfg(&p_old_fr);
+    assert!(c_old_fr.island.snow && c_old_fr.taskbar.snow);
+    assert_eq!(c_old_fr.config_version, CONFIG_VERSION);
+
+    // 5. Explicit true / false preserved across both pre-v2 and v2 configs.
+    let p_exp = dir.join("explicit.toml");
+    std::fs::write(&p_exp, "[island]\nsnow = false\n[taskbar]\nsnow = true\n").unwrap();
+    migrate_snow_at(&p_exp);
+    let c_exp = read_cfg(&p_exp);
+    assert!(!c_exp.island.snow && c_exp.taskbar.snow);
+    migrate_snow_at(&p_exp);
+    let c_exp2 = read_cfg(&p_exp);
+    assert!(!c_exp2.island.snow && c_exp2.taskbar.snow);
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

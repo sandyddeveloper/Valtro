@@ -5,6 +5,7 @@
 
 pub mod colours;
 pub mod desk;
+pub mod lockscreen;
 pub mod panel;
 mod panel_actions;
 pub mod sources;

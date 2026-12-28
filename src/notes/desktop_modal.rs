@@ -15,7 +15,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use super::desktop_check::toggle_task;
 use super::desktop_drag::CardDrag;
 use super::desktop_draw::{DeskAction, DeskHit, DragVisual, MODAL_H, MODAL_W, draw_modal};
-use super::desktop_wnd::create_hwnd;
+use super::desktop_wnd::{self, create_hwnd};
 use super::store::{NoteFilter, NotesStore};
 use crate::clipboard::panel::tick_ms;
 use crate::config::{Config, data_dir};
@@ -251,27 +251,39 @@ impl NotesDesktopHost {
 }
 
 pub fn sync(cfg: &Config, dev: &RenderDevice, tx: &EventSender, monitor: MonitorInfo, pill_rect: RectI) {
+    desktop_wnd::set_env(cfg, dev, tx, &monitor, pill_rect);
     HOST.with(|cell| {
-        let mut b = cell.borrow_mut();
-        if b.is_none() && let Ok(hwnd) = create_hwnd() && let Ok(mut visual) = IslandVisual::new(dev, hwnd) {
-            visual.content_from_island();
-            let _ = visual.set_theme(cfg.active_theme());
-            *b = Some(NotesDesktopHost {
-                hwnd, visual, dev: dev.clone(), text: TextCache::default(), tx: tx.clone(),
-                cfg: cfg.clone(), monitor: monitor.clone(), pill_rect, store: NotesStore::default(),
-                search: Field::default(), editor: TextBox::default(), editing_id: None, scroll: 0.0,
-                content_h: 0.0, grid_rect: RectF::default(), hits: Vec::new(), folder_drops: Vec::new(),
-                card_drag: None, phase: Phase::Hidden, opened_ms: 0, was_ext_down: false,
-                copied_until: 0, exported_until: 0, modal_rect: RectI::default(), hwnd_rect: RectI::default(),
-            });
-        }
-        if let Some(h) = b.as_mut() {
+        if let Some(h) = cell.borrow_mut().as_mut() {
             (h.cfg, h.monitor, h.pill_rect) = (cfg.clone(), monitor, pill_rect);
             let _ = h.visual.set_theme(cfg.active_theme());
         }
     });
 }
 
-pub fn open() { HOST.with(|cell| { if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.open_modal(None); } }); }
-pub fn open_note(id: u64) { HOST.with(|cell| { if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.open_modal(Some(id)); } }); }
-pub fn shutdown() { HOST.with(|cell| { if let Some(h) = cell.borrow_mut().take() { unsafe { let _ = DestroyWindow(h.hwnd); } } }); }
+fn open_with(focus_id: Option<u64>) {
+    let Some((cfg, dev, tx, monitor, pill_rect)) = desktop_wnd::get_env() else { return };
+    HOST.with(|cell| {
+        let Ok(mut b) = cell.try_borrow_mut() else { return };
+        if b.is_none() && let Ok(hwnd) = create_hwnd() && let Ok(mut visual) = IslandVisual::new(&dev, hwnd) {
+            visual.content_from_island();
+            let _ = visual.set_theme(cfg.active_theme());
+            *b = Some(NotesDesktopHost {
+                hwnd, visual, dev, text: TextCache::default(), tx, cfg, monitor, pill_rect,
+                store: NotesStore::default(), search: Field::default(), editor: TextBox::default(),
+                editing_id: None, scroll: 0.0, content_h: 0.0, grid_rect: RectF::default(),
+                hits: Vec::new(), folder_drops: Vec::new(), card_drag: None, phase: Phase::Hidden,
+                opened_ms: 0, was_ext_down: false, copied_until: 0, exported_until: 0,
+                modal_rect: RectI::default(), hwnd_rect: RectI::default(),
+            });
+        }
+        if let Some(h) = b.as_mut() { h.open_modal(focus_id); }
+    });
+}
+
+pub fn open() { open_with(None); }
+pub fn open_note(id: u64) { open_with(Some(id)); }
+pub fn shutdown() {
+    desktop_wnd::clear_env();
+    let hwnd = HOST.with(|cell| cell.borrow_mut().take().map(|h| h.hwnd));
+    if let Some(hwnd) = hwnd { unsafe { let _ = DestroyWindow(hwnd); } }
+}

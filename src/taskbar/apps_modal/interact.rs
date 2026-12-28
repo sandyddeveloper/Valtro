@@ -10,6 +10,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 use super::items::{desktop_roots, filter_entries, launch_entry};
+use super::open_with::{OpenWithMenu, choices_for, launch_choice};
 use super::render::ModalHit;
 use super::AppsModal;
 use super::super::bar::BarHit;
@@ -69,7 +70,11 @@ impl Host {
                 if let Some(m) = self.apps_modal.as_mut() {
                     m.tracking = false;
                     if m.hover.take().is_some() {
-                        m.apply_hover(None, &self.theme);
+                        if m.open_with.is_some() {
+                            m.draw(&self.dev, &self.text, &self.theme);
+                        } else {
+                            m.apply_hover(None, &self.theme);
+                        }
                     }
                 }
                 Action::None
@@ -132,17 +137,26 @@ impl Host {
         m.tracking = true;
         let (px, py) = point(lp);
         let (x, y) = (px as f32 / m.scale, py as f32 / m.scale);
-        let hit = m.hits.iter().find(|(r, _)| r.contains(x, y)).map(|(_, h)| h.clone());
-        if hit != m.hover {
-            m.hover = hit;
-            let rect = m.hover.as_ref().and_then(|h| m.hits.iter().find(|(_, x)| x == h)).map(|(r, _)| *r);
-            m.apply_hover(rect, &self.theme);
+        let hit = m.hits.iter().rev().find(|(r, _)| r.contains(x, y)).map(|(_, h)| h.clone());
+        let hover_hit = hit.filter(|h| !matches!(h, ModalHit::OpenWithDismiss | ModalHit::OpenWithSheet));
+        if hover_hit != m.hover {
+            m.hover = hover_hit;
+            if m.open_with.is_some() {
+                m.draw(&self.dev, &self.text, &self.theme);
+            } else {
+                let rect = m.hover.as_ref().and_then(|h| m.hits.iter().rev().find(|(_, x)| x == h)).map(|(r, _)| *r);
+                m.apply_hover(rect, &self.theme);
+            }
         }
     }
 
     fn handle_apps_key(&mut self, vk: u16) -> Action {
         let Some(m) = self.apps_modal.as_mut() else { return Action::None };
         if vk == VK_ESCAPE.0 {
+            if m.open_with.take().is_some() {
+                m.draw(&self.dev, &self.text, &self.theme);
+                return Action::None;
+            }
             if !m.query.text.is_empty() {
                 m.query.text.clear();
                 m.scroll = 0.0;
@@ -183,11 +197,16 @@ impl Host {
         let Some(m) = self.apps_modal.as_mut() else { return Action::None };
         let (px, py) = point(lp);
         let (x, y) = (px as f32 / m.scale, py as f32 / m.scale);
-        if let Some((_, ModalHit::Entry(idx))) = m.hits.iter().find(|(r, _)| r.contains(x, y)) {
-            let filtered = filter_entries(&m.entries, &m.query.text);
-            if let Some(entry) = filtered.get(*idx) {
-                return Action::Launch(entry.path.clone());
-            }
+        let target = match m.hits.iter().rev().find(|(r, _)| r.contains(x, y)).map(|(_, h)| h.clone()) {
+            Some(ModalHit::Entry(idx)) => filter_entries(&m.entries, &m.query.text).get(idx).map(|e| e.path.clone()),
+            Some(ModalHit::OpenCurrent) => m.nav_stack.last().cloned().or_else(|| desktop_roots().into_iter().next()),
+            _ => None,
+        };
+        if let Some(path) = target {
+            let choices = choices_for(&path);
+            m.open_with = Some(OpenWithMenu { target: path, anchor: (x, y), choices });
+            m.hover = None;
+            m.draw(&self.dev, &self.text, &self.theme);
         }
         Action::None
     }
@@ -196,8 +215,21 @@ impl Host {
         let Some(m) = self.apps_modal.as_mut() else { return Action::None };
         let (px, py) = point(lp);
         let (x, y) = (px as f32 / m.scale, py as f32 / m.scale);
-        let hit = m.hits.iter().find(|(r, _)| r.contains(x, y)).map(|(_, h)| h.clone());
+        let hit = m.hits.iter().rev().find(|(r, _)| r.contains(x, y)).map(|(_, h)| h.clone());
         match hit {
+            Some(ModalHit::OpenWithItem(idx)) => {
+                if let Some(menu) = m.open_with.take() && let Some(choice) = menu.choices.get(idx) {
+                    launch_choice(choice, &menu.target);
+                    return Action::Close;
+                }
+            }
+            Some(ModalHit::OpenWithSheet) => return Action::None,
+            Some(ModalHit::OpenWithDismiss) | Some(ModalHit::OpenWithClose) => {
+                m.open_with = None;
+                m.hover = None;
+                m.draw(&self.dev, &self.text, &self.theme);
+                return Action::None;
+            }
             Some(ModalHit::Close) => return Action::Close,
             Some(ModalHit::Back) => {
                 if m.nav_stack.pop().is_some() {

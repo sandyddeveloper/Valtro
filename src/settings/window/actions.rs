@@ -30,6 +30,8 @@ impl Win {
         match hit {
             Hit::Nav(i) => {
                 self.view.page = i;
+                self.view.search.clear();
+                self.view.search_focused = false;
                 self.view.scroll = 0.0;
                 self.view.apps_said = None;
                 if self.view.pages[i].rows.iter().any(|r| matches!(r.control, Control::AiAdd)) {
@@ -51,12 +53,12 @@ impl Win {
             Hit::Panel(name, on) => {
                 let list = toggle_panel(&self.view.cfg.panels, name, on);
                 if list.is_empty() {
-                    // At least one tab stays.
                     self.redraw();
                     return;
                 }
                 self.start_slide("panels", name, on);
-                self.write_all("", &[("panels", &toml_array(&list)), ("panels_version", &config::PANELS_VERSION.to_string())]);
+                let arr = toml_array(&list);
+                self.write_all("", &[("panels", &arr), ("panels_version", &config::PANELS_VERSION.to_string())]);
             }
             Hit::DockStyle(v) => self.write("taskbar", "style", &toml_string(v)),
             Hit::Theme(name) => self.write("", "theme", &toml_string(&name)),
@@ -72,12 +74,40 @@ impl Win {
             Hit::OpenData => shell_open(&config::data_dir().to_string_lossy()),
             Hit::OpenConfig => shell_open(&config::config_path().to_string_lossy()),
             Hit::BluetoothAudio => crate::phone::bt_bridge::open_bluetooth_settings(),
+            Hit::WheelToggle(name) => {
+                use crate::config::WidgetPlace;
+                let next = match self.view.cfg.sidebar.place_of(&name) {
+                    WidgetPlace::Sidebar => "off",
+                    WidgetPlace::Both => "top",
+                    WidgetPlace::Top => "both",
+                    WidgetPlace::Off => "sidebar",
+                };
+                self.write("sidebar", &name, &toml_string(next));
+            }
+            Hit::WheelMove(name, delta) => {
+                let order = self.view.cfg.sidebar.moved_order(&name, delta);
+                self.write("sidebar", "order", &toml_array(&order));
+            }
+            h @ (Hit::ShortcutDraftStep(_)
+            | Hit::ShortcutAdd
+            | Hit::ShortcutRecord(_)
+            | Hit::ShortcutCycle(_)
+            | Hit::ShortcutToggle(_)
+            | Hit::ShortcutDelete(_)
+            | Hit::ShortcutSearchFocus
+            | Hit::ShortcutSearchClear) => {
+                self.handle_shortcut_hit(h);
+            }
+            Hit::OpenSetupGuide => crate::setup::first_run::open(),
+            Hit::FocusSearch => { self.view.search_focused = true; self.view.shortcut_search_focused = false; }
+            Hit::ClearSearch => { self.view.search.clear(); self.view.scroll = 0.0; }
             Hit::OpenPhoneDownloads => {
                 let dir = crate::phone::transfer::downloads_dir(&self.view.cfg.phone.download_dir);
                 shell_open(&dir.to_string_lossy());
             }
             Hit::Project => shell_open(crate::update::PAGE),
             Hit::Support => shell_open(crate::update::SPONSOR),
+            Hit::WhatsNew => crate::update::open_whats_new(),
             Hit::CheckUpdate => crate::update::check_now(),
             Hit::InstallUpdate => crate::update::ask_install(),
             Hit::Slider(i, track) => {
@@ -228,7 +258,7 @@ impl Win {
     }
 
     /// Sets one key in config.toml (the island reloads it by itself).
-    fn write(&mut self, table: &str, key: &str, value: &str) {
+    pub(super) fn write(&mut self, table: &str, key: &str, value: &str) {
         self.write_all(table, &[(key, value)]);
     }
 
@@ -239,7 +269,7 @@ impl Win {
         }
     }
 
-    fn write_all(&mut self, table: &str, keys: &[(&str, &str)]) {
+    pub(super) fn write_all(&mut self, table: &str, keys: &[(&str, &str)]) {
         match super::super::edit::save_keys(table, keys) {
             Ok(c) => {
                 // The words change at once; the island follows when it reads the file.

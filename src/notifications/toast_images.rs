@@ -99,6 +99,17 @@ pub fn poll_ready(dev: &RenderDevice) -> bool {
     CACHE.with(|c| c.borrow_mut().poll_ready(dev))
 }
 
+/// Releases decoded GPU bitmaps and stops the idle worker thread (disk cache stays intact).
+pub fn release_idle() {
+    CACHE.with(|c| {
+        let mut cache = c.borrow_mut();
+        cache.bitmaps.clear();
+        cache.order.clear();
+        cache.req_tx = None;
+        cache.res_rx = None;
+    });
+}
+
 /// Returns a cached D2D bitmap for `uri` immediately, or queues a background fetch/decode.
 pub fn get_bitmap(uri: &str, dev: &RenderDevice) -> Option<ID2D1Bitmap1> {
     let uri = uri.trim();

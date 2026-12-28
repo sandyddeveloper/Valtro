@@ -70,7 +70,6 @@ Which tabs the open island has, and their keys	Onglets de l'îlot ouvert et leur
 While something plays	Pendant la lecture
 Wi-Fi	Wi-Fi
 Wi-Fi is off	Wi-Fi désactivé
-Widgets	Widgets
 Windows	Windows
 Windows Security	Sécurité Windows
 Windows Update	Windows Update

@@ -68,8 +68,6 @@ Turn on Phone Companion in Settings first	Bật Kết nối điện thoại tron
 App QR	QR App
 Browser QR	QR Web
 Snowfall	Tuyết rơi
-Animated falling snow and frosted ice cap on the island	Tuyết rơi động và lớp băng trên đảo
-Animated falling snow and frosted ice cap on the dock	Tuyết rơi động và lớp băng trên thanh dock
 Blizzard	Bão tuyết
 Copy link	Sao chép liên kết
 Downloading {} file(s)…	Đang tải {} tệp…

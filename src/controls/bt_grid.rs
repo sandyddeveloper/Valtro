@@ -99,8 +99,11 @@ pub fn classify_by_name(name: &str) -> BtKind {
 
 fn prop_u8(props: &windows::Foundation::Collections::IMapView<HSTRING, windows::core::IInspectable>, key: &str) -> Option<u8> {
     let v = props.Lookup(&HSTRING::from(key)).ok()?;
-    let n = windows::core::Interface::cast::<windows::Foundation::IPropertyValue>(&v).ok()?.GetUInt8().ok()?;
-    (n <= 100).then_some(n)
+    let pv = windows::core::Interface::cast::<windows::Foundation::IPropertyValue>(&v).ok()?;
+    let n = pv.GetUInt8().ok().map(u32::from)
+        .or_else(|| pv.GetUInt32().ok())
+        .or_else(|| pv.GetInt32().ok().and_then(|x| u32::try_from(x).ok()))?;
+    u8::try_from(n).ok().filter(|&x| x <= 100)
 }
 
 fn prop_bool(props: &windows::Foundation::Collections::IMapView<HSTRING, windows::core::IInspectable>, key: &str) -> Option<bool> {
@@ -155,9 +158,12 @@ pub fn match_audio_output<'a>(name: &str, outputs: &'a [Output]) -> Option<&'a O
     outputs.iter().find(|o| o.name.to_ascii_lowercase().contains(&low))
 }
 
-/// Polls classic Bluetooth + BLE paired peripherals with real battery bars and audio endpoint matching.
-pub fn snapshot() -> Vec<BtPeripheral> {
-    let (by_hex, by_cid) = scan_pnp_batteries();
+/// Fast (<10ms) classic Bluetooth paired snapshot without slow WinRT PnP/AEP scans.
+pub fn fast_snapshot() -> Vec<BtPeripheral> {
+    build_classic_list(&HashMap::new())
+}
+
+fn build_classic_list(by_hex: &HashMap<String, u8>) -> Vec<BtPeripheral> {
     let outputs = Audio::new().map(|a| a.list_outputs()).unwrap_or_default();
     let base = super::bluetooth::devices();
     let mut cod_map = HashMap::new();
@@ -200,6 +206,20 @@ pub fn snapshot() -> Vec<BtPeripheral> {
             is_default_audio: matched.is_some_and(|m| m.default),
         }
     }).collect();
+    out.sort_by(|a, b| b.connected.cmp(&a.connected).then_with(|| b.battery.cmp(&a.battery)).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+    out
+}
+
+/// Classic Bluetooth paired devices enriched with fast PnP HFP battery levels (~100ms).
+pub fn classic_with_batteries() -> Vec<BtPeripheral> {
+    let (by_hex, _) = scan_pnp_batteries();
+    build_classic_list(&by_hex)
+}
+
+/// Polls classic Bluetooth + BLE paired peripherals with real battery bars and audio endpoint matching.
+pub fn snapshot() -> Vec<BtPeripheral> {
+    let (by_hex, by_cid) = scan_pnp_batteries();
+    let mut out = build_classic_list(&by_hex);
 
     for d in aep_find(AEP_BTHLE, &[AEP_CONNECTED, AEP_ADDRESS, BATTERY_KEY, CONTAINER_KEY]) {
         let Ok(name_hs) = d.Name() else { continue };

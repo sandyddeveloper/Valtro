@@ -6,6 +6,8 @@ use std::path::PathBuf;
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 
 use super::items::DesktopEntry;
+use super::open_with::OpenWithMenu;
+use super::open_with_ui::paint_open_with;
 use crate::config::{AppsLayout, Rgba, Theme};
 use crate::i18n::tr;
 use crate::layout::RectF;
@@ -32,6 +34,10 @@ pub enum ModalHit {
     ToggleClean,
     Close,
     Entry(usize),
+    OpenWithItem(usize),
+    OpenWithClose,
+    OpenWithSheet,
+    OpenWithDismiss,
 }
 
 pub fn window_size(layout: AppsLayout) -> (f32, f32) {
@@ -50,6 +56,7 @@ pub struct ModalView<'a> {
     pub entries: &'a [&'a DesktopEntry],
     pub icons: &'a HashMap<PathBuf, Option<ID2D1Bitmap1>>,
     pub hover: Option<&'a ModalHit>,
+    pub open_with: Option<&'a OpenWithMenu>,
     pub scroll: f32,
 }
 
@@ -159,12 +166,8 @@ fn plan_frame(size: (f32, f32), layout: AppsLayout, in_subfolder: bool, has_quer
 pub fn build_hits(size: (f32, f32), layout: AppsLayout, in_subfolder: bool, has_query: bool, entries: &[&DesktopEntry], scroll: f32) -> (Vec<(RectF, ModalHit)>, f32) {
     let p = plan_frame(size, layout, in_subfolder, has_query, entries, scroll);
     let mut hits = Vec::with_capacity(p.slots.len() + 7);
-    if let Some(r) = p.back_rect {
-        hits.push((r, ModalHit::Back));
-    }
-    if let Some(r) = p.clear_rect {
-        hits.push((r, ModalHit::ClearSearch));
-    }
+    if let Some(r) = p.back_rect { hits.push((r, ModalHit::Back)); }
+    if let Some(r) = p.clear_rect { hits.push((r, ModalHit::ClearSearch)); }
     hits.push((p.open_rect, ModalHit::OpenCurrent));
     hits.push((p.layout_rect, ModalHit::ToggleLayout));
     hits.push((p.clean_rect, ModalHit::ToggleClean));
@@ -201,7 +204,6 @@ pub fn paint_modal(p: &mut Painter, theme: &Theme, view: &ModalView<'_>) -> Moda
 
     p.round_rect(plan.open_rect, 8.0, surface);
     p.icon('\u{E8DA}', plan.open_rect, 13.5, theme.subtext);
-
     p.round_rect(plan.layout_rect, 8.0, surface);
     p.round_rect_stroke(plan.layout_rect, 8.0, 1.0, border);
     let (ly_glyph, ly_label) = match view.layout {
@@ -217,7 +219,6 @@ pub fn paint_modal(p: &mut Painter, theme: &Theme, view: &ModalView<'_>) -> Moda
     p.icon('\u{E7F4}', RectF { w: 26.0, ..plan.clean_rect }, 12.0, if view.clean_desktop { theme.accent } else { theme.subtext });
     let clean_label = if view.clean_desktop { tr("Clean") } else { tr("Desktop") };
     p.text(clean_label, RectF { x: plan.clean_rect.x + 24.0, w: plan.clean_rect.w - 28.0, ..plan.clean_rect }, &TextStyle { size: 11.5, weight: 600, color: theme.text, ..TextStyle::default() });
-
     p.round_rect(plan.close_rect, 8.0, surface);
     p.icon('\u{E711}', plan.close_rect, 11.5, theme.subtext);
 
@@ -257,8 +258,11 @@ pub fn paint_modal(p: &mut Painter, theme: &Theme, view: &ModalView<'_>) -> Moda
     }
     p.pop_clip();
 
-    let (hits, max_scroll) = build_hits(size, view.layout, view.in_subfolder, !view.query.text.is_empty(), view.entries, view.scroll);
-    let hover_rect = view.hover.and_then(|h| hits.iter().find(|(_, hit)| hit == h)).map(|(r, _)| *r);
+    let (mut hits, max_scroll) = build_hits(size, view.layout, view.in_subfolder, !view.query.text.is_empty(), view.entries, view.scroll);
+    if let Some(menu) = view.open_with {
+        paint_open_with(p, theme, size, menu, view.hover, &mut hits);
+    }
+    let hover_rect = if view.open_with.is_some() { None } else { view.hover.and_then(|h| hits.iter().rev().find(|(_, hit)| hit == h)).map(|(r, _)| *r) };
     ModalFrame { hits, max_scroll, hover_rect }
 }
 

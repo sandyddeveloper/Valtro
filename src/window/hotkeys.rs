@@ -6,7 +6,9 @@ use serde::{Deserialize, Deserializer};
 use windows::Win32::Foundation::HWND;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     HOT_KEY_MODIFIERS, MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, MOD_SHIFT, MOD_WIN, RegisterHotKey,
-    UnregisterHotKey, VK_F1, VK_INSERT, VK_OEM_3, VK_SNAPSHOT, VK_SPACE,
+    UnregisterHotKey, VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_F1, VK_HOME, VK_INSERT,
+    VK_LEFT, VK_NEXT, VK_OEM_3, VK_OEM_MINUS, VK_OEM_PLUS, VK_PRIOR, VK_RETURN, VK_RIGHT,
+    VK_SNAPSHOT, VK_SPACE, VK_TAB, VK_UP,
 };
 
 /// Global shortcut actions registered with Windows.
@@ -43,6 +45,21 @@ fn key_code(name: &str) -> Option<u16> {
         "space" => return Some(VK_SPACE.0),
         "printscreen" => return Some(VK_SNAPSHOT.0),
         "insert" => return Some(VK_INSERT.0),
+        "delete" | "del" => return Some(VK_DELETE.0),
+        "enter" | "return" => return Some(VK_RETURN.0),
+        "tab" => return Some(VK_TAB.0),
+        "backspace" => return Some(VK_BACK.0),
+        "esc" | "escape" => return Some(VK_ESCAPE.0),
+        "home" => return Some(VK_HOME.0),
+        "end" => return Some(VK_END.0),
+        "pageup" | "pgup" => return Some(VK_PRIOR.0),
+        "pagedown" | "pgdn" => return Some(VK_NEXT.0),
+        "left" => return Some(VK_LEFT.0),
+        "right" => return Some(VK_RIGHT.0),
+        "up" => return Some(VK_UP.0),
+        "down" => return Some(VK_DOWN.0),
+        "-" | "minus" => return Some(VK_OEM_MINUS.0),
+        "=" | "plus" => return Some(VK_OEM_PLUS.0),
         "`" => return Some(VK_OEM_3.0),
         _ => {}
     }
@@ -58,6 +75,21 @@ fn key_name(vk: u16) -> String {
         k if k == VK_SPACE.0 => "Space".into(),
         k if k == VK_SNAPSHOT.0 => "Print Screen".into(),
         k if k == VK_INSERT.0 => "Insert".into(),
+        k if k == VK_DELETE.0 => "Delete".into(),
+        k if k == VK_RETURN.0 => "Enter".into(),
+        k if k == VK_TAB.0 => "Tab".into(),
+        k if k == VK_BACK.0 => "Backspace".into(),
+        k if k == VK_ESCAPE.0 => "Esc".into(),
+        k if k == VK_HOME.0 => "Home".into(),
+        k if k == VK_END.0 => "End".into(),
+        k if k == VK_PRIOR.0 => "PageUp".into(),
+        k if k == VK_NEXT.0 => "PageDown".into(),
+        k if k == VK_LEFT.0 => "Left".into(),
+        k if k == VK_RIGHT.0 => "Right".into(),
+        k if k == VK_UP.0 => "Up".into(),
+        k if k == VK_DOWN.0 => "Down".into(),
+        k if k == VK_OEM_MINUS.0 => "Minus".into(),
+        k if k == VK_OEM_PLUS.0 => "Plus".into(),
         k if k == VK_OEM_3.0 => "`".into(),
         k if (VK_F1.0..VK_F1.0 + 24).contains(&k) => format!("F{}", k - VK_F1.0 + 1),
         k => char::from(k as u8).to_string(),
@@ -78,6 +110,29 @@ impl Hotkey {
             mods |= MODS.iter().find(|(name, _)| *name == part)?.1.0;
         }
         (mods & !MOD_SHIFT.0 != 0).then_some(Hotkey(Some((mods, vk))))
+    }
+
+    /// Builds a `Hotkey` from raw Win32 modifier flags and virtual key code.
+    pub fn from_vk(mods: u32, vk: u16) -> Option<Hotkey> {
+        if mods & !MOD_SHIFT.0 == 0 {
+            return None;
+        }
+        let valid = matches!(
+            vk,
+            k if k == VK_SPACE.0 || k == VK_SNAPSHOT.0 || k == VK_INSERT.0 || k == VK_DELETE.0
+                || k == VK_RETURN.0 || k == VK_TAB.0 || k == VK_BACK.0 || k == VK_HOME.0
+                || k == VK_END.0 || k == VK_PRIOR.0 || k == VK_NEXT.0 || k == VK_LEFT.0
+                || k == VK_RIGHT.0 || k == VK_UP.0 || k == VK_DOWN.0 || k == VK_OEM_MINUS.0
+                || k == VK_OEM_PLUS.0 || k == VK_OEM_3.0
+                || (VK_F1.0..VK_F1.0 + 24).contains(&k)
+                || (0x30..=0x39).contains(&k)
+                || (0x41..=0x5A).contains(&k)
+        );
+        valid.then_some(Hotkey(Some((mods, vk))))
+    }
+
+    pub fn raw(self) -> Option<(u32, u16)> {
+        self.0
     }
 
     /// Compares against a textual shortcut definition.

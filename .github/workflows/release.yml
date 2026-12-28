@@ -74,6 +74,27 @@ jobs:
           $ver = "${{ github.ref_name }}".TrimStart('v')
           & $makeappx.FullName pack /o /d package\content /p "dist\Valtro-Store-$ver.msix"
 
+      - name: Generate release notes from changelog.json
+        shell: pwsh
+        run: |
+          $ver = "${{ github.ref_name }}".TrimStart('v', 'V')
+          $all = Get-Content src/update/changelog.json -Raw | ConvertFrom-Json
+          $entry = $all | Where-Object { $_.version -eq $ver } | Select-Object -First 1
+          if ($entry) {
+            $lines = @("## $($entry.headline)", "")
+            foreach ($sec in @(@("new","New"), @("improved","Improved"), @("fixed","Fixed"))) {
+              $items = @($entry.items | Where-Object { $_.kind -eq $sec[0] })
+              if ($items.Count -gt 0) {
+                $lines += "### $($sec[1])"
+                foreach ($it in $items) {
+                  $lines += "- **$($it.title)**: $($it.detail)"
+                }
+                $lines += ""
+              }
+            }
+            $lines | Set-Content dist/release-notes.md -Encoding utf8
+          }
+
       - uses: actions/upload-artifact@v4
         with:
           name: windows-dist
@@ -81,6 +102,7 @@ jobs:
             dist\Valtro-Setup.exe
             dist\Valtro-portable-x64.zip
             dist\Valtro-Store-*.msix
+            dist\release-notes.md
 
   build-android:
     runs-on: ubuntu-latest
@@ -140,11 +162,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          NOTES="release-assets/release-notes.md"
+          rm -f /tmp/assets.list
+          for f in release-assets/*; do
+            [ "$(basename "$f")" = "release-notes.md" ] && continue
+            echo "$f" >> /tmp/assets.list
+          done
           if gh release view "${{ github.ref_name }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "${{ github.ref_name }}" release-assets/* --repo "${{ github.repository }}" --clobber
+            xargs -d '\n' gh release upload "${{ github.ref_name }}" --repo "${{ github.repository }}" --clobber < /tmp/assets.list
+            if [ -f "$NOTES" ]; then
+              gh release edit "${{ github.ref_name }}" --repo "${{ github.repository }}" --notes-file "$NOTES"
+            fi
+          elif [ -f "$NOTES" ]; then
+            xargs -d '\n' gh release create "${{ github.ref_name }}" --repo "${{ github.repository }}" --title "Valtro ${{ github.ref_name }}" --notes-file "$NOTES" < /tmp/assets.list
           else
-            gh release create "${{ github.ref_name }}" release-assets/* \
-              --repo "${{ github.repository }}" \
-              --title "Valtro ${{ github.ref_name }}" \
-              --generate-notes
+            xargs -d '\n' gh release create "${{ github.ref_name }}" --repo "${{ github.repository }}" --title "Valtro ${{ github.ref_name }}" --generate-notes < /tmp/assets.list
           fi

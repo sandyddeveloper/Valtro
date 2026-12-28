@@ -1,0 +1,101 @@
+[
+  {
+    "version": "1.3.7",
+    "date": "2026-12-28",
+    "headline": "Option A Radial Wheel, Smart Open With, Custom Shortcuts & Bluetooth Live Battery",
+    "items": [
+      {
+        "kind": "new",
+        "title": "Smart Context-Aware Open With Sheet",
+        "detail": "Right-click any folder, code, video, audio, PDF, or document in Desktop Apps to open with VS Code, Antigravity, Claude, Terminal, VLC, or Windows More Apps — with frosted glass hover cards.",
+        "target": ""
+      },
+      {
+        "kind": "new",
+        "title": "Dynamic Custom Global Shortcuts",
+        "detail": "Record your own global hotkeys for music, notes, focus, mic mute & panels with live key capture and instant action search.",
+        "target": ""
+      },
+      {
+        "kind": "new",
+        "title": "Option A Radial Wheel & Bluetooth Live Battery",
+        "detail": "Refined radial widget wheel with clear spacing, reorderable widgets, fast Bluetooth audio switching, and live device battery percentages.",
+        "target": ""
+      },
+      {
+        "kind": "improved",
+        "title": "Daily 8K Wallpaper Sync, Clean Settings & Lower RAM",
+        "detail": "Automatic daily wallpaper refresh on Wi-Fi/wake/tab open, dependency-locked settings, guided first-run profiles, and ~38% lower idle Private RAM.",
+        "target": "wallpapers"
+      }
+    ]
+  },
+  {
+    "version": "1.3.6",
+    "date": "2026-12-28",
+    "headline": "Radial Widget Wheel, Custom Shortcuts, Glass Toasts & Smart Upgrades",
+    "items": [
+      {
+        "kind": "new",
+        "title": "Option A Radial Widget Wheel & Live FPS",
+        "detail": "Cleanly spaced radial hub with edge-anchored connector curves, reorderable widgets, and live DWM display refresh-rate FPS.",
+        "target": ""
+      },
+      {
+        "kind": "new",
+        "title": "Dynamic Custom Global Shortcuts",
+        "detail": "Create your own hotkeys for music, notes, focus, mic mute & panels with live key recording and instant action search.",
+        "target": ""
+      },
+      {
+        "kind": "new",
+        "title": "Option B Glass Notification Toasts",
+        "detail": "Hero preview images, inline actions (Open URL, Snooze, Mark Read, Reply), hover expand, swipe-right dismiss & live weather effects.",
+        "target": "notifications"
+      },
+      {
+        "kind": "new",
+        "title": "Offline Panchangam, Multi-Sticky Notes & Soundscapes",
+        "detail": "NOAA Sunrise/Sunset, Ekadashi/Pradosham, stacked sticky todos, clickable note checklists, Meeting Assistant & Soundscape Mixer.",
+        "target": "calendar"
+      },
+      {
+        "kind": "improved",
+        "title": "Guided First-Run Setup & Cleaner Settings",
+        "detail": "Everyday, Developer & Gamer onboarding profiles, dependency-locked settings, and ~38% lower idle Private RAM.",
+        "target": ""
+      },
+      {
+        "kind": "fixed",
+        "title": "Fast Startup, Windows 10 Glass & Daily Wallpaper",
+        "detail": "Non-blocking autostart, automatic daily wallpaper sync on Wi-Fi/wake/tab open, and full Windows 10 (19041+) matte glass fallback.",
+        "target": "wallpapers"
+      }
+    ]
+  },
+  {
+    "version": "1.3.5",
+    "date": "2026-12-22",
+    "headline": "Half-Circle Widget Wheel, Advanced Todo & Notes Modal",
+    "items": [
+      {
+        "kind": "new",
+        "title": "Centered Half-Circle Widget Wheel",
+        "detail": "Hover-zoom radial wheel with connected glass modals, fast paper-fold merge animation & click-outside close.",
+        "target": ""
+      },
+      {
+        "kind": "new",
+        "title": "Direct Desktop Notes Folder Modal",
+        "detail": "Notes opens directly at screen center with folder icons, color tags, pinning & soft trash recovery.",
+        "target": "notes"
+      },
+      {
+        "kind": "improved",
+        "title": "Real-Time Auto-Updater & Calendar Holidays",
+        "detail": "Verified SHA-256 GitHub updates checked every 60 seconds, plus Sundays, government holidays & Amavasai/Pournami dates.",
+        "target": "calendar"
+      }
+    ]
+  }
+]

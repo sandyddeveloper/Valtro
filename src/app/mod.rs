@@ -21,6 +21,7 @@ mod pointer;
 mod popups_flow;
 mod presence_loop;
 mod render_sync;
+mod shortcut_exec;
 mod state;
 mod suite_loop;
 mod tabs_flow;
@@ -192,6 +193,12 @@ impl App {
             mutex,
         };
         crate::taskbar::clock::set_time_format(app.cfg.current.general.time_format);
+        crate::ui::painter::text::set_text_scale(app.cfg.current.general.text_scale);
+        let brand_new = !app.cfg.current.general.first_run_done && !config::config_path().exists();
+        if brand_new {
+            config::stamp_new_install_version();
+        }
+        crate::setup::first_run::sync_env(&app.cfg.current, &app.dev, &app.tx, &app.monitor);
         app.resize_content()?;
         taskbar::sync(&app.cfg.current, &app.dev, &app.tx);
         crate::phone::sync(&app.cfg.current, &app.tx);
@@ -205,30 +212,30 @@ impl App {
         popup::osd::watch();
         app.tell_tabs();
         crate::shelf::drop::accept(hwnd, app.tx.clone());
-        if let Err(e) = crate::clipboard::watch::listen(hwnd) {
-            log::debug(&format!("clipboard listener failed: {e}"));
-        }
-        app.apply_autostart();
-        app.look_at_wallpaper(false);
-        app.sync_ambient_weather();
+        if let Err(e) = crate::clipboard::watch::listen(hwnd) { log::debug(&format!("clipboard listener failed: {e}")); }
+        app.apply_autostart(); app.look_at_wallpaper(false); app.sync_ambient_weather();
         crate::todo::remind::start(app.tx.clone());
-        match update::finish() {
-            Some(Finished::New) => app.note(GLYPH_UPDATE, crate::i18n::tr("Updated"), &crate::i18n::trf("This is Valtro {}", &[&env!("CARGO_PKG_VERSION")])),
-            Some(Finished::Not(reason)) => app.push_popup(PopupKind::UpdateError(
-                reason.unwrap_or_else(|| crate::i18n::tr("The update couldn't be put in place. Nothing has changed.").into()),
-            )),
-            None => {}
+        let update_from = match update::finish() {
+            Some(Finished::New { from }) => {
+                app.note(GLYPH_UPDATE, crate::i18n::tr("Updated"), &crate::i18n::trf("This is Valtro {}", &[&env!("CARGO_PKG_VERSION")]));
+                Some(from)
+            }
+            Some(Finished::Not(reason)) => {
+                app.push_popup(PopupKind::UpdateError(reason.unwrap_or_else(|| crate::i18n::tr("The update couldn't be put in place. Nothing has changed.").into())));
+                None
+            }
+            None => None,
+        };
+        if brand_new { crate::setup::first_run::open(); }
+        if let Some(from) = update::changelog::check_startup_upgrade(&config::data_dir().join("update"), env!("CARGO_PKG_VERSION"), update_from.as_deref(), app.cfg.current.general.show_whats_new) {
+            update::whats_new::open(Some(from));
+            update::fetch_notes_if_missing(env!("CARGO_PKG_VERSION"), &app.tx);
         }
         Ok(app)
     }
 
-    pub(super) fn hwnd(&self) -> HWND {
-        self.tx.hwnd()
-    }
-
-    pub(super) fn now_ms() -> u64 {
-        unsafe { GetTickCount64() }
-    }
+    pub(super) fn hwnd(&self) -> HWND { self.tx.hwnd() }
+    pub(super) fn now_ms() -> u64 { unsafe { GetTickCount64() } }
 
     pub fn handle_message(&mut self, msg: u32, wparam: WPARAM, lparam: LPARAM) -> Option<LRESULT> {
         match msg {
@@ -261,17 +268,14 @@ impl Drop for App {
         crate::sidebar::shutdown();
         crate::todo::sticky::shutdown();
         crate::notes::desktop_modal::shutdown();
+        crate::update::whats_new::shutdown(); crate::setup::first_run::shutdown();
         crate::notifications::toast_host::shutdown();
         taskbar::shutdown();
         tools::convert::end();
         foreground::stop();
         popup::osd::stop();
         self.sources.unregister_brightness_on_drop();
-        if !self.mutex.is_invalid() {
-            unsafe {
-                let _ = CloseHandle(self.mutex);
-            }
-        }
+        if !self.mutex.is_invalid() { unsafe { let _ = CloseHandle(self.mutex); } }
     }
 }
 
@@ -281,6 +285,7 @@ pub(super) fn read_config_text() -> String {
 
 /// Loads config at startup; on error returns defaults plus the error.
 pub fn load_startup_config() -> (Config, Option<config::ConfigError>) {
+    config::migrate_existing_snow_defaults();
     match config::parse(&read_config_text()) {
         Ok(c) => (c, None),
         Err(e) => (Config::default(), Some(e)),

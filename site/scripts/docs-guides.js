@@ -10,15 +10,15 @@ window.VALTRO_GUIDES = [
         items: [
           "<strong>Valtro-Setup.exe</strong>: Universal Windows 10 &amp; 11 installer — installs into <code>%LOCALAPPDATA%\\Programs\\Valtro\\valtro.exe</code>, registers auto-start, and includes real-time auto-updating. Automatically adapts glass backdrop on Windows 10.",
           "<strong>Valtro-portable-x64.zip</strong>: Extract anywhere and run <code>valtro.exe</code>. Settings stay in a local data folder beside the binary.",
-          "<strong>Valtro-Store-1.3.6.msix</strong>: Sideloadable Windows 10 (2004+) &amp; 11 MSIX package built with the <code>store</code> feature flag.",
+          "<strong>Valtro-Store-1.3.7.msix</strong>: Sideloadable Windows 10 (2004+) &amp; 11 MSIX package built with the <code>store</code> feature flag.",
           "<strong>Valtro-Companion.apk</strong>: Optional Android companion app for same-Wi-Fi notifications, shared folder browse/pull, and remote controls."
         ]
       },
       {
-        heading: "Windows SmartScreen & Notification Permission",
+        heading: "Guided First-Run & What's New Catalog",
         items: [
-          "If Windows SmartScreen prompts <em>Windows protected your PC</em>, click <strong>More info → Run anyway</strong>. Releases are self-packaged without a paid EV certificate.",
-          "During setup, toggle <strong>Notifications in the island</strong> to install Valtro's signed sparse identity package (<code>Valtro.Personal</code>) so Windows grants notification access once."
+          "On first launch, choose <strong>Everyday</strong>, <strong>Developer</strong>, or <strong>Gamer</strong> (or customize your exact Island tabs) to start with a clean layout.",
+          "Whenever a new version installs automatically, Valtro opens the <strong>What's New</strong> catalog highlighting every new feature and fix."
         ]
       }
     ]
@@ -65,7 +65,7 @@ window.VALTRO_GUIDES = [
         items: [
           "Turn on <strong>Right-side taskbar icon</strong> in <strong>Settings → Taskbar</strong>.",
           "Whenever an app window is open, a centred glass handle pill appears on the right edge of your screen.",
-          "Click the pill to open the taskbar <strong>vertically on the right side</strong>; click the pill again (or close all apps) to tuck it back."
+          "<strong>Right-side vertical dock &amp; Desktop Apps</strong>: Open the <strong>Apps &amp; Folders</strong> modal from the dock and right-click any folder, code file, video, audio, PDF, or document for the context-aware <strong>Open With</strong> glass sheet (VS Code, Antigravity, Claude, Terminal, VLC, and Windows More Apps)."
         ]
       }
     ]
@@ -113,10 +113,31 @@ window.VALTRO_GUIDES = [
       {
         heading: "Included Live Widget Cards",
         items: [
-          "<strong>System Vitals</strong>: Real-time FPS graph (Avg &amp; 1% low), CPU/GPU thermals, RAM bar, and fan / Power Cooldown controls on supported laptops.",
+          "<strong>System Vitals</strong>: Real-time DWM FPS graph (Avg &amp; 1% low), CPU/GPU thermals, RAM bar, and fan / Power Cooldown controls on supported laptops.",
           "<strong>Network &amp; Ping</strong>: Upload/download throughput sparkline, latency ping, Wi-Fi signal strength, and one-click Local/Public IP copy.",
           "<strong>Markets</strong>: Live <strong>Gold</strong>, <strong>Silver</strong>, <strong>Sensex</strong>, <strong>Nifty 50</strong>, and <strong>USD/INR</strong> quotes.",
-          "<strong>Bluetooth Grid</strong>, <strong>Eye Care (20-20-20) &amp; Hydration</strong>, and <strong>Dev Ports &amp; GitHub CI</strong>."
+          "<strong>Bluetooth Fast Switch &amp; Live Battery</strong>, <strong>Eye Care (20-20-20) &amp; Hydration</strong>, and <strong>Dev Ports &amp; GitHub CI</strong> — all reorderable and keyboard-navigable."
+        ]
+      }
+    ]
+  },
+  {
+    id: "notifications",
+    category: "Core Features",
+    title: "Option B Glass Notifications & Shortcuts",
+    lead: "Replace default Windows toast popups with frosted glass cards and bind dynamic global hotkeys to any Valtro action.",
+    blocks: [
+      {
+        heading: "Option B Glass Notification Toasts",
+        items: [
+          "Captures Windows notifications with hero preview thumbnails, inline action buttons (<strong>Reply</strong>, <strong>Mark Read</strong>, <strong>Snooze</strong>, <strong>Open URL</strong>), hover-to-expand stacking, and swipe-right dismiss.",
+          "Supports Valtro's live ambient weather effects (Snowfall, Rain, Blossoms, Embers, Live Weather) and a configurable auto-dismiss timer + searchable History."
+        ]
+      },
+      {
+        heading: "Dynamic Custom Global Shortcuts",
+        items: [
+          "Open <strong>Settings → Shortcuts</strong> to search any action (Play/Pause Music, Next Track, Open Notes, Start Focus, Mute Mic, Toggle Dock) and record your own custom global hotkey."
         ]
       }
     ]
@@ -124,18 +145,16 @@ window.VALTRO_GUIDES = [
   {
     id: "productivity",
     category: "Core Features",
-    title: "Tabs, Tools & Shelf",
-    lead: "Built-in daily utilities inside the expanded notch.",
+    title: "Calendar, Notes, Soundscapes & Wallpapers",
+    lead: "Built-in daily utilities inside the expanded notch and desktop overlays.",
     blocks: [
       {
-        heading: "Included Tabs",
+        heading: "Included Tabs & Overlays",
         items: [
-          "<strong>Music</strong>: Play/pause, skip, seek, album-art accent tinting, and synced lyrics.",
-          "<strong>Calendar</strong>: Subscribe to ICS feeds for upcoming agenda items and 10-minute reminder popups.",
-          "<strong>Widgets</strong>: Weather forecast, drive free-space rings, and quick countdown timers.",
-          "<strong>Clipboard</strong>: Searchable text/image clipboard history with pin & one-click paste.",
-          "<strong>Task Manager</strong>: Live CPU/memory monitor sorted by usage with quick End Task.",
-          "<strong>File Tools &amp; Shelf</strong>: Drag files onto the notch to stage them, convert audio/image/PDF formats, or capture region screenshots."
+          "<strong>Calendar &amp; Offline Panchangam</strong>: Sundays, regional government holidays, Amavasai / Pournami, NOAA Sunrise &amp; Sunset, Ekadashi / Pradosham / Sankatahara Chaturthi, and repeating yearly events.",
+          "<strong>Notes &amp; Multi-Sticky Todo</strong>: Centered desktop folder modal with clickable <code>- [ ]</code> checklists and drag-between-folders, plus stacked pinned Sticky Paper overlays.",
+          "<strong>Meeting Assistant &amp; Soundscape Mixer</strong>: Auto-detects Zoom/Meet/Teams/Discord calls with quick mic/cam controls, plus offline Rain, Wind, Lo-Fi Hum &amp; Brown Noise layers.",
+          "<strong>8K Daily Wallpaper, Clipboard, Task Manager &amp; Shelf</strong>: Automatic daily 8K wallpaper refresh on Wi-Fi/wake, searchable clipboard history, live CPU/RAM monitor, and file tools."
         ]
       }
     ]

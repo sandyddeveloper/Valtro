@@ -77,7 +77,6 @@ Which tabs the open island has, and their keys	Các tab của island khi mở v�
 While something plays	Khi đang phát nhạc
 Wi-Fi	Wi-Fi
 Wi-Fi is off	Wi-Fi đang tắt
-Widgets	Tiện ích
 Windows	Windows
 Windows Security	Bảo mật Windows
 Windows Update	Windows Update

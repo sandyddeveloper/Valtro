@@ -68,8 +68,6 @@ Turn on Phone Companion in Settings first	先に設定でスマートフォン�
 App QR	アプリQR
 Browser QR	ブラウザQR
 Snowfall	降雪
-Animated falling snow and frosted ice cap on the island	アイランドに降る雪と氷のキャップを表示
-Animated falling snow and frosted ice cap on the dock	ドックに降る雪と氷のキャップを表示
 Blizzard	吹雪
 Copy link	リンクをコピー
 Downloading {} file(s)…	{} 個のファイルをダウンロード中…

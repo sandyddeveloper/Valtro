@@ -114,6 +114,9 @@ impl ChargeAlert {
     }
 }
 
+/// Default ordering of the six radial widget wheel slots.
+pub const DEFAULT_WHEEL_ORDER: [&str; 6] = ["markets", "network", "bluetooth", "eyecare", "dev", "vitals"];
+
 /// Centered Radial Widget Wheel & per-widget surface placement under `[sidebar]`.
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default)]
@@ -124,6 +127,8 @@ pub struct SidebarCfg {
     pub trigger: WheelTrigger,
     pub click_outside_close: bool,
     pub key: Hotkey,
+    pub order: Vec<String>,
+    pub pinned: Vec<String>,
     pub network: WidgetPlace,
     pub markets: WidgetPlace,
     pub dev: WidgetPlace,
@@ -141,6 +146,8 @@ impl Default for SidebarCfg {
             trigger: WheelTrigger::Hover,
             click_outside_close: true,
             key: Hotkey::parse("alt+s").unwrap_or_default(),
+            order: DEFAULT_WHEEL_ORDER.map(String::from).to_vec(),
+            pinned: Vec::new(),
             network: WidgetPlace::Sidebar,
             markets: WidgetPlace::Sidebar,
             dev: WidgetPlace::Sidebar,
@@ -156,6 +163,34 @@ impl SidebarCfg {
         [self.network, self.markets, self.dev, self.bluetooth, self.vitals, self.eyecare]
             .into_iter()
             .any(|p| p != WidgetPlace::Off)
+    }
+
+    pub fn place_of(&self, name: &str) -> WidgetPlace {
+        match name { "markets" => self.markets, "network" => self.network, "bluetooth" => self.bluetooth, "eyecare" => self.eyecare, "dev" => self.dev, "vitals" => self.vitals, _ => WidgetPlace::Off }
+    }
+
+    pub fn resolved_order(&self) -> Vec<String> {
+        let mut base: Vec<String> = self.order.iter().map(|s| s.trim().to_ascii_lowercase()).filter(|n| DEFAULT_WHEEL_ORDER.contains(&n.as_str())).fold(Vec::new(), |mut v, n| { if !v.contains(&n) { v.push(n); } v });
+        for name in DEFAULT_WHEEL_ORDER { if !base.iter().any(|b| b == name) { base.push(name.to_string()); } }
+        let (mut pin, mut rest) = (Vec::new(), Vec::new());
+        for name in base { if self.pinned.iter().any(|p| p.eq_ignore_ascii_case(&name)) { pin.push(name); } else { rest.push(name); } }
+        pin.extend(rest);
+        pin
+    }
+
+    pub fn moved_order(&self, name: &str, delta: i32) -> Vec<String> {
+        let mut list = self.resolved_order();
+        if let Some(idx) = list.iter().position(|n| n.eq_ignore_ascii_case(name)) {
+            let target = (idx as i32 + delta).clamp(0, list.len().saturating_sub(1) as i32) as usize;
+            list.swap(idx, target);
+        }
+        list
+    }
+
+    pub fn toggled_pinned(&self, name: &str) -> Vec<String> {
+        let mut out: Vec<String> = self.pinned.iter().map(|s| s.to_ascii_lowercase()).collect();
+        if let Some(i) = out.iter().position(|n| n == name) { out.remove(i); } else { out.push(name.to_ascii_lowercase()); }
+        out
     }
 }
 
@@ -220,5 +255,16 @@ mod tests {
         assert!(c.popups.charge_alert.wants_80() && !c.popups.charge_alert.wants_100());
         assert!(c.eyecare.enabled && c.eyecare.work_min == 25);
         assert_eq!(c.dev.repos, ["sandyddeveloper/Valtro"]);
+    }
+
+    #[test]
+    fn wheel_order_pins_and_moves_widgets_deterministically() {
+        let mut s = SidebarCfg::default();
+        assert_eq!(s.resolved_order(), ["markets", "network", "bluetooth", "eyecare", "dev", "vitals"]);
+        s.pinned = s.toggled_pinned("dev");
+        assert_eq!(s.resolved_order()[0], "dev");
+        let moved = s.moved_order("markets", 1);
+        assert_eq!(moved[1], "network");
+        assert_eq!(moved[2], "markets");
     }
 }

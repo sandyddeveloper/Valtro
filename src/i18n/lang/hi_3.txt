@@ -70,7 +70,6 @@ Which tabs the open island has, and their keys	खुले आइलैंड �
 While something plays	कुछ चलने के दौरान
 Wi-Fi	Wi-Fi
 Wi-Fi is off	Wi-Fi बंद है
-Widgets	विजेट
 Windows	Windows
 Windows Security	Windows सुरक्षा
 Windows Update	Windows अपडेट

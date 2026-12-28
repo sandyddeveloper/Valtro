@@ -91,13 +91,13 @@ pub(super) fn taskbar_page() -> Page {
                         BarHide::Maximized | BarHide::Off => "maximized",
                     },
                 },
-            ),
+            ).dep(k!("Auto-hide"), |c| c.taskbar.enabled && c.taskbar.autohide),
             row(
                 k!("Right-side taskbar icon"),
                 k!("When an app is open, show a centred icon on the right edge to open the taskbar vertically on the right"),
                 toggle("taskbar", "right_handle", |c| c.taskbar.right_handle),
             ),
-            row(k!("Windows go under the dock"), k!("With Auto-hide off: maximised windows fill the screen"), toggle("taskbar", "under", |c| c.taskbar.under)),
+            row(k!("Windows go under the dock"), k!("With Auto-hide off: maximised windows fill the screen"), toggle("taskbar", "under", |c| c.taskbar.under)).dep(k!("Auto-hide"), |c| c.taskbar.enabled && !c.taskbar.autohide),
             row(
                 k!("Screens"),
                 "",
@@ -162,10 +162,10 @@ pub(super) fn taskbar_page() -> Page {
                     options: &[("modal", k!("Grid modal")), ("vertical", k!("Vertical"))],
                     get: |c| c.taskbar.apps_layout.as_str(),
                 },
-            ),
+            ).dep(k!("Apps on the dock"), |c| c.taskbar.enabled && c.taskbar.apps_button),
             row(k!("Microphone on the dock"), k!("Shows when it's muted or in use; a click opens its settings"), toggle("taskbar", "mic", |c| c.taskbar.mic)),
             row(k!("Network on the dock"), k!("Wi-Fi or cable; a click shows how fast it is"), toggle("taskbar", "network", |c| c.taskbar.network)),
-            row(k!("Network speed always shown"), k!("Down and up beside the icon, every second"), toggle("taskbar", "net_speed", |c| c.taskbar.net_speed)),
+            row(k!("Network speed always shown"), k!("Down and up beside the icon, every second"), toggle("taskbar", "net_speed", |c| c.taskbar.net_speed)).dep(k!("Network on the dock"), |c| c.taskbar.enabled && c.taskbar.network),
             row(k!("Sound on the dock"), k!("Its level; a click opens the volume, the wheel over it turns it"), toggle("taskbar", "sound", |c| c.taskbar.sound)),
             row(k!("Keyboard language"), k!("Shown when you have more than one; a click switches"), toggle("taskbar", "language", |c| c.taskbar.language)),
             row(
@@ -195,14 +195,14 @@ pub(super) fn taskbar_page() -> Page {
             row(k!("Clock on the dock"), k!("The notch already shows the time when nothing is playing"), toggle("taskbar", "clock", |c| c.taskbar.clock)),
             row(k!("Volume with the wheel"), k!("Scroll over the dock to turn the volume"), toggle("taskbar", "wheel_volume", |c| c.taskbar.wheel_volume)),
             row(k!("Show desktop"), k!("A thin strip at the end of the dock"), toggle("taskbar", "desktop", |c| c.taskbar.desktop)),
-            row(k!("Line on Show desktop"), k!("Without it, the strip lights up only under the pointer"), toggle("taskbar", "desktop_line", |c| c.taskbar.desktop_line)),
+            row(k!("Line on Show desktop"), k!("Without it, the strip lights up only under the pointer"), toggle("taskbar", "desktop_line", |c| c.taskbar.desktop_line)).dep(k!("Show desktop"), |c| c.taskbar.enabled && c.taskbar.desktop),
             row(k!("Icon zoom"), k!("Icons grow under the pointer"), toggle("taskbar", "zoom", |c| c.taskbar.zoom)).apart(),
         ];
     let mut page_rows = Vec::new();
     page_rows.extend(rows);
     page_rows.extend(ambient_rows(
         "taskbar",
-        k!("Animated falling snow and frosted ice cap on the dock"),
+        k!("Animated particles and surface effects on the dock"),
         |c| c.taskbar.snow,
         |c| c.taskbar.effect.name(),
         |c| c.taskbar.snow_wind,
@@ -225,8 +225,13 @@ pub(super) fn taskbar_page() -> Page {
             ),
             row(k!("Size"), k!("How thick the dock is"), slider("taskbar", "height", 32.0, 72.0, 2.0, "", |c| c.taskbar.height_dip())),
             row(k!("Icon size"), k!("How large the app icons are"), slider("taskbar", "icons", 100.0, 150.0, 10.0, "%", |c| c.taskbar.icons.clamp(100.0, 150.0))),
-            row(k!("Gap from edge"), k!("Space between an island dock and the screen edge"), slider("taskbar", "gap", 0.0, 24.0, 1.0, "", |c| c.taskbar.gap.clamp(0.0, 24.0))),
+            row(k!("Gap from edge"), k!("Space between an island dock and the screen edge"), slider("taskbar", "gap", 0.0, 24.0, 1.0, "", |c| c.taskbar.gap.clamp(0.0, 24.0))).dep(k!("Shape"), |c| c.taskbar.enabled && c.taskbar.shape == BarShape::Island),
         ]);
+    for r in page_rows.iter_mut().skip(1) {
+        if r.requires.is_none() {
+            r.requires = Some(super::Dep { parent: k!("Use Valtro's taskbar"), check: |c| c.taskbar.enabled });
+        }
+    }
     Page {
         title: k!("Taskbar"),
         glyph: '\u{E75B}',

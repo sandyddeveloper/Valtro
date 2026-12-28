@@ -42,6 +42,7 @@ window.VALTRO_SETTINGS = [
       ["enabled", "bool", "true", "Enables the centered Half-Circle Widget Wheel and live pill widgets."],
       ["trigger", "enum", "hover", "Wedge node trigger: hover (hover only), click, or both."],
       ["click_outside_close", "bool", "true", "Closes the wheel with a paper-fold merge into the Pill when clicking outside."],
+      ["order", "list", "default", "Reorderable 6-node Widget Wheel layout and visibility toggles."],
       ["vitals / network / markets / bluetooth / eyecare / dev", "enum", "sidebar", "Show each live panel in top (Island), sidebar (Widget Wheel), both, or off."]
     ]
   },
@@ -56,7 +57,12 @@ window.VALTRO_SETTINGS = [
       ["theme", "string", "obsidian", "Active colour palette and glass tint preset."],
       ["opacity", "number", "theme", "Custom backdrop opacity for the island and dock."],
       ["popups.music / popups.phone / popups.calendar", "bool", "true", "Controls whether brief toast popups slide out for tracks, phone alerts, and reminders."],
-      ["tabs", "list", "default", "Order and visibility of tabs inside the expanded Dynamic Island."]
+      ["tabs", "list", "profile", "Order, named tab tags, and visibility of tabs inside the expanded Dynamic Island."],
+      ["updates / auto_update", "bool", "true / true", "Checks GitHub Releases every 60s and installs verified updates automatically when idle."],
+      ["notifications.custom_toasts", "bool", "true", "Renders Option B frosted-glass toast cards with inline actions and weather effects."],
+      ["notifications.replace_windows_banners", "bool", "true", "Suppresses duplicate Windows toast banners while Valtro displays Option B cards."],
+      ["notifications.toast_seconds", "number", "5", "Auto-dismiss duration (in seconds) for Option B notification cards."],
+      ["shortcuts.custom", "list", "[]", "User-recorded dynamic global hotkeys mapped to Valtro actions."]
     ]
   },
   {

@@ -33,6 +33,8 @@ macro_rules! load_split_lang {
             include_str!(concat!("lang/", $prefix, "_4.txt")),
             "\n",
             include_str!(concat!("lang/", $prefix, "_5.txt")),
+            "\n",
+            include_str!(concat!("lang/", $prefix, "_6.txt")),
         )
     };
 }

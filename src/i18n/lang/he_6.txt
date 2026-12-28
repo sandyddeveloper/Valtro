@@ -1,0 +1,71 @@
+Apply & Start	החל והתחל
+Checking workflows…	בודק תהליכי עבודה…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	שעון נקי, מזג אוויר, יומן, משימות, פתקים, שמירה על העיניים והתראות סוללה
+Closed widget panel	חלונית הווידג׳טים נסגרה
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	מרכז מפתחים נעוץ, שעון 24 שעות, היסטוריית לוח ומדדי מערכת
+Developer	מפתח
+Everyday	יומיומי
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	מד FPS וטמפרטורה, הסתרה במסך מלא, זוהר מיקוד וחלוניות שקטות
+Gamer	גיימר
+Loading…	טוען…
+No matching settings found	לא נמצאו הגדרות תואמות
+Offline	לא מקוון
+Open setup guide	פתח מדריך הגדרה
+Pick a starting layout — you can change any setting later	בחרו פריסה התחלתית — אפשר לשנות כל הגדרה אחר כך
+Reveal fine-grained size, timing, and tuning controls	הצג בקרות מדויקות של גודל, תזמון וכוונון
+Scale text across the island, wheel, and panels	התאם את גודל הטקסט באי, בגלגל ובחלוניות
+Scanning Bluetooth devices…	סורק מכשירי Bluetooth…
+Scanning ports…	סורק פורטים…
+Search results	תוצאות חיפוש
+Search settings…	חיפוש בהגדרות…
+Setup guide	מדריך הגדרה
+Show advanced settings	הצג הגדרות מתקדמות
+Skip	דלג
+Switch between Everyday, Developer, or Gamer layouts	עבור בין פריסת יומיומי, מפתח או גיימר
+Welcome to Valtro	ברוכים הבאים ל-Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	ברוכים הבאים ל-Valtro. בחרו יומיומי, מפתח או גיימר.
+{} matching setting(s)	{} הגדרות תואמות
+Island tabs ({} selected)	כרטיסיות האי ({} נבחרו)
+Preset	פריסט
+Select All	בחר הכול
+Tab	כרטיסייה
+Requires “{}” to be enabled	נדרש להפעיל את “{}”
+Show or hide widgets on the wheel and reorder slots	הצג או הסתר ווידג׳טים בגלגל ושנה את הסדר
+Wheel widgets	ווידג׳טים בגלגל
+Ambient effects	אפקטי אווירה
+Animated particles and surface effects on the dock	חלקיקים מונפשים ואפקטי משטח בשורת המשימות
+Animated particles and surface effects on the island	חלקיקים מונפשים ואפקטי משטח באי
+0 paired	0 מותאמים
+{} devices	{} מכשירים
+Dev	פיתוח
+Network	רשת
+Vitals	מערכת
++ Add Shortcut	+ הוסף קיצור
+Click to bind	לחץ להגדרה
+Create your own global hotkeys for music, notes, focus, mic, and more	צור קיצורי דרך גלובליים משלך למוזיקה, הערות, מיקוד, מיקרופון ועוד
+Custom shortcuts	קיצורי דרך מותאמים
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	שלב Ctrl, Alt או Win עם מקש (לדוגמה Ctrl+Alt+N).
+Music: Next track	מוזיקה: רצועה הבאה
+Music: Play / Pause	מוזיקה: נגן / השהה
+Music: Previous track	מוזיקה: רצועה קודמת
+Music: Stop	מוזיקה: עצור
+Mute / Unmute mic	השתק / בטל השתקת מיקרופון
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	אין עדיין קיצורי דרך מותאמים. בחר פעולה למעלה ולחץ על + הוסף קיצור.
+Open Calendar	פתח לוח שנה
+Open Clipboard	פתח לוח גזירים
+Open Controls	פתח בקרות
+Open Notes	פתח הערות
+Open Search	פתח חיפוש
+Open System Vitals	פתח מדדי מערכת
+Open Todo	פתח משימות
+Press keys…	לחץ על מקשים…
+Start / Pause Focus	התחל / השהה מיקוד
+Take Screenshot	צלם מסך
+Toggle Island	החלף מצב אי
+Toggle Widget Wheel	החלף גלגל ווידג'טים
+No matching action	אין פעולה תואמת
+No saved shortcuts match your search.	אין קיצורים שמורים התואמים לחיפוש.
+Search actions (e.g. pause, notes)…	חפש פעולות (למשל השהה, הערות)…
+{} paired	{} מותאמים
+More apps…	עוד אפליקציות…
+Open with	פתח באמצעות

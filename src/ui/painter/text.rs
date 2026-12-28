@@ -1,5 +1,7 @@
 //! DirectWrite text formatting, measuring, multiline layout, icons, and RTL detection.
 
+use std::sync::atomic::{AtomicU32, Ordering};
+
 use windows::Foundation::Numerics::Vector2;
 use windows::Win32::Graphics::Direct2D::{D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT};
 use windows::Win32::Graphics::DirectWrite::{
@@ -16,6 +18,19 @@ use super::{Align, Family, Painter, TextCache, TextStyle, d2d_rect};
 use crate::config::Rgba;
 use crate::i18n::Lang;
 use crate::layout::RectF;
+
+/// Global UI text size percentage (`90..=135`), stored as `f32::to_bits`.
+static TEXT_SCALE_PCT: AtomicU32 = AtomicU32::new(100.0f32.to_bits());
+
+/// Updates the global UI text scaling factor applied to `Text` and `Mono` runs.
+pub fn set_text_scale(percent: f32) {
+    let clamped = percent.clamp(90.0, 135.0);
+    TEXT_SCALE_PCT.store(clamped.to_bits(), Ordering::Relaxed);
+}
+
+pub fn text_scale() -> f32 {
+    f32::from_bits(TEXT_SCALE_PCT.load(Ordering::Relaxed)).clamp(90.0, 135.0) / 100.0
+}
 
 impl TextCache {
     pub(crate) fn format(
@@ -78,12 +93,13 @@ impl TextCache {
             return 0.0;
         }
         let fam = if st.mono { Family::Mono } else { Family::Text };
-        let Some(f) = self.format(dwrite, st.size, st.weight, fam, Align::Left, true, false) else {
+        let sz = st.size * text_scale();
+        let Some(f) = self.format(dwrite, sz, st.weight, fam, Align::Left, true, false) else {
             return 0.0;
         };
         let wide: Vec<u16> = s.encode_utf16().collect();
         unsafe {
-            let Ok(layout) = dwrite.CreateTextLayout(&wide, &f, f32::MAX, st.size * 2.0) else {
+            let Ok(layout) = dwrite.CreateTextLayout(&wide, &f, f32::MAX, sz * 2.0) else {
                 return 0.0;
             };
             let mut m = windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_METRICS::default();
@@ -142,7 +158,8 @@ impl Painter<'_> {
     #[allow(clippy::too_many_arguments)]
     fn draw_string(&mut self, s: &str, r: RectF, size: f32, weight: u16, fam: Family, align: Align, single: bool, c: Rgba) {
         let rtl = fam == Family::Text && right_to_left(s);
-        let Some(f) = self.format(size, weight, fam, align, single, rtl) else { return };
+        let scaled = if fam == Family::Icon { size } else { size * text_scale() };
+        let Some(f) = self.format(scaled, weight, fam, align, single, rtl) else { return };
         self.set(c);
         let wide = HSTRING::from(s);
         unsafe {

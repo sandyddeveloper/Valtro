@@ -1,0 +1,71 @@
+Apply & Start	应用并开始
+Checking workflows…	正在检查工作流…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	简洁时钟、天气、日历、待办、笔记、护眼与电池提醒
+Closed widget panel	已关闭小组件面板
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	固定开发者中心、24小时制、剪贴板历史与系统状态
+Developer	开发者
+Everyday	日常使用
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	胶囊显示帧率与温度、全屏隐藏、专注光效与静音弹窗
+Gamer	游戏玩家
+Loading…	正在加载…
+No matching settings found	未找到匹配的设置
+Offline	离线
+Open setup guide	打开设置向导
+Pick a starting layout — you can change any setting later	选择起始布局 — 之后随时可以更改任意设置
+Reveal fine-grained size, timing, and tuning controls	显示精细的尺寸、时间与调校选项
+Scale text across the island, wheel, and panels	缩放灵动岛、圆盘和面板中的文字
+Scanning Bluetooth devices…	正在扫描蓝牙设备…
+Scanning ports…	正在扫描端口…
+Search results	搜索结果
+Search settings…	搜索设置…
+Setup guide	设置向导
+Show advanced settings	显示高级设置
+Skip	跳过
+Switch between Everyday, Developer, or Gamer layouts	在日常使用、开发者或游戏玩家布局之间切换
+Welcome to Valtro	欢迎使用 Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	欢迎使用 Valtro。请选择日常使用、开发者或游戏玩家。
+{} matching setting(s)	{} 个匹配设置
+Island tabs ({} selected)	灵动岛标签页（已选 {} 个）
+Preset	预设
+Select All	全选
+Tab	标签页
+Requires “{}” to be enabled	需要先启用“{}”
+Show or hide widgets on the wheel and reorder slots	在圆盘上显示或隐藏小组件并调整顺序
+Wheel widgets	圆盘小组件
+Ambient effects	环境特效
+Animated particles and surface effects on the dock	任务栏上的动态粒子与表面特效
+Animated particles and surface effects on the island	灵动岛上的动态粒子与表面特效
+0 paired	0 已配对
+{} devices	{} 台设备
+Dev	开发
+Network	网络
+Vitals	系统状态
++ Add Shortcut	+ 添加快捷键
+Click to bind	点击绑定
+Create your own global hotkeys for music, notes, focus, mic, and more	为音乐、笔记、专注、麦克风等创建自定义全局快捷键
+Custom shortcuts	自定义快捷键
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	请配合 Ctrl、Alt 或 Win 键使用（例如 Ctrl+Alt+N）。
+Music: Next track	音乐：下一首
+Music: Play / Pause	音乐：播放 / 暂停
+Music: Previous track	音乐：上一首
+Music: Stop	音乐：停止
+Mute / Unmute mic	静音 / 取消静音麦克风
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	暂无自定义快捷键。请在上方选择操作并点击 + 添加快捷键。
+Open Calendar	打开日历
+Open Clipboard	打开剪贴板
+Open Controls	打开控制中心
+Open Notes	打开笔记
+Open Search	打开搜索
+Open System Vitals	打开系统状态
+Open Todo	打开待办
+Press keys…	请按下快捷键…
+Start / Pause Focus	开始 / 暂停专注
+Take Screenshot	截图
+Toggle Island	切换灵动岛
+Toggle Widget Wheel	切换小组件轮盘
+No matching action	无匹配的操作
+No saved shortcuts match your search.	没有匹配的已保存快捷键。
+Search actions (e.g. pause, notes)…	搜索操作（如 暂停、笔记）…
+{} paired	{} 个已配对
+More apps…	更多应用…
+Open with	打开方式

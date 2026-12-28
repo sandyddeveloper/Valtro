@@ -70,7 +70,6 @@ Which tabs the open island has, and their keys	開いたアイランドのタブ
 While something plays	再生中
 Wi-Fi	Wi-Fi
 Wi-Fi is off	Wi-Fi はオフです
-Widgets	ウィジェット
 Windows	Windows
 Windows Security	Windows セキュリティ
 Windows Update	Windows Update

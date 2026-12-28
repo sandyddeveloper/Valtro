@@ -114,9 +114,9 @@ impl Host {
         }
     }
 
-    /// Starts or stops the speed that always shows, as the settings say.
+    /// Starts or stops the speed that always shows, while at least one dock is visible.
     pub(super) fn arm_live_speed(&mut self) {
-        let want = self.cfg.net_speed;
+        let want = self.cfg.net_speed && self.any_bar_shown();
         let Some(b) = self.bars.first() else { return };
         unsafe {
             if want {

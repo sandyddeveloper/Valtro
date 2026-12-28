@@ -2,6 +2,8 @@
 
 mod interact;
 pub mod items;
+pub mod open_with;
+mod open_with_ui;
 pub mod render;
 #[cfg(test)]
 mod tests;
@@ -24,6 +26,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{BOOL, PCWSTR, Result, w};
 
 use items::{DesktopEntry, desktop_roots, filter_entries, scan_folder, scan_roots};
+use open_with::OpenWithMenu;
 use render::{ModalHit, ModalView, RADIUS, paint_modal, window_size};
 use super::buttons::now_ms;
 use super::geometry::{self, Side};
@@ -90,6 +93,7 @@ pub struct AppsModal {
     pub(super) max_scroll: f32,
     pub(super) hits: Vec<(RectF, ModalHit)>,
     pub(super) hover: Option<ModalHit>,
+    pub(super) open_with: Option<OpenWithMenu>,
     pub(super) tracking: bool,
     pub(super) ignore_blur_until: u64,
 }
@@ -151,6 +155,7 @@ impl AppsModal {
             max_scroll: 0.0,
             hits: Vec::new(),
             hover: None,
+            open_with: None,
             tracking: false,
             ignore_blur_until: now_ms() + 180,
         };
@@ -187,6 +192,7 @@ impl AppsModal {
         };
         self.scroll = 0.0;
         self.hover = None;
+        self.open_with = None;
         self.preload_icons(dev);
     }
 
@@ -218,6 +224,7 @@ impl AppsModal {
                 entries: &filtered,
                 icons: &self.icons,
                 hover: self.hover.as_ref(),
+                open_with: self.open_with.as_ref(),
                 scroll: self.scroll,
             };
             frame = Some(paint_modal(p, theme, &view));

@@ -45,30 +45,30 @@ fn connected_modals_spawn_on_respective_sides_without_overlapping_wheel() {
         assert!(geo.modal.x >= 12.0 && geo.modal.x + geo.modal.w <= DEFAULT_W - 11.9);
         assert!(geo.modal.y >= 58.0 && geo.modal.y + geo.modal.h <= DEFAULT_H - 11.9);
         match geo.dir {
-            SideDir::Left => assert!(geo.modal.x + geo.modal.w < cx - 176.0, "left modal must clear wheel for {mid}"),
-            SideDir::Right => assert!(geo.modal.x > cx + 176.0, "right modal must clear wheel for {mid}"),
-            SideDir::Bottom => assert!(geo.modal.y >= cy + 176.0, "bottom modal must sit below wheel for {mid}"),
+            SideDir::Left => assert!(geo.modal.x + geo.modal.w < cx - 200.0, "left modal must clear wheel for {mid}"),
+            SideDir::Right => assert!(geo.modal.x > cx + 200.0, "right modal must clear wheel for {mid}"),
+            SideDir::Bottom => assert!(geo.modal.y >= cy + 200.0, "bottom modal must sit below wheel for {mid}"),
         }
     }
 
-    // Center-left wedge opens on Left side & renders Lens zoom + connected node modal cleanly.
+    // Center-left card opens on Left side & renders Lens zoom + connected node modal cleanly.
     assert_eq!(modal_geometry_for(DEFAULT_W, DEFAULT_H, 0, panels.len(), PanelId::Network).dir, SideDir::Left);
     assert_eq!(modal_geometry_for(DEFAULT_W, DEFAULT_H, panels.len() - 1, panels.len(), PanelId::EyeCare).dir, SideDir::Right);
 
     let mut mut_panels = panels;
-    let target = lens_target_at(cx - 140.0, cy + 30.0, DEFAULT_W, DEFAULT_H, mut_panels.len()).unwrap();
+    let target = lens_target_at(cx - 200.0, cy + 20.0, DEFAULT_W, DEFAULT_H, mut_panels.len()).unwrap();
     let lens = Lens::full(target);
     assert!((lens.scale(target, WHEEL_SLOT) - (1.0 + GROWTH)).abs() < 1e-4);
     let (_, set_r, cls_r) = controls_rects(DEFAULT_W, DEFAULT_H);
-    assert_eq!(hit_at(set_r.x + 10.0, set_r.y + 10.0, DEFAULT_W, DEFAULT_H, mut_panels.len(), &lens), WheelHit::Cmd(WheelCmd::Settings));
+    assert_eq!(hit_at(set_r.x + 15.0, set_r.y + 15.0, DEFAULT_W, DEFAULT_H, mut_panels.len(), &lens), WheelHit::Cmd(WheelCmd::Settings));
     assert_eq!(hit_at(cls_r.x + 15.0, cls_r.y + 15.0, DEFAULT_W, DEFAULT_H, mut_panels.len(), &lens), WheelHit::Cmd(WheelCmd::Close));
-    assert!(matches!(hit_at(cx - 140.0, cy + 30.0, DEFAULT_W, DEFAULT_H, mut_panels.len(), &lens), WheelHit::Wedge(0)));
+    assert!(matches!(hit_at(cx - 200.0, cy + 20.0, DEFAULT_W, DEFAULT_H, mut_panels.len(), &lens), WheelHit::Wedge(0)));
 
     let theme = Theme::default();
     let spec = cfg.taskbar.style.spec();
     let full = RectF { x: 0.0, y: 0.0, w: DEFAULT_W, h: DEFAULT_H };
     crate::ui::painter::shot::take("sidebar_wheel_connected_left", DEFAULT_W as u32, DEFAULT_H as u32, |p| {
-        let frame = draw_wheel(p, full, &theme, spec, 20.0, &mut mut_panels, &lens, Some(0), Some(0), 1.0, None);
+        let frame = draw_wheel(p, full, &theme, spec, 20.0, &mut mut_panels, &lens, Some(0), Some(0), None, 1.0, None);
         assert!(frame.modal.is_some());
     });
 }

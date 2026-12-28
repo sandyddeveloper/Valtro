@@ -26,6 +26,7 @@ use crate::ui::painter::Painter;
 pub enum WallAction {
     Section(Section),
     Choose(Pick),
+    SetLock(Pick),
     ToggleDaily,
     ToggleQuality,
     FocusKeyword,
@@ -142,6 +143,7 @@ impl Panel for WallPanel {
         self.trouble = None;
         self.shelf().scroll = 0.0;
         self.look(ctx);
+        self.see_to_daily(ctx);
     }
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
@@ -206,6 +208,11 @@ impl Panel for WallPanel {
                 if let Some(now) = self.changes.click(pick) {
                     choose(ctx.tx.clone(), now, self.size, self.quality.max_save());
                 }
+            }
+            WallAction::SetLock(pick) => {
+                self.field.let_go();
+                super::lockscreen::apply_pick_async(pick.clone(), self.size, self.quality);
+                self.trouble = Some(k!("Lock screen wallpaper updated").into());
             }
             WallAction::ToggleDaily => {
                 self.field.let_go();

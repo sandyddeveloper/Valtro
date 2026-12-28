@@ -68,8 +68,6 @@ Turn on Phone Companion in Settings first	Activez d'abord Compagnon téléphone 
 App QR	QR App
 Browser QR	QR Web
 Snowfall	Chute de neige
-Animated falling snow and frosted ice cap on the island	Neige animée et givre sur l’îlot
-Animated falling snow and frosted ice cap on the dock	Neige animée et givre sur le dock
 Blizzard	Blizzard
 Copy link	Copier le lien
 Downloading {} file(s)…	Téléchargement de {} fichier(s)…

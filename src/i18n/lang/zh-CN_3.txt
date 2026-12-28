@@ -70,7 +70,6 @@ Which tabs the open island has, and their keys	灵动岛展开后的标签页及
 While something plays	播放时
 Wi-Fi	WLAN
 Wi-Fi is off	WLAN 已关闭
-Widgets	小组件
 Windows	Windows
 Windows Security	Windows 安全中心
 Windows Update	Windows 更新

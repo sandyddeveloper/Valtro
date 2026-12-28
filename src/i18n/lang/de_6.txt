@@ -1,0 +1,71 @@
+Apply & Start	Übernehmen & starten
+Checking workflows…	Workflows werden geprüft…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	Schlichte Uhr, Wetter, Kalender, Aufgaben, Notizen, Augenschutz und Akkuhinweise
+Closed widget panel	Widget-Panel geschlossen
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Dev Hub angeheftet, 24-Stunden-Uhr, Zwischenablage und Systemwerte
+Developer	Entwickler
+Everyday	Alltag
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	FPS- und Temperatur-HUD, im Vollbild ausblenden, Fokuslicht und ruhige Pop-ups
+Gamer	Gamer
+Loading…	Wird geladen…
+No matching settings found	Keine passenden Einstellungen gefunden
+Offline	Offline
+Open setup guide	Einrichtungsassistent öffnen
+Pick a starting layout — you can change any setting later	Startlayout wählen — jede Einstellung lässt sich später ändern
+Reveal fine-grained size, timing, and tuning controls	Feingranulare Größen-, Zeit- und Tuning-Optionen anzeigen
+Scale text across the island, wheel, and panels	Textgröße auf Insel, Rad und Panels skalieren
+Scanning Bluetooth devices…	Bluetooth-Geräte werden gesucht…
+Scanning ports…	Ports werden gescannt…
+Search results	Suchergebnisse
+Search settings…	Einstellungen suchen…
+Setup guide	Einrichtungsassistent
+Show advanced settings	Erweiterte Einstellungen anzeigen
+Skip	Überspringen
+Switch between Everyday, Developer, or Gamer layouts	Zwischen Alltags-, Entwickler- und Gamer-Layout wechseln
+Welcome to Valtro	Willkommen bei Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Willkommen bei Valtro. Wähle Alltag, Entwickler oder Gamer.
+{} matching setting(s)	{} passende Einstellung(en)
+Island tabs ({} selected)	Insel-Tabs ({} ausgewählt)
+Preset	Vorlage
+Select All	Alle wählen
+Tab	Tab
+Requires “{}” to be enabled	Erfordert aktiviertes „{}“
+Show or hide widgets on the wheel and reorder slots	Widgets auf dem Rad ein-/ausblenden und sortieren
+Wheel widgets	Rad-Widgets
+Ambient effects	Umgebungseffekte
+Animated particles and surface effects on the dock	Animierte Partikel und Oberflächeneffekte auf dem Dock
+Animated particles and surface effects on the island	Animierte Partikel und Oberflächeneffekte auf der Insel
+0 paired	0 gekoppelt
+{} devices	{} Geräte
+Dev	Dev
+Network	Netzwerk
+Vitals	System
++ Add Shortcut	+ Kurzbefehl
+Click to bind	Klicken zum Belegen
+Create your own global hotkeys for music, notes, focus, mic, and more	Erstelle eigene globale Tastenkürzel für Musik, Notizen, Fokus, Mikrofon und mehr
+Custom shortcuts	Eigene Tastenkürzel
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Verwende Strg, Alt oder Win mit einer Taste (z. B. Strg+Alt+N).
+Music: Next track	Musik: Nächster Titel
+Music: Play / Pause	Musik: Wiedergabe / Pause
+Music: Previous track	Musik: Vorheriger Titel
+Music: Stop	Musik: Stopp
+Mute / Unmute mic	Mikrofon stumm / aktiv
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	Noch keine eigenen Tastenkürzel. Oben Aktion wählen und auf + Kurzbefehl klicken.
+Open Calendar	Kalender öffnen
+Open Clipboard	Zwischenablage öffnen
+Open Controls	Steuerung öffnen
+Open Notes	Notizen öffnen
+Open Search	Suche öffnen
+Open System Vitals	Systemwerte öffnen
+Open Todo	Aufgaben öffnen
+Press keys…	Tasten drücken…
+Start / Pause Focus	Fokus starten / pausieren
+Take Screenshot	Bildschirmfoto
+Toggle Island	Insel umschalten
+Toggle Widget Wheel	Widget-Rad umschalten
+No matching action	Keine passende Aktion
+No saved shortcuts match your search.	Keine gespeicherten Kurzbefehle gefunden.
+Search actions (e.g. pause, notes)…	Aktionen suchen (z. B. Pause, Notizen)…
+{} paired	{} gekoppelt
+More apps…	Weitere Apps…
+Open with	Öffnen mit

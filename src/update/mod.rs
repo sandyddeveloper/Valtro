@@ -3,9 +3,13 @@
 //! The copy from the Microsoft Store does none of this: the Store updates it.
 
 mod apply;
+pub mod changelog;
 mod github;
 pub mod offer;
 mod state;
+pub mod whats_new;
+mod whats_new_draw;
+mod whats_new_wnd;
 
 use std::cell::RefCell;
 use std::path::PathBuf;
@@ -124,6 +128,31 @@ pub fn check_now_if_stale() {
     if !STORE && matches!(status(), Status::Unknown | Status::Trouble) {
         check_now();
     }
+}
+
+/// Fetches release notes from GitHub API when `version` isn't listed in the embedded catalog.
+pub fn fetch_notes_if_missing(version: &str, tx: &EventSender) {
+    if STORE || changelog::has_embedded_version(version) {
+        return;
+    }
+    let ver = version.to_string();
+    let tx = tx.clone();
+    net::spawn("release-notes", move || {
+        if let Ok(net) = Net::new()
+            && let Some(entry) = github::fetch_release_notes(&net, &ver)
+        {
+            tx.send(AppEvent::ReleaseNotes(entry));
+        }
+    });
+}
+
+/// Asks the UI thread to open the What's New modal.
+pub fn open_whats_new() {
+    TO_APP.with_borrow(|t| {
+        if let Some(tx) = t {
+            tx.send(AppEvent::ShowWhatsNew);
+        }
+    });
 }
 
 /// From the Settings window: the app is to do it.

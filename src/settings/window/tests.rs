@@ -18,7 +18,7 @@ const H: f32 = START_H - 32.0;
 fn view(title: &str, ptr: Pointer) -> View {
     let pages = pages();
     let page = pages.iter().position(|p| p.title == title).expect("page");
-    let mut v = View { pages, page, cfg: Config::default(), scroll: 0.0, drag: None, provider: 0, apps_said: None, ptr, size: (W, H), flip: None };
+    let mut v = View { pages, page, cfg: Config::default(), scroll: 0.0, drag: None, provider: 0, apps_said: None, ptr, size: (W, H), flip: None, search: String::new(), search_focused: false, recording_shortcut: None, draft_action: crate::window::custom_hotkeys::ShortcutAction::MusicPlayPause, shortcut_err: None, shortcut_query: String::new(), shortcut_search_focused: false };
     v.clamp_scroll();
     v
 }

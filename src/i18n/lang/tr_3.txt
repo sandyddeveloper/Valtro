@@ -105,7 +105,6 @@ Network speed always shown	Ağ hızını her zaman göster
 Down and up beside the icon, every second	İndirme ve yükleme hızları simgenin yanında her saniye güncellenir
 Sound on the dock	Görev çubuğunda ses
 Its level; a click opens the volume, the wheel over it turns it	Ses düzeyini gösterir; tıklayınca açılır, üzerinde tekerlek çevirince değişir
-Widgets	Pencere öğeleri
 Windows	Windows
 Windows Security	Windows Güvenliği
 Windows Update	Windows Update

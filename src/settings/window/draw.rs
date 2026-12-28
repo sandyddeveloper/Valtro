@@ -2,7 +2,7 @@
 
 use std::ops::Range;
 
-use super::super::model::{Control, Page, Row, cards};
+use super::super::model::{Control, Page, Row, visible_rows};
 use super::super::widgets::{self, Look, R_CONTROL, WHITE, faint};
 use super::{
     BOTTOM_ROOM, CARD_GAP, CONTENT_MAX_W, Hit, NAV_BAR_H, NAV_BAR_W, NAV_H, NAV_ICON, NAV_STEP,
@@ -27,14 +27,33 @@ impl View {
 
     fn draw_sidebar(&self, p: &mut Painter, h: f32, hits: &mut Vec<(RectF, Hit)>) {
         draw_brand(p);
+        self.draw_search_bar(p, hits);
+        let searching = !self.search.trim().is_empty();
         for (i, page) in self.pages.iter().enumerate() {
             let r = RectF { x: NAV_X, y: NAV_TOP + i as f32 * NAV_STEP, w: SIDEBAR_W - 2.0 * NAV_X, h: NAV_H };
-            self.draw_nav(p, r, page, i == self.page);
+            self.draw_nav(p, r, page, !searching && i == self.page);
             hits.push((r, Hit::Nav(i)));
         }
         if let Some(r) = support_spot(h, self.pages.len()) {
             self.draw_support(p, r);
             hits.push((r, Hit::Support));
+        }
+    }
+
+    fn draw_search_bar(&self, p: &mut Painter, hits: &mut Vec<(RectF, Hit)>) {
+        let bar = RectF { x: NAV_X + 2.0, y: 62.0, w: SIDEBAR_W - 2.0 * NAV_X - 4.0, h: 28.0 };
+        p.round_rect(bar, R_CONTROL, faint(if self.search_focused { 0x1E } else { 0x12 }));
+        if self.search_focused { p.round_rect_stroke(bar, R_CONTROL, 1.2, p.theme.accent); }
+        p.icon('\u{E721}', RectF { x: bar.x + 6.0, w: 20.0, ..bar }, 12.0, faint(0xB0));
+        let empty = self.search.is_empty();
+        let text = if empty { tr("Search settings…") } else { &self.search };
+        let st = TextStyle { size: 12.5, color: if empty { faint(0x90) } else { WHITE }, ..TextStyle::default() };
+        p.text(text, RectF { x: bar.x + 30.0, w: bar.w - if empty { 36.0 } else { 58.0 }, ..bar }, &st);
+        hits.push((bar, Hit::FocusSearch));
+        if !empty {
+            let clr = RectF { x: bar.x + bar.w - 26.0, y: bar.y + 2.0, w: 22.0, h: 24.0 };
+            p.icon('\u{E711}', clr, 10.0, faint(0xC0));
+            hits.push((clr, Hit::ClearSearch));
         }
     }
 
@@ -60,57 +79,96 @@ impl View {
         if page.rows.iter().any(|r| matches!(r.control, Control::Themes)) { PREVIEW_H + CARD_GAP } else { 0.0 }
     }
 
-    /// How tall each row of the page is.
+    fn active_rows(&self) -> Vec<(usize, usize, &Row)> {
+        visible_rows(&self.pages, self.page, &self.search, self.cfg.general.show_advanced)
+    }
+
+    /// How tall each row of the active view is.
     fn row_heights(&self) -> Vec<f32> {
-        self.pages[self.page].rows.iter().map(|r| self.row_height(r)).collect()
+        self.active_rows().into_iter().map(|(_, _, r)| self.row_height(r)).collect()
     }
 
     /// Keeps the page's scroll within its content.
     pub(super) fn clamp_scroll(&mut self) {
-        let page = &self.pages[self.page];
-        let (_, rows) = stack(&self.row_heights(), &cards(&page.rows));
-        let total = Self::preview_room(page) + rows;
+        let searching = !self.search.trim().is_empty();
+        let raw = self.active_rows();
+        let groups = if searching {
+            (0..raw.len()).map(|i| i..i + 1).collect()
+        } else {
+            let mut out: Vec<Range<usize>> = Vec::new();
+            for (i, (_, _, r)) in raw.iter().enumerate() {
+                let joins = i > 0 && {
+                    let prev = raw[i - 1].2;
+                    let tab = |c: &Control| matches!(c, Control::Panel(_));
+                    !r.apart && !r.control.is_block() && !prev.control.is_block() && tab(&r.control) == tab(&prev.control)
+                };
+                match out.last_mut() { Some(c) if joins => c.end = i + 1, _ => out.push(i..i + 1) }
+            }
+            out
+        };
+        let (_, total_rows) = stack(&self.row_heights(), &groups);
+        let preview = if searching { 0.0 } else { Self::preview_room(&self.pages[self.page]) };
         let view_h = self.size.1 - TOP;
-        self.scroll = self.scroll.clamp(0.0, (total - view_h + BOTTOM_ROOM).max(0.0));
+        self.scroll = self.scroll.clamp(0.0, (preview + total_rows - view_h + BOTTOM_ROOM).max(0.0));
     }
 
     fn draw_page(&self, p: &mut Painter, area: RectF, hits: &mut Vec<(RectF, Hit)>) {
+        let searching = !self.search.trim().is_empty();
+        let list = self.active_rows();
         let page = &self.pages[self.page];
         let (x, w) = (area.x + PAD, self.content_w());
-        draw_head(p, page, x, w);
+        if searching {
+            let title = TextStyle { size: 28.0, weight: 600, color: WHITE, ..TextStyle::default() };
+            p.text(tr("Search results"), RectF { x, y: TITLE_Y, w, h: 38.0 }, &title);
+            let sub_txt = crate::i18n::trf("{} matching setting(s)", &[&list.len()]);
+            p.text(&sub_txt, RectF { x, y: SUBTITLE_Y, w, h: 20.0 }, &TextStyle { size: 13.0, color: faint(0xA8), ..TextStyle::default() });
+        } else {
+            draw_head(p, page, x, w);
+        }
         let view = RectF { x: area.x, y: TOP, w: area.w, h: area.h - TOP };
         if self.scroll > 0.0 {
-            // A fine line where the cards slide under the title.
             widgets::hairline(p, area.x, TOP - 1.0, area.w);
         }
         p.push_clip(view);
         let mut y = TOP - self.scroll;
-        if Self::preview_room(page) > 0.0 {
+        if !searching && Self::preview_room(page) > 0.0 {
             self.draw_preview(p, RectF { x, y, w, h: PREVIEW_H });
             y += Self::preview_room(page);
         }
-        let heights = self.row_heights();
-        let groups = cards(&page.rows);
+        let heights: Vec<f32> = list.iter().map(|(_, _, r)| self.row_height(r)).collect();
+        let groups: Vec<Range<usize>> = if searching {
+            (0..list.len()).map(|i| i..i + 1).collect()
+        } else {
+            let mut out: Vec<Range<usize>> = Vec::new();
+            for (i, (_, _, r)) in list.iter().enumerate() {
+                let joins = i > 0 && {
+                    let prev = list[i - 1].2;
+                    let tab = |c: &Control| matches!(c, Control::Panel(_));
+                    !r.apart && !r.control.is_block() && !prev.control.is_block() && tab(&r.control) == tab(&prev.control)
+                };
+                match out.last_mut() { Some(c) if joins => c.end = i + 1, _ => out.push(i..i + 1) }
+            }
+            out
+        };
         let (ys, _) = stack(&heights, &groups);
         let shows = |r: RectF| r.y + r.h > view.y && r.y < view.y + view.h;
         for g in groups {
             let last = g.end - 1;
             for i in g.clone() {
+                let (_, orig_i, row_ref) = list[i];
                 let r = RectF { x, y: y + ys[i], w, h: heights[i] };
-                if !shows(r) {
-                    continue;
-                }
-                // Each setting on a card of its own, a little apart.
+                if !shows(r) { continue; }
                 let c = super::rows::row_card(r, i == g.start, i == last);
                 widgets::card(p, c);
-                if page.rows[i].control.flips() {
-                    widgets::card_lit(p, c, self.ptr.look(r));
-                }
-                self.draw_row(p, r, i, &page.rows[i], hits);
+                if row_ref.control.flips() && row_ref.disabled_by(&self.cfg).is_none() { widgets::card_lit(p, c, self.ptr.look(r)); }
+                self.draw_row(p, r, orig_i, row_ref, hits);
             }
         }
+        if searching && list.is_empty() {
+            p.text(tr("No matching settings found"), RectF { x, y: y + 18.0, w, h: 24.0 }, &TextStyle { size: 13.5, color: faint(0xA8), ..TextStyle::default() });
+        }
         p.pop_clip();
-        hits.retain(|(r, h)| matches!(h, Hit::Nav(_)) || shows(*r));
+        hits.retain(|(r, h)| matches!(h, Hit::Nav(_) | Hit::FocusSearch | Hit::ClearSearch | Hit::Support) || shows(*r));
     }
 
     /// The island as it will look: closed and open, in the current theme.

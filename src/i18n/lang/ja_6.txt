@@ -1,0 +1,71 @@
+Apply & Start	適用して開始
+Checking workflows…	ワークフローを確認中…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	シンプルな時計、天気、カレンダー、ToDo、メモ、目のケア、バッテリー通知
+Closed widget panel	ウィジェットパネルを閉じました
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Dev Hub を固定、24時間時計、クリップボード履歴、システム状態
+Developer	開発者
+Everyday	日常
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	FPS・温度HUD、全画面で非表示、フォーカス発光、静かなポップアップ
+Gamer	ゲーマー
+Loading…	読み込み中…
+No matching settings found	一致する設定が見つかりません
+Offline	オフライン
+Open setup guide	セットアップガイドを開く
+Pick a starting layout — you can change any setting later	初期レイアウトを選択 — いつでも後から変更できます
+Reveal fine-grained size, timing, and tuning controls	サイズ・時間・微調整の項目を表示
+Scale text across the island, wheel, and panels	アイランド・ホイール・パネルの文字サイズを調整
+Scanning Bluetooth devices…	Bluetooth デバイスをスキャン中…
+Scanning ports…	ポートをスキャン中…
+Search results	検索結果
+Search settings…	設定を検索…
+Setup guide	セットアップガイド
+Show advanced settings	詳細設定を表示
+Skip	スキップ
+Switch between Everyday, Developer, or Gamer layouts	日常・開発者・ゲーマーのレイアウトを切り替え
+Welcome to Valtro	Valtro へようこそ
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Valtro へようこそ。日常・開発者・ゲーマーから選んでください。
+{} matching setting(s)	{} 件の一致する設定
+Island tabs ({} selected)	アイランドタブ（{} 件選択）
+Preset	プリセット
+Select All	すべて選択
+Tab	タブ
+Requires “{}” to be enabled	「{}」を有効にする必要があります
+Show or hide widgets on the wheel and reorder slots	ホイール上のウィジェット表示と順序を変更
+Wheel widgets	ホイールウィジェット
+Ambient effects	アンビエント効果
+Animated particles and surface effects on the dock	ドック上のアニメーション粒子と表面効果
+Animated particles and surface effects on the island	アイランド上のアニメーション粒子と表面効果
+0 paired	0 ペアリング済み
+{} devices	{} 台のデバイス
+Dev	開発
+Network	ネットワーク
+Vitals	状態
++ Add Shortcut	+ ショートカット追加
+Click to bind	クリックして設定
+Create your own global hotkeys for music, notes, focus, mic, and more	音楽、メモ、フォーカス、マイクなどのグローバルショートカットを作成します
+Custom shortcuts	カスタムショートカット
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Ctrl、Alt、または Win キーと組み合わせてください（例: Ctrl+Alt+N）。
+Music: Next track	音楽: 次の曲
+Music: Play / Pause	音楽: 再生 / 一時停止
+Music: Previous track	音楽: 前の曲
+Music: Stop	音楽: 停止
+Mute / Unmute mic	マイクのミュート切替
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	カスタムショートカットはまだありません。上で操作を選び「+ ショートカット追加」を押してください。
+Open Calendar	カレンダーを開く
+Open Clipboard	クリップボードを開く
+Open Controls	コントロールを開く
+Open Notes	メモを開く
+Open Search	検索を開く
+Open System Vitals	システム状態を開く
+Open Todo	タスクを開く
+Press keys…	キーを押してください…
+Start / Pause Focus	フォーカス開始 / 一時停止
+Take Screenshot	スクリーンショット
+Toggle Island	アイランド切替
+Toggle Widget Wheel	ウィジェットホイール切替
+No matching action	一致する操作がありません
+No saved shortcuts match your search.	一致する保存済みショートカットがありません。
+Search actions (e.g. pause, notes)…	操作を検索（例: 一時停止、メモ）…
+{} paired	{} 台ペア済み
+More apps…	その他のアプリ…
+Open with	プログラムから開く

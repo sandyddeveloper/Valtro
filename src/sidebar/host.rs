@@ -49,6 +49,7 @@ pub(super) struct SidebarHost {
     pub anim_phase: AnimPhase,
     pub merged_sent: bool,
     pub hovered_wedge: Option<usize>,
+    pub kbd_focus: Option<usize>,
     pub active_modal: Option<usize>,
     pub modal_anim: f32,
     pub modal_leave_at: Option<u64>,
@@ -104,7 +105,7 @@ impl SidebarHost {
             }
         }
         self.visual.set_pace(cfg.taskbar.speed.pace());
-        let _ = self.visual.set_theme(cfg.active_theme());
+        let _ = self.visual.set_theme(&crate::a11y::effective_theme(cfg.active_theme()));
         if !cfg.sidebar.enabled && self.open {
             self.set_open(false);
         } else if self.open && self.anim_phase == AnimPhase::Idle {
@@ -132,16 +133,67 @@ impl SidebarHost {
         }
     }
 
+    pub(super) fn effective_theme(&self) -> crate::config::Theme {
+        crate::a11y::effective_theme(self.cfg.active_theme())
+    }
+
+    pub(super) fn allow_keyboard_focus(&self) {
+        use windows::Win32::UI::WindowsAndMessaging::{GWL_EXSTYLE, GetWindowLongPtrW, SetForegroundWindow, SetWindowLongPtrW, WS_EX_NOACTIVATE};
+        unsafe {
+            let ex = GetWindowLongPtrW(self.hwnd, GWL_EXSTYLE);
+            let next = ex & !(WS_EX_NOACTIVATE.0 as isize);
+            if next != ex { SetWindowLongPtrW(self.hwnd, GWL_EXSTYLE, next); }
+            let _ = SetForegroundWindow(self.hwnd);
+        }
+    }
+
+    pub(super) fn on_key(&mut self, vk: u16) -> bool {
+        use super::kbd::{WheelKeyAction, handle_key};
+        match handle_key(vk, self.panels.len(), self.kbd_focus.or(self.active_modal)) {
+            WheelKeyAction::None => false,
+            WheelKeyAction::Escape => {
+                if self.active_modal.is_some() {
+                    (self.active_modal, self.modal_leave_at) = (None, None);
+                    crate::a11y::announce(self.hwnd, crate::i18n::tr("Closed widget panel"));
+                    self.redraw();
+                } else {
+                    self.set_open(false);
+                }
+                true
+            }
+            WheelKeyAction::Focus(i) => {
+                self.kbd_focus = Some(i);
+                self.lens.at = i as f32 * super::wheel::WHEEL_SLOT;
+                self.lens.on = true;
+                self.open_modal(i);
+                if let Some(p) = self.panels.get(i) {
+                    let msg = format!("{}, {} of {}", crate::i18n::tr(p.id().title()), i + 1, self.panels.len());
+                    crate::a11y::announce(self.hwnd, &msg);
+                }
+                self.redraw();
+                self.sync_timers();
+                true
+            }
+            WheelKeyAction::Toggle(i) => {
+                self.kbd_focus = Some(i);
+                if self.active_modal == Some(i) { self.active_modal = None; } else { self.open_modal(i); }
+                self.redraw();
+                self.sync_timers();
+                true
+            }
+        }
+    }
+
     pub(super) fn redraw(&mut self) {
         if !self.open { return; }
-        let (theme, s) = (self.cfg.active_theme().clone(), self.monitor.scale.max(1.0));
+        let (theme, s) = (self.effective_theme(), self.monitor.scale.max(1.0));
         let full = RectF { x: 0.0, y: 0.0, w: self.wheel_rect.width() as f32 / s, h: self.wheel_rect.height() as f32 / s };
         let (spec, modal_rad, snow_on) = (self.cfg.taskbar.style.spec(), self.cfg.island.radius_expanded.clamp(14.0, 28.0), self.snow_on());
         let (snow_spec, snow_now) = (self.snow_spec(), if snow_on { WinterSnow::now_ms() } else { 0 });
-        let (lens, hov, act_m, m_anim, panels) = (self.lens, self.hovered_wedge, self.active_modal, self.modal_anim, &mut self.panels);
+        let (lens, hov, act_m, kbd, m_anim, panels) = (self.lens, self.hovered_wedge, self.active_modal, self.kbd_focus, self.modal_anim, &mut self.panels);
         let mut frame = None;
         let _ = draw_on(self.visual.content_surface(), &self.dev.dwrite, &self.text, &theme, s, |p| {
-            frame = Some(draw_wheel(p, full, &theme, spec, modal_rad, panels, &lens, hov, act_m, m_anim, snow_on.then_some((snow_spec, snow_now))));
+            frame = Some(draw_wheel(p, full, &theme, spec, modal_rad, panels, &lens, hov, act_m, kbd, m_anim, snow_on.then_some((snow_spec, snow_now))));
         });
         let ctrl_glass = frame.as_ref().map(|f| (RectF { x: f.ctrl_glass.0.x * s, y: f.ctrl_glass.0.y * s, w: f.ctrl_glass.0.w * s, h: f.ctrl_glass.0.h * s }, f.ctrl_glass.1 * s, 1.0));
         let glass_px = frame.as_ref().and_then(|f| f.modal_glass).map(|(r, rad, op)| (RectF { x: r.x * s, y: r.y * s, w: r.w * s, h: r.h * s }, rad * s, op));

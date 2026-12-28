@@ -253,7 +253,7 @@ impl Default for TaskbarCfg {
             windows_pins: None,
             tray_order: Vec::new(),
             status_order: Vec::new(),
-            snow: true,
+            snow: false,
             effect: AmbientEffect::Snowfall,
             snow_wind: 0.0,
             snow_density: 1.0,

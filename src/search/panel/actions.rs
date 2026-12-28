@@ -71,6 +71,14 @@ impl SearchPanel {
                 crate::notes::desktop_modal::open_note(*id);
                 true
             }
+            Target::Tab(id) => {
+                ctx.tx.send(AppEvent::OpenTab(*id));
+                self.recent.add(&f);
+                self.field.let_go();
+                self.selected = i;
+                self.failed = false;
+                return;
+            }
             t => open(t, &f.name),
         };
         self.selected = i;

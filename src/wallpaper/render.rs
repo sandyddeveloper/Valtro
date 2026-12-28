@@ -96,6 +96,12 @@ impl WallPanel {
                 let res = self.res_of(pick);
                 self.draw_card(p, r, pick, res, i == 0, &theme);
                 hits.push(HitRegion { rect: seen, action: Action::Wall(WallAction::Choose(pick.clone())), drag: false });
+                let lk = RectF { x: r.x + 6.0, y: r.y + 6.0, w: 20.0, h: 18.0 };
+                if let Some(lk_seen) = visible(lk, strip) {
+                    p.round_rect(lk, 6.0, SHADE);
+                    p.icon('\u{E72E}', lk, 9.5, WHITE);
+                    hits.push(HitRegion { rect: lk_seen, action: Action::Wall(WallAction::SetLock(pick.clone())), drag: false });
+                }
             }
         }
         p.pop_clip();

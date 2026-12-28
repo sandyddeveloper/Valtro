@@ -1,0 +1,71 @@
+Apply & Start	적용 및 시작
+Checking workflows…	워크플로 확인 중…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	깔끔한 시계, 날씨, 캘린더, 할 일, 메모, 눈 보호 및 배터리 알림
+Closed widget panel	위젯 패널 닫힘
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Dev Hub 고정, 24시간 시계, 클립보드 기록 및 시스템 상태
+Developer	개발자
+Everyday	일상
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	FPS·온도 HUD, 전체 화면 숨김, 집중 효과 및 조용한 팝업
+Gamer	게이머
+Loading…	불러오는 중…
+No matching settings found	일치하는 설정이 없습니다
+Offline	오프라인
+Open setup guide	설정 가이드 열기
+Pick a starting layout — you can change any setting later	시작 레이아웃 선택 — 언제든지 나중에 변경할 수 있습니다
+Reveal fine-grained size, timing, and tuning controls	세부 크기, 시간 및 튜닝 옵션 표시
+Scale text across the island, wheel, and panels	아일랜드, 휠, 패널의 글자 크기 조절
+Scanning Bluetooth devices…	Bluetooth 기기 검색 중…
+Scanning ports…	포트 검색 중…
+Search results	검색 결과
+Search settings…	설정 검색…
+Setup guide	설정 가이드
+Show advanced settings	고급 설정 표시
+Skip	건너뛰기
+Switch between Everyday, Developer, or Gamer layouts	일상, 개발자, 게이머 레이아웃 전환
+Welcome to Valtro	Valtro에 오신 것을 환영합니다
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Valtro에 오신 것을 환영합니다. 일상, 개발자, 게이머 중 선택하세요.
+{} matching setting(s)	일치하는 설정 {}개
+Island tabs ({} selected)	아일랜드 탭 ({}개 선택됨)
+Preset	프리셋
+Select All	모두 선택
+Tab	탭
+Requires “{}” to be enabled	“{}” 설정이 켜져 있어야 합니다
+Show or hide widgets on the wheel and reorder slots	휠에 위젯을 표시하거나 숨기고 순서를 변경
+Wheel widgets	휠 위젯
+Ambient effects	주변 효과
+Animated particles and surface effects on the dock	독의 애니메이션 입자 및 표면 효과
+Animated particles and surface effects on the island	아일랜드의 애니메이션 입자 및 표면 효과
+0 paired	0 연결됨
+{} devices	{}개 기기
+Dev	개발
+Network	네트워크
+Vitals	시스템
++ Add Shortcut	+ 단축키 추가
+Click to bind	클릭하여 지정
+Create your own global hotkeys for music, notes, focus, mic, and more	음악, 메모, 집중, 마이크 등을 위한 나만의 전역 단축키를 만드세요
+Custom shortcuts	사용자 단축키
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Ctrl, Alt 또는 Win 키와 함께 입력하세요 (예: Ctrl+Alt+N).
+Music: Next track	음악: 다음 곡
+Music: Play / Pause	음악: 재생 / 일시 정지
+Music: Previous track	음악: 이전 곡
+Music: Stop	음악: 정지
+Mute / Unmute mic	마이크 음소거 전환
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	아직 사용자 단축키가 없습니다. 위에서 동작을 선택하고 + 단축키 추가를 누르세요.
+Open Calendar	캘린더 열기
+Open Clipboard	클립보드 열기
+Open Controls	제어판 열기
+Open Notes	메모 열기
+Open Search	검색 열기
+Open System Vitals	시스템 상태 열기
+Open Todo	할 일 열기
+Press keys…	키를 누르세요…
+Start / Pause Focus	집중 시작 / 일시 정지
+Take Screenshot	스크린샷 찍기
+Toggle Island	아일랜드 전환
+Toggle Widget Wheel	위젯 휠 전환
+No matching action	일치하는 동작 없음
+No saved shortcuts match your search.	검색과 일치하는 저장된 단축키가 없습니다.
+Search actions (e.g. pause, notes)…	동작 검색 (예: 일시 정지, 메모)…
+{} paired	{}개 연결됨
+More apps…	다른 앱…
+Open with	연결 프로그램

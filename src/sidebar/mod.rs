@@ -2,6 +2,7 @@
 
 pub mod fold;
 mod host;
+mod kbd;
 mod modal;
 #[cfg(test)]
 mod tests;
@@ -17,7 +18,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{PCWSTR, Result, w};
 
-use window::{HOST, new_host, wndproc};
+use window::{ENV, HOST, SidebarEnv, destroy_if_closed, new_host, wndproc};
 use crate::config::{Config, OpenOn};
 use crate::controls::bt_panel::BtGridPanel;
 use crate::dev::panel::DevPanel;
@@ -57,14 +58,11 @@ pub(super) fn create_hwnd() -> Result<HWND> {
 pub(super) fn desired_ids(cfg: &Config) -> Vec<PanelId> {
     let s = &cfg.sidebar;
     if !s.enabled { return Vec::new(); }
-    [
-        (s.markets.shows_sidebar(), PanelId::Markets),
-        (s.network.shows_sidebar(), PanelId::Network),
-        (s.bluetooth.shows_sidebar(), PanelId::BtGrid),
-        (s.eyecare.shows_sidebar(), PanelId::EyeCare),
-        (s.dev.shows_sidebar(), PanelId::Dev),
-        (s.vitals.shows_sidebar(), PanelId::Vitals),
-    ].into_iter().filter(|(on, _)| *on).map(|(_, id)| id).collect()
+    s.resolved_order()
+        .into_iter()
+        .filter(|name| s.place_of(name).shows_sidebar())
+        .filter_map(|name| PanelId::from_config_name(&name))
+        .collect()
 }
 
 pub(super) fn make_panel(id: PanelId) -> Box<dyn Panel> {
@@ -79,79 +77,81 @@ pub(super) fn make_panel(id: PanelId) -> Box<dyn Panel> {
     }
 }
 
-pub fn sync(cfg: &Config, dev: &RenderDevice, tx: &EventSender, monitor: MonitorInfo, pill_rect: RectI) {
+fn open_lazy(manual: bool) {
+    let snap = ENV.with(|e| {
+        e.borrow().as_ref().map(|x| (x.cfg.clone(), x.dev.clone(), x.tx.clone(), x.monitor.clone(), x.pill_rect, x.paused, x.custom_pos))
+    });
+    let Some((cfg, dev, tx, monitor, pill_rect, paused, custom_pos)) = snap else { return };
+    if paused || !cfg.sidebar.enabled || desired_ids(&cfg).is_empty() { return; }
     HOST.with(|cell| {
-        let mut b = cell.borrow_mut();
-        if b.is_none() { *b = new_host(cfg, dev, tx, monitor.clone()); }
+        let Ok(mut b) = cell.try_borrow_mut() else { return };
+        if b.is_none() {
+            *b = new_host(&cfg, &dev, &tx, monitor.clone());
+            if let Some(h) = b.as_mut() {
+                (h.pill_rect, h.paused, h.custom_pos) = (pill_rect, paused, custom_pos);
+                h.sync(&cfg, monitor);
+            }
+        }
         if let Some(h) = b.as_mut() {
+            if manual && !h.open {
+                h.manual_open = true;
+                h.allow_keyboard_focus();
+            }
+            h.set_open(!h.open);
+        }
+    });
+    destroy_if_closed();
+}
+
+pub fn sync(cfg: &Config, dev: &RenderDevice, tx: &EventSender, monitor: MonitorInfo, pill_rect: RectI) {
+    ENV.with(|e| {
+        let mut b = e.borrow_mut();
+        let (paused, dwell, pos) = b.as_ref().map_or((false, None, None), |x| (x.paused, x.edge_dwell_start, x.custom_pos));
+        *b = Some(SidebarEnv { cfg: cfg.clone(), dev: dev.clone(), tx: tx.clone(), monitor: monitor.clone(), pill_rect, paused, edge_dwell_start: dwell, custom_pos: pos });
+    });
+    HOST.with(|cell| {
+        if let Some(h) = cell.borrow_mut().as_mut() {
             h.pill_rect = pill_rect;
             h.sync(cfg, monitor);
         }
     });
+    destroy_if_closed();
 }
 
 pub fn set_pill_rect(pill_rect: RectI) {
+    ENV.with(|e| { if let Some(x) = e.borrow_mut().as_mut() { x.pill_rect = pill_rect; } });
     HOST.with(|cell| {
-        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() {
-            h.pill_rect = pill_rect;
-        }
+        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.pill_rect = pill_rect; }
     });
 }
 
-pub fn toggle() {
-    HOST.with(|cell| {
-        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.set_open(!h.open); }
-    });
-}
-
-pub fn toggle_from_pill() {
-    HOST.with(|cell| {
-        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() {
-            let open = !h.open;
-            if open { h.manual_open = true; }
-            h.set_open(open);
-        }
-    });
-}
+pub fn toggle() { open_lazy(false); }
+pub fn toggle_from_pill() { open_lazy(true); }
 
 pub fn is_open() -> bool {
     HOST.with(|cell| cell.try_borrow().ok().and_then(|b| b.as_ref().map(|h| h.open)).unwrap_or(false))
 }
 
 pub fn set_paused(paused: bool) {
+    ENV.with(|e| { if let Some(x) = e.borrow_mut().as_mut() { x.paused = paused; if paused { x.edge_dwell_start = None; } } });
     HOST.with(|cell| {
         if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() {
             h.paused = paused;
             if paused { h.set_open(false); }
         }
     });
+    destroy_if_closed();
 }
 
 pub fn on_cursor(pt_x: i32, pt_y: i32, now_ms: u64, presence_blocks: bool) {
-    HOST.with(|cell| {
-        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() {
-            if h.open && h.check_outside_click(pt_x, pt_y) {
-                return;
-            }
-            if h.paused || presence_blocks || !h.cfg.sidebar.enabled || h.cfg.sidebar.open_on != OpenOn::Hover || h.panels.is_empty() {
-                h.edge_dwell_start = None;
-                return;
-            }
-            let m = h.monitor.rect;
-            let on_edge = (pt_x <= m.left + 4 || pt_x >= m.right - 4) && pt_y >= m.top + 48 && pt_y <= m.bottom - 48;
-            if !h.open {
-                if on_edge {
-                    let start = *h.edge_dwell_start.get_or_insert(now_ms);
-                    if now_ms.saturating_sub(start) >= u64::from(h.cfg.island.hover_delay_ms) { h.set_open(true); }
-                } else {
-                    h.edge_dwell_start = None;
-                }
-            } else {
+    if is_open() {
+        HOST.with(|cell| {
+            if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() {
+                if h.check_outside_click(pt_x, pt_y) { return; }
+                let m = h.monitor.rect;
+                let on_edge = (pt_x <= m.left + 4 || pt_x >= m.right - 4) && pt_y >= m.top + 48 && pt_y <= m.bottom - 48;
                 let inside = h.wheel_rect.contains(pt_x, pt_y);
-                if inside {
-                    h.manual_open = false;
-                    h.entered_body = true;
-                }
+                if inside { (h.manual_open, h.entered_body) = (false, true); }
                 let travel_grace = !h.entered_body && now_ms.saturating_sub(h.opened_at_ms) < 1600;
                 if inside || on_edge || h.manual_open || h.custom_pos.is_some() || travel_grace {
                     h.leave_at = None;
@@ -162,8 +162,31 @@ pub fn on_cursor(pt_x: i32, pt_y: i32, now_ms: u64, presence_blocks: bool) {
                     }
                 }
             }
+        });
+        destroy_if_closed();
+        return;
+    }
+    let want_open = ENV.with(|e| {
+        let mut b = e.borrow_mut();
+        let Some(x) = b.as_mut() else { return false };
+        if x.paused || presence_blocks || !x.cfg.sidebar.enabled || x.cfg.sidebar.open_on != OpenOn::Hover || desired_ids(&x.cfg).is_empty() {
+            x.edge_dwell_start = None;
+            return false;
         }
+        let m = x.monitor.rect;
+        let on_edge = (pt_x <= m.left + 4 || pt_x >= m.right - 4) && pt_y >= m.top + 48 && pt_y <= m.bottom - 48;
+        if on_edge {
+            let start = *x.edge_dwell_start.get_or_insert(now_ms);
+            if now_ms.saturating_sub(start) >= u64::from(x.cfg.island.hover_delay_ms) {
+                x.edge_dwell_start = None;
+                return true;
+            }
+        } else {
+            x.edge_dwell_start = None;
+        }
+        false
     });
+    if want_open { open_lazy(false); }
 }
 
 pub fn on_event(e: &AppEvent) {
@@ -180,6 +203,7 @@ pub fn on_event(e: &AppEvent) {
 }
 
 pub fn shutdown() {
+    ENV.with(|e| { *e.borrow_mut() = None; });
     HOST.with(|cell| {
         if let Some(h) = cell.borrow_mut().take() { unsafe { let _ = DestroyWindow(h.hwnd); } }
     });

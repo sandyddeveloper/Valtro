@@ -12,15 +12,9 @@ impl Rgba {
     /// Parses a `#RRGGBB` or `#RRGGBBAA` hex string.
     pub fn parse(s: &str) -> Option<Rgba> {
         let hex = s.strip_prefix('#')?;
-        if !hex.chars().all(|c| c.is_ascii_hexdigit()) {
-            return None;
-        }
+        if !hex.chars().all(|c| c.is_ascii_hexdigit()) { return None; }
         let byte = |i: usize| u8::from_str_radix(&hex[i..i + 2], 16).ok();
-        match hex.len() {
-            6 => Some(Rgba(byte(0)?, byte(2)?, byte(4)?, 0xFF)),
-            8 => Some(Rgba(byte(0)?, byte(2)?, byte(4)?, byte(6)?)),
-            _ => None,
-        }
+        match hex.len() { 6 => Some(Rgba(byte(0)?, byte(2)?, byte(4)?, 0xFF)), 8 => Some(Rgba(byte(0)?, byte(2)?, byte(4)?, byte(6)?)), _ => None }
     }
 }
 
@@ -114,20 +108,11 @@ pub enum TimeFormat {
 impl TimeFormat {
     /// Serialized TOML value for this time format.
     pub fn as_str(self) -> &'static str {
-        match self {
-            TimeFormat::System => "system",
-            TimeFormat::H12 => "12h",
-            TimeFormat::H24 => "24h",
-        }
+        match self { TimeFormat::System => "system", TimeFormat::H12 => "12h", TimeFormat::H24 => "24h" }
     }
-
     /// Converts an integer code back to `TimeFormat`.
     pub fn from_u8(v: u8) -> Self {
-        match v {
-            1 => TimeFormat::H12,
-            2 => TimeFormat::H24,
-            _ => TimeFormat::System,
-        }
+        match v { 1 => TimeFormat::H12, 2 => TimeFormat::H24, _ => TimeFormat::System }
     }
 }
 
@@ -136,28 +121,41 @@ impl TimeFormat {
 #[serde(default, deny_unknown_fields)]
 pub struct General {
     pub start_with_windows: bool,
+    pub fast_startup: bool,
     pub updates: bool,
     pub auto_update: bool,
+    pub show_whats_new: bool,
     pub show_tray_icon: bool,
     pub follow: FollowMode,
     pub fixed_monitor: Option<String>,
     pub language: String,
     pub time_format: TimeFormat,
+    pub text_scale: f32,
+    pub show_advanced: bool,
+    pub first_run_done: bool,
     pub windows_accent: bool,
     pub chameleon: bool,
 }
+
+pub const TEXT_SCALE_MIN: f32 = 90.0;
+pub const TEXT_SCALE_MAX: f32 = 135.0;
 
 impl Default for General {
     fn default() -> Self {
         Self {
             start_with_windows: true,
+            fast_startup: false,
             updates: true,
             auto_update: true,
+            show_whats_new: true,
             show_tray_icon: true,
             follow: FollowMode::Follow,
             fixed_monitor: None,
             language: crate::i18n::SYSTEM.to_string(),
             time_format: TimeFormat::System,
+            text_scale: 100.0,
+            show_advanced: false,
+            first_run_done: false,
             windows_accent: false,
             chameleon: false,
         }
@@ -237,9 +235,7 @@ pub struct IslandCfg {
 
 impl IslandCfg {
     /// Clamped scale factor (`1.0..=1.5`) for the closed idle clock pill.
-    pub fn clock_scale(&self) -> f32 {
-        self.clock_size.clamp(CLOCK_SIZE_MIN, CLOCK_SIZE_MAX) / 100.0
-    }
+    pub fn clock_scale(&self) -> f32 { self.clock_size.clamp(CLOCK_SIZE_MIN, CLOCK_SIZE_MAX) / 100.0 }
 }
 
 impl Default for IslandCfg {
@@ -269,7 +265,7 @@ impl Default for IslandCfg {
             music_title: false,
             reserve: false,
             clock_size: CLOCK_SIZE_MIN,
-            snow: true,
+            snow: false,
             effect: AmbientEffect::Snowfall,
             snow_wind: 0.0,
             snow_density: 1.0,

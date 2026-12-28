@@ -101,7 +101,7 @@ impl PanelId {
             PanelId::Calendar => k!("Calendar"),
             PanelId::Todo => k!("Todo"),
             PanelId::Notes => k!("Notes"),
-            PanelId::Widgets => k!("Widgets"),
+            PanelId::Widgets => k!("Today"),
             PanelId::Vitals => k!("System Vitals"),
             PanelId::Network => k!("Network & IP"),
             PanelId::Markets => k!("Markets & Sports"),

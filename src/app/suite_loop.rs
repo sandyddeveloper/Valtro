@@ -58,14 +58,12 @@ impl App {
         use crate::config::{MoreTarget, WidgetPlace};
         use crate::panels::PanelId;
         let s = &self.cfg.current.sidebar;
-        let want: Vec<PanelId> = [
-            (s.vitals, PanelId::Vitals),
-            (s.network, PanelId::Network),
-            (s.markets, PanelId::Markets),
-            (s.bluetooth, PanelId::BtGrid),
-            (s.eyecare, PanelId::EyeCare),
-            (s.dev, PanelId::Dev),
-        ].into_iter().filter(|(p, _)| *p != WidgetPlace::Off).map(|(_, id)| id).collect();
+        let mut want: Vec<PanelId> = if s.more_opens != MoreTarget::Topbar { Vec::new() } else { [(s.vitals, PanelId::Vitals), (s.network, PanelId::Network), (s.markets, PanelId::Markets), (s.bluetooth, PanelId::BtGrid), (s.eyecare, PanelId::EyeCare), (s.dev, PanelId::Dev)].into_iter().filter(|(p, _)| *p != WidgetPlace::Off).map(|(_, id)| id).collect() };
+        if s.more_opens == MoreTarget::Topbar {
+            for name in crate::config::PANELS {
+                if let Some(id) = PanelId::from_config_name(name) && !self.panels.iter().any(|p| p.id() == id) && !want.contains(&id) { want.push(id); }
+            }
+        }
         let cur: Vec<PanelId> = self.suite.more_panels.iter().map(|p| p.id()).collect();
         if want != cur {
             let active_id = cur.get(self.suite.more_active).copied();
@@ -76,9 +74,7 @@ impl App {
             }).collect();
             self.suite.more_active = active_id.and_then(|id| self.suite.more_panels.iter().position(|p| p.id() == id)).unwrap_or(0);
         }
-        if self.cfg.current.sidebar.more_opens != MoreTarget::Topbar || self.suite.more_panels.is_empty() {
-            self.suite.more_open = false;
-        }
+        if self.suite.more_panels.is_empty() { self.suite.more_open = false; }
     }
 
     pub(super) fn sync_more_config(&mut self) {
@@ -111,6 +107,7 @@ impl App {
     }
 
     pub(super) fn select_more(&mut self, id: crate::panels::PanelId) {
+        if id == crate::panels::PanelId::Notes { self.open_notes_modal(); return; }
         let Some(idx) = self.suite.more_panels.iter().position(|p| p.id() == id) else { return };
         if self.suite.more_open && self.suite.more_active == idx { return; }
         self.with_active(|p, ctx| p.on_close(ctx));
@@ -127,6 +124,7 @@ impl App {
         sidebar::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         crate::todo::sticky::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         crate::notes::desktop_modal::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
+        crate::update::whats_new::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         crate::notifications::toast_host::sync(cfg, &self.dev, &self.tx, self.monitor.clone());
         let take_over = cfg.notifications.enabled && cfg.notifications.custom_toasts && cfg.notifications.replace_windows_banners && crate::notifications::listener::has_package_identity();
         crate::notifications::banner_takeover::sync(take_over);

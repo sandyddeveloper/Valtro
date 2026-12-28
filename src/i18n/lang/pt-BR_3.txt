@@ -70,7 +70,6 @@ Which tabs the open island has, and their keys	Quais guias a ilha aberta tem e s
 While something plays	Enquanto algo toca
 Wi-Fi	Wi-Fi
 Wi-Fi is off	O Wi-Fi está desativado
-Widgets	Widgets
 Windows	Windows
 Windows Security	Segurança do Windows
 Windows Update	Windows Update

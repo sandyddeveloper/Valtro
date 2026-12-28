@@ -70,7 +70,6 @@ Which tabs the open island has, and their keys	Tabs der geöffneten Insel und ih
 While something plays	Während der Wiedergabe
 Wi-Fi	WLAN
 Wi-Fi is off	WLAN ist aus
-Widgets	Widgets
 Windows	Windows
 Windows Security	Windows-Sicherheit
 Windows Update	Windows Update

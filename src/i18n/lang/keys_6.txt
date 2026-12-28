@@ -1,0 +1,71 @@
+Apply & Start
+Checking workflows…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts
+Closed widget panel
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals
+Developer
+Everyday
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups
+Gamer
+Loading…
+No matching settings found
+Offline
+Open setup guide
+Pick a starting layout — you can change any setting later
+Reveal fine-grained size, timing, and tuning controls
+Scale text across the island, wheel, and panels
+Scanning Bluetooth devices…
+Scanning ports…
+Search results
+Search settings…
+Setup guide
+Show advanced settings
+Skip
+Switch between Everyday, Developer, or Gamer layouts
+Welcome to Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.
+{} matching setting(s)
+Island tabs ({} selected)
+Preset
+Select All
+Tab
+Requires “{}” to be enabled
+Show or hide widgets on the wheel and reorder slots
+Wheel widgets
+Ambient effects
+Animated particles and surface effects on the dock
+Animated particles and surface effects on the island
+0 paired
+{} devices
+Dev
+Network
+Vitals
++ Add Shortcut
+Click to bind
+Create your own global hotkeys for music, notes, focus, mic, and more
+Custom shortcuts
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).
+Music: Next track
+Music: Play / Pause
+Music: Previous track
+Music: Stop
+Mute / Unmute mic
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.
+Open Calendar
+Open Clipboard
+Open Controls
+Open Notes
+Open Search
+Open System Vitals
+Open Todo
+Press keys…
+Start / Pause Focus
+Take Screenshot
+Toggle Island
+Toggle Widget Wheel
+No matching action
+No saved shortcuts match your search.
+Search actions (e.g. pause, notes)…
+{} paired
+More apps…
+Open with

@@ -34,15 +34,15 @@ impl Panel for EyeCarePanel {
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
         let inner = draw_tile_surface(p, area);
-        p.text(tr("Eye Care (20-20-20)"), RectF { h: 18.0, ..inner }, &text_style(12.0, 600, theme.text));
-        let chip = TextStyle { align: Align::Center, ..text_style(10.0, 600, theme.text) };
+        p.text(tr("Eye Care (20-20-20)"), RectF { h: 18.0, ..inner }, &text_style(12.5, 600, theme.text));
+        let chip = TextStyle { align: Align::Center, ..text_style(11.0, 600, theme.text) };
 
         let Some(v) = &self.view else {
-            p.text(tr("Enable Eye Care in Settings → Sidebar & Live"), RectF { y: inner.y + 26.0, h: 20.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(10.5, 400, theme.subtext) });
+            p.text(tr("Enable Eye Care in Settings → Sidebar & Live"), RectF { y: inner.y + 26.0, h: 20.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
             return;
         };
         if !v.enabled {
-            p.text(tr("Paused · Turn on in Settings → Sidebar & Live"), RectF { y: inner.y + 26.0, h: 20.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(10.5, 400, theme.subtext) });
+            p.text(tr("Paused · Turn on in Settings → Sidebar & Live"), RectF { y: inner.y + 26.0, h: 20.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
             return;
         }
         let status = if v.in_break {
@@ -88,7 +88,9 @@ impl Panel for EyeCarePanel {
     }
 
     fn wheel_summary(&self) -> Option<WheelSummary> {
-        let v = self.view.as_ref()?;
+        let Some(v) = self.view.as_ref() else {
+            return Some(WheelSummary { value: tr("Off").into(), detail: "20-20-20".into(), accent: C_WARN });
+        };
         let (value, accent) = if !v.enabled { (tr("Off").into(), C_WARN) } else if v.in_break { (format!("{}s", v.break_left_s), C_MINT) } else { (format!("{}m", (v.next_eye_s + 59) / 60), C_MINT) };
         Some(WheelSummary { value, detail: "20-20-20".into(), accent })
     }

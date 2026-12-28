@@ -226,7 +226,7 @@
 
   const archDetails = [
     ['Direct2D Engine', 'Native Rust + GPU-accelerated Direct2D rendering with zero Electron or Chromium runtime overhead. Every pill, dock, wheel, and sticky card draws crisp at any monitor DPI.'],
-    ['Radial Wheel & Fold', 'A centered 6-node Widget Wheel for Markets, System Vitals, Network, Bluetooth, Eye Care, and Dev Ports — with hover-connected modals and fast paper-fold merge animations back into the pill.'],
+    ['Radial Wheel & Fold', 'A centered Option A 6-node Widget Wheel for Markets, System Vitals, Network, Bluetooth Fast Switch & Live Battery, Eye Care, and Dev Ports — with reorderable nodes, keyboard navigation, and fast paper-fold merge animations.'],
     ['Adaptive Win 10 & 11', 'One universal executable detects your Windows build at runtime, choosing DWM HostBackdrop on Windows 11 and smooth Acrylic/Mica fallback on Windows 10 (2004+).'],
     ['Zero-Cloud Phone Sync', 'Local Wi-Fi companion encrypted with AES-256-GCM plus instant Browser QR downloads over LAN. Share Shelf files, mirror notifications, or browse phone folders with zero cloud accounts.'],
   ];
@@ -253,9 +253,9 @@
   const edPick = document.getElementById('estEdition');
   const featChecks = [...document.querySelectorAll('[data-ram]')];
   const editions = {
-    setup: { label: 'Download Valtro-Setup.exe', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe', size: '5.9 MB' },
-    portable: { label: 'Download Portable ZIP', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-portable-x64.zip', size: '2.8 MB zip' },
-    msix: { label: 'Download Store MSIX', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.6.msix', size: 'Store bundle' },
+    setup: { label: 'Download Valtro-Setup.exe', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Setup.exe', size: '6.0 MB' },
+    portable: { label: 'Download Portable ZIP', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-portable-x64.zip', size: '2.9 MB zip' },
+    msix: { label: 'Download Store MSIX', href: 'https://github.com/sandyddeveloper/Valtro/releases/latest/download/Valtro-Store-1.3.7.msix', size: 'Store bundle' },
   };
   const updateAdvisor = () => {
     let mb = 16;
@@ -279,8 +279,8 @@
   // --- Specifications Category Switcher ---
   const specData = {
     desktop: [
-      ['Runtime & Rendering', [['Language', 'Pure Rust (release LTO)'], ['Graphics API', 'Direct2D + DirectWrite + DWM'], ['Binary size', '5.9 MB single executable'], ['Supported OS', 'Windows 10 (build 19041+) & Windows 11']]],
-      ['Surfaces & Productivity', [['Dynamic Island', 'Auto-resizing live pill, Focus ring, Privacy dot'], ['Widget Wheel', 'Markets, Vitals, Network, BT Grid, Eye Care, Dev Ports'], ['Notes & Folders', 'Centered desktop modal, Trash/Restore, .md export'], ['Sticky Todo', 'Pinned paper overlay, Trophy celebration, exact reminders']]],
+      ['Runtime & Rendering', [['Language', 'Pure Rust (release LTO)'], ['Graphics API', 'Direct2D + DirectWrite + DWM'], ['Binary size', '6.0 MB single executable'], ['Supported OS', 'Windows 10 (build 19041+) & Windows 11']]],
+      ['Surfaces & Productivity', [['Dynamic Island', 'Auto-resizing live pill, Meeting Mode, Soundscapes, Focus ring'], ['Widget Wheel', 'Option A hub: Markets, Vitals, Network, BT Live Battery, Eye Care, Dev'], ['Notifications & Shortcuts', 'Option B glass toasts with weather + Dynamic Custom Global Shortcuts'], ['Desktop Apps & Notes', 'Smart Open With sheet, clickable note checklists, multi-sticky paper']]],
     ],
     phone: [
       ['Connectivity & Sharing', [['Transport', 'Direct LAN Wi-Fi (no cloud required)'], ['Encryption', 'AES-256-GCM authenticated frames'], ['Browser QR', 'Token-protected Chrome/Safari Shelf download'], ['Companion APK', 'Android notifications, calls, media & folder browse']]],

@@ -39,8 +39,6 @@ Alt+`
 Always
 Always show clock in fullscreen
 Android & iOS over same Wi-Fi and Bluetooth
-Animated falling snow and frosted ice cap on the dock
-Animated falling snow and frosted ice cap on the island
 Animation speed
 Anime
 Answer

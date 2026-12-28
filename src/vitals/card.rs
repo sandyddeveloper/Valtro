@@ -62,9 +62,9 @@ fn draw_fps_card(p: &mut Painter, r: RectF, st: &VitalsState) {
     let inner = draw_tile_surface(p, r);
     let s = st.sample.as_ref();
     let head = RectF { h: 16.0, ..inner };
-    p.text(tr("FPS"), head, &text_style(12.0, 600, theme.text));
+    p.text(tr("FPS"), head, &text_style(12.5, 600, theme.text));
     let badge = s.map(|v| tr(v.fps_source.tag())).unwrap_or_else(|| tr("Measuring…"));
-    p.text(badge, head, &TextStyle { align: Align::Right, ..text_style(10.0, 600, C_FPS) });
+    p.text(badge, head, &TextStyle { align: Align::Right, ..text_style(11.0, 600, C_FPS) });
 
     let compact = inner.h < 96.0;
     let cur = s.map(|v| format!("{:.0}", v.fps)).unwrap_or_else(|| "—".into());
@@ -78,7 +78,7 @@ fn draw_fps_card(p: &mut Painter, r: RectF, st: &VitalsState) {
         None => tr("Sampling display frames…").into(),
     };
     let sub_y = inner.y + if compact { 46.0 } else { 54.0 };
-    p.text(&sub, RectF { y: sub_y, h: 15.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(10.5, 400, theme.subtext) });
+    p.text(&sub, RectF { y: sub_y, h: 16.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
 
     let spark_y = sub_y + if compact { 16.0 } else { 22.0 };
     let spark_h = (inner.y + inner.h - spark_y).max(0.0);
@@ -107,7 +107,7 @@ fn draw_thermals_card(p: &mut Painter, r: RectF, st: &VitalsState) {
         (false, Some(g)) => format!("GPU {g:.0}°C"),
         (false, None) => tr("Thermal zone").into(),
     };
-    p.text(&sub_sys, RectF { y: inner.y + 18.0, h: 14.0, ..inner }, &text_style(10.0, 400, if s.is_some_and(|v| v.throttling) { C_HOT } else { theme.subtext }));
+    p.text(&sub_sys, RectF { y: inner.y + 18.0, h: 15.0, ..inner }, &text_style(11.0, 400, if s.is_some_and(|v| v.throttling) { C_HOT } else { theme.subtext }));
 
     let spark1_h = ((inner.h - 56.0) * 0.44).clamp(18.0, 42.0);
     let s_rect = RectF { x: inner.x, y: inner.y + 34.0, w: inner.w, h: spark1_h };
@@ -166,17 +166,17 @@ fn draw_fan_card(p: &mut Painter, r: RectF, st: &VitalsState, hits: &mut Vec<Hit
 fn draw_unsupported_fan(p: &mut Painter, inner: RectF, model: &str, st: &VitalsState, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
     let msg = trf("Your laptop model ({}) doesn't have fan features — not applicable.", &[&model]);
-    let body_st = text_style(10.5, 400, theme.subtext);
+    let body_st = text_style(11.0, 400, theme.subtext);
     if let Some(layout) = p.lines(&msg, inner.w, &body_st) {
         p.draw_lines(&layout, inner.x, inner.y + 24.0, theme.subtext);
     }
 
-    let btn_h = 25.0;
+    let btn_h = 28.0;
     let bot_y = inner.y + inner.h - btn_h;
-    let res_r = RectF { y: bot_y, h: btn_h, ..inner };
-    draw_btn(p, res_r, tr("Resolve sensors"), false, VitalsAction::ResolveSensors, hits);
+    let half = (inner.w - 8.0) / 2.0;
+    draw_btn(p, RectF { x: inner.x, y: bot_y, w: half, h: btn_h }, tr("Resolve sensors"), false, VitalsAction::ResolveSensors, hits);
 
-    let cd_r = RectF { y: (bot_y - btn_h - 6.0).max(inner.y + 24.0), h: btn_h, ..inner };
+    let cd_r = RectF { x: inner.x + half + 8.0, y: bot_y, w: half, h: btn_h };
     if st.power_cooldown {
         let label = if st.cooling { trf("Cooling to {}°C…", &[&st.cooldown_target_c]) } else { tr("Power Cooldown").to_string() };
         draw_btn(p, cd_r, &label, st.cooling, VitalsAction::ToggleCooldown, hits);
@@ -187,22 +187,24 @@ fn draw_unsupported_fan(p: &mut Painter, inner: RectF, model: &str, st: &VitalsS
 
 fn draw_readonly_fan(p: &mut Painter, inner: RectF, backend: &str, st: &VitalsState, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
-    p.text(&format!("{backend} · {}", laptop_model()), RectF { y: inner.y + 18.0, h: 14.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(10.0, 400, theme.subtext) });
-    p.area_chart(&st.fan_hist.points(100.0), VITALS_HISTORY, RectF { x: inner.x, y: inner.y + 34.0, w: inner.w, h: (inner.h - 92.0).max(20.0) }, C_FAN);
-    let btn_h = 25.0;
+    p.text(&format!("{backend} · {}", laptop_model()), RectF { y: inner.y + 18.0, h: 15.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
+    p.area_chart(&st.fan_hist.points(100.0), VITALS_HISTORY, RectF { x: inner.x, y: inner.y + 34.0, w: inner.w, h: (inner.h - 72.0).max(20.0) }, C_FAN);
+    let btn_h = 28.0;
     let bot_y = inner.y + inner.h - btn_h;
-    draw_btn(p, RectF { y: bot_y, h: btn_h, ..inner }, tr("Resolve sensors"), false, VitalsAction::ResolveSensors, hits);
     if st.power_cooldown {
+        let half = (inner.w - 8.0) / 2.0;
+        draw_btn(p, RectF { x: inner.x, y: bot_y, w: half, h: btn_h }, tr("Resolve sensors"), false, VitalsAction::ResolveSensors, hits);
         let label = if st.cooling { trf("Cooling to {}°C…", &[&st.cooldown_target_c]) } else { tr("Power Cooldown").to_string() };
-        draw_btn(p, RectF { y: bot_y - btn_h - 6.0, h: btn_h, ..inner }, &label, st.cooling, VitalsAction::ToggleCooldown, hits);
+        draw_btn(p, RectF { x: inner.x + half + 8.0, y: bot_y, w: half, h: btn_h }, &label, st.cooling, VitalsAction::ToggleCooldown, hits);
     } else {
-        p.text(tr("Manual control not exposed by model"), RectF { y: bot_y - 20.0, h: 16.0, ..inner }, &text_style(9.5, 400, theme.subtext));
+        draw_btn(p, RectF { y: bot_y, h: btn_h, ..inner }, tr("Resolve sensors"), false, VitalsAction::ResolveSensors, hits);
+        p.text(tr("Manual control not exposed by model"), RectF { y: bot_y - 20.0, h: 16.0, ..inner }, &text_style(11.0, 400, theme.subtext));
     }
 }
 
 fn draw_controllable_fan(p: &mut Painter, inner: RectF, backend: &str, st: &VitalsState, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
-    p.text(&format!("{backend} · {}", laptop_model()), RectF { y: inner.y + 18.0, h: 14.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(10.0, 400, theme.subtext) });
+    p.text(&format!("{backend} · {}", laptop_model()), RectF { y: inner.y + 18.0, h: 15.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
     let manual_pct = match st.fan_mode { FanMode::Manual(v) => v, FanMode::Auto => 80 };
     let is_manual = matches!(st.fan_mode, FanMode::Manual(_));
 
@@ -232,6 +234,6 @@ fn draw_btn(p: &mut Painter, r: RectF, label: &str, active: bool, a: VitalsActio
     let fg = if active { WHITE } else { theme.text };
     p.round_rect(r, 8.0, bg);
     p.light_as(r, 8.0);
-    p.text(label, r, &TextStyle { align: Align::Center, ellipsis: true, ..text_style(10.5, 600, fg) });
+    p.text(label, r, &TextStyle { align: Align::Center, ellipsis: true, ..text_style(11.0, 600, fg) });
     hits.push(HitRegion { rect: r, action: Action::Vitals(a), drag: false });
 }

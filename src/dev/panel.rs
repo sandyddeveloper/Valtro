@@ -79,8 +79,8 @@ impl DevPanel {
 
     fn draw_ports(&self, p: &mut Painter, r: RectF, theme: &crate::config::Theme, hits: &mut Vec<HitRegion>) {
         let inner = draw_tile_surface(p, r);
-        let chip = TextStyle { align: Align::Center, ..text_style(10.0, 600, theme.text) };
-        p.text(tr("Listening Ports"), RectF { w: inner.w - 64.0, h: 18.0, ..inner }, &text_style(12.0, 600, theme.text));
+        let chip = TextStyle { align: Align::Center, ..text_style(11.0, 600, theme.text) };
+        p.text(tr("Listening Ports"), RectF { w: inner.w - 64.0, h: 18.0, ..inner }, &text_style(12.5, 600, theme.text));
         let rf = RectF { x: inner.x + inner.w - 58.0, y: inner.y - 1.0, w: 58.0, h: 22.0 };
         p.round_rect(rf, 8.0, faint(theme.text, BUTTON_ALPHA));
         p.light_as(rf, 8.0);
@@ -109,14 +109,15 @@ impl DevPanel {
             y += 24.0;
         }
         if self.ports.is_empty() {
-            p.text(tr("No listening ports"), RectF { x: inner.x, y, w: inner.w, h: 20.0 }, &text_style(11.0, 400, theme.subtext));
+            let msg = if self.ports_busy { tr("Scanning ports…") } else { tr("No listening ports") };
+            p.text(msg, RectF { x: inner.x, y, w: inner.w, h: 20.0 }, &text_style(11.5, 400, theme.subtext));
         }
     }
 
     fn draw_tools_and_ci(&self, p: &mut Painter, r: RectF, theme: &crate::config::Theme, hits: &mut Vec<HitRegion>) {
         let inner = draw_tile_surface(p, r);
-        let chip = TextStyle { align: Align::Center, ..text_style(10.0, 600, theme.text) };
-        p.text(tr("Dev Toolbox & CI"), RectF { w: inner.w, h: 18.0, ..inner }, &text_style(12.0, 600, theme.text));
+        let chip = TextStyle { align: Align::Center, ..text_style(11.0, 600, theme.text) };
+        p.text(tr("Dev Toolbox & CI"), RectF { w: inner.w, h: 18.0, ..inner }, &text_style(12.5, 600, theme.text));
 
         let tools = [(tr("Eyedropper"), DevAction::PickColor), ("UUID", DevAction::GenUuid), ("Unix", DevAction::CopyEpoch), ("JSON", DevAction::PrettyJson), ("B64", DevAction::ToggleBase64)];
         let bw = ((inner.w - 16.0) / 5.0).max(34.0);
@@ -139,7 +140,7 @@ impl DevPanel {
                 let cr = RectF { x: inner.x + 22.0 + i as f32 * (cw + 3.0), y: cy, w: cw, h: 20.0 };
                 p.round_rect(cr, 7.0, faint(theme.text, 0x16));
                 p.light_as(cr, 7.0);
-                p.text(txt, cr, &TextStyle { size: 9.5, mono: true, ..chip });
+                p.text(txt, cr, &TextStyle { size: 11.0, mono: true, ..chip });
                 hits.push(HitRegion { rect: cr, action: Action::Dev(DevAction::CopyColorFmt(i as u8)), drag: false });
             }
             cy += 24.0;
@@ -154,8 +155,8 @@ impl DevPanel {
         cy += 22.0;
 
         if self.ci.runs.is_empty() {
-            let msg = self.ci.error.as_deref().unwrap_or(tr("Add [dev].repos = [\"owner/repo\"] in config"));
-            p.text(msg, RectF { x: inner.x, y: cy, w: inner.w, h: 18.0 }, &TextStyle { ellipsis: true, ..text_style(10.5, 400, theme.subtext) });
+            let msg = self.ci.error.as_deref().unwrap_or(if self.ci_busy { tr("Checking workflows…") } else { tr("Add [dev].repos = [\"owner/repo\"] in config") });
+            p.text(msg, RectF { x: inner.x, y: cy, w: inner.w, h: 18.0 }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, if self.ci.error.is_some() { C_ERR } else { theme.subtext }) });
         } else {
             let avail_bot = if self.status.is_some() { inner.y + inner.h - 18.0 } else { inner.y + inner.h };
             for run in self.ci.runs.iter().take(2) {
@@ -171,7 +172,7 @@ impl DevPanel {
             }
         }
         if let Some(st) = &self.status {
-            p.text(st, RectF { x: inner.x, y: inner.y + inner.h - 15.0, w: inner.w, h: 15.0 }, &TextStyle { ellipsis: true, ..text_style(10.0, 600, C_OK) });
+            p.text(st, RectF { x: inner.x, y: inner.y + inner.h - 16.0, w: inner.w, h: 16.0 }, &TextStyle { ellipsis: true, ..text_style(11.0, 600, C_OK) });
         }
     }
 }

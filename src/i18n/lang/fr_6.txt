@@ -1,0 +1,71 @@
+Apply & Start	Appliquer et démarrer
+Checking workflows…	Vérification des workflows…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	Horloge épurée, météo, calendrier, tâches, notes, pause visuelle et alertes batterie
+Closed widget panel	Panneau de widgets fermé
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Dev Hub épinglé, horloge 24 h, historique du presse-papiers et état système
+Developer	Développeur
+Everyday	Quotidien
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	HUD FPS et chaleur sur la pilule, masquage plein écran, lueur focus et pop-ups discrets
+Gamer	Gamer
+Loading…	Chargement…
+No matching settings found	Aucun paramètre correspondant
+Offline	Hors ligne
+Open setup guide	Ouvrir le guide de configuration
+Pick a starting layout — you can change any setting later	Choisissez une disposition de départ — modifiable à tout moment
+Reveal fine-grained size, timing, and tuning controls	Afficher les réglages précis de taille, délais et calibrage
+Scale text across the island, wheel, and panels	Ajuster la taille du texte sur l’île, la roue et les panneaux
+Scanning Bluetooth devices…	Recherche des appareils Bluetooth…
+Scanning ports…	Analyse des ports…
+Search results	Résultats de recherche
+Search settings…	Rechercher des paramètres…
+Setup guide	Guide de configuration
+Show advanced settings	Afficher les paramètres avancés
+Skip	Ignorer
+Switch between Everyday, Developer, or Gamer layouts	Basculer entre les dispositions Quotidien, Développeur ou Gamer
+Welcome to Valtro	Bienvenue dans Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Bienvenue dans Valtro. Choisissez Quotidien, Développeur ou Gamer.
+{} matching setting(s)	{} paramètre(s) trouvé(s)
+Island tabs ({} selected)	Onglets de l’île ({} sélectionnés)
+Preset	Préréglage
+Select All	Tout choisir
+Tab	Onglet
+Requires “{}” to be enabled	Nécessite d’activer « {} »
+Show or hide widgets on the wheel and reorder slots	Afficher ou masquer les widgets sur la roue et réorganiser
+Wheel widgets	Widgets de la roue
+Ambient effects	Effets ambiants
+Animated particles and surface effects on the dock	Particules animées et effets de surface sur le dock
+Animated particles and surface effects on the island	Particules animées et effets de surface sur l’île
+0 paired	0 appairé
+{} devices	{} appareils
+Dev	Dev
+Network	Réseau
+Vitals	Système
++ Add Shortcut	+ Ajouter raccourci
+Click to bind	Cliquer pour lier
+Create your own global hotkeys for music, notes, focus, mic, and more	Créez vos propres raccourcis globaux pour musique, notes, focus, micro et plus
+Custom shortcuts	Raccourcis personnalisés
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Incluez Ctrl, Alt ou Win avec une touche (ex. Ctrl+Alt+N).
+Music: Next track	Musique : Piste suivante
+Music: Play / Pause	Musique : Lecture / Pause
+Music: Previous track	Musique : Piste précédente
+Music: Stop	Musique : Arrêter
+Mute / Unmute mic	Couper / Rétablir le micro
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	Aucun raccourci personnalisé. Choisissez une action ci-dessus et cliquez sur + Ajouter raccourci.
+Open Calendar	Ouvrir le Calendrier
+Open Clipboard	Ouvrir le Presse-papiers
+Open Controls	Ouvrir les Contrôles
+Open Notes	Ouvrir les Notes
+Open Search	Ouvrir la Recherche
+Open System Vitals	Ouvrir État du système
+Open Todo	Ouvrir les Tâches
+Press keys…	Appuyez sur les touches…
+Start / Pause Focus	Démarrer / Mettre en pause Focus
+Take Screenshot	Capture d'écran
+Toggle Island	Basculer l'Île
+Toggle Widget Wheel	Basculer la roue de widgets
+No matching action	Aucune action correspondante
+No saved shortcuts match your search.	Aucun raccourci enregistré ne correspond.
+Search actions (e.g. pause, notes)…	Rechercher des actions (ex: pause, notes)…
+{} paired	{} appairés
+More apps…	Plus d'applications…
+Open with	Ouvrir avec

@@ -68,8 +68,6 @@ Turn on Phone Companion in Settings first	Önce Ayarlar'dan Telefon Eşlikçisi'
 App QR	Uygulama QR
 Browser QR	Tarayıcı QR
 Snowfall	Kar yağışı
-Animated falling snow and frosted ice cap on the island	Adada animasyonlu kar yağışı ve buz katmanı
-Animated falling snow and frosted ice cap on the dock	Dock üzerinde animasyonlu kar yağışı ve buz katmanı
 Blizzard	Tipi
 Copy link	Bağlantıyı kopyala
 Downloading {} file(s)…	{} dosya indiriliyor…

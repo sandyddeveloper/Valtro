@@ -89,6 +89,8 @@ impl App {
         for key in self.sources.refused.note(&refused) {
             self.push_popup(PopupKind::Error(crate::i18n::trf("{} is taken by another app. Pick other keys in Settings.", &[&key])));
         }
+        let custom_items = crate::window::custom_hotkeys::load();
+        let _ = self.sources.custom_hotkeys.sync(self.hwnd(), &custom_items);
         unsafe {
             match self.sources.refused.wait() {
                 Some(ms) => {
@@ -107,6 +109,8 @@ impl App {
         let from = wp.section().map(|s| (s, crate::wallpaper::keyword::clean_keyword(&wp.keyword), wp.quality));
         if from == self.sources.daily_from { return; }
         self.sources.daily_from = from;
+        let custom_items = crate::window::custom_hotkeys::load();
+        let _ = self.sources.custom_hotkeys.sync(self.hwnd(), &custom_items);
         unsafe {
             if self.sources.daily_from.is_some() {
                 SetTimer(Some(self.hwnd()), TIMER_DAILY, DAILY_MS, None);
@@ -125,6 +129,8 @@ impl App {
 
     /// Re-reads config.toml; on a parse error the last good config stays.
     pub(super) fn reload_config(&mut self) {
+        let custom_items = crate::window::custom_hotkeys::load();
+        let _ = self.sources.custom_hotkeys.sync(self.hwnd(), &custom_items);
         let text = read_config_text();
         if text == self.config_text {
             return;
@@ -180,9 +186,13 @@ impl App {
     }
 
     pub(super) fn apply_autostart(&self) {
-        if let Err(e) = crate::autostart::apply(self.cfg.current.general.start_with_windows) {
-            log::debug(&format!("start with windows failed: {e}"));
-        }
+        let enabled = self.cfg.current.general.start_with_windows;
+        let fast = self.cfg.current.general.fast_startup;
+        crate::net::spawn("autostart", move || {
+            if let Err(e) = crate::autostart::apply_mode(enabled, fast) {
+                log::debug(&format!("start with windows failed: {e}"));
+            }
+        });
     }
 
     pub(super) fn apply_config(&mut self) {
@@ -190,6 +200,7 @@ impl App {
             crate::settings::window::reread();
         }
         crate::taskbar::clock::set_time_format(self.cfg.current.general.time_format);
+        crate::ui::painter::text::set_text_scale(self.cfg.current.general.text_scale);
         self.set_island_theme();
         crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
         crate::music::session::set_player(&self.cfg.current.music.player);

@@ -33,8 +33,8 @@ fn an_app_stands_before_a_file_of_the_same_name_and_the_web_is_last() {
     let files = ["D:\\a\\notes.txt".to_string(), "D:\\b\\Notepad guide.pdf".to_string()];
     let r = rank(&[app("Paint"), app("Notepad")], &files, "note");
     let kinds: Vec<&str> = r.iter().map(|f| f.name.as_str()).collect();
-    assert_eq!(kinds, ["Notepad", "notes.txt", "Notepad guide.pdf", "Search the web for “note”"]);
-    assert_eq!(r[1].detail, "D:\\a");
+    assert_eq!(kinds, ["Notepad", "Notes", "notes.txt", "Notepad guide.pdf", "Search the web for “note”"]);
+    assert_eq!(r[2].detail, "D:\\a");
 }
 
 #[test]

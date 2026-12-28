@@ -97,6 +97,10 @@ pub(in crate::taskbar) fn run(job: Deferred) {
         Deferred::Number(n, new) => slot.iter_mut().for_each(|h| h.on_number(n, new)),
         Deferred::Pins => slot.iter_mut().for_each(Host::on_windows_pins),
         Deferred::Net => slot.iter_mut().for_each(Host::on_net_changed),
+        Deferred::RefreshTimers => slot.iter_mut().for_each(|h| {
+            h.sync_snow_timer();
+            h.arm_live_speed();
+        }),
     });
 }
 
@@ -195,7 +199,10 @@ pub fn enabled() -> bool {
 
 /// Tells the dock whether the island is paused (App on the UI thread).
 pub fn set_paused(paused: bool) {
-    PAUSED.with(|p| p.set(paused));
+    let changed = PAUSED.with(|p| p.replace(paused) != paused);
+    if changed {
+        run(Deferred::RefreshTimers);
+    }
 }
 
 /// Whether the island is paused, as `App` last said.

@@ -129,8 +129,8 @@ impl NetworkPanel {
         } else {
             tr("Disconnected").into()
         };
-        p.text(tr("Network Speed"), RectF { h: 16.0, ..inner }, &text_style(12.0, 600, theme.text));
-        p.text(&head, RectF { y: inner.y + 17.0, h: 14.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(10.0, 400, theme.subtext) });
+        p.text(tr("Network Speed"), RectF { h: 17.0, ..inner }, &text_style(12.5, 600, theme.text));
+        p.text(&head, RectF { y: inner.y + 18.0, h: 15.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
         let half = inner.w / 2.0;
         let d_txt = format!("↓ {}", format_bps(self.snap.down_bps));
         let u_txt = format!("↑ {}", format_bps(self.snap.up_bps));
@@ -144,14 +144,14 @@ impl NetworkPanel {
 
     fn draw_ip_ping(&self, p: &mut Painter, r: RectF, theme: &crate::config::Theme, hits: &mut Vec<HitRegion>) {
         let inner = draw_tile_surface(p, r);
-        let chip_st = TextStyle { align: Align::Center, ..text_style(10.0, 600, theme.text) };
-        let mono = TextStyle { size: 11.0, weight: 600, color: theme.text, mono: true, ellipsis: true, ..TextStyle::default() };
+        let chip_st = TextStyle { align: Align::Center, ..text_style(11.0, 600, theme.text) };
+        let mono = TextStyle { size: 11.5, weight: 600, color: theme.text, mono: true, ellipsis: true, ..TextStyle::default() };
 
         // Row 1: Local IP
         let row1 = RectF { h: 28.0, ..inner };
         p.round_rect(row1, 9.0, faint(theme.text, 0x0C));
-        let l_ip = self.snap.local.ipv4.as_deref().unwrap_or("—");
-        p.text(tr("Local IP"), RectF { x: row1.x + 8.0, y: row1.y, w: 60.0, h: row1.h }, &text_style(10.0, 500, theme.subtext));
+        let l_ip = self.snap.local.ipv4.as_deref().unwrap_or(tr("Offline"));
+        p.text(tr("Local IP"), RectF { x: row1.x + 8.0, y: row1.y, w: 62.0, h: row1.h }, &text_style(11.0, 500, theme.subtext));
         p.text(l_ip, RectF { x: row1.x + 68.0, y: row1.y, w: (row1.w - 122.0).max(40.0), h: row1.h }, &TextStyle { align: Align::Right, ..mono });
         let c1 = RectF { x: row1.x + row1.w - 48.0, y: row1.y + 4.0, w: 44.0, h: 20.0 };
         p.round_rect(c1, 7.0, faint(theme.text, BUTTON_ALPHA));
@@ -162,11 +162,11 @@ impl NetworkPanel {
         // Row 2: Public IP
         let row2 = RectF { y: row1.y + 32.0, h: 30.0, ..inner };
         p.round_rect(row2, 9.0, faint(theme.text, 0x0C));
-        let pub_s = self.snap.public.as_ref().map(|v| v.ip.as_str()).unwrap_or(if self.pub_fetching { "…" } else { "Offline" });
+        let pub_s = self.snap.public.as_ref().map(|v| v.ip.as_str()).unwrap_or(if self.pub_fetching { tr("Loading…") } else { tr("Offline") });
         let isp = self.snap.public.as_ref().map(|v| v.isp_location.as_str()).unwrap_or("");
-        p.text(tr("Public IP"), RectF { x: row2.x + 8.0, y: row2.y + 2.0, w: 80.0, h: 14.0 }, &text_style(10.0, 500, theme.subtext));
+        p.text(tr("Public IP"), RectF { x: row2.x + 8.0, y: row2.y + 1.0, w: 80.0, h: 15.0 }, &text_style(11.0, 500, theme.subtext));
         if !isp.is_empty() {
-            p.text(isp, RectF { x: row2.x + 8.0, y: row2.y + 15.0, w: (row2.w * 0.45).max(60.0), h: 12.0 }, &TextStyle { ellipsis: true, ..text_style(8.5, 400, theme.subtext) });
+            p.text(isp, RectF { x: row2.x + 8.0, y: row2.y + 15.0, w: (row2.w * 0.45).max(60.0), h: 14.0 }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
         }
         p.text(pub_s, RectF { x: row2.x + 74.0, y: row2.y, w: (row2.w - 128.0).max(40.0), h: row2.h }, &TextStyle { align: Align::Right, ..mono });
         let c2 = RectF { x: row2.x + row2.w - 48.0, y: row2.y + 5.0, w: 44.0, h: 20.0 };
@@ -191,10 +191,10 @@ impl NetworkPanel {
         let p_pill = RectF { w: if self.note.is_some() { row3.w * 0.56 } else { row3.w }, ..row3 };
         p.round_rect(p_pill, 8.0, faint(theme.text, 0x0C));
         p.light_as(p_pill, 8.0);
-        p.text(&p_txt, RectF { x: p_pill.x + 8.0, w: p_pill.w - 16.0, ..p_pill }, &TextStyle { size: 10.5, weight: 600, color: p_col, mono: true, ellipsis: true, ..TextStyle::default() });
+        p.text(&p_txt, RectF { x: p_pill.x + 8.0, w: p_pill.w - 16.0, ..p_pill }, &TextStyle { size: 11.0, weight: 600, color: p_col, mono: true, ellipsis: true, ..TextStyle::default() });
         hits.push(HitRegion { rect: p_pill, action: Action::Net(NetAction::TogglePingTarget), drag: false });
         if let Some(msg) = &self.note {
-            p.text(msg, RectF { x: p_pill.x + p_pill.w + 6.0, y: row3.y, w: row3.w - p_pill.w - 6.0, h: row3.h }, &TextStyle { size: 9.5, weight: 600, color: C_OK, align: Align::Right, ellipsis: true, ..TextStyle::default() });
+            p.text(msg, RectF { x: p_pill.x + p_pill.w + 6.0, y: row3.y, w: row3.w - p_pill.w - 6.0, h: row3.h }, &TextStyle { size: 11.0, weight: 600, color: C_OK, align: Align::Right, ellipsis: true, ..TextStyle::default() });
         }
 
         // Row 4: Bottom action buttons

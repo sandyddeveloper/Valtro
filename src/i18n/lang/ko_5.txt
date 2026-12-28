@@ -206,3 +206,16 @@ Wind	Wind
 Yearly on {}  ·  Enter	Yearly on {}  ·  Enter
 {} / {} done	{} / {} done
 {}'s Birthday	{}'s Birthday
+All · {}	All · {}
+Fixed · {}	Fixed · {}
+Full release notes	Full release notes
+Got it	Got it
+Improved · {}	Improved · {}
+New · {}	New · {}
+Nothing in this category	Nothing in this category
+Open the release catalog once after upgrading to a newer version	Open the release catalog once after upgrading to a newer version
+Show What's New after updates	Show What's New after updates
+What's New	What's New
+What's New in v{}	What's New in v{}
+from v{}	from v{}
+Lock screen wallpaper updated	Lock screen wallpaper updated

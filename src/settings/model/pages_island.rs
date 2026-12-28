@@ -27,7 +27,7 @@ fn general_page() -> Page {
         rows: vec![
             row(k!("Start with Windows"), k!("Open Valtro when you sign in"), toggle("general", "start_with_windows", |c| c.general.start_with_windows)),
             row(k!("Look for updates"), k!("Checks GitHub automatically in real time"), toggle("general", "updates", |c| c.general.updates)),
-            row(k!("Auto-update"), k!("Download and install new releases automatically"), toggle("general", "auto_update", |c| c.general.auto_update)),
+            row(k!("Auto-update"), k!("Download and install new releases automatically"), toggle("general", "auto_update", |c| c.general.auto_update)).dep(k!("Look for updates"), |c| c.general.updates),
             row(
                 k!("Show tray icon"),
                 k!("Without it, right-click the island for Settings and Quit"),
@@ -47,7 +47,7 @@ fn general_page() -> Page {
                 },
             ).apart(),
             row(k!("Hide in fullscreen"), k!("Games and videos get the whole screen"), toggle("island", "hide_in_fullscreen", |c| c.island.hide_in_fullscreen)),
-            row(k!("Always show clock in fullscreen"), k!("Keeps the clock pill visible even when a fullscreen app is open"), toggle("island", "fullscreen_clock", |c| c.island.fullscreen_clock)),
+            row(k!("Always show clock in fullscreen"), k!("Keeps the clock pill visible even when a fullscreen app is open"), toggle("island", "fullscreen_clock", |c| c.island.fullscreen_clock)).dep(k!("Hide in fullscreen"), |c| c.island.hide_in_fullscreen),
             row(
                 k!("Over maximised windows"),
                 k!("Shrink to a thin line so it never covers tabs"),
@@ -58,8 +58,8 @@ fn general_page() -> Page {
                     get: |c| if c.island.dodge == Dodge::Slim { "slim" } else { "off" },
                 },
             ),
-            row(k!("Keep room for the island"), k!("Maximised and snapped windows stop below it"), toggle("island", "reserve", |c| c.island.reserve)),
-            row(k!("Thin line thickness"), k!("How thick the line is over maximised windows"), slider("island", "slim_h", SLIM_H_MIN, SLIM_H_MAX, 1.0, "", |c| c.island.slim_h.clamp(SLIM_H_MIN, SLIM_H_MAX))),
+            row(k!("Keep room for the island"), k!("Maximised and snapped windows stop below it"), toggle("island", "reserve", |c| c.island.reserve)).adv(),
+            row(k!("Thin line thickness"), k!("How thick the line is over maximised windows"), slider("island", "slim_h", SLIM_H_MIN, SLIM_H_MAX, 1.0, "", |c| c.island.slim_h.clamp(SLIM_H_MIN, SLIM_H_MAX))).adv().dep(k!("Over maximised windows"), |c| c.island.dodge == Dodge::Slim),
             row(
                 k!("When nothing is playing"),
                 k!("What the closed island shows"),
@@ -96,6 +96,9 @@ fn general_page() -> Page {
                 },
             ).apart(),
             row(k!("Automatic weather location"), k!("Detect your current city automatically for the weather"), toggle("widgets", "auto_location", |c| c.widgets.auto_location)),
+            row(k!("Text size"), k!("Scale text across the island, wheel, and panels"), slider("general", "text_scale", crate::config::types::TEXT_SCALE_MIN, crate::config::types::TEXT_SCALE_MAX, 5.0, "%", |c| c.general.text_scale.clamp(crate::config::types::TEXT_SCALE_MIN, crate::config::types::TEXT_SCALE_MAX))),
+            row(k!("Show advanced settings"), k!("Reveal fine-grained size, timing, and tuning controls"), toggle("general", "show_advanced", |c| c.general.show_advanced)),
+            row(k!("Setup guide"), k!("Switch between Everyday, Developer, or Gamer layouts"), Control::SetupGuide),
             row(k!("Language"), k!("Of the words in the island, the dock and Settings"), Control::Language),
         ],
     }
@@ -123,7 +126,7 @@ fn appearance_page() -> Page {
     ];
     rows.extend(ambient_rows(
         "island",
-        k!("Animated falling snow and frosted ice cap on the island"),
+        k!("Animated particles and surface effects on the island"),
         |c| c.island.snow,
         |c| c.island.effect.name(),
         |c| c.island.snow_wind,
@@ -140,14 +143,14 @@ fn appearance_page() -> Page {
                 get: |c| if c.island.shape == Shape::Hanging { "hanging" } else { "floating" },
             },
         ),
-        row(k!("Closed width"), "", slider("island", "collapsed_w", 140.0, 320.0, 2.0, "", |c| c.island.collapsed_w)).apart(),
-        row(k!("Closed height"), "", slider("island", "collapsed_h", 26.0, 44.0, 1.0, "", |c| c.island.collapsed_h)),
+        row(k!("Closed width"), "", slider("island", "collapsed_w", 140.0, 320.0, 2.0, "", |c| c.island.collapsed_w)).apart().adv(),
+        row(k!("Closed height"), "", slider("island", "collapsed_h", 26.0, 44.0, 1.0, "", |c| c.island.collapsed_h)).adv(),
         row(k!("Clock size"), "", slider("island", "clock_size", crate::config::CLOCK_SIZE_MIN, crate::config::CLOCK_SIZE_MAX, 5.0, "%", |c| c.island.clock_size)),
-        row(k!("Open width"), "", slider("island", "expanded_w", OPEN_WIDTH_MIN, 800.0, 10.0, "", |c| c.island.expanded_w)),
-        row(k!("Open height"), "", slider("island", "expanded_h", 200.0, 400.0, 10.0, "", |c| c.island.expanded_h)),
-        row(k!("Closed corners"), "", slider("island", "radius_collapsed", 4.0, 22.0, 1.0, "", |c| c.island.radius_collapsed)).apart(),
-        row(k!("Open corners"), "", slider("island", "radius_expanded", 12.0, 40.0, 1.0, "", |c| c.island.radius_expanded)),
-        row(k!("Gap from top"), k!("Floating shape only"), slider("island", "top_offset", 0.0, 24.0, 1.0, "", |c| c.island.top_offset)),
+        row(k!("Open width"), "", slider("island", "expanded_w", OPEN_WIDTH_MIN, 800.0, 10.0, "", |c| c.island.expanded_w)).adv(),
+        row(k!("Open height"), "", slider("island", "expanded_h", 200.0, 400.0, 10.0, "", |c| c.island.expanded_h)).adv(),
+        row(k!("Closed corners"), "", slider("island", "radius_collapsed", 4.0, 22.0, 1.0, "", |c| c.island.radius_collapsed)).apart().adv(),
+        row(k!("Open corners"), "", slider("island", "radius_expanded", 12.0, 40.0, 1.0, "", |c| c.island.radius_expanded)).adv(),
+        row(k!("Gap from top"), k!("Floating shape only"), slider("island", "top_offset", 0.0, 24.0, 1.0, "", |c| c.island.top_offset)).adv(),
     ]);
     Page {
         title: k!("Appearance"),
@@ -188,8 +191,13 @@ fn behaviour_page() -> Page {
                     get: |c| chosen_key(ISLAND_KEYS, c.island.key),
                 },
             ),
-            row(k!("Open after hovering"), k!("How long the pointer rests before it opens"), slider("island", "hover_delay_ms", 0.0, 1000.0, 50.0, " ms", |c| c.island.hover_delay_ms as f32)),
-            row(k!("Close after leaving"), "", slider("island", "collapse_delay_ms", 100.0, 1500.0, 50.0, " ms", |c| c.island.collapse_delay_ms as f32)),
+            row(
+                k!("Custom shortcuts"),
+                k!("Create your own global hotkeys for music, notes, focus, mic, and more"),
+                Control::CustomShortcuts,
+            ).apart(),
+            row(k!("Open after hovering"), k!("How long the pointer rests before it opens"), slider("island", "hover_delay_ms", 0.0, 1000.0, 50.0, " ms", |c| c.island.hover_delay_ms as f32)).adv().dep(k!("Open island"), |c| c.island.open_on == OpenOn::Hover),
+            row(k!("Close after leaving"), "", slider("island", "collapse_delay_ms", 100.0, 1500.0, 50.0, " ms", |c| c.island.collapse_delay_ms as f32)).adv(),
             row(k!("Popup time"), k!("How long volume, caps lock… popups stay"), slider("popups", "duration_ms", 800.0, 5000.0, 100.0, " ms", |c| c.popups.duration_ms as f32)),
         ],
     }

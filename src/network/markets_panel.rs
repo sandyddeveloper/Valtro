@@ -58,16 +58,16 @@ fn dot_color(q: &QuoteItem) -> Rgba {
 fn draw_quote_row(p: &mut Painter, row: RectF, q: &QuoteItem, theme: &crate::config::Theme) {
     p.round_rect(row, 10.0, faint(theme.text, 0x0E));
     p.circle(row.x + 11.0, row.y + row.h / 2.0, 3.2, dot_color(q));
-    p.text(&q.symbol, RectF { x: row.x + 20.0, y: row.y + 3.0, w: row.w * 0.44, h: 15.0 }, &text_style(11.5, 600, theme.text));
-    p.text(&q.detail, RectF { x: row.x + 20.0, y: row.y + 17.0, w: row.w * 0.44, h: 13.0 }, &TextStyle { ellipsis: true, ..text_style(9.5, 400, theme.subtext) });
+    p.text(&q.symbol, RectF { x: row.x + 20.0, y: row.y + 2.0, w: row.w * 0.44, h: 16.0 }, &text_style(12.0, 600, theme.text));
+    p.text(&q.detail, RectF { x: row.x + 20.0, y: row.y + 17.0, w: row.w * 0.44, h: 14.0 }, &TextStyle { ellipsis: true, ..text_style(11.0, 400, theme.subtext) });
 
     let val_x = row.x + row.w * 0.42;
     let val_w = row.w * 0.58 - 8.0;
     let val_y = if q.delta_pct.is_some() { row.y + 2.0 } else { row.y + 8.0 };
-    p.text(&q.value, RectF { x: val_x, y: val_y, w: val_w, h: 16.0 }, &TextStyle { size: 11.5, weight: 700, color: theme.text, mono: true, align: Align::Right, ..TextStyle::default() });
+    p.text(&q.value, RectF { x: val_x, y: val_y, w: val_w, h: 16.0 }, &TextStyle { size: 12.0, weight: 700, color: theme.text, mono: true, align: Align::Right, ..TextStyle::default() });
     if let Some(d) = q.delta_pct {
         let dc = if d >= 0.0 { C_UP } else { C_DOWN };
-        p.text(&format!("{d:+.2}%"), RectF { x: val_x, y: row.y + 18.0, w: val_w, h: 13.0 }, &TextStyle { size: 9.5, weight: 600, color: dc, mono: true, align: Align::Right, ..TextStyle::default() });
+        p.text(&format!("{d:+.2}%"), RectF { x: val_x, y: row.y + 17.0, w: val_w, h: 14.0 }, &TextStyle { size: 11.0, weight: 600, color: dc, mono: true, align: Align::Right, ..TextStyle::default() });
     }
 }
 
@@ -86,11 +86,11 @@ impl Panel for MarketsPanel {
         let theme = p.theme.clone();
         let inner = draw_tile_surface(p, area);
         let head = RectF { h: 20.0, ..inner };
-        p.text(tr("Markets"), RectF { w: inner.w - 64.0, ..head }, &text_style(12.0, 600, theme.text));
+        p.text(tr("Markets"), RectF { w: inner.w - 64.0, ..head }, &text_style(12.5, 600, theme.text));
         let rf = RectF { x: inner.x + inner.w - 58.0, y: inner.y - 1.0, w: 58.0, h: 22.0 };
         p.round_rect(rf, 8.0, faint(theme.text, BUTTON_ALPHA));
         p.light_as(rf, 8.0);
-        p.text(if self.busy { "…" } else { tr("Refresh") }, rf, &TextStyle { align: Align::Center, ..text_style(10.0, 600, theme.text) });
+        p.text(if self.busy { tr("Loading…") } else { tr("Refresh") }, rf, &TextStyle { align: Align::Center, ..text_style(11.0, 600, theme.text) });
         hits.push(HitRegion { rect: rf, action: Action::Markets(MarketAction::Refresh), drag: false });
 
         let top_y = inner.y + 28.0;
@@ -109,7 +109,9 @@ impl Panel for MarketsPanel {
         }
         if self.snap.quotes.is_empty() && self.snap.scores.is_empty() {
             let msg = self.snap.error.as_deref().unwrap_or(if self.busy { tr("Loading quotes…") } else { tr("Press Refresh or add tickers in [markets]") });
-            p.text(msg, RectF { y: top_y + 12.0, h: 20.0, ..inner }, &text_style(11.0, 400, theme.subtext));
+            p.text(msg, RectF { y: top_y + 12.0, h: 20.0, ..inner }, &text_style(11.5, 400, if self.snap.error.is_some() { C_DOWN } else { theme.subtext }));
+        } else if let Some(err) = &self.snap.error {
+            p.text(err, RectF { y: inner.y + inner.h - 15.0, h: 15.0, ..inner }, &TextStyle { ellipsis: true, ..text_style(11.0, 600, C_DOWN) });
         }
     }
 

@@ -1,0 +1,71 @@
+Apply & Start	Применить и начать
+Checking workflows…	Проверка рабочих процессов…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	Лаконичные часы, погода, календарь, задачи, заметки, защита глаз и оповещения о батарее
+Closed widget panel	Панель виджетов закрыта
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Закреплённый Dev Hub, 24-часовые часы, история буфера и показатели системы
+Developer	Разработчик
+Everyday	На каждый день
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	HUD FPS и температуры, скрытие в полном экране, подсветка фокуса и тихие уведомления
+Gamer	Геймер
+Loading…	Загрузка…
+No matching settings found	Подходящих настроек не найдено
+Offline	Нет сети
+Open setup guide	Открыть мастер настройки
+Pick a starting layout — you can change any setting later	Выберите стартовую раскладку — любую настройку можно изменить позже
+Reveal fine-grained size, timing, and tuning controls	Показать точные параметры размеров, таймингов и поведения
+Scale text across the island, wheel, and panels	Масштаб текста на острове, в колесе и панелях
+Scanning Bluetooth devices…	Поиск устройств Bluetooth…
+Scanning ports…	Сканирование портов…
+Search results	Результаты поиска
+Search settings…	Поиск настроек…
+Setup guide	Мастер настройки
+Show advanced settings	Показать расширенные настройки
+Skip	Пропустить
+Switch between Everyday, Developer, or Gamer layouts	Переключение между режимами «На каждый день», «Разработчик» и «Геймер»
+Welcome to Valtro	Добро пожаловать в Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Добро пожаловать в Valtro. Выберите «На каждый день», «Разработчик» или «Геймер».
+{} matching setting(s)	Найдено настроек: {}
+Island tabs ({} selected)	Вкладки острова (выбрано: {})
+Preset	Набор
+Select All	Выбрать все
+Tab	Вкладка
+Requires “{}” to be enabled	Требуется включить «{}»
+Show or hide widgets on the wheel and reorder slots	Показывайте или скрывайте виджеты на колесе и меняйте порядок
+Wheel widgets	Виджеты колеса
+Ambient effects	Фоновые эффекты
+Animated particles and surface effects on the dock	Анимированные частицы и эффекты поверхности на панели
+Animated particles and surface effects on the island	Анимированные частицы и эффекты поверхности на острове
+0 paired	0 подключено
+{} devices	{} устр.
+Dev	Dev
+Network	Сеть
+Vitals	Система
++ Add Shortcut	+ Добавить
+Click to bind	Нажмите для записи
+Create your own global hotkeys for music, notes, focus, mic, and more	Создавайте свои глобальные горячие клавиши для музыки, заметок, фокуса, микрофона и др.
+Custom shortcuts	Свои горячие клавиши
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Используйте Ctrl, Alt или Win вместе с клавишей (напр. Ctrl+Alt+N).
+Music: Next track	Музыка: Следующий трек
+Music: Play / Pause	Музыка: Воспр. / Пауза
+Music: Previous track	Музыка: Предыдущий трек
+Music: Stop	Музыка: Стоп
+Mute / Unmute mic	Вкл / Выкл микрофон
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	Пока нет своих клавиш. Выберите действие выше и нажмите + Добавить.
+Open Calendar	Открыть Календарь
+Open Clipboard	Открыть Буфер обмена
+Open Controls	Открыть Управление
+Open Notes	Открыть Заметки
+Open Search	Открыть Поиск
+Open System Vitals	Открыть Показатели системы
+Open Todo	Открыть Задачи
+Press keys…	Нажмите клавиши…
+Start / Pause Focus	Старт / Пауза Фокуса
+Take Screenshot	Снимок экрана
+Toggle Island	Показать / скрыть остров
+Toggle Widget Wheel	Колесо виджетов
+No matching action	Нет подходящих действий
+No saved shortcuts match your search.	Сохраненные клавиши не найдены.
+Search actions (e.g. pause, notes)…	Поиск действий (напр. пауза, заметки)…
+{} paired	{} сопряж.
+More apps…	Другие приложения…
+Open with	Открыть с помощью

@@ -15,7 +15,7 @@ use super::toast_draw::{
     CARD_W, MARGIN_EDGE, SWIPE_DISMISS_DIP, ToastAction, ToastAssets, ToastEntry, ToastHit, draw_stack, peek_for,
     stack_height,
 };
-use super::{toast_images, toast_wnd::create_hwnd, toast_xml};
+use super::toast_wnd::{self, create_hwnd};
 use crate::config::Config;
 use crate::events::{AppEvent, EventSender};
 use crate::layout::{RectF, RectI};
@@ -23,6 +23,8 @@ use crate::monitors::MonitorInfo;
 use crate::render::device::RenderDevice;
 use crate::render::island::IslandVisual;
 use crate::render::snow::WinterSnow;
+use super::{toast_images, toast_xml};
+
 use crate::ui::painter::{TextCache, draw_on};
 
 pub(super) const TIMER_TICK: usize = 141;
@@ -253,37 +255,40 @@ impl ToastHost {
 }
 
 pub fn sync(cfg: &Config, dev: &RenderDevice, tx: &EventSender, monitor: MonitorInfo) {
-    HOST.with(|cell| {
+    toast_wnd::set_env(cfg, dev, tx, &monitor);
+    let destroy = HOST.with(|cell| {
         let mut b = cell.borrow_mut();
-        if b.is_none() && let Ok(hwnd) = create_hwnd() && let Ok(mut visual) = IslandVisual::new(dev, hwnd) {
-            visual.content_from_island();
-            let _ = visual.set_theme(cfg.active_theme());
-            *b = Some(ToastHost {
-                hwnd, visual, dev: dev.clone(), text: TextCache::default(), tx: tx.clone(), cfg: cfg.clone(),
-                monitor: monitor.clone(), entries: Vec::new(), hits: Vec::new(), visible: false,
-                hover_tracking: false, win_rect: RectI::default(), drag: None,
-            });
-        }
-        if let Some(h) = b.as_mut() {
-            (h.cfg, h.monitor) = (cfg.clone(), monitor);
-            let _ = h.visual.set_theme(cfg.active_theme());
-            if !cfg.notifications.enabled || !cfg.notifications.custom_toasts { h.entries.clear(); h.hide(); }
-            else if h.visible { h.update_has_hero(); h.sync_window(); }
-        }
+        let Some(h) = b.as_mut() else { return false };
+        (h.cfg, h.monitor) = (cfg.clone(), monitor);
+        let _ = h.visual.set_theme(cfg.active_theme());
+        if !cfg.notifications.enabled || !cfg.notifications.custom_toasts { h.entries.clear(); h.hide(); true }
+        else if h.visible { h.update_has_hero(); h.sync_window(); !h.visible }
+        else { true }
     });
+    if destroy { toast_wnd::destroy_if_hidden(); }
 }
 
 pub fn push(item: NotifItem) {
+    let Some((cfg, dev, tx, monitor)) = toast_wnd::get_env() else { return };
+    if !cfg.notifications.enabled || !cfg.notifications.custom_toasts { return; }
     HOST.with(|cell| {
-        if let Ok(mut b) = cell.try_borrow_mut() && let Some(h) = b.as_mut() { h.push(item); }
+        let Ok(mut b) = cell.try_borrow_mut() else { return };
+        if b.is_none() && let Ok(hwnd) = create_hwnd() && let Ok(mut visual) = IslandVisual::new(&dev, hwnd) {
+            visual.content_from_island();
+            let _ = visual.set_theme(cfg.active_theme());
+            *b = Some(ToastHost {
+                hwnd, visual, dev, text: TextCache::default(), tx, cfg, monitor,
+                entries: Vec::new(), hits: Vec::new(), visible: false,
+                hover_tracking: false, win_rect: RectI::default(), drag: None,
+            });
+        }
+        if let Some(h) = b.as_mut() { h.push(item); }
     });
 }
 
 pub fn shutdown() {
-    HOST.with(|cell| {
-        if let Some(mut h) = cell.borrow_mut().take() {
-            h.hide();
-            unsafe { let _ = DestroyWindow(h.hwnd); }
-        }
-    });
+    toast_wnd::clear_env();
+    let hwnd = HOST.with(|cell| cell.borrow_mut().take().map(|mut h| { h.hide(); h.hwnd }));
+    toast_images::release_idle();
+    if let Some(hwnd) = hwnd { unsafe { let _ = DestroyWindow(hwnd); } }
 }

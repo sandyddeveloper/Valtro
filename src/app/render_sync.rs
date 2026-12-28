@@ -32,7 +32,7 @@ impl App {
     }
 
     fn redraw_core(&mut self, reset_timers: bool) {
-        let theme = self.cfg.current.active_theme().clone();
+        let theme = crate::a11y::effective_theme(self.cfg.current.active_theme());
         let size = self.size;
         let (cw, ch) = if reset_timers { self.sync_closed_fit(size) } else { self.current_size_dip() };
         let sh = shoulder_dip(&self.cfg.current.island, size);
@@ -273,7 +273,7 @@ impl App {
     }
 
     fn island_theme(&self) -> Theme {
-        let theme = self.cfg.current.active_theme().clone();
+        let theme = crate::a11y::effective_theme(self.cfg.current.active_theme());
         let theme = match self.tinted { Some(c) => Theme { tint: crate::render::music_tint(theme.tint, c), ..theme }, None => theme };
         if self.solid_now { solid_of(theme) } else { theme }
     }

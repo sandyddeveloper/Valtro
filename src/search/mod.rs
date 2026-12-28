@@ -38,6 +38,7 @@ pub enum Target {
     PhoneFile { id: String, name: String, size: u64 },
     TodoItem(u64),
     NoteItem(u64),
+    Tab(crate::panels::PanelId),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -50,7 +51,7 @@ pub struct Found {
 impl Found {
     pub fn shown_name(&self) -> &str {
         match self.target {
-            Target::Page(_) => tr(&self.name),
+            Target::Page(_) | Target::Tab(_) => tr(&self.name),
             _ => &self.name,
         }
     }
@@ -166,7 +167,13 @@ fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<F
             let s = score(n.title(), query)?;
             Some((s + PAGE_AFTER + 3, Found { name: n.title().to_string(), detail: k!("Notes").into(), target: Target::NoteItem(n.id) }))
         });
-    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_files).chain(of_phone).chain(of_todos).chain(of_notes).collect();
+    let of_tabs = crate::config::PANELS.iter().filter_map(|name| {
+        let id = crate::panels::PanelId::from_config_name(name)?;
+        let title = id.title();
+        let s = score(tr(title), query).into_iter().chain(score(title, query)).chain(score(name, query)).min()?;
+        Some((s + PAGE_AFTER, Found { name: title.into(), detail: k!("Tab").into(), target: Target::Tab(id) }))
+    });
+    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_tabs).chain(of_files).chain(of_phone).chain(of_todos).chain(of_notes).collect();
     all.sort_by_key(|(s, _)| *s);
     let web = Found { name: trf("Search the web for “{}”", &[&query]), detail: String::new(), target: Target::Web(query.into()) };
     let answer = convert::eval_smart(query)

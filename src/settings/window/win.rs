@@ -9,8 +9,8 @@ use windows::Win32::System::WinRT::Composition::ICompositorDesktopInterop;
 use windows::Win32::UI::Input::KeyboardAndMouse::{ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent};
 use windows::Win32::UI::WindowsAndMessaging::{
     DestroyWindow, GetClientRect, KillTimer, SWP_NOACTIVATE, SWP_NOZORDER, SetTimer, SetWindowPos,
-    WM_ACTIVATE, WM_CAPTURECHANGED, WM_CLOSE, WM_DPICHANGED, WM_LBUTTONDOWN, WM_LBUTTONUP,
-    WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_SIZE, WM_TIMER,
+    WM_ACTIVATE, WM_CAPTURECHANGED, WM_CHAR, WM_CLOSE, WM_DPICHANGED, WM_KEYDOWN, WM_LBUTTONDOWN,
+    WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_SIZE, WM_SYSKEYDOWN, WM_TIMER,
 };
 use windows::core::{Interface, Result};
 
@@ -52,6 +52,13 @@ impl Win {
                 page: 0,
                 cfg: read_config(),
                 scroll: 0.0,
+                search: String::new(),
+                search_focused: false,
+                recording_shortcut: None,
+                draft_action: crate::window::custom_hotkeys::ShortcutAction::MusicPlayPause,
+                shortcut_err: None,
+                shortcut_query: String::new(),
+                shortcut_search_focused: false,
                 drag: None,
                 provider: 0,
                 apps_said: None,
@@ -80,6 +87,8 @@ impl Win {
                 return None;
             }
             WM_LBUTTONDOWN => self.on_lbutton_down(lparam),
+            WM_KEYDOWN | WM_SYSKEYDOWN if self.view.recording_shortcut.is_some() => self.on_shortcut_key(wparam),
+            WM_CHAR if self.view.search_focused || self.view.shortcut_search_focused => self.on_char(wparam),
             WM_MOUSEMOVE if self.finger.is_some() => self.on_touch_move(lparam),
             WM_LBUTTONUP if self.finger.is_some() => self.on_touch_up(),
             // Taken away (Alt+Tab, a dialog): no button-up follows.
@@ -229,9 +238,7 @@ impl Win {
     /// Matches the drawing surface to the client area and redraws.
     pub(super) fn layout(&mut self) {
         let mut r = RECT::default();
-        unsafe {
-            let _ = GetClientRect(self.hwnd, &mut r);
-        }
+        unsafe { let _ = GetClientRect(self.hwnd, &mut r); }
         let (pw, ph) = ((r.right - r.left).max(1) as f32, (r.bottom - r.top).max(1) as f32);
         if (pw, ph) != (self.view.size.0 * self.scale, self.view.size.1 * self.scale) || self.view.size.0 == 0.0 {
             if let Err(e) = self.resize(pw, ph) {
@@ -256,14 +263,17 @@ impl Win {
     /// Slides the switch for `table`.`key` over to `on`.
     pub(super) fn start_slide(&mut self, table: &'static str, key: &'static str, on: bool) {
         self.view.flip = Some((table, key, on, Instant::now()));
-        unsafe {
-            SetTimer(Some(self.hwnd), TIMER_SLIDE, SLIDE_FRAME_MS, None);
-        }
+        unsafe { SetTimer(Some(self.hwnd), TIMER_SLIDE, SLIDE_FRAME_MS, None); }
     }
 
     pub(super) fn redraw(&mut self) {
-        let accent = self.view.cfg.active_theme().accent;
-        let theme = Theme { text: WHITE, subtext: faint(0x9E), accent: Rgba(accent.0, accent.1, accent.2, 0xFF), ..Theme::default() };
+        let base = crate::a11y::effective_theme(self.view.cfg.active_theme());
+        let accent = base.accent;
+        let theme = if crate::a11y::is_high_contrast() {
+            base
+        } else {
+            Theme { text: WHITE, subtext: faint(0xB4), accent: Rgba(accent.0, accent.1, accent.2, 0xFF), ..Theme::default() }
+        };
         let mut hits = Vec::new();
         let surface = self.surface.clone();
         let dwrite = self.dev.dwrite.clone();

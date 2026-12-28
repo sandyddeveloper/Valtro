@@ -1,0 +1,71 @@
+Apply & Start	Aplicar e iniciar
+Checking workflows…	Verificando fluxos de trabalho…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	Relógio limpo, clima, calendário, tarefas, notas, cuidado ocular e alertas de bateria
+Closed widget panel	Painel de widgets fechado
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Dev Hub fixado, relógio 24h, histórico da área de transferência e métricas do sistema
+Developer	Desenvolvedor
+Everyday	Dia a dia
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	HUD de FPS e temperatura na pílula, ocultar em tela cheia, brilho de foco e pop-ups silenciosos
+Gamer	Gamer
+Loading…	Carregando…
+No matching settings found	Nenhuma configuração correspondente encontrada
+Offline	Offline
+Open setup guide	Abrir guia de configuração
+Pick a starting layout — you can change any setting later	Escolha um layout inicial — você pode mudar qualquer ajuste depois
+Reveal fine-grained size, timing, and tuning controls	Mostrar controles detalhados de tamanho, tempo e ajuste fino
+Scale text across the island, wheel, and panels	Ajusta o tamanho do texto na ilha, no disco e nos painéis
+Scanning Bluetooth devices…	Procurando dispositivos Bluetooth…
+Scanning ports…	Verificando portas…
+Search results	Resultados da busca
+Search settings…	Buscar configurações…
+Setup guide	Guia de configuração
+Show advanced settings	Mostrar configurações avançadas
+Skip	Pular
+Switch between Everyday, Developer, or Gamer layouts	Alternar entre os layouts Dia a dia, Desenvolvedor ou Gamer
+Welcome to Valtro	Bem-vindo ao Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Bem-vindo ao Valtro. Escolha Dia a dia, Desenvolvedor ou Gamer.
+{} matching setting(s)	{} configuração(ões) encontrada(s)
+Island tabs ({} selected)	Abas da ilha ({} selecionadas)
+Preset	Predefinição
+Select All	Selecionar tudo
+Tab	Aba
+Requires “{}” to be enabled	Requer “{}” ativado
+Show or hide widgets on the wheel and reorder slots	Mostrar ou ocultar widgets no disco e reordenar
+Wheel widgets	Widgets do disco
+Ambient effects	Efeitos ambientais
+Animated particles and surface effects on the dock	Partículas animadas e efeitos de superfície na barra
+Animated particles and surface effects on the island	Partículas animadas e efeitos de superfície na ilha
+0 paired	0 pareados
+{} devices	{} dispositivos
+Dev	Dev
+Network	Rede
+Vitals	Sinais vitais
++ Add Shortcut	+ Novo atalho
+Click to bind	Clique para definir
+Create your own global hotkeys for music, notes, focus, mic, and more	Crie seus próprios atalhos globais para música, notas, foco, microfone e mais
+Custom shortcuts	Atalhos personalizados
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Inclua Ctrl, Alt ou Win com uma tecla (ex: Ctrl+Alt+N).
+Music: Next track	Música: Próxima faixa
+Music: Play / Pause	Música: Tocar / Pausar
+Music: Previous track	Música: Faixa anterior
+Music: Stop	Música: Parar
+Mute / Unmute mic	Silenciar / Ativar microfone
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	Nenhum atalho personalizado ainda. Escolha uma ação acima e clique em + Novo atalho.
+Open Calendar	Abrir Calendário
+Open Clipboard	Abrir Área de Transferência
+Open Controls	Abrir Controles
+Open Notes	Abrir Notas
+Open Search	Abrir Busca
+Open System Vitals	Abrir Sinais do Sistema
+Open Todo	Abrir Tarefas
+Press keys…	Pressione teclas…
+Start / Pause Focus	Iniciar / Pausar Foco
+Take Screenshot	Capturar Tela
+Toggle Island	Alternar Ilha
+Toggle Widget Wheel	Alternar Roda de Widgets
+No matching action	Nenhuma ação encontrada
+No saved shortcuts match your search.	Nenhum atalho salvo corresponde à busca.
+Search actions (e.g. pause, notes)…	Buscar ações (ex: pausar, notas)…
+{} paired	{} pareados
+More apps…	Mais aplicativos…
+Open with	Abrir com

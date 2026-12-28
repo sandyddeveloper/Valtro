@@ -70,7 +70,6 @@ Which tabs the open island has, and their keys	열린 아일랜드의 탭과 단
 While something plays	재생 중일 때
 Wi-Fi	Wi-Fi
 Wi-Fi is off	Wi-Fi가 꺼져 있음
-Widgets	위젯
 Windows	Windows
 Windows Security	Windows 보안
 Windows Update	Windows 업데이트

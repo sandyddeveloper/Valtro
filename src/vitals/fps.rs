@@ -98,8 +98,10 @@ impl FpsReader {
     pub fn sample(&mut self) -> FpsReading {
         let dt = self.last_tick.elapsed().as_secs_f32().max(0.05);
         self.last_tick = Instant::now();
-        let fg_pid = foreground_pid();
-        if let Some(etw) = &self.etw
+        let raw_fg = foreground_pid();
+        let fg_pid = if raw_fg == std::process::id() { 0 } else { raw_fg };
+        if fg_pid != 0
+            && let Some(etw) = &self.etw
             && let Some((pid, count, deltas)) = etw.take_active(fg_pid)
         {
             self.math.record_deltas(&deltas);
@@ -115,14 +117,14 @@ impl FpsReader {
     }
 
     fn sample_dwm(&mut self) -> f32 {
-        let Some(cur) = read_dwm_frames() else { return 0.0 };
+        let Some((cur, rate_hz)) = read_dwm_info() else { return 0.0 };
         let now = Instant::now();
         let fps = match self.prev_dwm {
             Some((prev, t0)) if now.duration_since(t0).as_millis() as u64 <= DWM_TIMEOUT_MS * 2 => {
                 let s = now.duration_since(t0).as_secs_f32();
-                if s > 0.05 && cur >= prev { ((cur - prev) as f32 / s).clamp(0.0, 999.0) } else { 0.0 }
+                if s > 0.05 && cur > prev { ((cur - prev) as f32 / s).clamp(0.0, 999.0) } else { rate_hz }
             }
-            _ => 0.0,
+            _ => rate_hz,
         };
         self.prev_dwm = Some((cur, now));
         fps
@@ -130,9 +132,18 @@ impl FpsReader {
 }
 
 fn read_dwm_frames() -> Option<u64> {
+    read_dwm_info().map(|(c, _)| c)
+}
+
+fn read_dwm_info() -> Option<(u64, f32)> {
     let mut ti = DWM_TIMING_INFO { cbSize: size_of::<DWM_TIMING_INFO>() as u32, ..Default::default() };
     unsafe { DwmGetCompositionTimingInfo(HWND::default(), &mut ti).ok()? };
-    Some(ti.cFramesDisplayed)
+    let hz = if ti.rateCompose.uiDenominator > 0 {
+        (ti.rateCompose.uiNumerator as f32 / ti.rateCompose.uiDenominator as f32).clamp(24.0, 360.0)
+    } else {
+        60.0
+    };
+    Some((ti.cFramesDisplayed, hz))
 }
 
 fn foreground_pid() -> u32 {

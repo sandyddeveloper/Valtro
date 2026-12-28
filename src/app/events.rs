@@ -46,6 +46,12 @@ impl App {
             }
             AppEvent::Run(cmd) => self.run_tray(cmd),
             AppEvent::OpenControls => self.open_controls(),
+            AppEvent::OpenTab(pid) => { self.show_tab(pid); }
+            AppEvent::ShowWhatsNew => {
+                crate::update::whats_new::open(None);
+                crate::update::fetch_notes_if_missing(env!("CARGO_PKG_VERSION"), &self.tx);
+            }
+            AppEvent::ReleaseNotes(entry) => crate::update::whats_new::on_remote_release(entry),
             AppEvent::CloseIsland => self.collapse(),
             AppEvent::Tool(n) => {
                 self.on_tool(&n);
@@ -107,7 +113,14 @@ impl App {
             AppEvent::Brightness(b) if self.cfg.current.popups.brightness => self.push_popup(PopupKind::Brightness(b)),
             AppEvent::BluetoothConnected { name, battery } if self.cfg.current.popups.bluetooth => self.push_popup(PopupKind::Bluetooth { name, battery }),
             AppEvent::BluetoothDisconnected { name } if self.cfg.current.popups.bluetooth_gone => self.push_popup(PopupKind::BluetoothGone { name }),
-            AppEvent::WifiChanged { name, connected } if self.cfg.current.popups.wifi => self.push_popup(PopupKind::Wifi { name, connected }),
+            AppEvent::WifiChanged { name, connected } => {
+                if connected && self.sources.daily_from.is_some() {
+                    self.tx.send(AppEvent::DailyWallpaper);
+                }
+                if self.cfg.current.popups.wifi {
+                    self.push_popup(PopupKind::Wifi { name, connected });
+                }
+            }
             AppEvent::Weather { ref answer, .. } => {
                 if let Ok(report) = answer {
                     WinterSnow::sync_weather(report.sky, report.is_day, report.now);
@@ -117,7 +130,7 @@ impl App {
                 self.route_to_panels(&e);
             }
             AppEvent::Wallpaper(ref n) => {
-                if matches!(n, crate::wallpaper::News::Changed(Ok(()))) {
+                if matches!(n, crate::wallpaper::News::Changed(Ok(())) | crate::wallpaper::News::Daily(Ok(()))) {
                     self.look_at_wallpaper(true);
                 }
                 self.route_to_panels(&e);
@@ -156,7 +169,7 @@ impl App {
                 self.route_to_panels(&e);
             }
             AppEvent::Volume { .. } | AppEvent::CapsLock(_) | AppEvent::Brightness(_)
-            | AppEvent::BluetoothConnected { .. } | AppEvent::BluetoothDisconnected { .. } | AppEvent::WifiChanged { .. } | AppEvent::TrayChanged
+            | AppEvent::BluetoothConnected { .. } | AppEvent::BluetoothDisconnected { .. } | AppEvent::TrayChanged
             | AppEvent::DownloadHud(_) | AppEvent::NetPing(_) | AppEvent::PublicIp(_) | AppEvent::NetNotice(_)
             | AppEvent::Markets(_) | AppEvent::BtGrid(_) | AppEvent::BtGridNotice(_) | AppEvent::DevPorts(_)
             | AppEvent::GitHubCi(_) | AppEvent::PickedColor(..) | AppEvent::EyeView(_) | AppEvent::EyeAction(_) | AppEvent::SidebarMerged => {}
@@ -216,6 +229,11 @@ impl App {
                     Some(Job::Screenshot) => self.take_shot(false),
                     Some(Job::ToggleIsland) if self.picker.is_none() => self.toggle_island(),
                     Some(Job::ToggleSidebar) if self.picker.is_none() => crate::sidebar::toggle(),
+                    None if self.picker.is_none() => {
+                        if let Some(action) = self.sources.custom_hotkeys.action_for(wparam.0) {
+                            self.execute_shortcut(action);
+                        }
+                    }
                     _ => {}
                 }
                 Some(LRESULT(0))
@@ -229,6 +247,8 @@ impl App {
             WM_POWERBROADCAST => {
                 if wparam.0 == 10 {
                     self.check_charge_alert();
+                } else if matches!(wparam.0, 7 | 18) && self.sources.daily_from.is_some() {
+                    self.tx.send(AppEvent::DailyWallpaper);
                 } else if let Some(b) = sources::brightness_from_broadcast(wparam, lparam) {
                     if self.sources.brightness_primed {
                         self.on_event(AppEvent::Brightness(b));

@@ -1,0 +1,71 @@
+Apply & Start	Uygula ve Başlat
+Checking workflows…	İş akışları kontrol ediliyor…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	Sade saat, hava durumu, takvim, görevler, notlar, göz koruması ve pil uyarıları
+Closed widget panel	Araç paneli kapatıldı
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Sabitlenmiş Dev Hub, 24 saat biçimi, pano geçmişi ve sistem değerleri
+Developer	Geliştirici
+Everyday	Günlük
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	Hap üzerinde FPS ve sıcaklık HUD, tam ekranda gizleme, odak ışığı ve sessiz açılır pencereler
+Gamer	Oyuncu
+Loading…	Yükleniyor…
+No matching settings found	Eşleşen ayar bulunamadı
+Offline	Çevrimdışı
+Open setup guide	Kurulum rehberini aç
+Pick a starting layout — you can change any setting later	Başlangıç düzeni seçin — istediğiniz ayarı sonra değiştirebilirsiniz
+Reveal fine-grained size, timing, and tuning controls	Ayrıntılı boyut, zamanlama ve ince ayar kontrollerini göster
+Scale text across the island, wheel, and panels	Ada, çark ve panellerde metin boyutunu ölçeklendir
+Scanning Bluetooth devices…	Bluetooth cihazları taranıyor…
+Scanning ports…	Portlar taranıyor…
+Search results	Arama sonuçları
+Search settings…	Ayarlarda ara…
+Setup guide	Kurulum rehberi
+Show advanced settings	Gelişmiş ayarları göster
+Skip	Atla
+Switch between Everyday, Developer, or Gamer layouts	Günlük, Geliştirici veya Oyuncu düzenleri arasında geçiş yap
+Welcome to Valtro	Valtro'ya hoş geldiniz
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Valtro'ya hoş geldiniz. Günlük, Geliştirici veya Oyuncu seçin.
+{} matching setting(s)	{} eşleşen ayar
+Island tabs ({} selected)	Ada sekmeleri ({} seçili)
+Preset	Önayar
+Select All	Tümünü seç
+Tab	Sekme
+Requires “{}” to be enabled	“{}” ayarının etkin olması gerekir
+Show or hide widgets on the wheel and reorder slots	Çarktaki araçları gösterin veya gizleyin ve sıralayın
+Wheel widgets	Çark araçları
+Ambient effects	Ortam efektleri
+Animated particles and surface effects on the dock	Çubukta hareketli parçacıklar ve yüzey efektleri
+Animated particles and surface effects on the island	Adada hareketli parçacıklar ve yüzey efektleri
+0 paired	0 eşleşti
+{} devices	{} cihaz
+Dev	Geliş.
+Network	Ağ
+Vitals	Sistem
++ Add Shortcut	+ Kısayol ekle
+Click to bind	Atamak için tıkla
+Create your own global hotkeys for music, notes, focus, mic, and more	Müzik, notlar, odak, mikrofon ve daha fazlası için kendi genel kısayollarınızı oluşturun
+Custom shortcuts	Özel kısayollar
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Bir tuşla birlikte Ctrl, Alt veya Win kullanın (örn. Ctrl+Alt+N).
+Music: Next track	Müzik: Sonraki parça
+Music: Play / Pause	Müzik: Oynat / Duraklat
+Music: Previous track	Müzik: Önceki parça
+Music: Stop	Müzik: Durdur
+Mute / Unmute mic	Mikrofonu kapat / aç
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	Henüz özel kısayol yok. Yukarıdan bir eylem seçin ve + Kısayol ekle'ye tıklayın.
+Open Calendar	Takvimi Aç
+Open Clipboard	Panoyu Aç
+Open Controls	Denetimleri Aç
+Open Notes	Notları Aç
+Open Search	Aramayı Aç
+Open System Vitals	Sistem Değerlerini Aç
+Open Todo	Yapılacakları Aç
+Press keys…	Tuşlara basın…
+Start / Pause Focus	Odağı Başlat / Duraklat
+Take Screenshot	Ekran Görüntüsü Al
+Toggle Island	Adayı Aç / Kapat
+Toggle Widget Wheel	Widget Çarkını Aç / Kapat
+No matching action	Eşleşen eylem yok
+No saved shortcuts match your search.	Aramanızla eşleşen kayıtlı kısayol yok.
+Search actions (e.g. pause, notes)…	Eylem ara (örn. duraklat, notlar)…
+{} paired	{} eşleşti
+More apps…	Diğer uygulamalar…
+Open with	Birlikte aç

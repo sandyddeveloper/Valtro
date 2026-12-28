@@ -126,9 +126,13 @@ impl Host {
         }
     }
 
-    /// Arms or disarms the 30fps taskbar snowfall repaint timer based on `cfg.snow`.
+    pub(super) fn any_bar_shown(&self) -> bool {
+        !super::paused() && self.bars.iter().any(|b| b.hiding.place() == Place::Out)
+    }
+
+    /// Arms or disarms the 30fps taskbar snowfall repaint timer based on `cfg.snow` and dock visibility.
     pub(super) fn sync_snow_timer(&mut self) {
-        let want = self.cfg.snow && !self.bars.is_empty();
+        let want = self.cfg.snow && self.any_bar_shown();
         if want == self.snow_timer_on {
             return;
         }

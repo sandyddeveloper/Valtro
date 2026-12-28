@@ -24,6 +24,12 @@ pub enum Control {
     DockStyles,
     /// Quick Bluetooth audio, received folder, and pairing bridge buttons.
     PhoneBridge,
+    /// Reorder and pin the six radial widget wheel slots.
+    WheelOrder,
+    /// Dynamic user-created global keyboard shortcuts.
+    CustomShortcuts,
+    /// Launch the Everyday / Developer / Gamer first-run setup guide.
+    SetupGuide,
     /// Theme cards with colour swatches (top-level `theme`).
     Themes,
     /// Apps whose copies the clipboard skips, as chips; × keeps them again.
@@ -48,18 +54,43 @@ pub enum Control {
     Language,
 }
 
+#[derive(Clone, Copy)]
+pub struct Dep {
+    pub parent: &'static str,
+    pub check: fn(&Config) -> bool,
+}
+
 pub struct Row {
     pub label: &'static str,
     pub desc: &'static str,
     pub control: Control,
     /// Starts a new card, apart from the rows above.
     pub apart: bool,
+    /// Hidden by default unless `general.show_advanced` is on (or matched by Search).
+    pub advanced: bool,
+    /// Optional parent setting requirement; when false, the row is visible but locked.
+    pub requires: Option<Dep>,
 }
 
 impl Row {
     /// The same row, at the top of a card of its own.
     pub(super) fn apart(self) -> Row {
         Row { apart: true, ..self }
+    }
+
+    /// Marks this row as an advanced setting hidden by default.
+    pub(super) fn adv(self) -> Row {
+        Row { advanced: true, ..self }
+    }
+
+    /// Marks this row as dependent on `parent`; locked when `check(cfg)` is false.
+    pub(super) fn dep(self, parent: &'static str, check: fn(&Config) -> bool) -> Row {
+        Row { requires: Some(Dep { parent, check }), ..self }
+    }
+
+    /// Returns the required parent setting label when this row is currently locked.
+    pub fn disabled_by(&self, cfg: &Config) -> Option<&'static str> {
+        self.requires.filter(|d| !(d.check)(cfg)).map(|d| d.parent)
     }
 }
 
@@ -75,6 +106,9 @@ impl Control {
             self,
             Control::DockStyles
                 | Control::PhoneBridge
+                | Control::WheelOrder
+                | Control::CustomShortcuts
+                | Control::SetupGuide
                 | Control::Themes
                 | Control::Muted
                 | Control::Skipped
@@ -101,7 +135,37 @@ pub struct Page {
 }
 
 pub(super) fn row(label: &'static str, desc: &'static str, control: Control) -> Row {
-    Row { label, desc, control, apart: false }
+    Row { label, desc, control, apart: false, advanced: false, requires: None }
+}
+
+/// Returns `(page_idx, row_idx)` for rows visible on `page` (or matching `query` across all pages).
+pub fn visible_rows<'a>(pages: &'a [Page], page_idx: usize, query: &str, show_advanced: bool) -> Vec<(usize, usize, &'a Row)> {
+    let q = query.trim().to_ascii_lowercase();
+    if !q.is_empty() {
+        let mut out = Vec::new();
+        for (pi, page) in pages.iter().enumerate() {
+            let page_match = crate::i18n::tr(page.title).to_ascii_lowercase().contains(&q);
+            for (ri, r) in page.rows.iter().enumerate() {
+                let lbl = crate::i18n::tr(r.label).to_ascii_lowercase();
+                let desc = crate::i18n::tr(r.desc).to_ascii_lowercase();
+                if page_match || lbl.contains(&q) || desc.contains(&q) {
+                    out.push((pi, ri, r));
+                }
+            }
+        }
+        return out;
+    }
+    pages
+        .get(page_idx)
+        .map(|p| {
+            p.rows
+                .iter()
+                .enumerate()
+                .filter(|(_, r)| show_advanced || !r.advanced)
+                .map(|(ri, r)| (page_idx, ri, r))
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 pub(super) fn toggle(table: &'static str, key: &'static str, get: fn(&Config) -> bool) -> Control {
@@ -123,7 +187,7 @@ pub(super) fn ambient_rows(
     get_dens: fn(&Config) -> f32,
 ) -> [Row; 4] {
     [
-        row(k!("Snowfall"), desc, toggle(table, "snow", get_snow)),
+        row(k!("Ambient effects"), desc, toggle(table, "snow", get_snow)),
         row(
             k!("Weather effect"),
             k!("Snow, blizzard, rain, frost, embers, blossoms, or live weather sync"),
@@ -141,9 +205,9 @@ pub(super) fn ambient_rows(
                 ],
                 get: get_eff,
             },
-        ),
-        row(k!("Effect wind"), k!("Horizontal drift velocity for falling particles"), slider(table, "snow_wind", -1.0, 1.0, 0.2, "", get_wind)),
-        row(k!("Effect density"), k!("Particle amount and outer snow ridge thickness"), slider(table, "snow_density", 0.4, 2.0, 0.2, "×", get_dens)),
+        ).dep(k!("Ambient effects"), get_snow),
+        row(k!("Effect wind"), k!("Horizontal drift velocity for falling particles"), slider(table, "snow_wind", -1.0, 1.0, 0.2, "", get_wind)).dep(k!("Ambient effects"), get_snow),
+        row(k!("Effect density"), k!("Particle amount and outer snow ridge thickness"), slider(table, "snow_density", 0.4, 2.0, 0.2, "×", get_dens)).dep(k!("Ambient effects"), get_snow),
     ]
 }
 

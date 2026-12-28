@@ -13,8 +13,8 @@ use super::{SETUP, Status, check_now, fetched, folder, status};
 /// Outcome read at startup after a self-update attempt.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Finished {
-    /// This is the new version.
-    New,
+    /// This is the new version (carrying the version updated from).
+    New { from: String },
     /// The old one had to be started again, with an explanation when known.
     Not(Option<String>),
 }
@@ -60,7 +60,7 @@ pub fn install() -> Result<(), String> {
 fn how_it_went(attempt: &Attempt, setup_error: Option<String>) -> Finished {
     let current = env!("CARGO_PKG_VERSION");
     if attempt.from_version.trim() != current {
-        return Finished::New;
+        return Finished::New { from: attempt.from_version.trim().to_string() };
     }
     if let Some(err) = setup_error {
         return Finished::Not(Some(err));
@@ -87,9 +87,9 @@ pub fn finish() -> Option<Finished> {
     let dir = folder();
     let (attempt, setup_error) = state::consume_attempt(&dir)?;
     let out = how_it_went(&attempt, setup_error);
-    let upgraded = matches!(out, Finished::New);
+    let upgraded = matches!(out, Finished::New { .. });
     match &out {
-        Finished::New => state::clear_blocked(&dir),
+        Finished::New { .. } => state::clear_blocked(&dir),
         Finished::Not(reason) if !attempt.target_version.is_empty() => state::save_blocked(
             &dir,
             &Blocked {
@@ -117,6 +117,6 @@ mod tests {
         assert_eq!(how_it_went(&with_err, Some("locked".into())), Finished::Not(Some("locked".into())));
         let bad = Attempt { from_version: env!("CARGO_PKG_VERSION").into(), target_version: "9.9.9".into(), ..Attempt::default() };
         assert!(matches!(how_it_went(&bad, None), Finished::Not(Some(_))));
-        assert_eq!(how_it_went(&Attempt { from_version: "0.0.1".into(), ..Attempt::default() }, None), Finished::New);
+        assert_eq!(how_it_went(&Attempt { from_version: "0.0.1".into(), ..Attempt::default() }, None), Finished::New { from: "0.0.1".into() });
     }
 }

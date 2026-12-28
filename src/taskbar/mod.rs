@@ -186,6 +186,8 @@ pub(super) enum Deferred {
     Notifications(Vec<NotifItem>),
     /// Win and a digit (the app, and whether for a new window).
     Number(usize, bool),
+    /// Re-evaluates dock timers when pause state changes.
+    RefreshTimers,
 }
 
 /// Client point from a mouse message's lParam (signed 16-bit halves).

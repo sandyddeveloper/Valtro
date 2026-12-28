@@ -98,6 +98,17 @@ pub(super) fn check_github_offer(net: &Net, now: Version) -> Result<Found, Strin
     Ok(parse_release(&json, now))
 }
 
+/// Fetches and parses a specific tag's GitHub Release Markdown body as a What's New fallback.
+pub(super) fn fetch_release_notes(net: &Net, version: &str) -> Option<super::changelog::ReleaseEntry> {
+    let clean = version.trim_start_matches(['v', 'V']);
+    let url = format!("https://api.github.com/repos/sandyddeveloper/Valtro/releases/tags/v{clean}");
+    let json = net.json_with_accept(&url, Some(GITHUB_ACCEPT)).ok()??;
+    let body = json.get("body").and_then(|v| v.as_str()).unwrap_or_default();
+    let date = json.get("published_at").and_then(|v| v.as_str()).unwrap_or_default();
+    let entry = super::changelog::parse_markdown_release(clean, date, body);
+    (!entry.items.is_empty()).then_some(entry)
+}
+
 /// Streams the setup binary from `url` with throttled `Downloading` progress events and validates its digest.
 pub(super) fn download_setup(net: &Net, offer: &Offer, url: &str, tx: &crate::events::EventSender) -> Result<Vec<u8>, String> {
     use std::time::{Duration, Instant};

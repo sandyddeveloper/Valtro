@@ -1,0 +1,71 @@
+Apply & Start	Áp dụng & bắt đầu
+Checking workflows…	Đang kiểm tra quy trình…
+Clean clock, weather, calendar, todo, notes, eye care and battery alerts	Đồng hồ gọn gàng, thời tiết, lịch, việc cần làm, ghi chú, bảo vệ mắt và cảnh báo pin
+Closed widget panel	Đã đóng bảng tiện ích
+Dev Hub pinned, 24-hour clock, clipboard history and system vitals	Ghim Dev Hub, đồng hồ 24 giờ, lịch sử bộ nhớ tạm và thông số hệ thống
+Developer	Lập trình viên
+Everyday	Hằng ngày
+FPS & heat HUD on pill, hide in fullscreen, focus glow and quiet popups	HUD FPS & nhiệt độ trên viên thuốc, ẩn toàn màn hình, ánh sáng tập trung và thông báo êm dịu
+Gamer	Game thủ
+Loading…	Đang tải…
+No matching settings found	Không tìm thấy cài đặt phù hợp
+Offline	Ngoại tuyến
+Open setup guide	Mở hướng dẫn thiết lập
+Pick a starting layout — you can change any setting later	Chọn bố cục ban đầu — bạn có thể thay đổi bất cứ lúc nào
+Reveal fine-grained size, timing, and tuning controls	Hiện các tùy chọn chi tiết về kích thước, thời gian và tinh chỉnh
+Scale text across the island, wheel, and panels	Chỉnh cỡ chữ trên đảo, vòng quay và các bảng
+Scanning Bluetooth devices…	Đang quét thiết bị Bluetooth…
+Scanning ports…	Đang quét cổng…
+Search results	Kết quả tìm kiếm
+Search settings…	Tìm cài đặt…
+Setup guide	Hướng dẫn thiết lập
+Show advanced settings	Hiện cài đặt nâng cao
+Skip	Bỏ qua
+Switch between Everyday, Developer, or Gamer layouts	Chuyển giữa bố cục Hằng ngày, Lập trình viên hoặc Game thủ
+Welcome to Valtro	Chào mừng đến với Valtro
+Welcome to Valtro. Choose Everyday, Developer, or Gamer.	Chào mừng đến với Valtro. Chọn Hằng ngày, Lập trình viên hoặc Game thủ.
+{} matching setting(s)	{} cài đặt phù hợp
+Island tabs ({} selected)	Thẻ đảo (đã chọn {})
+Preset	Mặc định
+Select All	Chọn tất cả
+Tab	Thẻ
+Requires “{}” to be enabled	Cần bật “{}” trước
+Show or hide widgets on the wheel and reorder slots	Hiện hoặc ẩn tiện ích trên vòng quay và đổi thứ tự
+Wheel widgets	Tiện ích vòng quay
+Ambient effects	Hiệu ứng môi trường
+Animated particles and surface effects on the dock	Hạt chuyển động và hiệu ứng bề mặt trên thanh
+Animated particles and surface effects on the island	Hạt chuyển động và hiệu ứng bề mặt trên đảo
+0 paired	0 đã ghép đôi
+{} devices	{} thiết bị
+Dev	Dev
+Network	Mạng
+Vitals	Hệ thống
++ Add Shortcut	+ Thêm phím tắt
+Click to bind	Nhấn để gán
+Create your own global hotkeys for music, notes, focus, mic, and more	Tạo phím tắt toàn cục cho nhạc, ghi chú, tập trung, mic và nhiều hơn nữa
+Custom shortcuts	Phím tắt tùy chỉnh
+Include Ctrl, Alt, or Win with a key (e.g. Ctrl+Alt+N).	Kết hợp Ctrl, Alt hoặc Win với một phím (vd: Ctrl+Alt+N).
+Music: Next track	Nhạc: Bài tiếp theo
+Music: Play / Pause	Nhạc: Phát / Tạm dừng
+Music: Previous track	Nhạc: Bài trước
+Music: Stop	Nhạc: Dừng
+Mute / Unmute mic	Bật / Tắt mic
+No custom shortcuts yet. Pick an action above and click + Add Shortcut.	Chưa có phím tắt nào. Chọn hành động ở trên và nhấn + Thêm phím tắt.
+Open Calendar	Mở Lịch
+Open Clipboard	Mở Bảng tạm
+Open Controls	Mở Điều khiển
+Open Notes	Mở Ghi chú
+Open Search	Mở Tìm kiếm
+Open System Vitals	Mở Trạng thái hệ thống
+Open Todo	Mở Việc cần làm
+Press keys…	Nhấn phím…
+Start / Pause Focus	Bắt đầu / Tạm dừng Tập trung
+Take Screenshot	Chụp màn hình
+Toggle Island	Bật / Tắt Đảo
+Toggle Widget Wheel	Bật / Tắt Vòng Tiện ích
+No matching action	Không có hành động phù hợp
+No saved shortcuts match your search.	Không có phím tắt đã lưu nào khớp.
+Search actions (e.g. pause, notes)…	Tìm hành động (vd: tạm dừng, ghi chú)…
+{} paired	{} đã ghép nối
+More apps…	Ứng dụng khác…
+Open with	Mở bằng

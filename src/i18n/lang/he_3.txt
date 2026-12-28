@@ -149,7 +149,6 @@ Wi-Fi	Wi-Fi
 Wi-Fi is off	Wi-Fi כבוי
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi או כבל; לחיצה מציגה את המהירות
 Wider while music plays, with the title and artist beside the cover	רחב יותר בזמן נגינת מוזיקה, עם שם השיר והאמן ליד העטיפה
-Widgets	ווידג'טים
 Windows	Windows
 Windows Security	אבטחת Windows
 Windows Update	Windows Update

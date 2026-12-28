@@ -17,6 +17,7 @@ use crate::ui::hover::Hover;
 use crate::ui::scroll::ScrollInfo;
 use crate::ui::tabs::{TabSlide, TabWheel};
 use crate::ui::touch::TouchDrag;
+use crate::window::custom_hotkeys::CustomHotkeys;
 use crate::window::hotkeys::{Hotkeys, Refused};
 
 /// Owns smooth-scroll physics and scrollbar chrome state for the open tab.
@@ -96,6 +97,7 @@ pub(super) struct SourceWatchers {
     pub brightness_primed: bool,
     pub caps_registered: bool,
     pub hotkeys: Hotkeys,
+    pub custom_hotkeys: CustomHotkeys,
     pub refused: Refused,
     /// Active `(section, cleaned keyword, quality)` daily wallpaper watcher key.
     pub daily_from: Option<(crate::wallpaper::sources::Section, String, crate::config::WallpaperQuality)>,

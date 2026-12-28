@@ -68,8 +68,6 @@ Turn on Phone Companion in Settings first	पहले सेटिंग्स 
 App QR	ऐप QR
 Browser QR	ब्राउज़र QR
 Snowfall	बर्फ़बारी
-Animated falling snow and frosted ice cap on the island	आइलैंड पर एनिमेटेड बर्फ़बारी और बर्फ़ की परत
-Animated falling snow and frosted ice cap on the dock	डॉक पर एनिमेटेड बर्फ़बारी और बर्फ़ की परत
 Blizzard	बर्फीला तूफ़ान
 Copy link	लिंक कॉपी करें
 Downloading {} file(s)…	{} फ़ाइल(ें) डाउनलोड हो रही हैं…

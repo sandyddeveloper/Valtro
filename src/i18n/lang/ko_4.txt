@@ -68,8 +68,6 @@ Turn on Phone Companion in Settings first	먼저 설정에서 휴대폰 연동�
 App QR	앱 QR
 Browser QR	브라우저 QR
 Snowfall	눈 내림
-Animated falling snow and frosted ice cap on the island	아일랜드에 내리는 눈과 서리 캡 애니메이션
-Animated falling snow and frosted ice cap on the dock	독에 내리는 눈과 서리 캡 애니메이션
 Blizzard	눈보라
 Copy link	링크 복사
 Downloading {} file(s)…	{}개 파일 다운로드 중…

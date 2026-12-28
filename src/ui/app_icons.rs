@@ -15,10 +15,26 @@ use crate::taskbar::icons::icon_pixels;
 use crate::taskbar::pins::valid_app_id;
 
 const PX: i32 = 64;
+const MAX_ICONS: usize = 64;
 
 thread_local! {
     static ICONS: RefCell<HashMap<String, Option<ID2D1Bitmap1>>> = RefCell::new(HashMap::new());
+    static ORDER: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static ASK: RefCell<Option<Sender<String>>> = const { RefCell::new(None) };
+}
+
+fn touch_icon(aumid: &str) {
+    ORDER.with_borrow_mut(|ord| {
+        ord.retain(|k| k != aumid);
+        ord.push(aumid.to_string());
+        if ord.len() > MAX_ICONS {
+            let drop_n = ord.len() - MAX_ICONS;
+            let victims: Vec<String> = ord.drain(..drop_n).collect();
+            ICONS.with_borrow_mut(|icons| {
+                for v in victims { icons.remove(&v); }
+            });
+        }
+    });
 }
 
 /// Encapsulates background app-icon loading and UI-thread D2D caching.
@@ -67,12 +83,12 @@ impl AppIconStore {
 
     pub fn add(dev: &RenderDevice, aumid: String, size: (u32, u32), pixels: &[u8]) {
         match upload_pbgra(dev, size.0, size.1, pixels) {
-            Ok(bmp) => ICONS.with_borrow_mut(|icons| icons.insert(aumid, Some(bmp))),
-            Err(e) => {
-                log::debug(&format!("app icon failed: {e}"));
-                None
+            Ok(bmp) => {
+                ICONS.with_borrow_mut(|icons| icons.insert(aumid.clone(), Some(bmp)));
+                touch_icon(&aumid);
             }
-        };
+            Err(e) => log::debug(&format!("app icon failed: {e}")),
+        }
     }
 }
 

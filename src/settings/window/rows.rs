@@ -5,10 +5,10 @@ use super::super::calendars;
 use super::super::model::{Control, Row, chosen_language, languages, slider_toml};
 use super::super::sounds;
 use super::super::widgets::{self, INSET, Look, R_CARD, R_CONTROL, WHITE, faint, lit};
-use super::cards::{draw_data, draw_phone_bridge, draw_updates, labels, theme_name};
+use super::cards::{draw_data, draw_phone_bridge, draw_setup_guide, draw_updates, labels, theme_name};
 use super::{Hit, View};
 use crate::config::Rgba;
-use crate::i18n::tr;
+use crate::i18n::{tr, trf};
 use crate::layout::RectF;
 use crate::ui::painter::{Align, Painter, TextStyle};
 
@@ -53,8 +53,11 @@ impl View {
     }
 
     pub(super) fn draw_row(&self, p: &mut Painter, r: RectF, i: usize, row: &Row, hits: &mut Vec<(RectF, Hit)>) {
-        let look = if row.control.flips() { self.ptr.look(r) } else { Look::Idle };
-        self.draw_label(p, r, row);
+        let locked = row.disabled_by(&self.cfg);
+        let look = if row.control.flips() && locked.is_none() { self.ptr.look(r) } else { Look::Idle };
+        self.draw_label(p, r, row, locked);
+        let mut ignored = Vec::new();
+        let dst = if locked.is_some() { &mut ignored } else { hits };
         let cy = r.y + r.h / 2.0;
         let right = r.x + r.w - INSET;
         match &row.control {
@@ -62,13 +65,13 @@ impl View {
                 let on = get(&self.cfg);
                 widgets::switch_at(p, right, cy, self.slid(table, key, on), look);
                 widgets::switch_words(p, right, cy, tr(if on { "On" } else { "Off" }));
-                hits.push((r, Hit::Toggle(table, key, !on)));
+                dst.push((r, Hit::Toggle(table, key, !on)));
             }
             Control::Panel(name) => {
                 let on = self.cfg.panels.iter().any(|p| p == name);
                 widgets::switch_at(p, right, cy, self.slid("panels", name, on), look);
                 widgets::switch_words(p, right, cy, tr(if on { "On" } else { "Off" }));
-                hits.push((r, Hit::Panel(name, !on)));
+                dst.push((r, Hit::Panel(name, !on)));
             }
             Control::Choice { table, key, options, get } => {
                 let cur = get(&self.cfg);
@@ -79,7 +82,7 @@ impl View {
                         let names = labels(&sub);
                         let chosen = sub.iter().position(|(v, _)| *v == cur);
                         let segs = widgets::segments(p, &self.ptr, r.x + INSET, r.y + 68.0 + ri as f32 * 38.0, &names, chosen);
-                        hits.extend(segs.into_iter().zip(sub).map(|(s, (v, _))| (s, Hit::Choice(table, key, v))));
+                        dst.extend(segs.into_iter().zip(sub).map(|(s, (v, _))| (s, Hit::Choice(table, key, v))));
                     }
                 } else {
                     let names = labels(options);
@@ -88,28 +91,41 @@ impl View {
                     let w = widgets::segments_width(p, &names);
                     let x = if options.len() > 4 { (right - w).max(r.x + INSET) } else { right - w };
                     let segs = widgets::segments(p, &self.ptr, x, y, &names, chosen);
-                    hits.extend(segs.into_iter().zip(options.iter()).map(|(s, (v, _))| (s, Hit::Choice(table, key, v))));
+                    dst.extend(segs.into_iter().zip(options.iter()).map(|(s, (v, _))| (s, Hit::Choice(table, key, v))));
                 }
             }
-            Control::Slider { .. } => self.draw_slider(p, right, cy, i, row, hits),
-            Control::DockStyles => super::dock_styles::draw_dock_styles(p, &self.ptr, r, &self.cfg, hits),
-            Control::PhoneBridge => draw_phone_bridge(p, &self.ptr, r, &self.cfg, hits),
-            Control::Themes => self.draw_themes(p, r, hits),
+            Control::Slider { .. } => self.draw_slider(p, right, cy, i, row, dst),
+            Control::DockStyles => super::dock_styles::draw_dock_styles(p, &self.ptr, r, &self.cfg, dst),
+            Control::PhoneBridge => draw_phone_bridge(p, &self.ptr, r, &self.cfg, dst),
+            Control::WheelOrder => super::wheel_order::draw_wheel_order(p, &self.ptr, r, &self.cfg, dst),
+            Control::CustomShortcuts => super::shortcuts::draw_shortcuts(
+                p,
+                &self.ptr,
+                r,
+                self.recording_shortcut,
+                self.draft_action,
+                self.shortcut_err.as_deref(),
+                &self.shortcut_query,
+                self.shortcut_search_focused,
+                dst,
+            ),
+            Control::SetupGuide => draw_setup_guide(p, &self.ptr, r, dst),
+            Control::Themes => self.draw_themes(p, r, dst),
             Control::Muted => {
                 let hint = tr("None. Use the bell-off button on a notification to mute its app.");
-                self.draw_chips(p, r, &self.cfg.notifications.muted_apps, hint, Hit::Unmute, hits);
+                self.draw_chips(p, r, &self.cfg.notifications.muted_apps, hint, Hit::Unmute, dst);
             }
             Control::Skipped => {
                 let hint = tr("None. Use the button on a clipboard item to skip its app.");
-                self.draw_chips(p, r, &self.cfg.clipboard.skip_apps, hint, Hit::Unskip, hits);
+                self.draw_chips(p, r, &self.cfg.clipboard.skip_apps, hint, Hit::Unskip, dst);
             }
-            Control::DataFolder => draw_data(p, &self.ptr, r, hits),
-            Control::Updates => draw_updates(p, &self.ptr, r, &crate::update::status(), hits),
-            Control::Language => self.draw_languages(p, r, hits),
+            Control::DataFolder => draw_data(p, &self.ptr, r, dst),
+            Control::Updates => draw_updates(p, &self.ptr, r, &crate::update::status(), dst),
+            Control::Language => self.draw_languages(p, r, dst),
             Control::Calendars => {
                 let mut cal = Vec::new();
                 calendars::draw(p, &self.ptr, r, self.provider, &mut cal);
-                hits.extend(cal.into_iter().map(|(r, h)| (r, Hit::Cal(h))));
+                dst.extend(cal.into_iter().map(|(r, h)| (r, Hit::Cal(h))));
             }
             Control::AiAssistants | Control::AiAdd | Control::Player => {
                 let mut got = Vec::new();
@@ -118,26 +134,31 @@ impl View {
                     Control::AiAdd => apps::draw_add(p, &self.ptr, r, &self.cfg, self.apps_said.map(tr), &mut got),
                     _ => apps::draw_player(p, &self.ptr, r, &self.cfg, &mut got),
                 }
-                hits.extend(got.into_iter().map(|(r, h)| (r, Hit::Apps(h))));
+                dst.extend(got.into_iter().map(|(r, h)| (r, Hit::Apps(h))));
             }
             Control::Sound(target) => {
                 let mut got = Vec::new();
                 sounds::draw(p, &self.ptr, r, *target, &self.cfg, &mut got);
-                hits.extend(got.into_iter().map(|(r, h)| (r, Hit::Sound(h))));
+                dst.extend(got.into_iter().map(|(r, h)| (r, Hit::Sound(h))));
             }
         }
     }
 
-    fn draw_label(&self, p: &mut Painter, r: RectF, row: &Row) {
+    fn draw_label(&self, p: &mut Painter, r: RectF, row: &Row, locked: Option<&'static str>) {
         let room = self.control_w(p, row);
         let w = r.w - 2.0 * INSET - if room > 0.0 { room + 16.0 } else { 0.0 };
         let has_desc = !row.desc.is_empty();
-        let top = if row.control.is_block() || has_desc { r.y + 12.0 } else { r.y + (r.h - 20.0) / 2.0 };
-        let label = TextStyle { size: 14.0, color: WHITE, ..TextStyle::default() };
+        let top = if row.control.is_block() || has_desc || locked.is_some() { r.y + 12.0 } else { r.y + (r.h - 20.0) / 2.0 };
+        let label = TextStyle { size: 14.0, color: if locked.is_some() { faint(0x64) } else { WHITE }, ..TextStyle::default() };
         p.text(tr(row.label), RectF { x: r.x + INSET, y: top, w, h: 20.0 }, &label);
         if has_desc {
-            let d = TextStyle { size: 12.0, color: faint(0xA8), ..TextStyle::default() };
+            let d = TextStyle { size: 12.0, color: faint(if locked.is_some() { 0x58 } else { 0xA8 }), ..TextStyle::default() };
             p.text(tr(row.desc), RectF { x: r.x + INSET, y: top + 21.0, w, h: 18.0 }, &d);
+        }
+        if let Some(parent) = locked {
+            let note = trf("Requires “{}” to be enabled", &[&tr(parent)]);
+            let ny = if has_desc { top + 40.0 } else { top + 21.0 };
+            p.text(&note, RectF { x: r.x + INSET, y: ny, w, h: 16.0 }, &TextStyle { size: 11.5, color: Rgba(0xFF, 0xB8, 0x4D, 0xD0), ..TextStyle::default() });
         }
     }
 

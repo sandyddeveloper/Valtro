@@ -197,23 +197,14 @@ impl App {
 
     pub(super) fn drag_tab(&mut self, x: f32) {
         let Some((id, start, moved)) = self.ptr.tab_drag else { return };
-        if !moved && (x - start).abs() < 6.0 {
-            return;
-        }
+        if !moved && (x - start).abs() < 6.0 { return; }
         self.ptr.tab_drag = Some((id, start, true));
         self.ptr.tab_slide = TabSlide::default();
-        if !moved && id != PanelId::Notes {
-            self.select_tab(id);
-        }
-        let under = self.hits.iter().find_map(|h| match h.action {
-            Action::SelectTab(t) if x >= h.rect.x && x < h.rect.x + h.rect.w => Some(t),
-            _ => None,
-        });
+        if !moved && id != PanelId::Notes { self.select_tab(id); }
+        let under = self.hits.iter().find_map(|h| match h.action { Action::SelectTab(t) if x >= h.rect.x && x < h.rect.x + h.rect.w => Some(t), _ => None });
         let at = |t| self.panels.iter().position(|p| p.id() == t);
         let (Some(from), Some(to)) = (at(id), under.and_then(at)) else { return };
-        if from == to {
-            return;
-        }
+        if from == to { return; }
         let active = self.panels[self.active].id();
         let panel = self.panels.remove(from);
         self.panels.insert(to, panel);
@@ -241,14 +232,22 @@ impl App {
 
     pub(super) fn show_tab(&mut self, id: PanelId) -> bool {
         if id == PanelId::Notes { self.open_notes_modal(); return true; }
-        if self.size == SizeClass::Expanded {
-            self.select_tab(id);
-        } else if let Some(idx) = self.panels.iter().position(|p| p.id() == id) {
-            self.active = idx;
-            self.stood_in = false;
-            self.expand();
+        if self.panels.iter().any(|p| p.id() == id) {
+            if self.size == SizeClass::Expanded { self.select_tab(id); } else if let Some(idx) = self.panels.iter().position(|p| p.id() == id) {
+                (self.suite.more_open, self.active, self.stood_in) = (false, idx, false);
+                self.expand();
+            }
+            return self.size == SizeClass::Expanded && !self.showing_more_top() && self.panels[self.active].id() == id;
         }
-        self.size == SizeClass::Expanded && self.panels[self.active].id() == id
+        let idx = self.suite.more_panels.iter().position(|p| p.id() == id).unwrap_or_else(|| {
+            self.suite.more_panels.push(super::config_sync::make_panel(id, &self.tx));
+            self.suite.more_panels.len() - 1
+        });
+        self.with_active(|p, ctx| p.on_close(ctx));
+        self.scroll_ctl.reset_on_tab_change();
+        (self.suite.more_active, self.suite.more_open, self.stood_in) = (idx, true, false);
+        if self.size == SizeClass::Expanded { self.with_active(|p, ctx| p.on_open(ctx)); self.redraw(); } else { self.expand(); }
+        self.size == SizeClass::Expanded && self.showing_more_top()
     }
 }
 

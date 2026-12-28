@@ -229,6 +229,8 @@ impl Host {
         if was.place() == next.place() {
             return;
         }
+        self.sync_snow_timer();
+        self.arm_live_speed();
         let done = if next.place() == Place::Out {
             // Drawn before it slides in: it may be out of date.
             let ready = self.bars[i].open_up();

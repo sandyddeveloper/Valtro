@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 use std::sync::Mutex;
 
-use super::theme::{ACCENT, WALLPAPER_THEME};
+use super::theme::{ACCENT, ACCENT_LIGHT, WALLPAPER_THEME};
 use super::{Config, Rgba};
 
 static WINDOWS: Mutex<Option<Rgba>> = Mutex::new(None);
@@ -72,7 +72,7 @@ impl AccentAdapter {
         for (name, theme) in cfg.themes.iter_mut() {
             let chooses = own_accent.contains(name)
                 || name == WALLPAPER_THEME
-                || (!own.contains(name) && theme.accent != ACCENT);
+                || (!own.contains(name) && theme.accent != ACCENT && theme.accent != ACCENT_LIGHT);
             if !chooses {
                 theme.accent = Self::readable_on(windows, theme.tint);
             }

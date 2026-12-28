@@ -7,10 +7,11 @@ use serde::Deserialize;
 use super::types::{Backdrop, Rgba};
 
 pub const ACCENT: Rgba = Rgba(0x2B, 0xE4, 0xEA, 0xFF);
+pub const ACCENT_LIGHT: Rgba = Rgba(0x00, 0x6F, 0x78, 0xFF);
 pub const WHITE: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
-pub const WHITE_DIM: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0x99);
+pub const WHITE_DIM: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xAA);
 pub const INK: Rgba = Rgba(0x1C, 0x1C, 0x1E, 0xFF);
-pub const INK_DIM: Rgba = Rgba(0x1C, 0x1C, 0x1E, 0x99);
+pub const INK_DIM: Rgba = Rgba(0x1C, 0x1C, 0x1E, 0xC4);
 pub const OPACITY_MIN: f32 = 20.0;
 pub const WALLPAPER_THEME: &str = "wallpaper";
 
@@ -96,10 +97,10 @@ impl ThemeRegistry {
                 "light",
                 Theme {
                     backdrop: Backdrop::Glass,
-                    tint: Rgba(0xF2, 0xF2, 0xF7, 0xB3),
+                    tint: Rgba(0xF2, 0xF2, 0xF7, 0xC8),
                     text: INK,
                     subtext: INK_DIM,
-                    accent: ACCENT,
+                    accent: ACCENT_LIGHT,
                     chosen: false,
                 },
             ),
@@ -114,4 +115,34 @@ impl ThemeRegistry {
 
 pub fn set_wallpaper_theme(t: Theme) -> bool {
     ThemeRegistry::set_wallpaper_theme(t)
+}
+
+/// WCAG 2.1 relative luminance (0.0 black .. 1.0 white) for an opaque sRGB color.
+pub fn relative_luminance(c: Rgba) -> f32 {
+    let ch = |v: u8| {
+        let s = v as f32 / 255.0;
+        if s <= 0.03928 { s / 12.92 } else { ((s + 0.055) / 1.055).powf(2.4) }
+    };
+    0.2126 * ch(c.0) + 0.7152 * ch(c.1) + 0.0722 * ch(c.2)
+}
+
+/// WCAG 2.1 contrast ratio (`1.0..=21.0`) between two opaque sRGB colors.
+pub fn contrast_ratio(a: Rgba, b: Rgba) -> f32 {
+    let (la, lb) = (relative_luminance(a), relative_luminance(b));
+    let (hi, lo) = if la >= lb { (la, lb) } else { (lb, la) };
+    (hi + 0.05) / (lo + 0.05)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn light_theme_accent_and_text_meet_wcag_aa_contrast() {
+        let light = ThemeRegistry::builtins().into_iter().find(|(n, _)| *n == "light").unwrap().1;
+        let accent_ratio = contrast_ratio(light.accent, light.tint);
+        let text_ratio = contrast_ratio(light.text, light.tint);
+        assert!(accent_ratio >= 4.5, "light accent contrast too low: {accent_ratio:.2}");
+        assert!(text_ratio >= 7.0, "light text contrast too low: {text_ratio:.2}");
+    }
 }
