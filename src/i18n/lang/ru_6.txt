@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	Поиск действий (напр. п�
 {} paired	{} сопряж.
 More apps…	Другие приложения…
 Open with	Открыть с помощью
+AI IDE	ИИ-IDE
+AI assistant	ИИ-помощник
+Choose another app…	Выбрать другое приложение…
+Code editor	Редактор кода
+Command shell	Командная оболочка
+Document	Документ
+File manager	Файловый менеджер
+Image editor	Редактор изображений
+Media player	Медиаплеер
+PDF reader	Просмотр PDF
+Presentation	Презентация
+Spreadsheet	Таблица
+System default	По умолчанию
+Text editor	Текстовый редактор
+Web browser	Веб-браузер
+Windows app picker	Выбор приложения Windows

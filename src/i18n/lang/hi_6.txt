@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	क्रियाएँ खोजें (
 {} paired	{} युग्मित
 More apps…	और ऐप्स…
 Open with	इसके साथ खोलें
+AI IDE	AI IDE
+AI assistant	AI सहायक
+Choose another app…	कोई अन्य ऐप चुनें…
+Code editor	कोड संपादक
+Command shell	कमांड शेल
+Document	दस्तावेज़
+File manager	फ़ाइल प्रबंधक
+Image editor	छवि संपादक
+Media player	मीडिया प्लेयर
+PDF reader	PDF रीडर
+Presentation	प्रस्तुति
+Spreadsheet	स्प्रेडशीट
+System default	सिस्टम डिफ़ॉल्ट
+Text editor	टेक्स्ट संपादक
+Web browser	वेब ब्राउज़र
+Windows app picker	Windows ऐप पिकर

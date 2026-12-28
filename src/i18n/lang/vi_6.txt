@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	Tìm hành động (vd: tạm dừng, ghi 
 {} paired	{} đã ghép nối
 More apps…	Ứng dụng khác…
 Open with	Mở bằng
+AI IDE	IDE AI
+AI assistant	Trợ lý AI
+Choose another app…	Chọn ứng dụng khác…
+Code editor	Trình chỉnh sửa mã
+Command shell	Dòng lệnh
+Document	Tài liệu
+File manager	Trình quản lý tệp
+Image editor	Trình chỉnh sửa ảnh
+Media player	Trình phát phương tiện
+PDF reader	Trình đọc PDF
+Presentation	Bản trình bày
+Spreadsheet	Bảng tính
+System default	Mặc định hệ thống
+Text editor	Trình soạn thảo văn bản
+Web browser	Trình duyệt web
+Windows app picker	Trình chọn ứng dụng Windows

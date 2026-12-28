@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…
 {} paired
 More apps…
 Open with
+AI IDE
+AI assistant
+Choose another app…
+Code editor
+Command shell
+Document
+File manager
+Image editor
+Media player
+PDF reader
+Presentation
+Spreadsheet
+System default
+Text editor
+Web browser
+Windows app picker

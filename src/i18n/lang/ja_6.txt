@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	操作を検索（例: 一時停止、メ�
 {} paired	{} 台ペア済み
 More apps…	その他のアプリ…
 Open with	プログラムから開く
+AI IDE	AI IDE
+AI assistant	AIアシスタント
+Choose another app…	別のアプリを選択…
+Code editor	コードエディター
+Command shell	コマンドシェル
+Document	ドキュメント
+File manager	ファイルマネージャー
+Image editor	画像エディター
+Media player	メディアプレーヤー
+PDF reader	PDFリーダー
+Presentation	プレゼンテーション
+Spreadsheet	スプレッドシート
+System default	システム既定
+Text editor	テキストエディター
+Web browser	Webブラウザー
+Windows app picker	Windowsアプリ選択

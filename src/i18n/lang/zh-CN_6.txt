@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	搜索操作（如 暂停、笔记）…
 {} paired	{} 个已配对
 More apps…	更多应用…
 Open with	打开方式
+AI IDE	AI IDE
+AI assistant	AI 助手
+Choose another app…	选择其他应用…
+Code editor	代码编辑器
+Command shell	命令终端
+Document	文档
+File manager	文件管理器
+Image editor	图像编辑器
+Media player	媒体播放器
+PDF reader	PDF 阅读器
+Presentation	演示文稿
+Spreadsheet	电子表格
+System default	系统默认
+Text editor	文本编辑器
+Web browser	网页浏览器
+Windows app picker	Windows 应用选择器

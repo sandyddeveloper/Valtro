@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	Eylem ara (örn. duraklat, notlar)…
 {} paired	{} eşleşti
 More apps…	Diğer uygulamalar…
 Open with	Birlikte aç
+AI IDE	YZ IDE
+AI assistant	YZ Asistanı
+Choose another app…	Başka bir uygulama seç…
+Code editor	Kod düzenleyici
+Command shell	Komut kabuğu
+Document	Belge
+File manager	Dosya yöneticisi
+Image editor	Görsel düzenleyici
+Media player	Medya oynatıcı
+PDF reader	PDF okuyucu
+Presentation	Sunum
+Spreadsheet	E-tablo
+System default	Sistem varsayılanı
+Text editor	Metin düzenleyici
+Web browser	Web tarayıcısı
+Windows app picker	Windows uygulama seçici

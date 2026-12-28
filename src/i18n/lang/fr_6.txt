@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	Rechercher des actions (ex: pause, notes)�
 {} paired	{} appairés
 More apps…	Plus d'applications…
 Open with	Ouvrir avec
+AI IDE	IDE IA
+AI assistant	Assistant IA
+Choose another app…	Choisir une autre application…
+Code editor	Éditeur de code
+Command shell	Invite de commandes
+Document	Document
+File manager	Gestionnaire de fichiers
+Image editor	Éditeur d'images
+Media player	Lecteur multimédia
+PDF reader	Lecteur PDF
+Presentation	Présentation
+Spreadsheet	Tableur
+System default	Par défaut du système
+Text editor	Éditeur de texte
+Web browser	Navigateur Web
+Windows app picker	Sélecteur d'applications Windows

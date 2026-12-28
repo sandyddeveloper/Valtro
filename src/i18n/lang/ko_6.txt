@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	동작 검색 (예: 일시 정지, 메모)
 {} paired	{}개 연결됨
 More apps…	다른 앱…
 Open with	연결 프로그램
+AI IDE	AI IDE
+AI assistant	AI 어시스턴트
+Choose another app…	다른 앱 선택…
+Code editor	코드 편집기
+Command shell	명령 셸
+Document	문서
+File manager	파일 관리자
+Image editor	이미지 편집기
+Media player	미디어 플레이어
+PDF reader	PDF 리더
+Presentation	프레젠테이션
+Spreadsheet	스프레드시트
+System default	시스템 기본값
+Text editor	텍스트 편집기
+Web browser	웹 브라우저
+Windows app picker	Windows 앱 선택기

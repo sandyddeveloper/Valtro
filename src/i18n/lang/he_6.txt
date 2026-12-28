@@ -69,3 +69,19 @@ Search actions (e.g. pause, notes)…	חפש פעולות (למשל השהה, ה
 {} paired	{} מותאמים
 More apps…	עוד אפליקציות…
 Open with	פתח באמצעות
+AI IDE	סביבת פיתוח AI
+AI assistant	עוזר AI
+Choose another app…	בחר אפליקציה אחרת…
+Code editor	עורך קוד
+Command shell	מסוף פקודות
+Document	מסמך
+File manager	מנהל קבצים
+Image editor	עורך תמונות
+Media player	נגן מדיה
+PDF reader	קורא PDF
+Presentation	מצגת
+Spreadsheet	גיליון אלקטרוני
+System default	ברירת מחדל של המערכת
+Text editor	עורך טקסט
+Web browser	דפדפן אינטרנט
+Windows app picker	בוחר האפליקציות של Windows
