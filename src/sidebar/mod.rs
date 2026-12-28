@@ -174,10 +174,10 @@ pub fn on_cursor(pt_x: i32, pt_y: i32, now_ms: u64, presence_blocks: bool) {
             return false;
         }
         let m = x.monitor.rect;
-        let on_edge = (pt_x <= m.left + 4 || pt_x >= m.right - 4) && pt_y >= m.top + 48 && pt_y <= m.bottom - 48;
+        let on_edge = (pt_x <= m.left + 1 || pt_x >= m.right - 2) && pt_y >= m.top + 140 && pt_y <= m.bottom - 140;
         if on_edge {
             let start = *x.edge_dwell_start.get_or_insert(now_ms);
-            if now_ms.saturating_sub(start) >= u64::from(x.cfg.island.hover_delay_ms) {
+            if now_ms.saturating_sub(start) >= u64::from(x.cfg.island.hover_delay_ms).max(450) {
                 x.edge_dwell_start = None;
                 return true;
             }

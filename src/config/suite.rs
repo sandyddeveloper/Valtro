@@ -142,7 +142,7 @@ impl Default for SidebarCfg {
         Self {
             enabled: true,
             more_opens: MoreTarget::Sidebar,
-            open_on: OpenOn::Hover,
+            open_on: OpenOn::Click,
             trigger: WheelTrigger::Hover,
             click_outside_close: true,
             key: Hotkey::parse("alt+s").unwrap_or_default(),

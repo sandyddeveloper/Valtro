@@ -1,7 +1,7 @@
 //! Suppresses Windows' built-in volume/brightness OSD while the island shows a level popup.
 
 use std::cell::Cell;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
 use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::System::SystemInformation::GetTickCount64;
@@ -9,8 +9,9 @@ use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWi
 use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::WindowsAndMessaging::{
     EVENT_OBJECT_SHOW, FindWindowExW, FindWindowW, GetClassNameW, GetWindowRect,
-    GetWindowThreadProcessId, IsWindowVisible, OBJID_WINDOW, SW_HIDE, ShowWindowAsync,
-    WINEVENT_OUTOFCONTEXT,
+    GetWindowThreadProcessId, IsWindowVisible, OBJID_WINDOW, SW_HIDE, SWP_ASYNCWINDOWPOS,
+    SWP_HIDEWINDOW, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
+    ShowWindowAsync, WINEVENT_OUTOFCONTEXT,
 };
 use windows::core::{PCWSTR, w};
 
@@ -19,6 +20,7 @@ const MAX_W: i32 = 420;
 const MAX_H: i32 = 130;
 
 static UNTIL: AtomicU64 = AtomicU64::new(0);
+static ALWAYS: AtomicBool = AtomicBool::new(false);
 
 thread_local! {
     static HOOK: Cell<Option<HWINEVENTHOOK>> = const { Cell::new(None) };
@@ -49,6 +51,10 @@ impl OsdSuppressor {
         }
     }
 
+    pub fn set_always_suppress(on: bool) {
+        ALWAYS.store(on, Ordering::Relaxed);
+    }
+
     pub fn keep_away(ms: u64) {
         UNTIL.store(unsafe { GetTickCount64() } + ms, Ordering::Relaxed);
         let pid = shell_process();
@@ -63,6 +69,7 @@ impl OsdSuppressor {
 
 pub fn watch() { OsdSuppressor::watch(); }
 pub fn stop() { OsdSuppressor::stop(); }
+pub fn set_always_suppress(on: bool) { OsdSuppressor::set_always_suppress(on); }
 pub fn keep_away(ms: u64) { OsdSuppressor::keep_away(ms); }
 
 fn shell_process() -> u32 {
@@ -84,12 +91,24 @@ fn hide_if_popup(h: HWND, pid: u32) {
         }
         if OsdSuppressor::is_popup_size(r.right - r.left, r.bottom - r.top, GetDpiForWindow(h)) {
             let _ = ShowWindowAsync(h, SW_HIDE);
+            let _ = SetWindowPos(
+                h,
+                None,
+                0,
+                0,
+                0,
+                0,
+                SWP_HIDEWINDOW | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS,
+            );
         }
     }
 }
 
 unsafe extern "system" fn on_show(_hook: HWINEVENTHOOK, _event: u32, hwnd: HWND, object: i32, child: i32, _thread: u32, _time: u32) {
-    if object != OBJID_WINDOW.0 || child != 0 || unsafe { GetTickCount64() } >= UNTIL.load(Ordering::Relaxed) {
+    if object != OBJID_WINDOW.0 || child != 0 {
+        return;
+    }
+    if !ALWAYS.load(Ordering::Relaxed) && unsafe { GetTickCount64() } >= UNTIL.load(Ordering::Relaxed) {
         return;
     }
     let mut buf = [0u16; 64];

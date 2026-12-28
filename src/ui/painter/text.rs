@@ -48,6 +48,9 @@ impl TextCache {
         if let Some(f) = self.formats.borrow().get(&key) {
             return Some(f.clone());
         }
+        if self.formats.borrow().len() >= 96 {
+            self.formats.borrow_mut().clear();
+        }
         let family = match fam {
             Family::Text => w!("Segoe UI Variable Text"),
             Family::Icon => w!("Segoe Fluent Icons"),

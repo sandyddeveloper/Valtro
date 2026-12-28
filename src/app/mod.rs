@@ -88,6 +88,8 @@ pub struct App {
     /// The strip Windows keeps free for the island, when it does (#28).
     reserved: Option<RectI>,
     paused: bool,
+    suspended: bool,
+    dirty_redraw: bool,
     polling: bool,
     snow_timer_on: bool,
     snow_acc: f32,
@@ -164,6 +166,8 @@ impl App {
             area: RectI::default(),
             reserved: None,
             paused: false,
+            suspended: false,
+            dirty_redraw: false,
             polling: false,
             snow_timer_on: false,
             snow_acc: 0.65,

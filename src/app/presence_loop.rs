@@ -28,27 +28,23 @@ impl App {
         self.paused = paused;
         taskbar::set_paused(paused);
         crate::sidebar::set_paused(paused);
-        if paused {
-            self.collapse();
-        }
+        if paused { self.collapse(); }
         self.apply_visibility();
+        self.sync_suite_sources();
         self.refresh_rest();
     }
 
     pub(super) fn apply_visibility(&mut self) {
-        let show = !self.paused && self.presence != Presence::Hidden;
+        let show = !self.paused && !self.suspended && self.presence != Presence::Hidden;
+        crate::popups::osd::set_always_suppress(show && (self.cfg.current.popups.volume || self.cfg.current.popups.brightness));
         self.sync_closed_input(!self.shrinking);
         self.update_volume_keys();
         let _ = self.visual.set_visible(show);
-        unsafe {
-            let _ = ShowWindow(self.hwnd(), if show { SW_SHOWNOACTIVATE } else { SW_HIDE });
-        }
+        unsafe { let _ = ShowWindow(self.hwnd(), if show { SW_SHOWNOACTIVATE } else { SW_HIDE }); }
         let follow = self.cfg.current.general.follow == FollowMode::Follow;
-        self.set_polling(polls(show, self.paused, self.presence, follow, self.monitor_count));
-        for p in self.panels.iter_mut().chain(self.suite.more_panels.iter_mut()) {
-            p.on_visibility(show);
-        }
-        self.update_tick();
+        self.set_polling(polls(show, self.paused || self.suspended, self.presence, follow, self.monitor_count));
+        for p in self.panels.iter_mut().chain(self.suite.more_panels.iter_mut()) { p.on_visibility(show); }
+        if show && self.dirty_redraw { self.dirty_redraw = false; self.redraw(); } else { self.update_tick(); }
     }
 
     fn set_polling(&mut self, on: bool) {

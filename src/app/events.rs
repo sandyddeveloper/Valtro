@@ -245,10 +245,21 @@ impl App {
                 None
             }
             WM_POWERBROADCAST => {
-                if wparam.0 == 10 {
+                if wparam.0 == 4 {
+                    self.suspended = true;
+                    self.apply_visibility();
+                    self.sync_suite_sources();
+                } else if wparam.0 == 10 {
                     self.check_charge_alert();
-                } else if matches!(wparam.0, 7 | 18) && self.sources.daily_from.is_some() {
-                    self.tx.send(AppEvent::DailyWallpaper);
+                } else if matches!(wparam.0, 7 | 18) {
+                    if self.suspended {
+                        self.suspended = false;
+                        self.apply_visibility();
+                        self.sync_suite_sources();
+                    }
+                    if self.sources.daily_from.is_some() {
+                        self.tx.send(AppEvent::DailyWallpaper);
+                    }
                 } else if let Some(b) = sources::brightness_from_broadcast(wparam, lparam) {
                     if self.sources.brightness_primed {
                         self.on_event(AppEvent::Brightness(b));

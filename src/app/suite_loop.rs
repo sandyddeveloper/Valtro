@@ -135,7 +135,7 @@ impl App {
             self.suite.dl_watch = None;
             self.suite.download = None;
         }
-        let eye_on = cfg.eyecare.enabled;
+        let eye_on = cfg.eyecare.enabled && !self.paused && !self.suspended;
         let eye_interval = if self.suite.eye_view.as_ref().is_some_and(|v| v.in_break) { 1000 } else { 5000 };
         if eye_on {
             unsafe { SetTimer(Some(self.hwnd()), TIMER_EYECARE, eye_interval, None); }
@@ -144,7 +144,7 @@ impl App {
             self.suite.eye_timer_on = false;
             unsafe { let _ = KillTimer(Some(self.hwnd()), TIMER_EYECARE); }
         }
-        let bg_pill = dl_on || cfg.island.pill_ci || cfg.island.pill_markets;
+        let bg_pill = (dl_on || cfg.island.pill_ci || cfg.island.pill_markets) && !self.paused && !self.suspended;
         if bg_pill && !self.suite.suite_timer_on {
             self.suite.suite_timer_on = true;
             unsafe { SetTimer(Some(self.hwnd()), TIMER_SUITE, 3000, None); }
@@ -183,9 +183,12 @@ impl App {
     }
 
     pub(super) fn on_suite_timer(&mut self) {
+        if self.paused || self.suspended {
+            return;
+        }
         let pill_dl = self.cfg.current.island.pill_downloads;
-        if pill_dl && has_explorer_window() {
-            if let Some(exp) = read_explorer_copy() {
+        if pill_dl && (self.presence != crate::presence::Presence::Hidden || self.suite.download.is_some()) && has_explorer_window() {
+            if let Some(exp) = read_explorer_copy() && self.suite.download.as_ref() != Some(&exp) {
                 self.suite.download = Some(exp);
                 self.redraw();
             }

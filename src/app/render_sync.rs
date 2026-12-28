@@ -32,6 +32,12 @@ impl App {
     }
 
     fn redraw_core(&mut self, reset_timers: bool) {
+        if (self.paused || self.suspended || self.presence == Presence::Hidden) && self.size != SizeClass::Expanded {
+            self.dirty_redraw = true;
+            if reset_timers { self.update_tick(); }
+            return;
+        }
+        self.dirty_redraw = false;
         let theme = crate::a11y::effective_theme(self.cfg.current.active_theme());
         let size = self.size;
         let (cw, ch) = if reset_timers { self.sync_closed_fit(size) } else { self.current_size_dip() };
@@ -244,6 +250,7 @@ impl App {
     }
 
     fn shows_clock(&self) -> bool {
+        if self.paused || self.suspended || self.presence == Presence::Hidden { return false; }
         let live = self.panels.iter().any(|p| p.live().is_some());
         let counting = self.panels.iter().any(|p| p.countdown_view().is_some() || p.countdown().is_some());
         self.size == SizeClass::Idle
