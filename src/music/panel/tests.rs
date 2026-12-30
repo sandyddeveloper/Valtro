@@ -21,6 +21,7 @@ pub(super) fn playing() -> MusicPanel {
         updated_at_ms: now_ms(),
         rate: 1.0,
         art: None,
+        ..Default::default()
     });
     m.art_accent = Some(Rgba(0xFF, 0xA8, 0x8C, 0xFF));
     m.volume = Some((0.62, false));
@@ -195,4 +196,30 @@ fn scrolling_over_the_music_volume_bar_changes_and_unmutes_volume() {
     m.volume = Some((0.01, false));
     assert!(m.on_wheel(-120));
     assert_eq!(m.volume.unwrap().0, 0.0);
+}
+
+#[test]
+fn spotify_session_exposes_shuffle_repeat_and_search_controls() {
+    let mut m = playing();
+    if let Some(s) = &mut m.snap {
+        s.app_id = "Spotify.exe".into();
+        s.can_shuffle = true;
+        s.can_repeat = true;
+    }
+    let mut hits = Vec::new();
+    crate::ui::painter::shot::clear("spotify-controls", 528, 202, |p| {
+        m.draw(p, RectF { x: 0.0, y: 0.0, w: 528.0, h: 202.0 }, &mut hits);
+    });
+    assert!(hits.iter().any(|h| h.action == Action::Music(MusicAction::ToggleShuffle)));
+    assert!(hits.iter().any(|h| h.action == Action::Music(MusicAction::CycleRepeat)));
+    assert!(hits.iter().any(|h| h.action == Action::Music(MusicAction::ToggleSearch)));
+
+    m.apply_local(MusicAction::ToggleShuffle);
+    assert!(m.snap.as_ref().unwrap().shuffle);
+    m.apply_local(MusicAction::CycleRepeat);
+    assert_eq!(m.snap.as_ref().unwrap().repeat, crate::music::RepeatMode::All);
+    m.apply_local(MusicAction::CycleRepeat);
+    assert_eq!(m.snap.as_ref().unwrap().repeat, crate::music::RepeatMode::One);
+    m.apply_local(MusicAction::CycleRepeat);
+    assert_eq!(m.snap.as_ref().unwrap().repeat, crate::music::RepeatMode::Off);
 }

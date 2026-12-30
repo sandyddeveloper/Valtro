@@ -9,6 +9,7 @@ use std::sync::OnceLock;
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ, RegGetValueW};
 use windows::core::HSTRING;
 
+use super::open_with_ui::{load_pinned_apps, pin_key_for};
 use crate::i18n::tr;
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -100,6 +101,8 @@ impl EntryKind {
 pub enum OpenWithChoice {
     Default { label: &'static str, glyph: char },
     App(InstalledApp),
+    CustomExe { label: String, exe: PathBuf },
+    PinCustomApp,
     MoreApps,
 }
 
@@ -108,6 +111,8 @@ impl OpenWithChoice {
         match self {
             Self::Default { label, .. } => tr(label),
             Self::App(a) => a.label,
+            Self::CustomExe { label, .. } => label,
+            Self::PinCustomApp => tr("Pin Custom App"),
             Self::MoreApps => tr("More apps…"),
         }
     }
@@ -116,6 +121,8 @@ impl OpenWithChoice {
         match self {
             Self::Default { glyph, .. } => *glyph,
             Self::App(a) => a.glyph,
+            Self::CustomExe { .. } => '\u{E718}',
+            Self::PinCustomApp => '\u{E710}',
             Self::MoreApps => '\u{E712}',
         }
     }
@@ -123,6 +130,8 @@ impl OpenWithChoice {
     pub fn subtitle(&self) -> &str {
         match self {
             Self::Default { .. } => tr("System default"),
+            Self::CustomExe { .. } => tr("Pinned app"),
+            Self::PinCustomApp => tr("Pin .exe for this type"),
             Self::App(a) => match a.kind {
                 AppKind::Explorer => tr("File manager"),
                 AppKind::VsCode | AppKind::Cursor => tr("Code editor"),
@@ -215,12 +224,19 @@ pub fn choices_for(path: &Path) -> Vec<OpenWithChoice> {
     if kind != EntryKind::Folder {
         out.push(OpenWithChoice::Default { label: k!("Open"), glyph: '\u{E8E5}' });
     }
+    for exe in load_pinned_apps(&pin_key_for(path)) {
+        if exe.is_file() {
+            let label = exe.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "App".into());
+            out.push(OpenWithChoice::CustomExe { label, exe });
+        }
+    }
     let installed = installed_apps();
     for want in kind.preferred_apps() {
         if let Some(app) = installed.iter().find(|a| a.kind == *want) {
             out.push(OpenWithChoice::App(app.clone()));
         }
     }
+    out.push(OpenWithChoice::PinCustomApp);
     out.push(OpenWithChoice::MoreApps);
     out
 }
@@ -228,6 +244,10 @@ pub fn choices_for(path: &Path) -> Vec<OpenWithChoice> {
 pub fn launch_choice(choice: &OpenWithChoice, target: &Path) {
     match choice {
         OpenWithChoice::Default { .. } => { let _ = super::items::launch_entry(target); }
+        OpenWithChoice::CustomExe { exe, .. } => {
+            let _ = Command::new(exe).arg(target).creation_flags(CREATE_NO_WINDOW).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn();
+        }
+        OpenWithChoice::PinCustomApp => {}
         OpenWithChoice::App(app) => {
             let mut cmd = Command::new(&app.exe);
             if app.kind == AppKind::Terminal {

@@ -41,8 +41,6 @@ pub enum Action {
     VolumeBar,
     SetVolume(f32),
     ToggleMute,
-    QuickMicMute,
-    MeetingCycleOutput,
     StopAlarm,
 }
 

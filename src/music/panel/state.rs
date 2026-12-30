@@ -34,6 +34,9 @@ pub(in crate::music) fn local_update(s: &mut MediaSnapshot, a: MusicAction, now:
             s.position_ms = 0;
             s.updated_at_ms = now;
         }
+        MusicAction::ToggleShuffle => s.shuffle = !s.shuffle,
+        MusicAction::CycleRepeat => s.repeat = s.repeat.next(),
+        MusicAction::ToggleSearch | MusicAction::CloseSearch => {}
     }
 }
 
@@ -49,6 +52,10 @@ impl MusicPanel {
 
     pub(super) fn on_media_snapshot(&mut self, snap: &Option<MediaSnapshot>, ctx: &Ctx) {
         let before = std::mem::replace(&mut self.snap, snap.clone());
+        if !snap.as_ref().is_some_and(|s| super::draw::is_spotify(&s.app_id)) && self.search.active() {
+            self.search.release();
+            self.search.text.clear();
+        }
         if let (Some(s), None) = (before, snap) {
             self.last = Some(empty::Last { title: s.title, artist: s.artist, art: self.art.clone() });
             self.refresh_places(ctx);

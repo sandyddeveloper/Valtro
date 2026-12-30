@@ -219,7 +219,6 @@ Clock while music plays	Uhr während der Musik
 On the closed island, between the cover and the bars	Auf der geschlossenen Insel, zwischen Cover und Balken
 Disconnected	Getrennt
 When a network connects or disconnects	Wenn ein Netzwerk verbunden oder getrennt wird
-Bluetooth devices disconnecting	Bluetooth-Geräte werden getrennt
 Frequent	Häufig
 Pinned	Angeheftet
 Tray icons	Tray-Symbole

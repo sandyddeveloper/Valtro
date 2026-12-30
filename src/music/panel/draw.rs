@@ -2,14 +2,14 @@
 
 use windows::Foundation::Numerics::Vector2;
 
-use super::controls::{CONTROLS_W, draw_controls, ink_on, press_glow};
+use super::controls::{CONTROLS_W, draw_controls, draw_spotify_search, ink_on, press_glow};
 use super::lyrics_view::{LYRIC_H, draw_lyrics, lyric_note};
 use super::{ART, BUTTON_R, FRAME_MS, MusicPanel, PRESS_MS, PREV_FROM_RIGHT, TEXT_GAP, WAVE_PERIOD_MS};
 use crate::config::Rgba;
 use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::music::timeline::{estimate_position, steady_position};
-use crate::music::{MediaSnapshot, MusicAction};
+use crate::music::{MediaSnapshot, MusicAction, RepeatMode};
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
@@ -67,9 +67,38 @@ fn chip(p: &mut Painter, x: f32, y: f32, label: &str, fg: Rgba, bg: Rgba) -> f32
     w
 }
 
-/// Title, artist (in the accent colour), then the app it plays in and,
-/// while paused, a "Paused" label.
-fn draw_titles(p: &mut Painter, r: RectF, s: &MediaSnapshot, accent: Rgba, playing: bool) {
+pub(super) fn is_spotify(app_id: &str) -> bool {
+    app_id.to_ascii_lowercase().contains("spotify")
+}
+
+fn action_chip(p: &mut Painter, x: f32, y: f32, glyph: char, active: bool, accent: Rgba, act: MusicAction, hits: &mut Vec<HitRegion>) -> f32 {
+    let theme = p.theme.clone();
+    let w = 24.0;
+    let r = RectF { x, y: y - 1.0, w, h: CHIP_H + 2.0 };
+    let bg = if active {
+        Rgba(accent.0, accent.1, accent.2, 0x2E)
+    } else {
+        Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16)
+    };
+    let fg = if active { accent } else { theme.subtext };
+    p.round_rect(r, r.h / 2.0, bg);
+    p.light_as(r, r.h / 2.0);
+    p.icon(glyph, r, 10.5, fg);
+    hits.push(HitRegion { rect: r, action: Action::Music(act), drag: false });
+    w
+}
+
+/// Title, artist (in the accent colour), then the app it plays in,
+/// pause status, and shuffle / loop / Spotify search chips.
+fn draw_titles(
+    p: &mut Painter,
+    r: RectF,
+    s: &MediaSnapshot,
+    accent: Rgba,
+    playing: bool,
+    search_open: bool,
+    hits: &mut Vec<HitRegion>,
+) {
     let theme = p.theme.clone();
     let mid = r.y + r.h / 2.0;
     let title = TextStyle { size: 18.0, weight: 700, color: theme.text, ..TextStyle::default() };
@@ -88,7 +117,18 @@ fn draw_titles(p: &mut Painter, r: RectF, s: &MediaSnapshot, accent: Rgba, playi
     }
     if !playing {
         let Rgba(ar, ag, ab, _) = accent;
-        chip(p, x, mid + 19.0, tr("Paused"), accent, Rgba(ar, ag, ab, 0x26));
+        x += chip(p, x, mid + 19.0, tr("Paused"), accent, Rgba(ar, ag, ab, 0x26)) + 6.0;
+    }
+    let spotify = is_spotify(&s.app_id);
+    if (s.can_shuffle || spotify) && x + 24.0 <= r.x + r.w {
+        x += action_chip(p, x, mid + 19.0, '\u{E8B1}', s.shuffle, accent, MusicAction::ToggleShuffle, hits) + 5.0;
+    }
+    if (s.can_repeat || spotify) && x + 24.0 <= r.x + r.w {
+        let glyph = if s.repeat == RepeatMode::One { '\u{E8ED}' } else { '\u{E8EE}' };
+        x += action_chip(p, x, mid + 19.0, glyph, s.repeat != RepeatMode::Off, accent, MusicAction::CycleRepeat, hits) + 5.0;
+    }
+    if spotify && x + 24.0 <= r.x + r.w {
+        action_chip(p, x, mid + 19.0, '\u{E721}', search_open, accent, MusicAction::ToggleSearch, hits);
     }
 }
 
@@ -194,12 +234,19 @@ impl MusicPanel {
         let lyric = self.lyric_pair(s, pos);
         let note = lyric_note(self.lyrics_on, self.lines_for(&key));
         self.shown_pos = Some((key, pos));
+        let mut content = area;
+        if self.search.active() && is_spotify(&s.app_id) {
+            let bar = RectF { x: area.x, y: area.y, w: area.w, h: 28.0 };
+            draw_spotify_search(p, bar, &self.search, accent, hits);
+            content.y += 34.0;
+            content.h = (content.h - 34.0).max(0.0);
+        }
         let block = ART + SEEK_GAP + 26.0 + if lyric.is_some() || note.is_some() { LYRIC_H } else { 0.0 };
-        let top = (area.y + (area.h - block) / 2.0).max(area.y).round();
-        let (art, text, ctl) = row_boxes(area, top);
+        let top = (content.y + (content.h - block) / 2.0).max(content.y).round();
+        let (art, text, ctl) = row_boxes(content, top);
         let phase = s.playing.then(|| wave_phase(now));
         self.draw_art(p, art, accent, phase);
-        draw_titles(p, text, s, accent, s.playing);
+        draw_titles(p, text, s, accent, s.playing, self.search.active(), hits);
         let glow = self.pressed.and_then(|(a, at)| press_glow(now.saturating_sub(at)).map(|k| (a, k)));
         draw_controls(p, ctl, s.playing, accent, glow, hits);
         self.draw_volume(p, ctl, accent, hits);

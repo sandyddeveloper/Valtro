@@ -85,3 +85,28 @@ System default	システム既定
 Text editor	テキストエディター
 Web browser	Webブラウザー
 Windows app picker	Windowsアプリ選択
+Audio	Audio
+Confetti	Confetti
+Empty Recycle Bin	Empty Recycle Bin
+File	File
+Lock PC	Lock PC
+Mute / Unmute Mic	Mute / Unmute Mic
+New Year countdown	New Year countdown
+OCR	OCR
+Open Settings	Open Settings
+Pin .exe for this type	Pin .exe for this type
+Pin Custom App	Pin Custom App
+Pin app	Pin app
+Pinned app	Pinned app
+Power	Power
+Press Open or Open with to launch	Press Open or Open with to launch
+Restart Explorer	Restart Explorer
+Seasonal	Seasonal
+Show the right-corner desktop countdown during New Year week	Show the right-corner desktop countdown during New Year week
+Sleep PC	Sleep PC
+Start 25m Focus	Start 25m Focus
+System	System
+Toggle Dock Auto-Hide	Toggle Dock Auto-Hide
+Toggle New Year Countdown	Toggle New Year Countdown
+Wishing you a bright year ahead	Wishing you a bright year ahead
+Search Spotify…	Search Spotify…

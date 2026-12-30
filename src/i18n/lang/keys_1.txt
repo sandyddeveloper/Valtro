@@ -84,8 +84,6 @@ Bluetooth Audio
 Bluetooth Grid
 Bluetooth and devices
 Bluetooth batteries location
-Bluetooth devices
-Bluetooth devices disconnecting
 Bluetooth is off
 Bluetooth settings
 Bluetooth voice ready

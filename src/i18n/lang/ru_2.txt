@@ -2,7 +2,6 @@ Memory	Память
 Microphone	Микрофон
 Microphone in use	Микрофон используется
 Microphone is muted	Микрофон выключен
-Microphone mute	Отключение микрофона
 Microphone on the dock	Микрофон в доке
 Minimal	Минимализм
 Mirror Windows notifications in the island	Дублировать уведомления Windows на острове

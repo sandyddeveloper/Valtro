@@ -2,7 +2,6 @@ Memory	Memória
 Microphone	Microfone
 Microphone in use	Microfone em uso
 Microphone is muted	O microfone está mudo
-Microphone mute	Microfone mudo
 Microphone on the dock	Microfone no dock
 Minimal	Minimalista
 Mirror Windows notifications in the island	Espelhar as notificações do Windows na ilha

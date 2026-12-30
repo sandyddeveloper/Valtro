@@ -127,7 +127,6 @@ Desktop {}	Escritorio {}
 Focus	Enfoque
 Focus 25/5	Enfoque 25/5
 Focus: {}	Enfoque: {}
-Glowing camera/mic indicators and quick mute chip on the closed pill	Indicadores de cámara/micrófono y botón de silencio en la píldora cerrada
 Left 1/3	Izq 1/3
 Left 2/3	Izq 2/3
 Left-side button to switch desktops and snap windows	Botón izquierdo para cambiar escritorios y acoplar ventanas
@@ -135,7 +134,6 @@ Max	Máx
 Mic	Mic
 Mid 1/3	Centro 1/3
 No active window	Sin ventana activa
-Privacy dot & meeting mute	Punto de privacidad y silencio rápido
 Right 1/3	Der 1/3
 Snap window	Acoplar ventana
 Top L	Sup I

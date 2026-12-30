@@ -12,6 +12,7 @@ mod tests;
 use std::sync::{Arc, Mutex, Weak};
 
 use windows::Foundation::TypedEventHandler;
+use windows::Media::MediaPlaybackAutoRepeatMode;
 use windows::Media::Control::{
     GlobalSystemMediaTransportControlsSession as Session,
     GlobalSystemMediaTransportControlsSessionManager as Manager,
@@ -109,6 +110,20 @@ impl MusicService {
             MusicAction::PlayPause => s.TryTogglePlayPauseAsync().map(drop),
             MusicAction::Next => s.TrySkipNextAsync().map(drop),
             MusicAction::Prev => s.TrySkipPreviousAsync().map(drop),
+            MusicAction::ToggleShuffle => {
+                let cur = s.GetPlaybackInfo().ok().and_then(|p| p.IsShuffleActive().ok()).and_then(|v| v.Value().ok()).unwrap_or(false);
+                s.TryChangeShuffleActiveAsync(!cur).map(drop)
+            }
+            MusicAction::CycleRepeat => {
+                let cur = s.GetPlaybackInfo().ok().and_then(|p| p.AutoRepeatMode().ok()).and_then(|v| v.Value().ok()).unwrap_or(MediaPlaybackAutoRepeatMode::None);
+                let next = match cur {
+                    MediaPlaybackAutoRepeatMode::None => MediaPlaybackAutoRepeatMode::List,
+                    MediaPlaybackAutoRepeatMode::List => MediaPlaybackAutoRepeatMode::Track,
+                    _ => MediaPlaybackAutoRepeatMode::None,
+                };
+                s.TryChangeAutoRepeatModeAsync(next).map(drop)
+            }
+            MusicAction::ToggleSearch | MusicAction::CloseSearch => return,
             MusicAction::Seek(f) => {
                 let ms = (f.clamp(0.0, 1.0) as f64 * shown.duration_ms as f64) as i64;
                 s.TryChangePlaybackPositionAsync(shown.start_ticks + ms * TICKS_PER_MS).map(drop)

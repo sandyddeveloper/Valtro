@@ -125,6 +125,7 @@ impl App {
         crate::todo::sticky::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         crate::notes::desktop_modal::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
         crate::update::whats_new::sync(cfg, &self.dev, &self.tx, self.monitor.clone(), self.target_rect);
+        crate::widgets::new_year::sync(cfg, &self.dev, self.monitor.clone(), self.paused || self.suspended);
         crate::notifications::toast_host::sync(cfg, &self.dev, &self.tx, self.monitor.clone());
         let take_over = cfg.notifications.enabled && cfg.notifications.custom_toasts && cfg.notifications.replace_windows_banners && crate::notifications::listener::has_package_identity();
         crate::notifications::banner_takeover::sync(take_over);

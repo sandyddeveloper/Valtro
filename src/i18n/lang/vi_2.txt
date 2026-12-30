@@ -4,7 +4,6 @@ Memory	Bộ nhớ
 Microphone	Micrô
 Microphone in use	Micrô đang được dùng
 Microphone is muted	Micrô đang tắt tiếng
-Microphone mute	Tắt tiếng micrô
 Microphone on the dock	Micrô trên dock
 Minimal	Tối giản
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island

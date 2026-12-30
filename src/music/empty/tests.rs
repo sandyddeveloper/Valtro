@@ -11,7 +11,7 @@ fn one_installed_app_then_websites() {
     let names = |there: fn(&str) -> bool, player: &str| choose(there, player, &[]).into_iter().map(|p| p.0).collect::<Vec<_>>();
     assert_eq!(names(|_| true, ""), ["Spotify", "YouTube Music", "YouTube"]);
     assert_eq!(names(|t| t.contains("Zune"), ""), ["Media Player", "YouTube Music", "YouTube"]);
-    assert_eq!(names(|_| false, ""), ["YouTube Music", "YouTube"]);
+    assert_eq!(names(|_| false, ""), ["Spotify", "YouTube Music", "YouTube"]);
 }
 
 #[test]
@@ -30,9 +30,9 @@ fn a_player_named_by_its_exe_is_found_through_its_pin() {
     // No Applications folder entry for it, but the pin opens it.
     let names: Vec<String> = choose(|t| t == exe, "ytm-rs.exe", &pin).into_iter().map(|p| p.0).collect();
     assert_eq!(names, ["Ytm-rs", "YouTube Music", "YouTube"]);
-    // Without that pin, the usual app is offered instead.
+    // Without that pin, Spotify Web is offered instead.
     let first = choose(|t| t == exe, "ytm-rs.exe", &[]).into_iter().next().map(|p| p.0);
-    assert_eq!(first.as_deref(), Some("YouTube Music"));
+    assert_eq!(first.as_deref(), Some("Spotify"));
 }
 
 #[test]

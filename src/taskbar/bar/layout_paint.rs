@@ -204,6 +204,13 @@ pub(super) fn hover_box(
     let grows = app && full.is_some();
     let base = if app { spec.icon / 20.0 } else { 1.0 };
     let rect = match hit {
+        BarHit::Clock if spec.clock_capsule && (spec.capsule_fill > 0 || spec.capsule_stroke > 0) => {
+            if vertical {
+                RectF { x: cell.x + 5.0, y: cell.y - 1.0, w: (cell.w - 10.0).max(20.0), h: cell.h + 2.0 }
+            } else {
+                RectF { x: cell.x - 2.0, y: cell.y + 6.0, w: cell.w + 4.0, h: (cell.h - 12.0).max(20.0) }
+            }
+        }
         _ if status => {
             let mut hr = tray_highlight(cell, side);
             if spec.capsule_fill > 0 || spec.capsule_stroke > 0 {
@@ -228,7 +235,9 @@ pub(super) fn hover_box(
         BarHit::Desktop => wide_highlight(cell, side, thick - 2.0 * WIDE_INSET),
         _ => highlight_rect(cell, side, if grows { 1.0 + GROWTH } else { 1.0 } * icons * base),
     };
-    let radius = if (spec.dot_only && app) || (spec.capsule_round && status) {
+    let radius = if matches!(hit, BarHit::Clock) && spec.clock_capsule && (spec.capsule_fill > 0 || spec.capsule_stroke > 0) {
+        if spec.capsule_round { rect.w.min(rect.h) / 2.0 } else { 10.0 }
+    } else if (spec.dot_only && app) || (spec.capsule_round && status) {
         rect.w.min(rect.h) / 2.0
     } else {
         spec.highlight_r

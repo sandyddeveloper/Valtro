@@ -219,7 +219,6 @@ Clock while music plays	Đồng hồ khi đang phát nhạc
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
 Disconnected	Đã ngắt kết nối
 When a network connects or disconnects	Khi mạng được kết nối hoặc ngắt kết nối
-Bluetooth devices disconnecting	Thiết bị Bluetooth ngắt kết nối
 Frequent	Thường dùng
 Pinned	Đã ghim
 Tray icons	Biểu tượng khay hệ thống

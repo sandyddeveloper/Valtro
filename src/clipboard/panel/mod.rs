@@ -43,6 +43,8 @@ pub enum ClipAction {
     TogglePause,
     SkipApp(u64),
     DragStart(u64),
+    GrabOcr,
+    ToggleReveal(u64),
 }
 
 pub struct ClipPanel {
@@ -57,6 +59,7 @@ pub struct ClipPanel {
     pub(super) last_save: u64,
     max_items: usize,
     pub(super) clear_armed: Option<u64>,
+    pub(super) revealed: Option<u64>,
 }
 
 impl ClipPanel {
@@ -76,6 +79,7 @@ impl ClipPanel {
             last_save: 0,
             max_items: max,
             clear_armed: None,
+            revealed: None,
         }
     }
 }
@@ -183,6 +187,10 @@ impl Panel for ClipPanel {
             }
             ClipAction::TogglePause => self.paused = !self.paused,
             ClipAction::DragStart(id) => self.drag_out(*id),
+            ClipAction::GrabOcr => super::ocr::grab_screen_text(ctx.hwnd),
+            ClipAction::ToggleReveal(id) => {
+                self.revealed = if self.revealed == Some(*id) { None } else { Some(*id) };
+            }
         }
         true
     }

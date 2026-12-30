@@ -2,7 +2,6 @@ Memory	메모리
 Microphone	마이크
 Microphone in use	마이크 사용 중
 Microphone is muted	마이크 음소거됨
-Microphone mute	마이크 음소거
 Microphone on the dock	독에 마이크 표시
 Minimal	미니멀
 Mirror Windows notifications in the island	아일랜드에 Windows 알림 표시

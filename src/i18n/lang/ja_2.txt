@@ -2,7 +2,6 @@ Memory	メモリ
 Microphone	マイク
 Microphone in use	マイク使用中
 Microphone is muted	マイクはミュート中
-Microphone mute	マイクのミュート
 Microphone on the dock	ドックのマイク
 Minimal	ミニマル
 Mirror Windows notifications in the island	Windows の通知をアイランドにも表示

@@ -219,7 +219,6 @@ Clock while music plays	播放音乐时显示时钟
 On the closed island, between the cover and the bars	在收起的灵动岛上，位于封面和音柱之间
 Disconnected	已断开
 When a network connects or disconnects	网络连接或断开时
-Bluetooth devices disconnecting	蓝牙设备断开连接
 Frequent	常用
 Pinned	已固定
 Tray icons	托盘图标

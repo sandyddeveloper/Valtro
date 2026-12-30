@@ -36,7 +36,6 @@ Behaviour	Davranış
 Black	Siyah
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth ve cihazlar
-Bluetooth devices	Bluetooth cihazları
 Bluetooth is off	Bluetooth kapalı
 Bottom	Alt
 Brightness	Parlaklık

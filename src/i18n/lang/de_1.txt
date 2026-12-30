@@ -35,7 +35,6 @@ Behaviour	Verhalten
 Black	Schwarz
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth und Geräte
-Bluetooth devices	Bluetooth-Geräte
 Bluetooth is off	Bluetooth ist aus
 Bottom	Unten
 Brightness	Helligkeit

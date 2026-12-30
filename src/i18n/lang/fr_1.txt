@@ -35,7 +35,6 @@ Behaviour	Comportement
 Black	Noir
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth et appareils
-Bluetooth devices	Appareils Bluetooth
 Bluetooth is off	Bluetooth désactivé
 Bottom	Bas
 Brightness	Luminosité

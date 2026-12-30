@@ -85,7 +85,6 @@ GitHub CI
 GitHub CI badge on pill
 GitHub couldn't be reached
 Glass
-Glowing camera/mic indicators and quick mute chip on the closed pill
 Google Calendar, Outlook or Todoist, by their secret link
 Graphite
 Grid
@@ -219,7 +218,6 @@ Mic
 Microphone
 Microphone in use
 Microphone is muted
-Microphone mute
 Microphone on the dock
 Mid 1/3
 Minimal

@@ -9,7 +9,7 @@ use crate::log;
 use crate::music::panel::MusicPanel;
 use crate::panels::{Ctx, Panel, PanelId, panel_order};
 use crate::popups::PopupKind;
-use crate::popups::sources::{self, BluetoothWatch, WifiWatch};
+use crate::popups::sources::{self, WifiWatch};
 use crate::popups::volume_keys::{self, VolumeKeys};
 use crate::preview::Preview;
 use crate::taskbar;
@@ -28,9 +28,9 @@ impl App {
         let p = self.cfg.current.popups.clone();
         let hwnd = self.hwnd();
         let t = &self.cfg.current.taskbar;
-        self.sources.ensure_audio(p.volume || p.mic || (t.enabled && t.mic) || self.cfg.current.island.privacy_bar, &self.tx);
-        self.sources.ensure_privacy(self.cfg.current.island.privacy_bar, &self.tx);
-        if !self.cfg.current.island.privacy_bar { self.privacy = Default::default(); }
+        self.sources.ensure_audio(p.volume || (t.enabled && t.mic), &self.tx);
+        self.sources.ensure_privacy(false, &self.tx);
+        self.privacy = Default::default();
         if p.caps_lock != self.sources.caps_registered {
             self.sources.caps_registered = if p.caps_lock { sources::register_caps_lock(hwnd).is_ok() } else { self.sources.stop_caps_lock(); false };
         }
@@ -40,11 +40,7 @@ impl App {
         } else if !p.brightness {
             self.sources.unregister_brightness_on_drop();
         }
-        if (p.bluetooth || p.bluetooth_gone) && self.sources.bluetooth.is_none() {
-            self.sources.bluetooth = BluetoothWatch::new(self.tx.clone()).inspect_err(|e| log::debug(&format!("bluetooth watch failed: {e}"))).ok();
-        } else if !(p.bluetooth || p.bluetooth_gone) {
-            self.sources.bluetooth = None;
-        }
+        self.sources.bluetooth = None;
         if p.wifi && self.sources.wifi.is_none() {
             self.sources.wifi = WifiWatch::new(self.tx.clone()).inspect_err(|e| log::debug(&format!("wifi watch failed: {e}"))).ok();
         } else if !p.wifi {

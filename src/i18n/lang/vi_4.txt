@@ -127,7 +127,6 @@ Desktop {}	Màn hình {}
 Focus	Tập trung
 Focus 25/5	Tập trung 25/5
 Focus: {}	Tập trung: {}
-Glowing camera/mic indicators and quick mute chip on the closed pill	Đèn báo camera/mic phát sáng và nút tắt tiếng nhanh trên thanh thu gọn
 Left 1/3	Trái 1/3
 Left 2/3	Trái 2/3
 Left-side button to switch desktops and snap windows	Nút bên trái để chuyển desktop và chia bố cục cửa sổ
@@ -135,7 +134,6 @@ Max	Đầy
 Mic	Mic
 Mid 1/3	Giữa 1/3
 No active window	Không có cửa sổ mở
-Privacy dot & meeting mute	Đèn riêng tư & tắt mic nhanh
 Right 1/3	Phải 1/3
 Snap window	Chia cửa sổ
 Top L	Trên T

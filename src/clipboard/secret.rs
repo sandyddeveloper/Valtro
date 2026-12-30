@@ -59,6 +59,28 @@ impl SecretCipher {
     }
 }
 
+/// Returns `true` if `text` looks like an API key, token, private key, or password.
+pub fn looks_like_secret(text: &str) -> bool {
+    let t = text.trim();
+    if t.len() < 8 {
+        return false;
+    }
+    let prefixes = ["sk-", "ghp_", "github_pat_", "xoxb-", "xoxp-", "AIza", "AKIA", "Bearer ", "-----BEGIN "];
+    if prefixes.iter().any(|p| t.starts_with(p) || t.contains(p)) {
+        return true;
+    }
+    let low = t.to_ascii_lowercase();
+    (low.contains("password=") || low.contains("api_key=") || low.contains("secret="))
+        || (t.starts_with("eyJ") && t.matches('.').count() == 2 && t.len() >= 24)
+}
+
+/// Masks a secret string for safe on-screen display while keeping a 4-char hint.
+pub fn mask_secret(text: &str) -> String {
+    let t = text.trim();
+    let keep: String = t.chars().take(4).collect();
+    format!("{keep}••••••••••••")
+}
+
 pub fn protect(bytes: &[u8], on: bool) -> Option<Vec<u8>> {
     SecretCipher::transform(bytes, on)
 }
@@ -74,6 +96,15 @@ pub fn unseal(sealed: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn detects_and_masks_common_secrets() {
+        assert!(looks_like_secret("sk-proj-1234567890abcdef"));
+        assert!(looks_like_secret("ghp_1234567890abcdefghij"));
+        assert!(looks_like_secret("eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTYifQ.sig12345"));
+        assert!(!looks_like_secret("hello world meeting notes"));
+        assert!(mask_secret("sk-proj-1234567890").starts_with("sk-p••••"));
+    }
 
     #[test]
     fn seal_round_trips_and_hides_the_text() {

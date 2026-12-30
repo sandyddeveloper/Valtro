@@ -219,7 +219,6 @@ Clock while music plays	संगीत चलते समय घड़ी
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
 Disconnected	डिस्कनेक्ट हुआ
 When a network connects or disconnects	जब कोई नेटवर्क कनेक्ट या डिस्कनेक्ट हो
-Bluetooth devices disconnecting	ब्लूटूथ डिवाइस डिस्कनेक्ट होने पर
 Frequent	बार-बार
 Pinned	पिन किए गए
 Tray icons	ट्रे आइकन

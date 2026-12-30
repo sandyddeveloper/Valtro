@@ -2,7 +2,6 @@ Memory	मेमोरी
 Microphone	माइक्रोफ़ोन
 Microphone in use	माइक्रोफ़ोन उपयोग में है
 Microphone is muted	माइक्रोफ़ोन म्यूट है
-Microphone mute	माइक्रोफ़ोन म्यूट
 Microphone on the dock	डॉक पर माइक्रोफ़ोन
 Minimal	न्यूनतम
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ

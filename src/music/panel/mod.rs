@@ -23,6 +23,7 @@ use std::collections::VecDeque;
 use std::sync::Arc;
 
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
+use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_ESCAPE, VK_RETURN};
 
 use super::lyrics::LyricLine;
 use super::session::MusicService;
@@ -33,6 +34,7 @@ use crate::events::{AppEvent, EventSender};
 use crate::layout::RectF;
 use crate::panels::{Ctx, Live, Panel, PanelId};
 use crate::ui::brand::Brands;
+use crate::ui::field::Field;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::Painter;
 
@@ -82,6 +84,7 @@ pub struct MusicPanel {
     pub(super) last: Option<empty::Last>,
     pub(super) places: Vec<empty::Place>,
     brands: Brands,
+    pub(super) search: Field,
 }
 
 impl MusicPanel {
@@ -107,7 +110,25 @@ impl MusicPanel {
             last: None,
             places: Vec::new(),
             brands: Brands::default(),
+            search: Field::default(),
         }
+    }
+
+    fn launch_spotify_search(&mut self) {
+        let q = self.search.text.trim();
+        let url = if q.is_empty() {
+            "spotify:".to_string()
+        } else {
+            let enc: String = q.bytes().map(|b| match b {
+                b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => (b as char).to_string(),
+                b' ' => "%20".to_string(),
+                _ => format!("%{b:02X}"),
+            }).collect();
+            format!("spotify:search:{enc}")
+        };
+        crate::controls::system::open(&url);
+        self.search.release();
+        self.search.text.clear();
     }
 }
 
@@ -126,6 +147,8 @@ impl Panel for MusicPanel {
         self.drag = None;
         self.volume_bar = None;
         self.over_volume = false;
+        self.search.let_go();
+        self.search.text.clear();
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
@@ -145,6 +168,20 @@ impl Panel for MusicPanel {
                     ctx.tx.send(AppEvent::CloseIsland);
                 }
                 false
+            }
+            Action::Music(MusicAction::ToggleSearch) => {
+                if self.search.active() {
+                    self.search.release();
+                    self.search.text.clear();
+                } else {
+                    self.search.focus(ctx.hwnd);
+                }
+                true
+            }
+            Action::Music(MusicAction::CloseSearch) => {
+                self.search.release();
+                self.search.text.clear();
+                true
             }
             Action::Music(m) => {
                 self.drag = None;
@@ -206,6 +243,33 @@ impl Panel for MusicPanel {
         }
         let Some((cur, _)) = self.volume else { return false };
         self.apply_volume(controls::step_volume(cur, delta));
+        true
+    }
+
+    fn holds_open(&self) -> bool {
+        self.search.has_keyboard()
+    }
+
+    fn on_char(&mut self, c: char, _ctx: &mut Ctx) -> bool {
+        if !self.search.active() {
+            return false;
+        }
+        self.search.type_char(c);
+        true
+    }
+
+    fn on_key(&mut self, key: VIRTUAL_KEY, _ctx: &mut Ctx) -> bool {
+        if !self.search.active() {
+            return false;
+        }
+        match key {
+            VK_RETURN => self.launch_spotify_search(),
+            VK_ESCAPE => {
+                self.search.release();
+                self.search.text.clear();
+            }
+            _ => return false,
+        }
         true
     }
 

@@ -236,8 +236,14 @@ impl Panel for PhonePanel {
         if matches!(self.call.phase, CallPhase::Ringing | CallPhase::Active) {
             return Some(StripIndicator { glyph: '\u{E717}', color: Rgba(0x34, 0xD3, 0x99, 0xFF), badge: None });
         }
-        (!self.notifs.is_empty() && self.device.is_some())
-            .then(|| StripIndicator { glyph: '\u{E8EA}', color: Rgba(0x38, 0xBD, 0xF8, 0xFF), badge: Some(self.notifs.len().to_string()) })
+        if !self.notifs.is_empty() && self.device.is_some() {
+            return Some(StripIndicator { glyph: '\u{E8EA}', color: Rgba(0x38, 0xBD, 0xF8, 0xFF), badge: Some(self.notifs.len().to_string()) });
+        }
+        if self.device.is_some() && let Some((pct, charging)) = self.battery {
+            let col = if pct <= 20 && !charging { Rgba(0xFF, 0x59, 0x1A, 0xFF) } else { Rgba(0x34, 0xD3, 0x99, 0xFF) };
+            return Some(StripIndicator { glyph: if charging { '\u{EBAB}' } else { '\u{E8EA}' }, color: col, badge: Some(format!("{pct}%")) });
+        }
+        None
     }
 
     fn on_char(&mut self, c: char, _ctx: &mut Ctx) -> bool {

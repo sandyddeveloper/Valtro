@@ -124,6 +124,11 @@ impl ClipPanel {
         p.icon(g, pause, 12.0, c);
         hits.push(HitRegion { rect: pause, action: Action::Clip(ClipAction::TogglePause), drag: false });
         let search = RectF { x: pause.x - 6.0 - SEARCH_W, y: r.y, w: SEARCH_W, h: r.h };
+        let ocr = RectF { x: search.x - 52.0, y: r.y, w: 46.0, h: r.h };
+        p.round_rect(ocr, r.h / 2.0, faint(theme.accent, 0x24));
+        p.icon('\u{E8C4}', RectF { x: ocr.x + 5.0, w: 14.0, ..ocr }, 10.5, theme.accent);
+        p.text(tr("OCR"), RectF { x: ocr.x + 19.0, w: ocr.w - 22.0, ..ocr }, &TextStyle { size: 10.5, weight: 600, color: theme.accent, ..TextStyle::default() });
+        hits.push(HitRegion { rect: ocr, action: Action::Clip(ClipAction::GrabOcr), drag: false });
         p.round_rect(search, r.h / 2.0, faint(theme.text, if self.search.active() { 0x24 } else { 0x14 }));
         p.icon(GLYPH_SEARCH, RectF { x: search.x + 6.0, w: 18.0, ..search }, 11.0, theme.subtext);
         let field = RectF { x: search.x + 26.0, w: search.w - 32.0, ..search };
@@ -154,8 +159,14 @@ impl ClipPanel {
             }
             ClipKind::Text => {
                 let st = TextStyle { size: 12.0, color: theme.text, ellipsis: false, ..TextStyle::default() };
-                let t: String = it.text.as_deref().unwrap_or("").chars().take(400).collect();
-                p.text(t.trim(), body, &st);
+                let raw = it.text.as_deref().unwrap_or("");
+                let secret = crate::clipboard::secret::looks_like_secret(raw);
+                let shown = if secret && self.revealed != Some(it.id) {
+                    crate::clipboard::secret::mask_secret(raw)
+                } else {
+                    raw.chars().take(400).collect()
+                };
+                p.text(shown.trim(), body, &st);
             }
             ClipKind::Link => {
                 let url = it.text.as_deref().unwrap_or("").trim();
@@ -198,10 +209,18 @@ impl ClipPanel {
         let (g, c) = if it.pinned { (GLYPH_PINNED, theme.accent) } else { (GLYPH_PIN, theme.subtext) };
         p.icon(g, pin, 11.0, c);
         hits.push(HitRegion { rect: pin, action: Action::Clip(ClipAction::Pin(it.id, !it.pinned)), drag: false });
+        let mut left_btn_x = pin.x;
         if it.app.is_some() {
-            let skip = RectF { x: pin.x - 24.0, ..pin };
+            let skip = RectF { x: left_btn_x - 24.0, ..pin };
             p.icon(GLYPH_SKIP_APP, skip, 11.0, theme.subtext);
             hits.push(HitRegion { rect: skip, action: Action::Clip(ClipAction::SkipApp(it.id)), drag: false });
+            left_btn_x = skip.x;
+        }
+        if it.kind == ClipKind::Text && crate::clipboard::secret::looks_like_secret(it.text.as_deref().unwrap_or("")) {
+            let eye = RectF { x: left_btn_x - 24.0, ..pin };
+            let col = if self.revealed == Some(it.id) { theme.accent } else { theme.subtext };
+            p.icon('\u{E7B3}', eye, 11.0, col);
+            hits.push(HitRegion { rect: eye, action: Action::Clip(ClipAction::ToggleReveal(it.id)), drag: false });
         }
     }
 

@@ -35,7 +35,6 @@ Behaviour	व्यवहार
 Black	काला
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth और डिवाइस
-Bluetooth devices	Bluetooth डिवाइस
 Bluetooth is off	Bluetooth बंद है
 Bottom	नीचे
 Brightness	चमक

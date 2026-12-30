@@ -34,7 +34,6 @@ Behaviour	Hành vi
 Black	Đen
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth & thiết bị
-Bluetooth devices	Thiết bị Bluetooth
 Bluetooth is off	Bluetooth đang tắt
 Bottom	Dưới
 Brightness	Độ sáng

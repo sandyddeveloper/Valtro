@@ -97,7 +97,7 @@ pub(super) fn draw_controls(
             MusicAction::Prev => Some(prev),
             MusicAction::PlayPause => Some(play),
             MusicAction::Next => Some(next),
-            MusicAction::Seek(_) => None,
+            MusicAction::Seek(_) | MusicAction::ToggleShuffle | MusicAction::CycleRepeat | MusicAction::ToggleSearch | MusicAction::CloseSearch => None,
         };
         if let Some(x) = x {
             let alpha = (k * 64.0) as u8;
@@ -213,4 +213,17 @@ impl MusicPanel {
             }
         }
     }
+}
+
+pub(super) fn draw_spotify_search(p: &mut Painter, r: RectF, field: &crate::ui::field::Field, accent: Rgba, hits: &mut Vec<HitRegion>) {
+    let theme = p.theme.clone();
+    p.round_rect(r, r.h / 2.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16));
+    p.round_rect_stroke(r, r.h / 2.0, 1.0, Rgba(accent.0, accent.1, accent.2, 0x60));
+    let icon_r = RectF { x: r.x + 8.0, y: r.y, w: 18.0, h: r.h };
+    p.icon('\u{E721}', icon_r, 12.0, accent);
+    let close_r = RectF { x: r.x + r.w - 26.0, y: r.y + 2.0, w: 24.0, h: r.h - 4.0 };
+    p.icon('\u{E711}', close_r, 10.0, theme.subtext);
+    hits.push(HitRegion { rect: close_r, action: Action::Music(MusicAction::CloseSearch), drag: false });
+    let text_r = RectF { x: icon_r.x + icon_r.w + 6.0, y: r.y, w: (close_r.x - (icon_r.x + icon_r.w + 8.0)).max(20.0), h: r.h };
+    field.draw(p, text_r, crate::i18n::tr("Search Spotify…"), 12.0);
 }

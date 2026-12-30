@@ -219,7 +219,6 @@ Clock while music plays	Reloj mientras suena música
 On the closed island, between the cover and the bars	En la isla cerrada, entre la portada y las barras
 Disconnected	Desconectado
 When a network connects or disconnects	Cuando una red se conecta o se desconecta
-Bluetooth devices disconnecting	Dispositivos Bluetooth que se desconectan
 Frequent	Frecuentes
 Pinned	Anclados
 Tray icons	Iconos de bandeja

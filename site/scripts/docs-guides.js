@@ -10,7 +10,7 @@ window.VALTRO_GUIDES = [
         items: [
           "<strong>Valtro-Setup.exe</strong>: Universal Windows 10 &amp; 11 installer — installs into <code>%LOCALAPPDATA%\\Programs\\Valtro\\valtro.exe</code>, registers auto-start, and includes real-time auto-updating. Automatically adapts glass backdrop on Windows 10.",
           "<strong>Valtro-portable-x64.zip</strong>: Extract anywhere and run <code>valtro.exe</code>. Settings stay in a local data folder beside the binary.",
-          "<strong>Valtro-Store-1.3.7.msix</strong>: Sideloadable Windows 10 (2004+) &amp; 11 MSIX package built with the <code>store</code> feature flag.",
+          "<strong>Valtro-Store-1.3.8.msix</strong>: Sideloadable Windows 10 (2004+) &amp; 11 MSIX package built with the <code>store</code> feature flag.",
           "<strong>Valtro-Companion.apk</strong>: Optional Android companion app for same-Wi-Fi notifications, shared folder browse/pull, and remote controls."
         ]
       },
@@ -65,7 +65,7 @@ window.VALTRO_GUIDES = [
         items: [
           "Turn on <strong>Right-side taskbar icon</strong> in <strong>Settings → Taskbar</strong>.",
           "Whenever an app window is open, a centred glass handle pill appears on the right edge of your screen.",
-          "<strong>Right-side vertical dock &amp; Desktop Apps</strong>: Open the <strong>Apps &amp; Folders</strong> modal from the dock and right-click any folder, code file, video, audio, PDF, or document for the context-aware <strong>Open With</strong> glass sheet (VS Code, Antigravity, Claude, Terminal, VLC, and Windows More Apps)."
+          "<strong>Right-side vertical dock &amp; Desktop Apps</strong>: Open the <strong>Apps &amp; Folders</strong> modal from the dock, press <code>Space</code> for instant frosted <strong>Quick Look</strong> file previews, or right-click any item for the context-aware <strong>Open With</strong> glass sheet (with custom <code>.exe</code> pinning).",
         ]
       }
     ]
@@ -153,8 +153,9 @@ window.VALTRO_GUIDES = [
         items: [
           "<strong>Calendar &amp; Offline Panchangam</strong>: Sundays, regional government holidays, Amavasai / Pournami, NOAA Sunrise &amp; Sunset, Ekadashi / Pradosham / Sankatahara Chaturthi, and repeating yearly events.",
           "<strong>Notes &amp; Multi-Sticky Todo</strong>: Centered desktop folder modal with clickable <code>- [ ]</code> checklists and drag-between-folders, plus stacked pinned Sticky Paper overlays.",
-          "<strong>Meeting Assistant &amp; Soundscape Mixer</strong>: Auto-detects Zoom/Meet/Teams/Discord calls with quick mic/cam controls, plus offline Rain, Wind, Lo-Fi Hum &amp; Brown Noise layers.",
-          "<strong>8K Daily Wallpaper, Clipboard, Task Manager &amp; Shelf</strong>: Automatic daily 8K wallpaper refresh on Wi-Fi/wake, searchable clipboard history, live CPU/RAM monitor, and file tools."
+          "<strong>Spotify Controls &amp; Search</strong>: Launch Spotify (desktop or Web) straight from the Music tab, toggle Shuffle and Loop (Off / All / One), and press Search to query Spotify directly from the island.",
+          "<strong>Command Palette (<code>&gt;</code>) &amp; Offline OCR</strong>: Type <code>&gt;</code> in Search to run instant PC &amp; Valtro actions (Lock, Sleep, Empty Recycle Bin, Restart Explorer, 25m Focus), use offline Windows OCR in Clipboard, and auto-blur secrets.",
+          "<strong>8K Daily Wallpaper, Soundscapes &amp; New Year Aura</strong>: Automatic daily 8K wallpaper refresh, offline ambient soundscape mixer, live Phone battery badge, and the Pure Frosted Glass New Year countdown on clear desktops."
         ]
       }
     ]

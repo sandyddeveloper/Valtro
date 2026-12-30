@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use windows::Media::MediaPlaybackAutoRepeatMode;
 use windows::Media::Control::{
     GlobalSystemMediaTransportControlsSession as Session,
     GlobalSystemMediaTransportControlsSessionManager as Manager,
@@ -10,7 +11,7 @@ use windows::Media::Control::{
 use windows::Storage::Streams::DataReader;
 use windows::Win32::System::SystemInformation::{GetSystemTimeAsFileTime, GetTickCount64};
 
-use super::super::MediaSnapshot;
+use super::super::{MediaSnapshot, RepeatMode};
 use super::super::timeline::{ART_RETRIES, art_retry_due, choose_art};
 
 /// Largest thumbnail we read (bytes); art is small, this guards odd sources.
@@ -76,6 +77,20 @@ impl State {
         let info = t.session.GetPlaybackInfo().ok();
         let raw_rate = info.as_ref().and_then(|p| p.PlaybackRate().ok()).and_then(|r| r.Value().ok()).unwrap_or(1.0);
         let rate = if raw_rate.is_finite() && raw_rate > 0.0 { raw_rate } else { 1.0 };
+        let shuffle = info.as_ref().and_then(|p| p.IsShuffleActive().ok()).and_then(|r| r.Value().ok()).unwrap_or(false);
+        let repeat = info
+            .as_ref()
+            .and_then(|p| p.AutoRepeatMode().ok())
+            .and_then(|r| r.Value().ok())
+            .map(|m| match m {
+                MediaPlaybackAutoRepeatMode::List => RepeatMode::All,
+                MediaPlaybackAutoRepeatMode::Track => RepeatMode::One,
+                _ => RepeatMode::Off,
+            })
+            .unwrap_or(RepeatMode::Off);
+        let controls = info.as_ref().and_then(|p| p.Controls().ok());
+        let can_shuffle = controls.as_ref().and_then(|c| c.IsShuffleEnabled().ok()).unwrap_or(false);
+        let can_repeat = controls.as_ref().and_then(|c| c.IsRepeatEnabled().ok()).unwrap_or(false);
         let (position_ms, duration_ms, start_ticks, updated_at_ms) = match t.session.GetTimelineProperties() {
             Ok(tl) => {
                 let start = tl.StartTime().map(|d| d.duration).unwrap_or(0);
@@ -115,6 +130,10 @@ impl State {
                 artist,
                 album,
                 playing,
+                shuffle,
+                repeat,
+                can_shuffle,
+                can_repeat,
                 position_ms,
                 duration_ms,
                 updated_at_ms,

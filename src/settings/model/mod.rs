@@ -201,6 +201,7 @@ pub(super) fn ambient_rows(
                     ("frost_only", k!("Frost")),
                     ("embers", k!("Embers")),
                     ("blossoms", k!("Blossoms")),
+                    ("confetti", k!("Confetti")),
                     ("auto", k!("Weather")),
                 ],
                 get: get_eff,

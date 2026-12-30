@@ -35,7 +35,6 @@ Behaviour	動作
 Black	ブラック
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth とデバイス
-Bluetooth devices	Bluetooth デバイス
 Bluetooth is off	Bluetooth はオフです
 Bottom	下
 Brightness	明るさ

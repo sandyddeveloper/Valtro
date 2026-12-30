@@ -79,6 +79,7 @@ impl SearchPanel {
                 self.failed = false;
                 return;
             }
+            Target::Command(cmd) => super::super::palette::execute(*cmd, ctx),
             t => open(t, &f.name),
         };
         self.selected = i;

@@ -2,7 +2,6 @@ Memory	Memoria
 Microphone	Micrófono
 Microphone in use	Micrófono en uso
 Microphone is muted	El micrófono está silenciado
-Microphone mute	Micrófono silenciado
 Microphone on the dock	Micrófono en el dock
 Minimal	Minimalista
 Mirror Windows notifications in the island	Reflejar las notificaciones de Windows en la isla

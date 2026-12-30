@@ -12,7 +12,7 @@ use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWi
 use windows::Win32::UI::WindowsAndMessaging::{
     EVENT_OBJECT_LOCATIONCHANGE, EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_MINIMIZEEND,
     EVENT_SYSTEM_MINIMIZESTART, EnumWindows, GWL_EXSTYLE, GWL_STYLE, GetForegroundWindow,
-    GetWindowLongW, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindowArranged,
+    GetWindowLongW, GetWindowRect, IsIconic, IsWindowArranged,
     IsWindowVisible, IsZoomed, OBJID_WINDOW, PostMessageW, WINEVENT_OUTOFCONTEXT,
     WINEVENT_SKIPOWNPROCESS, WS_CAPTION, WS_EX_TOPMOST, WS_THICKFRAME,
 };
@@ -56,7 +56,7 @@ fn snapped_under_island(w: &AppWindow, screen: RectI) -> bool {
 
 /// Computes `(fullscreen, maximized)` for `screen` from z-ordered `windows`.
 pub fn screen_state(windows: &[AppWindow], screen: RectI) -> (bool, bool) {
-    let fills = |w: &AppWindow| is_fullscreen(w.rect, screen, &w.class) && (!w.zoomed || (!w.framed && w.rect == screen));
+    let fills = |w: &AppWindow| is_fullscreen(w.rect, screen, &w.class) && (!w.zoomed || !w.framed || w.rect == screen);
     let windows = windows.split(|w| is_desktop(&w.class)).next().unwrap_or_default();
     let front = windows.iter().find(|w| !w.topmost || fills(w));
     (
@@ -70,6 +70,7 @@ pub fn app_windows(screen: RectI) -> Vec<AppWindow> {
     struct Walk {
         monitor: HMONITOR,
         screen: RectI,
+        fg: HWND,
         found: Vec<AppWindow>,
     }
     unsafe extern "system" fn each(hwnd: HWND, lp: LPARAM) -> BOOL {
@@ -93,7 +94,8 @@ pub fn app_windows(screen: RectI) -> Vec<AppWindow> {
             }
             let f = facts(hwnd);
             let desktop = is_desktop(&f.class) && is_fullscreen(rect, walk.screen, "");
-            if desktop || counts_as_task(&f) {
+            let fg_full = hwnd == walk.fg && f.visible && !f.cloaked && !f.deleted && !is_desktop(&f.class);
+            if desktop || counts_as_task(&f) || fg_full {
                 let framed = GetWindowLongW(hwnd, GWL_STYLE) as u32 & (WS_THICKFRAME.0 | WS_CAPTION.0) != 0;
                 let topmost = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST.0 != 0;
                 walk.found.push(AppWindow { rect, class: f.class, zoomed, framed, topmost, snapped });
@@ -102,9 +104,15 @@ pub fn app_windows(screen: RectI) -> Vec<AppWindow> {
         BOOL(1)
     }
     let r = RECT { left: screen.left, top: screen.top, right: screen.right, bottom: screen.bottom };
-    let mut walk = Walk { monitor: unsafe { MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST) }, screen, found: Vec::new() };
+    let fg = unsafe { GetForegroundWindow() };
+    let mut walk = Walk { monitor: unsafe { MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST) }, screen, fg, found: Vec::new() };
     unsafe { let _ = EnumWindows(Some(each), LPARAM(&mut walk as *mut Walk as isize)); }
     walk.found
+}
+
+/// Returns `true` when no non-minimized application windows are open on `screen` (only the desktop).
+pub fn desktop_clear(screen: RectI) -> bool {
+    app_windows(screen).iter().all(|w| is_desktop(&w.class))
 }
 
 fn post() {
@@ -115,26 +123,16 @@ fn post() {
 }
 
 fn rehook_location() {
+    if LOC_HOOK.with(|h| h.get()) != 0 {
+        return;
+    }
     unsafe {
-        let mut pid = 0u32;
-        GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut pid));
-        if pid == LOC_PID.with(|p| p.get()) && LOC_HOOK.with(|h| h.get()) != 0 {
-            return;
-        }
-        let old = LOC_HOOK.with(|h| h.replace(0));
-        if old != 0 {
-            let _ = UnhookWinEvent(HWINEVENTHOOK(old as *mut _));
-        }
-        LOC_PID.with(|p| p.set(pid));
-        if pid == 0 {
-            return;
-        }
         let h = SetWinEventHook(
             EVENT_OBJECT_LOCATIONCHANGE,
             EVENT_OBJECT_LOCATIONCHANGE,
             None,
             Some(on_event),
-            pid,
+            0,
             0,
             WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS,
         );
@@ -151,16 +149,13 @@ unsafe extern "system" fn on_event(
     _thread: u32,
     _time: u32,
 ) {
-    if event == EVENT_SYSTEM_FOREGROUND {
-        rehook_location();
-        post();
+    if event == EVENT_OBJECT_LOCATIONCHANGE {
+        if id_object == OBJID_WINDOW.0 && id_child == 0 && hwnd == unsafe { GetForegroundWindow() } {
+            post();
+        }
         return;
     }
-    if event == EVENT_SYSTEM_MINIMIZESTART || event == EVENT_SYSTEM_MINIMIZEEND {
-        post();
-        return;
-    }
-    if id_object == OBJID_WINDOW.0 && id_child == 0 && hwnd == unsafe { GetForegroundWindow() } {
+    if event == EVENT_SYSTEM_FOREGROUND || event == EVENT_SYSTEM_MINIMIZESTART || event == EVENT_SYSTEM_MINIMIZEEND {
         post();
     }
 }

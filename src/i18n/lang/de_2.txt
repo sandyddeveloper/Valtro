@@ -2,7 +2,6 @@ Memory	Speicher
 Microphone	Mikrofon
 Microphone in use	Mikrofon wird verwendet
 Microphone is muted	Mikrofon stummgeschaltet
-Microphone mute	Mikrofon stumm
 Microphone on the dock	Mikrofon im Dock
 Minimal	Minimal
 Mirror Windows notifications in the island	Windows-Benachrichtigungen in der Insel spiegeln

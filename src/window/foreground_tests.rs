@@ -67,3 +67,9 @@ fn nothing_behind_the_lifted_desktop_counts() {
     let full = app(SCREEN, false);
     assert_eq!(screen_state(&[desktop, full], SCREEN), (false, false));
 }
+
+#[test]
+fn chromium_1px_inset_fullscreen_still_counts_as_fullscreen() {
+    let brave = AppWindow { class: "Chrome_WidgetWin_1".into(), ..app(RectI { left: 0, top: 0, right: 1920, bottom: 1079 }, false) };
+    assert_eq!(screen_state(&[brave], SCREEN), (true, true));
+}

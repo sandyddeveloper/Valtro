@@ -30,7 +30,6 @@ Memory	זיכרון
 Microphone	מיקרופון
 Microphone in use	המיקרופון בשימוש
 Microphone is muted	המיקרופון מושתק
-Microphone mute	השתקת מיקרופון
 Microphone on the dock	מיקרופון בתחנת העגינה
 Minimal	מינימליסטי
 Mirror Windows notifications in the island	שיקוף הודעות Windows באי

@@ -86,6 +86,7 @@ impl App {
         }
         self.on_foreground();
         taskbar::on_foreground();
+        crate::widgets::new_year::on_foreground();
         Some(LRESULT(0))
     }
 
@@ -239,7 +240,7 @@ impl App {
 
     /// Automatically starts `--update` when `[general].auto_update` is enabled and the user isn't mid-call or typing.
     pub(super) fn try_auto_install(&mut self) -> bool {
-        if !self.cfg.current.general.auto_update || self.paused || self.size == SizeClass::Expanded || self.privacy_active() || self.has_active_alarm() {
+        if !self.cfg.current.general.auto_update || self.paused || self.size == SizeClass::Expanded || self.has_active_alarm() {
             return false;
         }
         let Status::Ready(offer) = update::status() else { return false };

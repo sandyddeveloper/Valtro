@@ -26,6 +26,7 @@ const APPS: [(&str, &str); 4] = [
     ("Apple Music", r"shell:AppsFolder\AppleInc.AppleMusicWin_nzyj5cx40ttqa!App"),
     ("Media Player", r"shell:AppsFolder\Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic"),
 ];
+pub(super) const SPOTIFY_WEB: &str = "https://open.spotify.com/";
 pub(super) const YOUTUBE_MUSIC: &str = "https://music.youtube.com/";
 pub(super) const YOUTUBE: &str = "https://www.youtube.com/";
 const SITES: [(&str, &str); 2] = [("YouTube Music", YOUTUBE_MUSIC), ("YouTube", YOUTUBE)];
@@ -92,10 +93,14 @@ fn same_program(entry: &str, player: &str) -> bool {
 }
 
 /// What to offer: the player the island follows (or one music app that is on
-/// this PC), then websites, which work on every PC.
+/// this PC, falling back to Spotify Web), then websites, which work on every PC.
 pub(super) fn choose(there: impl Fn(&str) -> bool, player: &str, pinned: &[String]) -> Vec<(String, String)> {
     let followed = player_target(player, pinned, &there).map(|t| (app_name(player), t));
-    let app = followed.or_else(|| APPS.into_iter().find(|(_, t)| there(t)).map(|(n, t)| (n.to_string(), t.to_string())));
+    let desktop_spotify = std::env::var_os("APPDATA").map(|p| std::path::PathBuf::from(p).join(r"Spotify\Spotify.exe").to_string_lossy().into_owned());
+    let app = followed
+        .or_else(|| APPS.into_iter().find(|(_, t)| there(t)).map(|(n, t)| (n.to_string(), t.to_string())))
+        .or_else(|| desktop_spotify.filter(|p| there(p)).map(|p| ("Spotify".to_string(), p)))
+        .or_else(|| Some(("Spotify".to_string(), SPOTIFY_WEB.to_string())));
     app.into_iter().chain(SITES.iter().map(|(n, t)| (n.to_string(), t.to_string()))).take(PILLS).collect()
 }
 
@@ -113,6 +118,7 @@ pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: b
 /// A website's logo; apps bring their own icon.
 fn logo(target: &str) -> Option<Brand> {
     match target {
+        SPOTIFY_WEB => Some(Brand::Spotify),
         YOUTUBE_MUSIC => Some(Brand::YouTubeMusic),
         YOUTUBE => Some(Brand::YouTube),
         _ => None,

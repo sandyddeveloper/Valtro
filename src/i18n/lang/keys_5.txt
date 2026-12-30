@@ -165,7 +165,6 @@ United States
 Add yearly birthday name
 Add yearly festival name
 Amavasai
-Audio output
 Birthday
 Brown Noise
 Checklist

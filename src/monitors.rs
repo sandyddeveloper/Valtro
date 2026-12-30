@@ -129,7 +129,7 @@ pub fn is_fullscreen(window: RectI, monitor: RectI, class_name: &str) -> bool {
     if NEVER_FULLSCREEN.contains(&class_name) {
         return false;
     }
-    window.left <= monitor.left && window.top <= monitor.top && window.right >= monitor.right && window.bottom >= monitor.bottom
+    window.left <= monitor.left + 2 && window.top <= monitor.top + 2 && window.right >= monitor.right - 2 && window.bottom >= monitor.bottom - 2
 }
 
 pub fn game_holds_screen() -> bool {

@@ -42,8 +42,6 @@ Behaviour	התנהגות
 Black	שחור
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth והתקנים
-Bluetooth devices	התקני Bluetooth
-Bluetooth devices disconnecting	ניתוק התקני Bluetooth
 Bluetooth is off	Bluetooth כבוי
 Bottom	למטה
 Brightness	בהירות

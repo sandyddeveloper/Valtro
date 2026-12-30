@@ -35,7 +35,6 @@ Behaviour	동작
 Black	검정
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth 및 장치
-Bluetooth devices	Bluetooth 장치
 Bluetooth is off	Bluetooth가 꺼져 있음
 Bottom	아래쪽
 Brightness	밝기

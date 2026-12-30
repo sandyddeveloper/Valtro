@@ -79,7 +79,7 @@ pub fn icon_of(t: &Target) -> Option<String> {
     match t {
         Target::App(id) => Some(format!("shell:AppsFolder\\{id}")),
         Target::File(path) => Some(path.clone()),
-        Target::Page(_) | Target::Web(_) | Target::Answer(_) | Target::Color(_, _) | Target::PhoneFile { .. } | Target::TodoItem(_) | Target::NoteItem(_) | Target::Tab(_) => None,
+        Target::Page(_) | Target::Web(_) | Target::Answer(_) | Target::Color(_, _) | Target::PhoneFile { .. } | Target::TodoItem(_) | Target::NoteItem(_) | Target::Tab(_) | Target::Command(_) => None,
     }
 }
 
@@ -94,6 +94,7 @@ fn glyph_of(t: &Target) -> char {
         Target::TodoItem(_) => '\u{E73A}',
         Target::NoteItem(_) => '\u{E8B7}',
         Target::Tab(id) => id.glyph(),
+        Target::Command(cmd) => super::super::palette::glyph_of(*cmd),
     }
 }
 

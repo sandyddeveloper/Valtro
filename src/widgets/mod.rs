@@ -7,6 +7,8 @@ pub mod eyecare;
 pub mod eyecare_panel;
 pub mod focus;
 mod locate;
+pub mod new_year;
+mod new_year_wnd;
 pub mod panel;
 #[cfg(test)]
 mod panel_tests;

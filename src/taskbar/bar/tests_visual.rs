@@ -218,4 +218,14 @@ fn swollen_hover_box_preserves_snow_cap_offset_and_fits_inside_capsule() {
     assert!(super::layout_paint::hover_target_thick(&Lens { on: true, strength: 0.125, at: 190.0 }, 52.0).is_some());
     let (pre_hl, _) = hover_box(cap_cell, BarHit::Task(0), Side::Bottom, None, 1.0, capsules, 52.0);
     assert!((pre_hl.y + pre_hl.h / 2.0 - (pad + 31.0)).abs() < 0.01 && pre_hl.y >= pad + 4.0);
+
+    let clock_cell = RectF { x: 640.0, y: pad, w: 72.0, h: 52.0 };
+    let (ck_hl, ck_rad) = hover_box(clock_cell, BarHit::Clock, Side::Bottom, None, 1.0, capsules, 52.0);
+    assert_eq!(ck_hl, RectF { x: 638.0, y: pad + 6.0, w: 76.0, h: 40.0 });
+    assert!((ck_rad - 20.0).abs() < 0.01);
+
+    let win11 = BarStyle::Win11.spec();
+    let (w11_hl, w11_rad) = hover_box(clock_cell, BarHit::Clock, Side::Bottom, None, 1.0, win11, 48.0);
+    assert_eq!(w11_hl, RectF { x: 638.0, y: pad + 6.0, w: 76.0, h: 40.0 });
+    assert!((w11_rad - 10.0).abs() < 0.01);
 }

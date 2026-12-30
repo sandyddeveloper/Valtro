@@ -179,7 +179,6 @@ United States	美国
 Add yearly birthday name	Add yearly birthday name
 Add yearly festival name	Add yearly festival name
 Amavasai	Amavasai
-Audio output	Audio output
 Birthday	Birthday
 Brown Noise	Brown Noise
 Checklist	Checklist

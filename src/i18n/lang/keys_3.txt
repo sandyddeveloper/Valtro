@@ -169,7 +169,6 @@ Press Refresh or add tickers in [markets]
 Preview files with Space
 Printers and scanners
 Privacy and security
-Privacy dot & meeting mute
 Project
 Project page
 Public IP

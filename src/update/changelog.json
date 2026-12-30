@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.3.8",
+    "date": "2026-12-30",
+    "headline": "Spotify Controls & Search, Command Palette, Offline OCR, Quick Look & New Year 2027 Card",
+    "items": [
+      {
+        "kind": "new",
+        "title": "Spotify Integration: Shuffle, Loop & Search",
+        "detail": "Spotify now appears directly in the Music tab (desktop & Web) with inline Shuffle, Repeat (Off / All / One), and a keyboard-focused Search Spotify bar.",
+        "target": "music"
+      },
+      {
+        "kind": "new",
+        "title": "Command Palette (>) & Offline Clipboard OCR",
+        "detail": "Run system & Valtro actions via `>` in Search (Lock PC, Sleep, Empty Recycle Bin, Restart Explorer, Start 25m Focus), extract screen/image text offline with Windows OCR, and auto-blur secrets.",
+        "target": "search"
+      },
+      {
+        "kind": "new",
+        "title": "Quick Look (Spacebar), Custom Open With & New Year 2027 Aura",
+        "detail": "Press Space in Desktop Apps for an instant frosted Quick Look preview, pin custom .exe apps per file type, see live Android battery on the Phone tab, and enjoy the Pure Frosted Glass New Year 2027 countdown.",
+        "target": ""
+      },
+      {
+        "kind": "fixed",
+        "title": "Taskbar Clock Hover, Clean Pill & Fullscreen Polish",
+        "detail": "Matched taskbar clock hover highlight to its capsule card, removed unreliable pill mic/speaker/headset controls, tightened Chromium fullscreen detection, and fixed New Year card & Spotify search focus.",
+        "target": ""
+      }
+    ]
+  },
+  {
     "version": "1.3.7",
     "date": "2026-12-28",
     "headline": "Option A Radial Wheel, Smart Open With, Custom Shortcuts & Bluetooth Live Battery",

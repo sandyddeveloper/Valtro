@@ -135,6 +135,7 @@ pub struct General {
     pub first_run_done: bool,
     pub windows_accent: bool,
     pub chameleon: bool,
+    pub new_year_countdown: bool,
 }
 
 pub const TEXT_SCALE_MIN: f32 = 90.0;
@@ -158,6 +159,7 @@ impl Default for General {
             first_run_done: false,
             windows_accent: false,
             chameleon: false,
+            new_year_countdown: true,
         }
     }
 }
@@ -175,6 +177,7 @@ pub enum AmbientEffect {
     FrostOnly,
     Embers,
     Blossoms,
+    Confetti,
     Auto,
 }
 
@@ -187,6 +190,7 @@ impl AmbientEffect {
             AmbientEffect::FrostOnly => "frost_only",
             AmbientEffect::Embers => "embers",
             AmbientEffect::Blossoms => "blossoms",
+            AmbientEffect::Confetti => "confetti",
             AmbientEffect::Auto => "auto",
         }
     }

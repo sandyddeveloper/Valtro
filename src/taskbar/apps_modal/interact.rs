@@ -3,14 +3,16 @@
 use std::path::PathBuf;
 
 use windows::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
-use windows::Win32::UI::Input::KeyboardAndMouse::{TME_LEAVE, VK_BACK, VK_ESCAPE, VK_RETURN};
+use windows::Win32::UI::Input::KeyboardAndMouse::{TME_LEAVE, VK_BACK, VK_ESCAPE, VK_RETURN, VK_SPACE};
 use windows::Win32::UI::WindowsAndMessaging::{
     SetForegroundWindow, WM_CHAR, WM_CLOSE, WM_KEYDOWN, WM_LBUTTONUP, WM_MOUSEMOVE,
     WM_MOUSEWHEEL, WM_RBUTTONUP,
 };
 
 use super::items::{desktop_roots, filter_entries, launch_entry};
-use super::open_with::{OpenWithMenu, choices_for, launch_choice};
+use super::open_with::{OpenWithChoice, OpenWithMenu, choices_for, launch_choice};
+use super::open_with_ui::{pick_custom_exe, pin_custom_exe};
+use super::quick_look::QuickLook;
 use super::render::ModalHit;
 use super::AppsModal;
 use super::super::bar::BarHit;
@@ -83,20 +85,12 @@ impl Host {
                 if let Some(m) = self.apps_modal.as_mut() {
                     let delta = (wp.0 >> 16) as u16 as i16;
                     let next = (m.scroll - f32::from(delta) / 120.0 * WHEEL_STEP).clamp(0.0, m.max_scroll);
-                    if (next - m.scroll).abs() > 0.1 {
-                        m.scroll = next;
-                        m.draw(&self.dev, &self.text, &self.theme);
-                    }
+                    if (next - m.scroll).abs() > 0.1 { m.scroll = next; m.draw(&self.dev, &self.text, &self.theme); }
                 }
                 Action::None
             }
             WM_CHAR => {
-                if let Some(m) = self.apps_modal.as_mut()
-                    && let Some(ch) = char::from_u32(wp.0 as u32)
-                    && ch != '\r'
-                    && ch != '\n'
-                    && ch != '\u{1b}'
-                {
+                if let Some(m) = self.apps_modal.as_mut() && let Some(ch) = char::from_u32(wp.0 as u32) && !matches!(ch, '\r' | '\n' | '\u{1b}') {
                     m.query.type_char(ch);
                     m.scroll = 0.0;
                     m.draw(&self.dev, &self.text, &self.theme);
@@ -111,22 +105,15 @@ impl Host {
         match action {
             Action::None => {}
             Action::Close => self.close_apps_modal(),
-            Action::Launch(path) => {
-                self.close_apps_modal();
-                launch_entry(&path);
-            }
+            Action::Launch(path) => { self.close_apps_modal(); launch_entry(&path); }
         }
         Some(LRESULT(0))
     }
 
     fn handle_apps_close(&mut self) -> Action {
         let Some(m) = self.apps_modal.as_mut() else { return Action::None };
-        if now_ms() >= m.ignore_blur_until {
-            return Action::Close;
-        }
-        unsafe {
-            let _ = SetForegroundWindow(m.hwnd);
-        }
+        if now_ms() >= m.ignore_blur_until { return Action::Close; }
+        unsafe { let _ = SetForegroundWindow(m.hwnd); }
         m.query.focus(m.hwnd);
         Action::None
     }
@@ -138,10 +125,10 @@ impl Host {
         let (px, py) = point(lp);
         let (x, y) = (px as f32 / m.scale, py as f32 / m.scale);
         let hit = m.hits.iter().rev().find(|(r, _)| r.contains(x, y)).map(|(_, h)| h.clone());
-        let hover_hit = hit.filter(|h| !matches!(h, ModalHit::OpenWithDismiss | ModalHit::OpenWithSheet));
+        let hover_hit = hit.filter(|h| !matches!(h, ModalHit::OpenWithDismiss | ModalHit::OpenWithSheet | ModalHit::QuickLookDismiss | ModalHit::QuickLookSheet));
         if hover_hit != m.hover {
             m.hover = hover_hit;
-            if m.open_with.is_some() {
+            if m.open_with.is_some() || m.quick_look.is_some() {
                 m.draw(&self.dev, &self.text, &self.theme);
             } else {
                 let rect = m.hover.as_ref().and_then(|h| m.hits.iter().rev().find(|(_, x)| x == h)).map(|(r, _)| *r);
@@ -153,22 +140,21 @@ impl Host {
     fn handle_apps_key(&mut self, vk: u16) -> Action {
         let Some(m) = self.apps_modal.as_mut() else { return Action::None };
         if vk == VK_ESCAPE.0 {
-            if m.open_with.take().is_some() {
-                m.draw(&self.dev, &self.text, &self.theme);
-                return Action::None;
-            }
-            if !m.query.text.is_empty() {
-                m.query.text.clear();
-                m.scroll = 0.0;
-                m.draw(&self.dev, &self.text, &self.theme);
-                return Action::None;
-            }
-            if m.nav_stack.pop().is_some() {
-                m.reload_entries(&self.dev);
-                m.draw(&self.dev, &self.text, &self.theme);
-                return Action::None;
-            }
+            if m.open_with.take().is_some() || m.quick_look.take().is_some() { m.draw(&self.dev, &self.text, &self.theme); return Action::None; }
+            if !m.query.text.is_empty() { m.query.text.clear(); m.scroll = 0.0; m.draw(&self.dev, &self.text, &self.theme); return Action::None; }
+            if m.nav_stack.pop().is_some() { m.reload_entries(&self.dev); m.draw(&self.dev, &self.text, &self.theme); return Action::None; }
             return Action::Close;
+        }
+        if vk == VK_SPACE.0 && m.query.text.is_empty() && m.open_with.is_none() {
+            if m.quick_look.take().is_some() { m.draw(&self.dev, &self.text, &self.theme); return Action::None; }
+            let filtered = filter_entries(&m.entries, &m.query.text);
+            let entry = match &m.hover { Some(ModalHit::Entry(idx)) => filtered.get(*idx), _ => filtered.first() };
+            if let Some(e) = entry {
+                m.quick_look = Some(QuickLook::open(&self.dev, &e.path));
+                m.hover = None;
+                m.draw(&self.dev, &self.text, &self.theme);
+            }
+            return Action::None;
         }
         if vk == VK_BACK.0 && m.query.text.is_empty() {
             if m.nav_stack.pop().is_some() {
@@ -218,18 +204,30 @@ impl Host {
         let hit = m.hits.iter().rev().find(|(r, _)| r.contains(x, y)).map(|(_, h)| h.clone());
         match hit {
             Some(ModalHit::OpenWithItem(idx)) => {
-                if let Some(menu) = m.open_with.take() && let Some(choice) = menu.choices.get(idx) {
-                    launch_choice(choice, &menu.target);
+                if let Some(menu) = m.open_with.as_mut() && let Some(choice) = menu.choices.get(idx).cloned() {
+                    if matches!(choice, OpenWithChoice::PinCustomApp) {
+                        m.ignore_blur_until = now_ms() + 10_000;
+                        let target = menu.target.clone();
+                        if let Some(exe) = pick_custom_exe() { pin_custom_exe(&target, exe); menu.choices = choices_for(&target); }
+                        m.draw(&self.dev, &self.text, &self.theme);
+                        return Action::None;
+                    }
+                    let target = menu.target.clone();
+                    m.open_with = None;
+                    launch_choice(&choice, &target);
                     return Action::Close;
                 }
             }
-            Some(ModalHit::OpenWithSheet) => return Action::None,
-            Some(ModalHit::OpenWithDismiss) | Some(ModalHit::OpenWithClose) => {
-                m.open_with = None;
+            Some(ModalHit::OpenWithSheet) | Some(ModalHit::QuickLookSheet) => return Action::None,
+            Some(ModalHit::OpenWithDismiss) | Some(ModalHit::OpenWithClose) => { m.open_with = None; m.hover = None; m.draw(&self.dev, &self.text, &self.theme); return Action::None; }
+            Some(ModalHit::QuickLookOpen) => if let Some(ql) = m.quick_look.take() { return Action::Launch(ql.path); },
+            Some(ModalHit::QuickLookOpenWith) => if let Some(ql) = m.quick_look.take() {
+                m.open_with = Some(OpenWithMenu { choices: choices_for(&ql.path), target: ql.path, anchor: (0.0, 0.0) });
                 m.hover = None;
                 m.draw(&self.dev, &self.text, &self.theme);
                 return Action::None;
-            }
+            },
+            Some(ModalHit::QuickLookDismiss) | Some(ModalHit::QuickLookClose) => { m.quick_look = None; m.hover = None; m.draw(&self.dev, &self.text, &self.theme); return Action::None; }
             Some(ModalHit::Close) => return Action::Close,
             Some(ModalHit::Back) => {
                 if m.nav_stack.pop().is_some() {

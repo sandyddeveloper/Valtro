@@ -31,7 +31,9 @@ pub enum AppEvent {
     Privacy(crate::controls::privacy::PrivacySnapshot),
     CapsLock(bool),
     Brightness(u8),
+    #[allow(dead_code)]
     BluetoothConnected { name: String, battery: Option<u8> },
+    #[allow(dead_code)]
     BluetoothDisconnected { name: String },
     WifiChanged { name: String, connected: bool },
     AudioDeviceChanged,

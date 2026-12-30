@@ -7,7 +7,6 @@ pub mod bt_grid;
 pub mod bt_panel;
 mod camera_sensor;
 pub mod display;
-pub mod meeting;
 pub mod network;
 pub mod nightlight;
 pub mod panel;

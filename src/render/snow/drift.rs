@@ -197,7 +197,7 @@ pub(super) fn paint_ember_bed(p: &mut Painter, r: RectF, spec: SnowSpec, t: f32)
         let u0 = hash01(i + 71, 1);
         let u1 = hash01(i + 71, 2);
         let u2 = hash01(i + 71, 3);
-        let pulse = 0.40 + 0.60 * (t * (1.8 + 1.5 * u1) + u2 * 6.28).sin();
+        let pulse = 0.40 + 0.60 * (t * (1.8 + 1.5 * u1) + u2 * std::f32::consts::TAU).sin();
         let x = r.x + inset + ((i as f32 + 0.15 + 0.7 * u0) / count as f32) * span;
         let y = r.y + r.h - 1.3 - 1.2 * u1;
         let halo_r = 2.2 + 1.8 * u2 * pulse;

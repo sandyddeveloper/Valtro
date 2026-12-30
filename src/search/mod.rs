@@ -9,6 +9,7 @@ pub mod index;
 mod index_tests;
 mod local;
 pub mod pages;
+pub mod palette;
 pub mod panel;
 pub mod recent;
 pub mod shell;
@@ -39,6 +40,7 @@ pub enum Target {
     TodoItem(u64),
     NoteItem(u64),
     Tab(crate::panels::PanelId),
+    Command(palette::PaletteCmd),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -51,7 +53,7 @@ pub struct Found {
 impl Found {
     pub fn shown_name(&self) -> &str {
         match self.target {
-            Target::Page(_) | Target::Tab(_) => tr(&self.name),
+            Target::Page(_) | Target::Tab(_) | Target::Command(_) => tr(&self.name),
             _ => &self.name,
         }
     }
@@ -173,7 +175,11 @@ fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<F
         let s = score(tr(title), query).into_iter().chain(score(title, query)).chain(score(name, query)).min()?;
         Some((s + PAGE_AFTER, Found { name: title.into(), detail: k!("Tab").into(), target: Target::Tab(id) }))
     });
-    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_tabs).chain(of_files).chain(of_phone).chain(of_todos).chain(of_notes).collect();
+    let of_cmds = palette::rank_commands(query);
+    if query.starts_with('>') {
+        return of_cmds.into_iter().map(|(_, f)| f).take(MOST).collect();
+    }
+    let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_tabs).chain(of_cmds).chain(of_files).chain(of_phone).chain(of_todos).chain(of_notes).collect();
     all.sort_by_key(|(s, _)| *s);
     let web = Found { name: trf("Search the web for “{}”", &[&query]), detail: String::new(), target: Target::Web(query.into()) };
     let answer = convert::eval_smart(query)

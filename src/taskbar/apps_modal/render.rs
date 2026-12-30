@@ -8,6 +8,7 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use super::items::DesktopEntry;
 use super::open_with::OpenWithMenu;
 use super::open_with_ui::paint_open_with;
+use super::quick_look::{QuickLook, paint_quick_look};
 use crate::config::{AppsLayout, Rgba, Theme};
 use crate::i18n::tr;
 use crate::layout::RectF;
@@ -34,10 +35,8 @@ pub enum ModalHit {
     ToggleClean,
     Close,
     Entry(usize),
-    OpenWithItem(usize),
-    OpenWithClose,
-    OpenWithSheet,
-    OpenWithDismiss,
+    OpenWithItem(usize), OpenWithClose, OpenWithSheet, OpenWithDismiss,
+    QuickLookOpen, QuickLookOpenWith, QuickLookClose, QuickLookSheet, QuickLookDismiss,
 }
 
 pub fn window_size(layout: AppsLayout) -> (f32, f32) {
@@ -57,6 +56,7 @@ pub struct ModalView<'a> {
     pub icons: &'a HashMap<PathBuf, Option<ID2D1Bitmap1>>,
     pub hover: Option<&'a ModalHit>,
     pub open_with: Option<&'a OpenWithMenu>,
+    pub quick_look: Option<&'a QuickLook>,
     pub scroll: f32,
 }
 
@@ -261,8 +261,10 @@ pub fn paint_modal(p: &mut Painter, theme: &Theme, view: &ModalView<'_>) -> Moda
     let (mut hits, max_scroll) = build_hits(size, view.layout, view.in_subfolder, !view.query.text.is_empty(), view.entries, view.scroll);
     if let Some(menu) = view.open_with {
         paint_open_with(p, theme, size, menu, view.hover, &mut hits);
+    } else if let Some(ql) = view.quick_look {
+        paint_quick_look(p, theme, size, ql, view.hover, &mut hits);
     }
-    let hover_rect = if view.open_with.is_some() { None } else { view.hover.and_then(|h| hits.iter().rev().find(|(_, hit)| hit == h)).map(|(r, _)| *r) };
+    let hover_rect = if view.open_with.is_some() || view.quick_look.is_some() { None } else { view.hover.and_then(|h| hits.iter().rev().find(|(_, hit)| hit == h)).map(|(r, _)| *r) };
     ModalFrame { hits, max_scroll, hover_rect }
 }
 

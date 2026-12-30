@@ -35,7 +35,6 @@ Behaviour	Поведение
 Black	Черная
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth и устройства
-Bluetooth devices	Устройства Bluetooth
 Bluetooth is off	Bluetooth выключен
 Bottom	Снизу
 Brightness	Яркость

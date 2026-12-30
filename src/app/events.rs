@@ -90,29 +90,15 @@ impl App {
             AppEvent::Volume { level, muted, popup: true } if self.cfg.current.popups.volume => self.push_popup(PopupKind::Volume { level, muted }),
             AppEvent::MicMuted(m) => {
                 self.privacy.mic_muted = m;
-                self.sync_meeting_state();
-                if self.cfg.current.popups.mic {
-                    self.push_popup(PopupKind::Mic(m));
-                }
-                if self.size != crate::layout::SizeClass::Expanded && self.privacy_active() {
-                    self.redraw();
-                }
             }
             AppEvent::Privacy(snap) => {
                 self.privacy = snap;
-                self.sync_meeting_state();
-                if !self.rest_changed() && self.size != crate::layout::SizeClass::Expanded {
-                    self.redraw();
-                }
-                self.refresh_rest();
             }
             AppEvent::FocusLogged { day, ms } => {
                 self.route_to_panels(&AppEvent::FocusLogged { day, ms });
             }
             AppEvent::CapsLock(on) if self.cfg.current.popups.caps_lock => self.push_popup(PopupKind::Caps(on)),
             AppEvent::Brightness(b) if self.cfg.current.popups.brightness => self.push_popup(PopupKind::Brightness(b)),
-            AppEvent::BluetoothConnected { name, battery } if self.cfg.current.popups.bluetooth => self.push_popup(PopupKind::Bluetooth { name, battery }),
-            AppEvent::BluetoothDisconnected { name } if self.cfg.current.popups.bluetooth_gone => self.push_popup(PopupKind::BluetoothGone { name }),
             AppEvent::WifiChanged { name, connected } => {
                 if connected && self.sources.daily_from.is_some() {
                     self.tx.send(AppEvent::DailyWallpaper);

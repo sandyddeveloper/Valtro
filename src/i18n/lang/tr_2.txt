@@ -15,7 +15,6 @@ Memory	Bellek
 Microphone	Mikrofon
 Microphone in use	Mikrofon kullanımda
 Microphone is muted	Mikrofon sessiz
-Microphone mute	Mikrofonu sessize al
 Microphone on the dock	Dock'ta mikrofon
 Minimal	Minimal
 Mirror Windows notifications in the island	Windows bildirimlerini adada göster

@@ -35,7 +35,6 @@ Behaviour	行为
 Black	黑色
 Bluetooth	蓝牙
 Bluetooth and devices	蓝牙和其他设备
-Bluetooth devices	蓝牙设备
 Bluetooth is off	蓝牙已关闭
 Bottom	底部
 Brightness	亮度

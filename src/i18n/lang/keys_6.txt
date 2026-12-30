@@ -85,3 +85,28 @@ System default
 Text editor
 Web browser
 Windows app picker
+Audio
+Confetti
+Empty Recycle Bin
+File
+Lock PC
+Mute / Unmute Mic
+New Year countdown
+OCR
+Open Settings
+Pin .exe for this type
+Pin Custom App
+Pin app
+Pinned app
+Power
+Press Open or Open with to launch
+Restart Explorer
+Seasonal
+Show the right-corner desktop countdown during New Year week
+Sleep PC
+Start 25m Focus
+System
+Toggle Dock Auto-Hide
+Toggle New Year Countdown
+Wishing you a bright year ahead
+Search Spotify…

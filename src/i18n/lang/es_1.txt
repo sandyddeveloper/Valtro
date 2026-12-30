@@ -35,7 +35,6 @@ Behaviour	Comportamiento
 Black	Negro
 Bluetooth	Bluetooth
 Bluetooth and devices	Bluetooth y dispositivos
-Bluetooth devices	Dispositivos Bluetooth
 Bluetooth is off	Bluetooth está desactivado
 Bottom	Inferior
 Brightness	Brillo
