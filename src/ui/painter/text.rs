@@ -1,5 +1,6 @@
 //! DirectWrite text formatting, measuring, multiline layout, icons, and RTL detection.
 
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use windows::Foundation::Numerics::Vector2;
@@ -12,7 +13,7 @@ use windows::Win32::Graphics::DirectWrite::{
     DWRITE_TRIMMING, DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_WORD_WRAPPING_NO_WRAP,
     DWRITE_WORD_WRAPPING_WRAP, IDWriteFactory, IDWriteTextFormat, IDWriteTextLayout,
 };
-use windows::core::{HSTRING, w};
+use windows::core::{BOOL, HSTRING, PCWSTR, w};
 
 use super::{Align, Family, Painter, TextCache, TextStyle, d2d_rect};
 use crate::config::Rgba;
@@ -30,6 +31,37 @@ pub fn set_text_scale(percent: f32) {
 
 pub fn text_scale() -> f32 {
     f32::from_bits(TEXT_SCALE_PCT.load(Ordering::Relaxed)).clamp(90.0, 135.0) / 100.0
+}
+
+fn has_font(dwrite: &IDWriteFactory, name: PCWSTR) -> bool {
+    unsafe {
+        let mut coll = None;
+        if dwrite.GetSystemFontCollection(&mut coll, false).is_err() {
+            return false;
+        }
+        let Some(coll) = coll else { return false };
+        let mut idx = 0;
+        let mut exists = BOOL::default();
+        coll.FindFamilyName(name, &mut idx, &mut exists).is_ok() && exists.as_bool()
+    }
+}
+
+fn text_family(dwrite: &IDWriteFactory) -> PCWSTR {
+    static HAS_VAR: OnceLock<bool> = OnceLock::new();
+    if *HAS_VAR.get_or_init(|| has_font(dwrite, w!("Segoe UI Variable Text"))) {
+        w!("Segoe UI Variable Text")
+    } else {
+        w!("Segoe UI")
+    }
+}
+
+fn icon_family(dwrite: &IDWriteFactory) -> PCWSTR {
+    static HAS_FLUENT: OnceLock<bool> = OnceLock::new();
+    if *HAS_FLUENT.get_or_init(|| has_font(dwrite, w!("Segoe Fluent Icons"))) {
+        w!("Segoe Fluent Icons")
+    } else {
+        w!("Segoe MDL2 Assets")
+    }
 }
 
 impl TextCache {
@@ -52,8 +84,8 @@ impl TextCache {
             self.formats.borrow_mut().clear();
         }
         let family = match fam {
-            Family::Text => w!("Segoe UI Variable Text"),
-            Family::Icon => w!("Segoe Fluent Icons"),
+            Family::Text => text_family(dwrite),
+            Family::Icon => icon_family(dwrite),
             Family::Mono => w!("Consolas"),
         };
         unsafe {
@@ -178,4 +210,18 @@ pub(crate) fn right_to_left(s: &str) -> bool {
 pub(crate) fn reads_rtl(s: &str, hebrew: bool) -> bool {
     let rtl = |c: &char| matches!(c, '\u{0590}'..='\u{08FF}' | '\u{FB1D}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFF}');
     s.chars().find(|c| c.is_alphabetic()).is_some_and(|c| rtl(&c)) || (hebrew && s.chars().any(|c| rtl(&c)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn windows_10_fallback_fonts_exist_in_directwrite() {
+        use windows::Win32::Graphics::DirectWrite::{DWRITE_FACTORY_TYPE_SHARED, DWriteCreateFactory};
+        let dwrite: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).unwrap() };
+        assert!(has_font(&dwrite, w!("Segoe MDL2 Assets")));
+        assert!(has_font(&dwrite, w!("Segoe UI")));
+        assert!(!has_font(&dwrite, w!("NonExistentValtroFont123")));
+    }
 }
