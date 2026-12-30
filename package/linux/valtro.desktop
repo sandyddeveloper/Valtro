@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Valtro
+Comment=Dynamic Island, Media, Telemetry & Productivity Shell for Linux
+Exec=valtro-linux
+Terminal=false
+Categories=Utility;
+StartupNotify=false

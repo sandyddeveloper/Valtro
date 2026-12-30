@@ -1,0 +1,16 @@
+[package]
+name = "valtro-linux"
+version = "1.3.9"
+edition = "2024"
+license = "MIT"
+description = "Valtro native desktop shell for Linux (Wayland/X11 + MPRIS + PipeWire/PulseAudio + valtro-gfx)"
+
+[dependencies]
+valtro-core = { path = "../valtro-core" }
+valtro-gfx = { path = "../valtro-gfx" }
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+serde = { version = "1.0.229", features = ["derive"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+winit = "0.30"
+softbuffer = "0.4"

@@ -1,0 +1,32 @@
+name: macOS Build & Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/valtro-core/**'
+      - 'crates/valtro-gfx/**'
+      - 'crates/valtro-mac/**'
+      - 'package/macos/**'
+      - '.github/workflows/macos.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'crates/valtro-core/**'
+      - 'crates/valtro-gfx/**'
+      - 'crates/valtro-mac/**'
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test valtro-core, valtro-gfx & valtro-mac
+        run: cargo test -p valtro-core -p valtro-gfx -p valtro-mac
+      - name: Build valtro-mac release & app bundle
+        run: |
+          cargo build -p valtro-mac --release
+          mkdir -p dist/Valtro.app/Contents/MacOS
+          cp target/release/valtro-mac dist/Valtro.app/Contents/MacOS/valtro-mac
+          cp package/macos/Info.plist dist/Valtro.app/Contents/Info.plist

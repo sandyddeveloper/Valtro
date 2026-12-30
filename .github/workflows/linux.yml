@@ -1,0 +1,30 @@
+name: Linux Build & Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/valtro-core/**'
+      - 'crates/valtro-gfx/**'
+      - 'crates/valtro-linux/**'
+      - 'package/linux/**'
+      - '.github/workflows/linux.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'crates/valtro-core/**'
+      - 'crates/valtro-gfx/**'
+      - 'crates/valtro-linux/**'
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux Wayland/X11 dev headers
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev
+      - name: Test valtro-core, valtro-gfx & valtro-linux
+        run: cargo test -p valtro-core -p valtro-gfx -p valtro-linux
+      - name: Build valtro-linux release
+        run: cargo build -p valtro-linux --release

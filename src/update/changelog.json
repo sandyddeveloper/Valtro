@@ -1,5 +1,30 @@
 [
   {
+    "version": "1.3.9",
+    "date": "2026-12-30",
+    "headline": "Cross-Platform Core + Native macOS & Linux Desktop Editions",
+    "items": [
+      {
+        "kind": "new",
+        "title": "macOS Desktop Edition (valtro-mac)",
+        "detail": "Native AppKit floating NSPanel Dynamic Island with HudWindow vibrancy, Spotify & Apple Music controls/search, Command Palette, Calendar, Todo, Notes/Sticky, Focus Timer, Markets, Weather, Radios, Task Manager & .dmg bundler.",
+        "target": ""
+      },
+      {
+        "kind": "new",
+        "title": "Linux Desktop Edition (valtro-linux)",
+        "detail": "Native Wayland & X11 floating Dynamic Island with MPRIS playback (playerctl), PipeWire/PulseAudio volume, NetworkManager/Bluetooth, /proc vitals, Clipboard masking, Tasks & autostart .desktop support.",
+        "target": ""
+      },
+      {
+        "kind": "improved",
+        "title": "Shared valtro-core & valtro-gfx Workspace",
+        "detail": "Extracted OS-independent geometry, color, presence, and tiny-skia/fontdue 2D rendering into shared workspace crates while keeping Windows 10/11 Direct2D untouched.",
+        "target": ""
+      }
+    ]
+  },
+  {
     "version": "1.3.8",
     "date": "2026-12-30",
     "headline": "Spotify Controls & Search, Command Palette, Offline OCR, Quick Look & New Year 2027 Card",

@@ -10,7 +10,9 @@ window.VALTRO_GUIDES = [
         items: [
           "<strong>Valtro-Setup.exe</strong>: Universal Windows 10 &amp; 11 installer — installs into <code>%LOCALAPPDATA%\\Programs\\Valtro\\valtro.exe</code>, registers auto-start, and includes real-time auto-updating. Automatically adapts glass backdrop on Windows 10.",
           "<strong>Valtro-portable-x64.zip</strong>: Extract anywhere and run <code>valtro.exe</code>. Settings stay in a local data folder beside the binary.",
-          "<strong>Valtro-Store-1.3.8.msix</strong>: Sideloadable Windows 10 (2004+) &amp; 11 MSIX package built with the <code>store</code> feature flag.",
+          "<strong>Valtro-Store-1.3.9.msix</strong>: Sideloadable Windows 10 (2004+) &amp; 11 MSIX package built with the <code>store</code> feature flag.",
+          "<strong>macOS (<code>valtro-mac</code>)</strong>: Run <code>cargo run -p valtro-mac --release</code> or package <code>Valtro-macOS.dmg</code> via <code>package/macos/build_dmg.sh</code>.",
+          "<strong>Linux (<code>valtro-linux</code>)</strong>: Run <code>cargo run -p valtro-linux --release</code> on Wayland or X11 (<code>playerctl</code> + <code>wpctl</code>/<code>pactl</code>).",
           "<strong>Valtro-Companion.apk</strong>: Optional Android companion app for same-Wi-Fi notifications, shared folder browse/pull, and remote controls."
         ]
       },
