@@ -30,7 +30,7 @@ pub mod appkit {
         NSImageView, NSPanel, NSScreen, NSVisualEffectBlendingMode, NSVisualEffectMaterial,
         NSVisualEffectState, NSVisualEffectView, NSWindowCollectionBehavior, NSWindowStyleMask,
     };
-    use objc2_foundation::{NSData, NSPoint, NSRect, NSSize, NSTimer};
+    use objc2_foundation::{NSPoint, NSRect, NSSize, NSTimer};
     use valtro_core::geometry::{RectF, SizeClass};
     use valtro_gfx::Canvas;
 
@@ -68,7 +68,7 @@ pub mod appkit {
 
             let local_rect = NSRect::new(NSPoint::new(0.0, 0.0), NSSize::new(f.w as f64, f.h as f64));
             let blur = NSVisualEffectView::initWithFrame(mtm.alloc(), local_rect);
-            blur.setMaterial(NSVisualEffectMaterial::HudWindow);
+            blur.setMaterial(NSVisualEffectMaterial::HUDWindow);
             blur.setBlendingMode(NSVisualEffectBlendingMode::BehindWindow);
             blur.setState(NSVisualEffectState::Active);
             blur.setWantsLayer(true);
@@ -254,8 +254,7 @@ pub mod appkit {
             let Some(mut canvas) = Canvas::new(f.w, f.h, 2.0) else { return };
             st.render(&mut canvas, f.w, f.h);
             let (pw, ph) = canvas.size_px();
-            let data = NSData::with_bytes(canvas.pixels());
-            let mut planes = [data.as_ptr().cast_mut()];
+            let mut planes = [std::ptr::null_mut()];
             let rep = unsafe {
                 NSBitmapImageRep::initWithBitmapDataPlanes_pixelsWide_pixelsHigh_bitsPerSample_samplesPerPixel_hasAlpha_isPlanar_colorSpaceName_bytesPerRow_bitsPerPixel(
                     self.mtm.alloc(),
@@ -272,6 +271,9 @@ pub mod appkit {
                 )
             };
             if let Some(rep) = rep {
+                unsafe {
+                    std::ptr::copy_nonoverlapping(canvas.pixels().as_ptr(), rep.bitmapData(), canvas.pixels().len());
+                }
                 let img = NSImage::initWithSize(self.mtm.alloc(), local.size);
                 img.addRepresentation(&rep);
                 self.image_view.setImage(Some(&img));
